@@ -1080,7 +1080,7 @@
       "slug": "web-access",
       "name": "Web Access",
       "description": "Search the web and read pages or PDFs inside a conversation — free by default, or with your own search and reader keys.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1161,6 +1161,27 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.0.2.vettapkg",
             "sha256": "4d913691f52916f58e9e712290ff653de7333ca814bf8fdc00e1edb91d041a51"
+          }
+        },
+        {
+          "version": "1.0.3",
+          "minAppVersion": "0.6.13",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.0.3.vettapkg",
+            "sha256": "08c0d49e5048a71c16f1d30274d937d04002aac40bc1a38917a3f5513eafe147"
           }
         }
       ]
@@ -1395,5 +1416,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.11.28-1"
+  "marketplaceVersion": "2026.12.01-1"
 }
