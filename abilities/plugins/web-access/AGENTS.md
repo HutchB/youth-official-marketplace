@@ -22,16 +22,18 @@ src/
 
 Rules that matter here:
 
-- The workspace page draws no controls of its own: settings chrome comes from
-  `@vetta-org/theme-ui/plugin-ui` (`SettingSection` / `SettingRow` / `MotionSelect`) and
-  primitives from `@vetta-org/ui` (`Stepper` / `Switch` / `Input` / `Button` / `Dialog`).
-  Local code only arranges layout and passes copy — do not reintroduce a hand-built
-  stepper, switch, select, card or row. Both entries need `hostUi` + `hostThemeUi` in
-  `vite.config.ts` so they stay external and come from the app singleton.
-- One column, and no save button: `useWebAccessSettings` writes every edit on its own
-  (coalesced over 300 ms, flushed on unmount). Adding a form-level save step would put
-  the burden back on the user; only secrets need an explicit confirm, because they open
-  a dialog.
+- The page keeps its 图文 chrome (restored in 1.0.3 by popular demand): an icon-tiled
+  header, `SettingsCard` groups, and provider selection as `ProviderChoiceGrid` tiles.
+  Those two local visual components are the page's own layout language — do NOT flatten
+  them back into host `SettingSection` rows. Leaf controls stay host primitives from
+  `@vetta-org/ui` (`Stepper` / `Switch` / `Input` / `Button` / `Dialog`) and
+  `MotionSelect` from `@vetta-org/theme-ui/plugin-ui`; do not reintroduce a hand-built
+  stepper, switch, select, input or dialog. Both entries need `hostUi` + `hostThemeUi`
+  in `vite.config.ts` so they stay external and come from the app singleton.
+- No save button: `useWebAccessSettings` writes every edit on its own (coalesced over
+  300 ms, flushed on unmount); the footer strip only reports save status. Adding a
+  form-level save step would put the burden back on the user; only secrets need an
+  explicit confirm, because they open a dialog.
 - `plugin.json` needs `network.allowedHosts` for `network.fetch`; this plugin declares `["*"]`
   because search results and user-supplied instances are arbitrary hosts.
 - Secrets go through `ctx.secrets`, settings through `ctx.storage`. Never put a key in

@@ -61,13 +61,19 @@ async function fakeSearch(call: NetworkCall): Promise<NetworkResult> {
   );
 }
 
-/** The provider picker is the host settings dropdown; its trigger is labelled by the row. */
-const providerTrigger = () => screen.getByRole("button", { name: "settings.search.provider" });
+/** 搜索服务选择是图文瓷砖网格（radiogroup），点卡片上的任意文字即选中。 */
+const providerGrid = () => screen.getByRole("radiogroup", { name: "settings.search.provider" });
+
+function checkedProvider(): string {
+  const checked = providerGrid().querySelector("input[type='radio']:checked");
+  return checked instanceof HTMLInputElement ? checked.value : "";
+}
 
 async function chooseProvider(label: string) {
   const user = userEvent.setup();
-  await user.click(providerTrigger());
-  await user.click(await screen.findByText(label));
+  const tile = [...providerGrid().querySelectorAll("label")].find((el) => el.textContent?.includes(label));
+  if (!tile) throw new Error(`provider tile not found: ${label}`);
+  await user.click(tile);
 }
 
 const savedSettings = (files: Map<string, string>) =>
@@ -79,12 +85,16 @@ describe("Web Access settings page", () => {
     const store = createSettingsStore(backend);
     render(<WebAccessSettingsView store={store} call={fakeSearch} notify={vi.fn()} />);
 
-    await screen.findByRole("button", { name: "settings.search.provider" });
-    expect(providerTrigger().textContent).toContain("provider.auto");
+    await screen.findByRole("radiogroup", { name: "settings.search.provider" });
+    // 图文结构回来了：页头「就绪」徽标、图标分组卡、七张服务瓷砖（推荐项通栏）。
+    expect(checkedProvider()).toBe("auto");
+    expect(screen.getByText("settings.status.ready")).toBeTruthy();
+    expect(screen.getByText("settings.search.section")).toBeTruthy();
+    expect(providerGrid().querySelectorAll("input[type='radio']").length).toBe(7);
     // Nothing to press: the page persists edits on its own.
     expect(screen.queryByRole("button", { name: /settings\.save/u })).toBeNull();
 
-    await chooseProvider("provider.brave · settings.badge.key");
+    await chooseProvider("provider.brave");
     await waitFor(() => expect(savedSettings(files).searchProvider).toBe("brave"));
 
     const count = screen.getByLabelText(/^settings\.search\.count$/u);
@@ -108,8 +118,8 @@ describe("Web Access settings page", () => {
     const store = createSettingsStore(backend);
     const view = render(<WebAccessSettingsView store={store} call={fakeSearch} notify={vi.fn()} />);
 
-    await screen.findByRole("button", { name: "settings.search.provider" });
-    await chooseProvider("provider.tavily · settings.badge.key");
+    await screen.findByRole("radiogroup", { name: "settings.search.provider" });
+    await chooseProvider("provider.tavily");
     view.unmount();
 
     await waitFor(() => expect(savedSettings(files).searchProvider).toBe("tavily"));
@@ -140,7 +150,7 @@ describe("Web Access settings page", () => {
     render(<WebAccessSettingsView store={store} call={failing} notify={vi.fn()} />);
 
     const user = userEvent.setup();
-    await waitFor(() => expect(providerTrigger().textContent).toContain("provider.brave"));
+    await waitFor(() => expect(checkedProvider()).toBe("brave"));
     await user.click(screen.getByRole("button", { name: "settings.test.run" }));
 
     await screen.findByText(/settings.test.failed/u);
@@ -152,10 +162,10 @@ describe("Web Access settings page", () => {
     const store = createSettingsStore(backend);
     render(<WebAccessSettingsView store={store} call={fakeSearch} notify={vi.fn()} />);
 
-    await screen.findByRole("button", { name: "settings.search.provider" });
+    await screen.findByRole("radiogroup", { name: "settings.search.provider" });
     expect(screen.queryByLabelText(/settings\.search\.searxngUrl/u)).toBeTruthy();
 
-    await chooseProvider("provider.brave · settings.badge.key");
+    await chooseProvider("provider.brave");
     await waitFor(() => expect(screen.queryByLabelText(/settings\.search\.searxngUrl/u)).toBeNull());
   });
 
@@ -164,7 +174,7 @@ describe("Web Access settings page", () => {
     const store = createSettingsStore(backend);
     render(<WebAccessSettingsView store={store} call={fakeSearch} notify={vi.fn()} />);
 
-    await screen.findByRole("button", { name: "settings.search.provider" });
+    await screen.findByRole("radiogroup", { name: "settings.search.provider" });
     for (const label of ["settings.search.count", "settings.fetch.maxChars"]) {
       const input = screen.getByLabelText(new RegExp(`^${label}$`, "u"));
       expect(input.closest("[data-slot='stepper']")).toBeTruthy();
