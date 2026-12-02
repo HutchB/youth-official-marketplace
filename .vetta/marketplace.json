@@ -818,6 +818,76 @@
     },
     {
       "type": "plugin",
+      "slug": "gh-workbench",
+      "name": "GitHub Workbench",
+      "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, triage or draft a reply.",
+      "version": "0.2.0",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "github",
+        "pull request",
+        "code review",
+        "issues",
+        "ci",
+        "triage"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "GitHub 工作台",
+            "description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、分诊或起草回复。",
+            "tags": [
+              "GitHub",
+              "PR",
+              "代码审查",
+              "Issue",
+              "CI",
+              "分诊"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/gh-workbench"
+      },
+      "releases": [
+        {
+          "version": "0.2.0",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gh",
+            "git",
+            "find"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.2.0.vettapkg",
+            "sha256": "06113efe2351120fad35ebc53ea3c5e796885bc1f01c6b3f8f505b87ee80dc3a"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
       "slug": "rea",
       "name": "REA",
       "description": "Investigate how any app, binary, website or package works, with every finding kept on a case that cites its evidence.",
@@ -1080,7 +1150,7 @@
       "slug": "web-access",
       "name": "Web Access",
       "description": "Search the web and read pages or PDFs inside a conversation — free by default, or with your own search and reader keys.",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1097,6 +1167,7 @@
         "exa",
         "brave",
         "tavily",
+        "deepseek",
         "searxng"
       ],
       "detail": {
@@ -1112,6 +1183,7 @@
               "Exa",
               "Brave",
               "Tavily",
+              "DeepSeek",
               "SearXNG"
             ]
           }
@@ -1182,6 +1254,27 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.0.3.vettapkg",
             "sha256": "08c0d49e5048a71c16f1d30274d937d04002aac40bc1a38917a3f5513eafe147"
+          }
+        },
+        {
+          "version": "1.1.0",
+          "minAppVersion": "0.6.13",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.1.0.vettapkg",
+            "sha256": "6459bf963e9152d868f3c3d30966c4e2c9d3f4f814a438c6c547a8c7b9f6b066"
           }
         }
       ]
@@ -1416,5 +1509,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.01-1"
+  "marketplaceVersion": "2026.12.02-1"
 }
