@@ -713,7 +713,7 @@
       "source": {
         "path": "abilities/plugins/gh-workbench"
       },
-      "minAppVersion": "0.6.32"
+      "minAppVersion": "0.6.15"
     },
     {
       "type": "plugin",

@@ -4,7 +4,7 @@ A Youth plugin that turns GitHub into a to-do list and hands any item to the AI 
 
 ## Requirements
 
-- Youth Desktop 0.6.32 or later
+- Youth Desktop 0.6.15 or later
 - [GitHub CLI](https://cli.github.com/) installed and signed in (`gh auth login`). The plugin runs `gh` with your login; it never reads or stores a token.
 
 ## Surfaces
