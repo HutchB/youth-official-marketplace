@@ -28,7 +28,10 @@ Gitee 的 tip 不是 GitHub tip 的祖先，普通 `git push` 会被 non-fast-fo
 
 ```bash
 cd <本仓库>
-git fetch youth-origin gitee-youth-official-marketplace
+# 两个远端必须分开 fetch：写在同一条命令里，第二个远端名会被当作 youth-origin 的
+# refspec，报 couldn't find remote ref
+git fetch youth-origin
+git fetch gitee-youth-official-marketplace
 
 # 1) main：源码快进（GitHub 是事实源）
 git push gitee-youth-official-marketplace refs/remotes/youth-origin/main:refs/heads/main
@@ -52,8 +55,10 @@ git fetch gitee-youth-official-marketplace
 git rev-parse gitee-youth-official-marketplace/gh-pages^{tree}
 git rev-parse youth-origin/gh-pages^{tree}
 
-# 索引版本与能力数量
-git show gitee-youth-official-marketplace/gh-pages:.vetta/marketplace.json \
+# 索引版本与能力数量。Git Bash 的 MSYS 路径转换会把 `rev:path` 形态的参数误转成
+# `a\b;c\d`（报 ambiguous argument），MSYS_NO_PATHCONV=1 关掉该转换；在 PowerShell、
+# cmd 或 WSL 中这个前缀无效但无害，可保留
+MSYS_NO_PATHCONV=1 git show gitee-youth-official-marketplace/gh-pages:.vetta/marketplace.json \
   | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);console.log(j.marketplaceVersion,j.abilities.length)})"
 ```
 
