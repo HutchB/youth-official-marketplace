@@ -19,7 +19,7 @@ provider while preserving normal account-level failover.
 
 Runtime updates are made by changing the fixed release URLs in `runtime-lock.json` and matching SHA-256 values in both
 the lock and `plugin.json`, rebuilding `dist/`,
-and releasing a new plugin patch after the six-platform combined canary passes. Runtime installation never follows
+and releasing a new plugin patch after the five-platform combined canary passes. Runtime installation never follows
 `latest`, and no upstream binaries are stored in this marketplace repository.
 
 See [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) and the separately versioned
@@ -29,7 +29,7 @@ From the repository root, `node scripts/update-cli-proxy-api.mjs` reports newer 
 an update is available). `check-cli-proxy-api-upstream.yml` runs this read-only check daily and reports availability in
 the job summary without failing, because upstream releases far more often than the lock should move; it does not create
 a PR or change a lock.
-`--write` downloads and verifies all twelve platform assets and updates the runtime lock and provenance.
+`--write` downloads and verifies all ten platform assets and updates the runtime lock and provenance.
 It preserves the plugin version and all package/catalog identity versions. For a new batch of distribution changes,
 advance the plugin version once if it still matches the published version; otherwise keep the existing pending version.
 Reuse that version for all further edits, tests and local installs until the batch is published. The distribution version remains
@@ -41,7 +41,7 @@ node scripts/update-cli-proxy-api.mjs --core-version 8.0.52 --gemini-version 1.0
 ```
 
 Runtime updates go through a normal source PR into `main`. `cli-proxy-api-runtime.yml` runs plugin checks and the real
-core/Gemini combination on all six supported platforms. It never merges or publishes a PR automatically.
+core/Gemini combination on all five supported platforms. It never merges or publishes a PR automatically.
 
 ### CPA 8 integration
 
@@ -69,15 +69,13 @@ From the repository root, run the isolated binary canary with Python 3.9 or late
 
 ```bash
 python3 scripts/test-cli-proxy-api-runtime.py
-# On Apple Silicon, additionally validate the x64 artifacts with Rosetta:
-python3 scripts/test-cli-proxy-api-runtime.py --rosetta
 ```
 
 It downloads only the locked assets for the current platform and verifies their SHA-256 before starting CPA in a
 temporary directory. A loopback mock upstream exercises Completions, Responses, Messages, generateContent, SSE,
 stream cancellation, image input, tool calls, restart persistence and single-attempt failures; management checks cover the v8 config, model catalogs, credential operations,
 and API-call quota transport. Temporary data and processes are cleaned up. Real provider OAuth, quota responses,
-and image generation still require account-backed acceptance tests before release. Mac x64 under Rosetta checks the x64 binaries, not Intel hardware; Windows/Linux native checks are configured in CI and must run before claiming those platforms passed.
+and image generation still require account-backed acceptance tests before release. Windows/Linux native checks are configured in CI and must run before claiming those platforms passed. Intel macOS (`darwin-x64`) is intentionally unsupported: loading the Gemini provider crashes the Go cgo callback path there (Go issue #70206), so the service reports an unsupported platform instead of starting.
 
 Development checks: run `npm install`, `npm run check`, `npm run test`, and `npm run build` in this directory.
 The configuration template, bilingual details and provenance files are emitted into `dist/assets`, so the ZIP
@@ -109,13 +107,15 @@ fetches each pinned URL through its declared `ctx.network` hosts, verifies SHA-2
 `ctx.services.install()`. Desktop never reads a release URL; it only applies generic archive limits, verifies the
 manifest digest again, atomically installs the version, and supervises the process.
 
-### Local validation (2026-10-07)
+### Local validation
 
 The darwin-arm64 core 8.0.52 + Gemini 1.0.5 combination passed the isolated canary, including all eleven model channels,
 four text protocol adapters, SSE cancellation, image input forwarding, tools, single-attempt errors and restart persistence.
 The darwin-x64 combination **failed under Rosetta** at `GeminiCLIPluginCall`, with Go runtime
 `unexpected return pc for runtime.cgocallback`. Reproduced with and without `GODEBUG=asyncpreemptoff=1`.
-The upstream loader offers in-process dynamic libraries, not a configurable subprocess fallback. No runtime workaround
-has been applied. This result does not establish whether native Intel macOS is affected; its native CI job must pass
-before release. Windows/Linux execution has not been validated locally. New provider authorization and provider-backed
-quota/image generation still need accounts; mocked contracts do not prove those end-to-end flows.
+Native Intel macOS CI later reproduced the same crash on both 8.1.4 and 8.1.14; this matches Go issue #70206, a
+darwin/amd64-only cgo callback bug that does not affect arm64 or Linux. The upstream loader offers in-process dynamic
+libraries, not a configurable subprocess fallback, so no runtime workaround has been applied and `darwin-x64` was
+removed from the supported runtime platforms. Windows/Linux execution has not been validated locally. New provider
+authorization and provider-backed quota/image generation still need accounts; mocked contracts do not prove those
+end-to-end flows.
