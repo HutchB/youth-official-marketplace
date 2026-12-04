@@ -19,9 +19,23 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22.21.1
-      # Exit 2 means a newer stable runtime needs a source PR and canary review.
+      # Exit 2 means a newer stable runtime is available. Upstream releases on most
+      # days, so report it without failing the workflow: adopting it still requires
+      # a reviewed source PR and the six-platform canary.
       # This job never changes a lock or bypasses the major-version review guard.
       - name: Compare stable upstream releases with the fixed runtime lock
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/update-cli-proxy-api.mjs
+        run: |
+          status=0
+          node scripts/update-cli-proxy-api.mjs || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::notice::A newer stable CLIProxyAPI runtime is available; update the lock in a reviewed source PR."
+            {
+              echo "### CLIProxyAPI runtime update available"
+              echo ""
+              echo "A newer stable upstream runtime exists. This is informational; the lock is updated deliberately in a reviewed source PR after the six-platform canary."
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          exit "$status"

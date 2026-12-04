@@ -26,7 +26,9 @@ See [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) and the separate
 [Gemini CLI provider](https://github.com/router-for-me/cpa-plugin-gemini-cli).
 
 From the repository root, `node scripts/update-cli-proxy-api.mjs` reports newer stable upstream releases (exit 2 means
-an update is available). `check-cli-proxy-api-upstream.yml` runs this read-only check daily. It does not create a PR.
+an update is available). `check-cli-proxy-api-upstream.yml` runs this read-only check daily and reports availability in
+the job summary without failing, because upstream releases far more often than the lock should move; it does not create
+a PR or change a lock.
 `--write` downloads and verifies all twelve platform assets and updates the runtime lock and provenance.
 It preserves the plugin version and all package/catalog identity versions. For a new batch of distribution changes,
 advance the plugin version once if it still matches the published version; otherwise keep the existing pending version.
@@ -43,7 +45,7 @@ core/Gemini combination on all six supported platforms. It never merges or publi
 
 ### CPA 8 integration
 
-The current development source pins CPA 8.0.52 and Gemini CLI 1.0.5. Core management calls use `/v8/management`, including the shared
+The current development source pins CPA 8.1.14 and Gemini CLI 1.0.5. Core management calls use `/v8/management`, including the shared
 `oauth/auth-url?provider=...` route. Codex, Claude and Antigravity retain `is_webui=true` for callback forwarding; Devin uses CPA's direct loopback callback. Meta and Kimi.ai use device authorization.
 The config template uses the v8 sections: `server`, `management`, `access`, `oauth`, `requests`, `observability`, and
 `routing.retry`. Client keys belong to `access.api-keys`, not the upstream-provider `api-keys` groups. Retries remain
