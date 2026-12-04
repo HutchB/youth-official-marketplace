@@ -47,6 +47,17 @@ export async function verifyCandidate(directory, tooling) {
   });
 }
 
+function presentationResourcePaths(value) {
+  const found = new Set();
+  const visit = (key, item) => {
+    if (Array.isArray(item)) return item.forEach(entry => visit(key, entry));
+    if (item && typeof item === 'object') return Object.entries(item).forEach(([childKey, child]) => visit(childKey, child));
+    if (typeof item === 'string' && ['path', 'fallback', 'icon', 'src', 'image', 'brand_icon_url'].includes(key) && !/^(?:https?:|solar:)/.test(item)) found.add(item);
+  };
+  visit('', value);
+  return found;
+}
+
 async function verifyPackagedResources(result) {
   const sources = new Map(entries(sourceCatalog(root)).filter(entry => entry.type === 'plugin').map(entry => [entry.slug, inside(root, entry.source.path)]));
   const python = process.env.VETTA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
@@ -58,6 +69,13 @@ async function verifyPackagedResources(result) {
     const manifest = parsePluginManifest(readJson(join(sources.get(item.slug), 'plugin.json')));
     const missing = missingPackagedResources(names, listPluginManifestResources(manifest));
     if (missing.length) throw new Error(`${item.filename} is missing plugin.json resources: ${missing.map(x => `${x.field} (${x.path})`).join(', ')}`);
+    const presentationPath = join(sources.get(item.slug), 'ability.json');
+    if (existsSync(presentationPath)) {
+      if (!names.includes('ability.json')) throw new Error(`${item.filename} is missing ability.json`);
+      const referenced = presentationResourcePaths(readJson(presentationPath));
+      const missingPresentation = [...referenced].filter(path => !names.includes(path));
+      if (missingPresentation.length) throw new Error(`${item.filename} is missing ability presentation resources: ${missingPresentation.join(', ')}`);
+    }
   }
 }
 

@@ -13,7 +13,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNTIME_FILES = {"plugin.json", "package.json", "README.md", "LICENSE", "runtime-lock.json", "upstream.json"}
+RUNTIME_FILES = {"plugin.json", "package.json", "README.md", "LICENSE", "runtime-lock.json", "upstream.json", "ability.json"}
 RUNTIME_DIRS = {"dist", "locales", "agent", "assets", "service"}
 SKIP_DIRS = {"node_modules", "src", "test", "tests", "release", ".git", ".vite"}
 MAX_BYTES = 50 * 1024 * 1024
@@ -52,6 +52,11 @@ def regular_files(directory: Path) -> list[Path]:
     for name in sorted(RUNTIME_FILES):
         path = directory / name
         if path.exists():
+            result.append(path)
+    # ability.json 以引用方式声明的详情页（detail.json、detail.<locale>.json）必须随包分发：
+    # Desktop 安装后从包内加载能力呈现，缺文件会让该插件每次扫描都刷 "presentation ignored" 警告。
+    for path in sorted(directory.glob("detail*.json")):
+        if path.is_file():
             result.append(path)
     for name in sorted(RUNTIME_DIRS):
         parent = directory / name

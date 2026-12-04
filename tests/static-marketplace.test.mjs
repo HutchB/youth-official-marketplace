@@ -36,6 +36,18 @@ function fixture(t) {
   return { root, put, catalog, run, builds: () => builds };
 }
 
+test('plugin artifacts ship ability.json and the detail files it references', async (t) => {
+  const f = fixture(t);
+  const first = await f.run('first');
+  const artifact = join(first.artifacts, 'demo-1.0.0.vettapkg');
+  const python = process.env.VETTA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  const names = JSON.parse(execFileSync(python, ['-c', 'import json, sys, zipfile; print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))', artifact], { encoding: 'utf8' }));
+  for (const path of ['plugin.json', 'ability.json', 'detail.json', 'dist/index.js']) {
+    assert.ok(names.includes(path), `artifact misses ${path}`);
+  }
+  assert.ok(!names.includes('src/index.ts'), 'artifact must not ship development sources');
+});
+
 test('publication settings accept only immutable App candidate commits', (t) => {
   const f = fixture(t);
   assert.deepEqual(publicationSettings(f.root).candidateAppCommits, { '0.5.59': 'b'.repeat(40) });
