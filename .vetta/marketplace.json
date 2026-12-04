@@ -374,7 +374,7 @@
       "slug": "xlsx",
       "name": "Spreadsheet Toolkit",
       "description": "Create, read, analyze, edit, repair and validate spreadsheets (.xlsx/.xlsm/.csv/.tsv) without format loss, with first-class Chinese/CJK support.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -1150,7 +1150,7 @@
       "slug": "web-access",
       "name": "Web Access",
       "description": "Search the web and read pages or PDFs inside a conversation — free by default, or with your own search and reader keys.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1275,6 +1275,27 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.1.0.vettapkg",
             "sha256": "6459bf963e9152d868f3c3d30966c4e2c9d3f4f814a438c6c547a8c7b9f6b066"
+          }
+        },
+        {
+          "version": "1.1.1",
+          "minAppVersion": "0.6.13",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.1.1.vettapkg",
+            "sha256": "48d477a433c0a151e87ba915835f9dc540d01c55477be8ae4dc70012e0927179"
           }
         }
       ]
@@ -1509,5 +1530,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.02-1"
+  "marketplaceVersion": "2026.12.04-1"
 }
