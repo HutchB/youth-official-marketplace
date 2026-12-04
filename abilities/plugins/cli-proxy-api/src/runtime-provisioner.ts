@@ -5,7 +5,7 @@ import runtimeLock from "../runtime-lock.json";
 type PlatformTag = "win32-x64" | "win32-arm64" | "darwin-x64" | "darwin-arm64" | "linux-x64" | "linux-arm64";
 type RuntimeAsset = { destination: string; url: string; sha256: string };
 
-const ASSETS = runtimeLock.platforms as Record<PlatformTag, RuntimeAsset[]>;
+const ASSETS = runtimeLock.platforms as Partial<Record<PlatformTag, RuntimeAsset[]>>;
 
 function bytesFromBase64(value: string): Uint8Array<ArrayBuffer> {
   const binary = atob(value);

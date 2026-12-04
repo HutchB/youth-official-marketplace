@@ -2,7 +2,7 @@
   "id": "cli-proxy-api",
   "name": "%name%",
   "icon": "assets/nav-icon.png",
-  "version": "1.11.3",
+  "version": "1.11.4",
   "pluginApiVersion": "^2.4.0",
   "entry": "dist/mf-manifest.json",
   "styles": [
@@ -60,21 +60,6 @@
                 },
                 {
                   "sha256": "80b229c61d10cb34c0279beb93190411d48b055c9bd6f67248c4069ee4f08caa",
-                  "archive": "zip",
-                  "destination": "plugins"
-                }
-              ]
-            },
-            "darwin-x64": {
-              "executable": "core/cli-proxy-api",
-              "artifacts": [
-                {
-                  "sha256": "3edb28dcbd4a08f126d3f73a910ffa689ba9e91224ed0d76ceee7988f8762391",
-                  "archive": "tar.gz",
-                  "destination": "core"
-                },
-                {
-                  "sha256": "575c8c5663df54dd6f9132f69795e5297967b5cee0ff500b585f866b1a5cd710",
                   "archive": "zip",
                   "destination": "plugins"
                 }

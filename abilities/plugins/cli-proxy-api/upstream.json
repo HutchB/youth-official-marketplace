@@ -13,5 +13,5 @@
       "coreBuildVersion": "7.2.24"
     }
   },
-  "updatePolicy": "A daily read-only workflow reports newer stable releases. Reviewed source PRs update fixed runtime locks after verifying all twelve assets. Major upgrades require an explicit updater flag. Six-platform binary and protocol canaries plus account-backed acceptance tests are required before release. Runtime installation never resolves latest."
+  "updatePolicy": "A daily read-only workflow reports newer stable releases. Reviewed source PRs update fixed runtime locks after verifying the platform assets. Major upgrades require an explicit updater flag. Five-platform binary and protocol canaries plus account-backed acceptance tests are required before release. Runtime installation never resolves latest."
 }

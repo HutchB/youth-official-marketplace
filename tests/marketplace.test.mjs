@@ -232,7 +232,7 @@ test("Shimo ships its reader Skills inside the plugin package", () => {
   assert.deepEqual(bundle.config.members.map((member) => member.slug), ["shimo-reader", "pdf"]);
 });
 
-test("CLIProxyAPI keeps service-specific behavior in the marketplace plugin and pins a six-platform runtime set", () => {
+test("CLIProxyAPI keeps service-specific behavior in the marketplace plugin and pins a five-platform runtime set", () => {
   const ability = bySlug.get("cli-proxy-api");
   assert.equal(ability?.type, "plugin");
   assert.equal(catalog.minAppVersion, "0.5.59");
@@ -259,7 +259,6 @@ test("CLIProxyAPI keeps service-specific behavior in the marketplace plugin and 
   assert.ok(service.process.args.includes("${VETTA_SERVICE_CACHE_DIR}/config.yaml"));
   assert.deepEqual(Object.keys(service.runtime.platforms).sort(), [
     "darwin-arm64",
-    "darwin-x64",
     "linux-arm64",
     "linux-x64",
     "win32-arm64",

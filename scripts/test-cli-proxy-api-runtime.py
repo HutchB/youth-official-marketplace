@@ -124,7 +124,7 @@ class Upstream(http.server.BaseHTTPRequestHandler):
             ], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}}).encode())
 
 
-def run(runtime, platform_tag, rosetta=False):
+def run(runtime, platform_tag):
     lock = json.loads((PLUGIN / "runtime-lock.json").read_text())
     manifest = json.loads((PLUGIN / "plugin.json").read_text())
     service = manifest["providers"]["services"][0]
@@ -192,7 +192,7 @@ api-keys:
             assert response.code == expected, f"{method} {path}: {response.code}: {result[:300]}"
             return result if raw else json.loads(result)
 
-    command = (["/usr/bin/arch", "-x86_64"] if rosetta else []) + [str(binary), "--config", str(config_path), "--local-model"]
+    command = [str(binary), "--config", str(config_path), "--local-model"]
     process = None
     try:
         with (runtime / "runtime.log").open("w") as log:
@@ -306,15 +306,11 @@ api-keys:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--expected-platform")
-    parser.add_argument("--rosetta", action="store_true", help="Run locked darwin-x64 binaries on an arm64 Mac via Rosetta")
     args = parser.parse_args()
     system = {"Darwin": "darwin", "Windows": "win32", "Linux": "linux"}[platform.system()]
     arch = {"arm64": "arm64", "aarch64": "arm64", "x86_64": "x64", "amd64": "x64"}[platform.machine().lower()]
     tag = system + "-" + arch
     if args.expected_platform:
         assert tag == args.expected_platform, f"Runner mismatch: expected {args.expected_platform}, got {tag}"
-    if args.rosetta:
-        assert tag == "darwin-arm64", "Rosetta validation requires an arm64 Mac"
-        tag = "darwin-x64"
     with tempfile.TemporaryDirectory(prefix="vetta-cpa-canary-") as directory:
-        run(Path(directory), tag, args.rosetta)
+        run(Path(directory), tag)

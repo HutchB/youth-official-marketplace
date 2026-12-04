@@ -45,4 +45,15 @@ describe("CLIProxyAPI runtime provisioning", () => {
     expect(f.context.services.install).not.toHaveBeenCalled();
     expect(f.context.services.start).not.toHaveBeenCalled();
   });
+
+  it("reports an unsupported platform instead of starting a service it cannot install", async () => {
+    const f = fixture();
+    f.context.services.getStatus = vi.fn(async () => ({ ...f.ready, phase: "stopped", installed: false }));
+    f.context.services.getPlatform = vi.fn(async () => ({ tag: "darwin-x64" }));
+
+    await expect(ensureServiceStarted(f.context)).rejects.toThrow("Unsupported runtime platform: darwin-x64");
+    expect(f.context.network.request).not.toHaveBeenCalled();
+    expect(f.context.services.install).not.toHaveBeenCalled();
+    expect(f.context.services.start).not.toHaveBeenCalled();
+  });
 });

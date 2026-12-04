@@ -21,7 +21,7 @@ jobs:
           node-version: 22.21.1
       # Exit 2 means a newer stable runtime is available. Upstream releases on most
       # days, so report it without failing the workflow: adopting it still requires
-      # a reviewed source PR and the six-platform canary.
+      # a reviewed source PR and the five-platform canary.
       # This job never changes a lock or bypasses the major-version review guard.
       - name: Compare stable upstream releases with the fixed runtime lock
         env:
@@ -34,7 +34,7 @@ jobs:
             {
               echo "### CLIProxyAPI runtime update available"
               echo ""
-              echo "A newer stable upstream runtime exists. This is informational; the lock is updated deliberately in a reviewed source PR after the six-platform canary."
+              echo "A newer stable upstream runtime exists. This is informational; the lock is updated deliberately in a reviewed source PR after the five-platform canary."
             } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi

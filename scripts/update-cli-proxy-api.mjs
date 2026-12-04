@@ -24,7 +24,8 @@ const repositories = {
 const platforms = {
   "win32-x64": { core: "windows_amd64.zip", gemini: "windows_amd64.zip", coreArchive: "zip" },
   "win32-arm64": { core: "windows_aarch64.zip", gemini: "windows_arm64.zip", coreArchive: "zip" },
-  "darwin-x64": { core: "darwin_amd64.tar.gz", gemini: "darwin_amd64.zip", coreArchive: "tar.gz" },
+  // Intel macOS is intentionally unsupported: Go runtime issue #70206 crashes
+  // c-shared plugins on darwin/amd64, so the Gemini provider cannot load there.
   "darwin-arm64": { core: "darwin_aarch64.tar.gz", gemini: "darwin_arm64.zip", coreArchive: "tar.gz" },
   "linux-x64": { core: "linux_amd64.tar.gz", gemini: "linux_amd64.zip", coreArchive: "tar.gz" },
   "linux-arm64": { core: "linux_aarch64.tar.gz", gemini: "linux_arm64.zip", coreArchive: "tar.gz" },

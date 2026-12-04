@@ -29,20 +29,6 @@
         "destination": "plugins"
       }
     ],
-    "darwin-x64": [
-      {
-        "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.14/CLIProxyAPI_8.1.14_darwin_amd64.tar.gz",
-        "sha256": "3edb28dcbd4a08f126d3f73a910ffa689ba9e91224ed0d76ceee7988f8762391",
-        "archive": "tar.gz",
-        "destination": "core"
-      },
-      {
-        "url": "https://github.com/router-for-me/cpa-plugin-gemini-cli/releases/download/v1.0.5/gemini-cli_1.0.5_darwin_amd64.zip",
-        "sha256": "575c8c5663df54dd6f9132f69795e5297967b5cee0ff500b585f866b1a5cd710",
-        "archive": "zip",
-        "destination": "plugins"
-      }
-    ],
     "darwin-arm64": [
       {
         "url": "https://github.com/router-for-me/CLIProxyAPI/releases/download/v8.1.14/CLIProxyAPI_8.1.14_darwin_aarch64.tar.gz",
