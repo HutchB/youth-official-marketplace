@@ -58,3 +58,11 @@ node --test tests/*.test.mjs
 
 推送 `main` 后 `Publish ability marketplace` 会自动发布新能力并推进 GitHub 的 `gh-pages`；
 Gitee 镜像不会自动更新，按 [Gitee 镜像手动同步](gitee-mirror-sync.md) 单独同步 `main` 与 `gh-pages`。
+
+## 5. 与内置能力重名
+
+Youth App 仍随安装包分发部分能力（例如 `chart-renderer`），能力页把它们显示为「内建」。
+上游可能先把同一 `slug` 改为市场分发；在 Youth 真正移除内置之前，不要把这个 slug 登记进
+`.vetta/marketplace.source.json`，否则用户会同时看到「内建」与市场两份同名条目，并出现「N 个同名」徽标。
+
+合并上游时按本条剔除对应索引条目与包目录；等 App 发布移除内置的版本后，再随上游恢复登记。
