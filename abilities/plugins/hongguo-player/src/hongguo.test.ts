@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
 	cacheSubdirPaths,
+	LEGACY_PLAYER_EXE,
+	LEGACY_PLAYER_IMAGE_NAME,
 	playerBinDir,
 	playerDataDir,
 	playerExePath,
@@ -33,5 +35,13 @@ describe("path builders", () => {
 
 	it("image name matches the exe file name (ctx.processes 按映像名过滤)", () => {
 		expect(PLAYER_IMAGE_NAME).toBe(PLAYER_EXE);
+	});
+
+	it("follows the upstream exe name and keeps the pre-1.2.28 name for migration", () => {
+		// 上游自 1.2.28 改名并只替换 短剧播放器.exe：跟名才不会与自动更新打架。
+		expect(PLAYER_EXE).toBe("短剧播放器.exe");
+		expect(LEGACY_PLAYER_EXE).toBe("红果短剧.exe");
+		expect(LEGACY_PLAYER_IMAGE_NAME).toBe(LEGACY_PLAYER_EXE);
+		expect(playerExePath("C:\\p")).toBe("C:\\p\\bin\\短剧播放器.exe");
 	});
 });

@@ -141,21 +141,48 @@ describe("hongguo-player activation", () => {
 
 		// 程序原语：exe 指向受管程序目录（%APPDATA%/hongguo-player/bin），工作目录即 bin。
 		expect(launched).toHaveLength(1);
-		expect(launched[0].exePath).toContain("bin\\红果短剧.exe");
+		expect(launched[0].exePath).toContain("bin\\短剧播放器.exe");
 		expect(launched[0].cwd?.endsWith("\\bin")).toBe(true);
 	});
 
-	it("stop kills by image name through ctx.processes", async () => {
+	it("migrates the pre-1.2.28 player file away after installing the renamed one", async () => {
+		const { ctx, tools, deletedPaths, launched, managedSizes } = fakeContext();
+		// 旧版安装：bin 里只有 红果短剧.exe（1.2.28 前的文件名）。
+		const legacy = `${APP_DATA}\\hongguo-player\\bin\\红果短剧.exe`;
+		managedSizes.set(legacy, 1);
+		(plugin as { activate: (ctx: PluginContext) => void }).activate(ctx);
+
+		const launch = tools.find((tool) => tool.id === "hongguo-launch");
+		const result = await launch.handler({ session: { cwd: "C:\\proj" } });
+		expect(result).toEqual({ ok: true, message: "已启动红果短剧播放器" });
+
+		// 新主程序落到上游的名字；旧文件清理掉，避免两个 27MB 程序并存。
+		expect(launched[0].exePath).toContain("bin\\短剧播放器.exe");
+		expect(deletedPaths).toContain(legacy);
+	});
+
+	it("stop kills both the current and the legacy image name through ctx.processes", async () => {
 		const { ctx, tools, killedImages } = fakeContext();
 		(plugin as { activate: (ctx: PluginContext) => void }).activate(ctx);
 
 		const stop = tools.find((tool) => tool.id === "hongguo-stop");
 		const result = await stop.handler({ session: { cwd: "C:\\proj" } });
 		expect(result).toEqual({ ok: true, message: "已停止红果短剧播放器" });
-		expect(killedImages).toEqual(["红果短剧.exe"]);
+		expect(killedImages).toEqual(["短剧播放器.exe", "红果短剧.exe"]);
 	});
 
 	it("reports the already-running state without spawning a second player", async () => {
+		const { ctx, tools, launched, setRunning } = fakeContext();
+		setRunning("短剧播放器.exe");
+		(plugin as { activate: (ctx: PluginContext) => void }).activate(ctx);
+
+		const launch = tools.find((tool) => tool.id === "hongguo-launch");
+		const result = await launch.handler({ session: { cwd: "C:\\proj" } });
+		expect(result).toEqual({ ok: true, message: "红果短剧已在运行中" });
+		expect(launched).toHaveLength(0);
+	});
+
+	it("treats a still-running legacy player as already running (migration window)", async () => {
 		const { ctx, tools, launched, setRunning } = fakeContext();
 		setRunning("红果短剧.exe");
 		(plugin as { activate: (ctx: PluginContext) => void }).activate(ctx);
@@ -194,6 +221,6 @@ describe("hongguo-player activation", () => {
 		const stop = tools.find((tool) => tool.id === "hongguo-stop");
 		const result = await stop.handler({ session: { cwd: "ssh://host/path" } });
 		expect(result).toMatchObject({ ok: true });
-		expect(killedImages).toEqual(["红果短剧.exe"]);
+		expect(killedImages).toEqual(["短剧播放器.exe", "红果短剧.exe"]);
 	});
 });

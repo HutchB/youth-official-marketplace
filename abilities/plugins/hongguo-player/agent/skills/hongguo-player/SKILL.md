@@ -43,7 +43,7 @@ description: Launch and manage the Hongguo short-drama desktop player on Windows
 
 ```ts
 const ui = ctx.uiAutomation;
-const IMG = "红果短剧.exe";
+const IMG = "短剧播放器.exe";
 
 // 1. 读界面状态：拿到全部控件的名称/类型/坐标
 const nodes = await ui.query({ processName: IMG });
@@ -60,6 +60,8 @@ const text = await ui.readText(IMG);
 
 要点：
 - 先 `readText`/`query` 看清界面再操作，不要盲点。
+- 进程名自播放器 1.2.28 起为 `短剧播放器.exe`；若 `query` 找不到控件且用户还在用
+  旧版，改用旧名 `红果短剧.exe` 重试。
 - 控件名以 `query` 返回的 `name` 为准（界面文案可能变化，不要凭记忆硬编码）。
 - `click` 返回 `false`（控件不支持无障碍 pattern）时，才降级提示用户改用
   computer-use 或手动操作。

@@ -119,7 +119,7 @@ export function createHongguoController(
 	 * 升级 = 上传新文件 + 更新清单（version/bytes 变化自动触发重下）。
 	 */
 	async function ensureInstalled(onProgress?: (received: number, total: number) => void): Promise<void> {
-		const { PLAYER_EXE } = await import("./hongguo.js");
+		const { PLAYER_EXE, LEGACY_PLAYER_EXE } = await import("./hongguo.js");
 		const binDir = await playerProgramBinDir();
 		const manifest = await fetchManifest();
 		const exe = `${binDir}\\${PLAYER_EXE}`;
@@ -133,6 +133,11 @@ export function createHongguoController(
 				progress,
 			);
 		}
+		// 旧版主程序（1.2.28 前的 红果短剧.exe）迁移：上游改名后只保留新名，旧文件
+		// 占 27MB 且永远不会再被启动。旧进程仍在运行时删除会失败，留给下次启动重试。
+		const legacy = `${binDir}\\${LEGACY_PLAYER_EXE}`;
+		const legacyStat = await ctx.fs.managed!.stat(legacy).catch(() => null);
+		if (legacyStat) await ctx.fs.managed!.delete(legacy).catch(() => undefined);
 		const ffmpegStat = await ctx.fs.managed!.stat(`${binDir}\ffmpeg.exe`).catch(() => null);
 		if (!ffmpegStat || ffmpegStat.size !== manifest.ffmpeg.bytes) {
 			// ffmpeg 清单 bytes 是轻量 zip 的大小，本地解压后 ffmpeg.exe 尺寸不同——
@@ -174,8 +179,13 @@ export function createHongguoController(
 
 	async function isRunning(): Promise<boolean> {
 		assertUsable("查询状态");
-		const { PLAYER_IMAGE_NAME } = await import("./hongguo.js");
-		return (await ctx.processes.list(PLAYER_IMAGE_NAME)).length > 0;
+		const { PLAYER_IMAGE_NAME, LEGACY_PLAYER_IMAGE_NAME } = await import("./hongguo.js");
+		// 迁移期旧进程（红果短剧.exe）仍可能在跑：一并算作「运行中」，避免重复启动。
+		const [current, legacy] = await Promise.all([
+			ctx.processes.list(PLAYER_IMAGE_NAME),
+			ctx.processes.list(LEGACY_PLAYER_IMAGE_NAME),
+		]);
+		return current.length > 0 || legacy.length > 0;
 	}
 
 	async function launch(
@@ -201,8 +211,10 @@ export function createHongguoController(
 
 	async function stop(): Promise<void> {
 		assertUsable("停止");
-		const { PLAYER_IMAGE_NAME } = await import("./hongguo.js");
+		const { PLAYER_IMAGE_NAME, LEGACY_PLAYER_IMAGE_NAME } = await import("./hongguo.js");
+		// kill 对不存在的进程幂等；两个名字都杀，覆盖迁移期仍以旧名运行的播放器。
 		await ctx.processes.kill(PLAYER_IMAGE_NAME);
+		await ctx.processes.kill(LEGACY_PLAYER_IMAGE_NAME);
 	}
 
 	async function cacheSizeBytes(): Promise<number> {
