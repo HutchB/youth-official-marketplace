@@ -1004,7 +1004,7 @@
       "slug": "hongguo-player",
       "name": "Hongguo Short Drama",
       "description": "Watch Hongguo short dramas in a Youth-managed vertical player: open it by chat, autoplay episodes, search and browse rankings, clean cache and manage local data.",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1147,6 +1147,28 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hongguo-player/hongguo-player-0.1.4.vettapkg",
             "sha256": "09aadd1841185eec48f99b75520e51ddfbf9b4413ab45de5302323f9d60078ae"
+          }
+        },
+        {
+          "version": "0.1.5",
+          "minAppVersion": "0.5.73",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "agent.skills.control",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "system.processes.manage",
+            "shell.openPath",
+            "fs.read",
+            "fs.write",
+            "fs.managed",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hongguo-player/hongguo-player-0.1.5.vettapkg",
+            "sha256": "b58293f0cd2d488c1727b117d5c3079bc8d493aa76be24821b289363b1593df4"
           }
         }
       ]
@@ -1675,5 +1697,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.12-1"
+  "marketplaceVersion": "2026.12.12-2"
 }
