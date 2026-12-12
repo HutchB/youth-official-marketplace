@@ -11,7 +11,7 @@ import { publicationSettings } from '../scripts/marketplace.mjs';
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'vetta-static-'));
   t.after(() => { assert.ok(resolve(root).startsWith(resolve(tmpdir()) + sep)); rmSync(root, { recursive: true }); });
-  const put = (path, value) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), typeof value === 'string' ? value : JSON.stringify(value)); };
+  const put = (path, value) => { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value)); };
   const catalog = { schemaVersion: 3, name: 'test', repository: 'https://github.com/test/market', minAppVersion: '0.5.59', abilities: [
     { type: 'plugin', slug: 'demo', name: 'Demo', version: '1.0.0', minAppVersion: '0.5.59', source: { path: 'abilities/plugins/demo' } },
     { type: 'skill', slug: 'guide', name: 'Guide', version: '1.0.0', source: { path: 'abilities/skills/guide' } },
@@ -29,6 +29,8 @@ function fixture(t) {
   put('abilities/plugins/demo/dist/index.js', 'export default {}');
   put('abilities/plugins/demo/dist/mf-stats.json', { buildOutput: [{ fileName: 'b.js' }, { fileName: 'a.js' }] });
   put('abilities/plugins/demo/detail.json', { schemaVersion: 1, blocks: [] });
+  // detail 的 blocks 可以引用 presentation/ 里的图片；这些资源必须随包分发。
+  put('abilities/plugins/demo/presentation/hero.png', Buffer.from([0x89, 0x50, 0x4e, 0x47]));
   put('abilities/skills/guide/SKILL.md', '---\nname: guide\ndescription: Guide\nversion: 1.0.0\n---\nUse the guide.');
   put('README.md', 'source repository');
   let builds = 0;
@@ -42,7 +44,7 @@ test('plugin artifacts ship ability.json and the detail files it references', as
   const artifact = join(first.artifacts, 'demo-1.0.0.vettapkg');
   const python = process.env.VETTA_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
   const names = JSON.parse(execFileSync(python, ['-c', 'import json, sys, zipfile; print(json.dumps(zipfile.ZipFile(sys.argv[1]).namelist()))', artifact], { encoding: 'utf8' }));
-  for (const path of ['plugin.json', 'ability.json', 'detail.json', 'dist/index.js']) {
+  for (const path of ['plugin.json', 'ability.json', 'detail.json', 'presentation/hero.png', 'dist/index.js']) {
     assert.ok(names.includes(path), `artifact misses ${path}`);
   }
   assert.ok(!names.includes('src/index.ts'), 'artifact must not ship development sources');
