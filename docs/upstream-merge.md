@@ -66,3 +66,20 @@ Youth App 仍随安装包分发部分能力（例如 `chart-renderer`），能�
 `.vetta/marketplace.source.json`，否则用户会同时看到「内建」与市场两份同名条目，并出现「N 个同名」徽标。
 
 合并上游时按本条剔除对应索引条目与包目录；等 App 发布移除内置的版本后，再随上游恢复登记。
+
+## 6. 依赖尚未发布的宿主能力
+
+上游新增插件可能用到 Youth 还没有的能力（例如清单 `themes`、`models.gateway` 权限）。这些能力
+只存在于主仓未合并完的分支时，**目录可以合并进本仓库，但不要登记索引**：登记后发布门禁会按
+`minAppVersion` 解析宿主能力，解析不到就 404 失败，用户装上也会因清单校验不认识新字段而报错。
+
+处理方式：
+
+- 保留 `abilities/plugins/<slug>/` 源码（含品牌适配），从 `.vetta/marketplace.source.json` 移除条目；
+- `minAppVersion` 只能写**已发布**且确实带该能力的 Youth 版本；
+- 等主仓合并并发布带该能力的版本后，把条目加回索引，必要时在 `publish.json` 的
+  `candidateAppCommits` 里钉定该版本对应的完整提交（门禁按 `v<version>` 查 Release，
+  Youth 的 tag 是 `youth-v<version>`，未钉定就会 404）。
+
+`tests/marketplace.test.mjs` 里的两条回归测试会拦下这两类漏配：`minAppVersion` 未钉定、
+以及已登记插件声明了宿主尚未提供的清单能力。

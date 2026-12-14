@@ -605,46 +605,6 @@ test("Xiaohongshu plugin owns its managed service, account UI and service-backed
   assert.doesNotMatch(qrSource, /createQrCode/);
 });
 
-test("Billion Context runs a pinned, self-contained proxy and credits its author on every user-facing surface", () => {
-  const ability = bySlug.get("vetta-billion-context");
-  assert.equal(ability?.type, "plugin");
-  assert.equal(ability.minAppVersion, "0.6.39");
-  assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
-  assert.ok(ability.detail.i18n.zh.name.trim() && ability.detail.i18n.zh.description.trim());
-  const directory = packageFile(root, ability.source.path);
-  const plugin = readJson(packageFile(directory, "plugin.json"));
-  assert.equal(plugin.id, "vetta-billion-context");
-  assert.equal(plugin.version, ability.version);
-  assert.equal(ability.version, "0.2.0");
-  for (const file of ["package.json", "ability.json"]) assert.equal(readJson(packageFile(directory, file)).version, ability.version, file);
-  assert.equal(readJson(packageFile(directory, "package-lock.json")).packages[""].version, ability.version);
-  assert.equal(plugin.pluginApiVersion, "^2.19.0");
-  // Routes providers the user already configured; no provider of its own, no API keys in plugin hands.
-  assert.deepEqual([...plugin.permissions].sort(), [
-    "models.gateway", "shell.openExternal", "storage.read", "storage.write", "ui.slot.ability-detail", "ui.slot.workspace-view"
-  ]);
-  assert.equal("network" in plugin, false);
-  assert.equal("agent" in plugin, false);
-  const [service] = plugin.providers.services;
-  assert.equal(service.runtime.kind, "host-node");
-  assert.equal(service.runtime.entry, "service/node_modules/billion-context/dist/index.js");
-  assert.deepEqual(service.process.args.slice(-1), ["--no-auto-update"]);
-  assert.equal(service.process.env.XDG_CONFIG_HOME, "${VETTA_SERVICE_DATA_DIR}/config");
-  const archive = readFileSync(packageFile(directory, "service/billion-context-service.zip"));
-  const digest = createHash("sha256").update(archive).digest("hex");
-  for (const [platform, definition] of Object.entries(service.runtime.platforms)) {
-    assert.deepEqual(definition.artifacts, [{ sha256: digest, archive: "zip", destination: "service" }], platform);
-  }
-  const lock = readJson(packageFile(directory, "service/package-lock.json"));
-  assert.equal(lock.packages["node_modules/billion-context"].version, "0.1.219");
-  for (const file of ["README.md", "detail.json", "detail.zh.json", "LICENSE"]) {
-    assert.match(readFileSync(packageFile(directory, file), "utf8"), /https:\/\/github\.com\/ranxianglei\/billion-context/u, file);
-  }
-  const constants = readFileSync(packageFile(directory, "src/constants.ts"), "utf8");
-  assert.match(constants, /https:\/\/github\.com\/ranxianglei\/billion-context"/u);
-  assert.match(constants, /https:\/\/github\.com\/ranxianglei\/acp-kernel"/u);
-});
-
 test("only the Zhihu bundle is independently listed; both members retain bilingual metadata and stable identities", () => {
   const listed = new Set(catalog.abilities.map((ability) => ability.slug));
   assert.equal(listed.has("zhihu-research"), true);
@@ -923,6 +883,49 @@ test("declared icon files ship valid image signatures", () => {
     const expected = signatures[extension];
     if (!expected) continue;
     if (!expected.every((byte, index) => bytes[index] === byte)) offenders.push(`corrupted image signature: ${icon} (${entry.slug})`);
+  }
+  assert.deepEqual(offenders, []);
+});
+
+// 发布门禁按 `v<version>` 查 GitHub Release，而 Youth 的发布 tag 是 `youth-v<version>`，
+// 所以除已钉定的候选外，任何 minAppVersion 都会在 verify 阶段 404。这条回归把「索引里
+// 每个 minAppVersion 都必须能解析到宿主」变成构建期失败，而不是等 CI 跑到 verify 才发现。
+test("every listed minAppVersion resolves to a published Desktop or a pinned candidate", () => {
+  const settings = readJson(resolve(root, ".vetta/publish.json"));
+  const pinned = settings.candidateAppCommits ?? {};
+  const versions = new Set();
+  for (const ability of catalog.abilities) {
+    if (ability.minAppVersion) versions.add(ability.minAppVersion);
+    for (const member of ability.config?.members ?? []) {
+      if (member.minAppVersion) versions.add(member.minAppVersion);
+    }
+  }
+  const unresolved = [...versions].filter((version) => !(version in pinned));
+  assert.deepEqual(unresolved, [], `minAppVersion without a pinned candidate commit (release tag check would 404): ${unresolved.join(", ")}`);
+  for (const [version, commit] of Object.entries(pinned)) {
+    assert.match(commit, /^[a-f0-9]{40}$/u, `${version} candidate must be a full commit`);
+  }
+});
+
+// 清单里声明的宿主能力必须真的在 minAppVersion 上存在，否则插件装上也用不了。
+// `themes` / `backgrounds` / `ornaments` 与 `models.gateway` 都是较新的宿主能力，登记前
+// 先确认对应版本已发布；未落地时把插件留在目录里但不登记索引（见 docs/upstream-merge.md）。
+test("listed plugins only declare manifest features the host already ships", () => {
+  // 已发布且带这些能力的 Youth 版本；新增能力落地后在此追加。
+  const APPEARANCE_FIELDS = ["themes", "backgrounds", "ornaments"];
+  const GATEWAY_PERMISSION = "models.gateway";
+  const hostsWithAppearance = new Set();
+  const hostsWithGateway = new Set();
+  const offenders = [];
+  for (const ability of catalog.abilities) {
+    if (ability.type !== "plugin") continue;
+    const manifest = readJson(packageFile(root, `${ability.source.path}/plugin.json`));
+    if (APPEARANCE_FIELDS.some((field) => manifest[field]) && !hostsWithAppearance.has(ability.minAppVersion)) {
+      offenders.push(`${ability.slug} declares appearance (${ability.minAppVersion} does not ship it yet)`);
+    }
+    if ((manifest.permissions ?? []).includes(GATEWAY_PERMISSION) && !hostsWithGateway.has(ability.minAppVersion)) {
+      offenders.push(`${ability.slug} needs ${GATEWAY_PERMISSION} (${ability.minAppVersion} does not ship it yet)`);
+    }
   }
   assert.deepEqual(offenders, []);
 });
