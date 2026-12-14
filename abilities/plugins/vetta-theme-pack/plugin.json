@@ -1,0 +1,57 @@
+{
+  "id": "vetta-theme-pack",
+  "name": "%plugin.name%",
+  "version": "1.1.0",
+  "pluginApiVersion": "^2.20.0",
+  "description": "%plugin.description%",
+  "author": "Youth",
+  "defaultLocale": "en",
+  "themes": [
+    {
+      "id": "github",
+      "label": "%theme.github%",
+      "path": "themes/github.json"
+    },
+    {
+      "id": "nord",
+      "label": "%theme.nord%",
+      "path": "themes/nord.json"
+    },
+    {
+      "id": "ayu",
+      "label": "%theme.ayu%",
+      "path": "themes/ayu.json"
+    },
+    {
+      "id": "tokyo-night",
+      "label": "%theme.tokyoNight%",
+      "path": "themes/tokyo-night.json"
+    },
+    {
+      "id": "dracula",
+      "label": "%theme.dracula%",
+      "path": "themes/dracula.json"
+    },
+    {
+      "id": "one-dark-pro",
+      "label": "%theme.oneDarkPro%",
+      "path": "themes/one-dark-pro.json"
+    },
+    {
+      "id": "monokai",
+      "label": "%theme.monokai%",
+      "path": "themes/monokai.json"
+    },
+    {
+      "id": "gruvbox",
+      "label": "%theme.gruvbox%",
+      "path": "themes/gruvbox.json"
+    },
+    {
+      "id": "high-contrast",
+      "label": "%theme.highContrast%",
+      "path": "themes/high-contrast.json"
+    }
+  ],
+  "icon": "assets/icon.png"
+}
