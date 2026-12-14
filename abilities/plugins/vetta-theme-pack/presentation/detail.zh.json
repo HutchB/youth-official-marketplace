@@ -16,7 +16,7 @@
       "type": "image",
       "src": "presentation/assets/hero.svg",
       "alt": "九套配色",
-      "caption": "在「设置 → 外观 → 配色主题」里挑选。"
+      "caption": "在「设置 → 外观 → 主题颜色」里挑选。"
     },
     {
       "type": "feature-grid",
@@ -43,11 +43,11 @@
       "items": [
         {
           "title": "安装插件",
-          "description": "装完就能在配色主题里看到，不用重启。"
+          "description": "装完就能在主题颜色里看到，不用重启。"
         },
         {
           "title": "挑一套",
-          "description": "设置 → 外观 → 配色主题，与内置主题并排。"
+          "description": "设置 → 外观 → 主题颜色，与内置主题并排。"
         },
         {
           "title": "随时切明暗",

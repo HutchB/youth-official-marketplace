@@ -61,4 +61,4 @@ Fonts, terminal 16 colors, syntax highlighting, page backgrounds and any compone
 part of this format. Those live in `theme-sdk` UI themes, which load from `~/.vetta/themes` and are not
 distributed through the marketplace.
 
-Only hosts with Plugin API 2.20.0 (Youth 0.6.39 and later) can install a plugin that has no `entry`.
+Only hosts that accept plugins without `entry` can install it: Youth renumbers this capability to Plugin API 2.26.0 (upstream calls it 2.20.0), so the plugin ships with the first Youth release that declares manifest `themes`.

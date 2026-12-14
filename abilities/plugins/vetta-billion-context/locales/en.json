@@ -27,7 +27,7 @@
   "provider.loadFailed": "Could not read your providers: {{details}}",
   "provider.switchFailed": "Could not change the switch: {{details}}",
   "provider.empty.title": "No providers yet",
-  "provider.empty.hint": "Add a provider with an API key in Youth's model settings first, then come back here to switch it on.",
+  "provider.empty.hint": "Add a provider with an API key under Settings → Models first, then come back here to switch it on.",
   "provider.unlisted": "Providers you signed in to with a subscription account, and Google Gemini providers, are not listed: their requests cannot go through Billion Context.",
   "provider.state.compressing": "On: long conversations are compressed",
   "provider.state.direct": "On, but the service is stopped: requests go straight to the provider",

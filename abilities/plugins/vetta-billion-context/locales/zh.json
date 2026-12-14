@@ -27,7 +27,7 @@
   "provider.loadFailed": "读取服务商失败：{{details}}",
   "provider.switchFailed": "开关没有切换成功：{{details}}",
   "provider.empty.title": "还没有服务商",
-  "provider.empty.hint": "请先在 Youth 的模型设置里添加一个使用 API Key 的服务商，再回到这里开启。",
+  "provider.empty.hint": "请先在「设置 → 模型配置」里添加一个使用 API Key 的服务商，再回到这里开启。",
   "provider.unlisted": "通过订阅账号登录的服务商和 Google Gemini 服务商不会列出，它们的请求无法经过 Billion Context。",
   "provider.state.compressing": "已开启：长对话会被压缩",
   "provider.state.direct": "已开启，但服务已停止：请求直接发给服务商",

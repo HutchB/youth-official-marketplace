@@ -16,7 +16,7 @@
       "type": "image",
       "src": "presentation/assets/hero.svg",
       "alt": "Nine palettes",
-      "caption": "Pick one in Settings → Appearance → Color theme."
+      "caption": "Pick one in Settings → Appearance → Theme colors."
     },
     {
       "type": "feature-grid",
@@ -43,11 +43,11 @@
       "items": [
         {
           "title": "Install the plugin",
-          "description": "The palettes appear under Color theme immediately; no restart."
+          "description": "The palettes appear under Theme colors immediately; no restart."
         },
         {
           "title": "Pick a palette",
-          "description": "Settings → Appearance → Color theme, next to the built-in themes."
+          "description": "Settings → Appearance → Theme colors, next to the built-in themes."
         },
         {
           "title": "Switch modes whenever",
