@@ -69,17 +69,19 @@ Youth App 仍随安装包分发部分能力（例如 `chart-renderer`），能�
 
 ## 6. 依赖尚未发布的宿主能力
 
-上游新增插件可能用到 Youth 还没有的能力（例如清单 `themes`、`models.gateway` 权限）。这些能力
-只存在于主仓未合并完的分支时，**目录可以合并进本仓库，但不要登记索引**：登记后发布门禁会按
-`minAppVersion` 解析宿主能力，解析不到就 404 失败，用户装上也会因清单校验不认识新字段而报错。
+上游新增插件可能用到较新的宿主能力（例如清单 `themes`、`models.gateway` 权限）。市场可以领先于
+用户已安装的客户端登记这些插件——插件与助手是独立的，客户端会按自己的版本过滤——但
+`minAppVersion` 必须写**该能力在 Youth 版本线上的落地版本**，不能写一个还没发布、无法解析的
+版本号，否则发布门禁会 404，CI 直接失败。
 
 处理方式：
 
-- 保留 `abilities/plugins/<slug>/` 源码（含品牌适配），从 `.vetta/marketplace.source.json` 移除条目；
-- `minAppVersion` 只能写**已发布**且确实带该能力的 Youth 版本；
-- 等主仓合并并发布带该能力的版本后，把条目加回索引，必要时在 `publish.json` 的
-  `candidateAppCommits` 里钉定该版本对应的完整提交（门禁按 `v<version>` 查 Release，
-  Youth 的 tag 是 `youth-v<version>`，未钉定就会 404）。
+- 上游合并后正常登记索引，`minAppVersion` 取能力的宿主落地版本（当前 `themes` 与
+  `models.gateway` 都是 `0.6.38`）；
+- 门禁按 `v<version>` 查 GitHub Release，而 Youth 的发布 tag 是 `youth-v<version>`，所以
+  **每个 `minAppVersion` 都必须在 `publish.json` 的 `candidateAppCommits` 里钉定**该版本对应的
+  完整提交；挑已推送到 Youth 仓库、且 `apps/desktop/package.json` 版本等于它的提交；
+- 用户安装到低于该版本的客户端时，市场会按 `minAppVersion` 过滤掉，无需在索引里手工下架。
 
-`tests/marketplace.test.mjs` 里的两条回归测试会拦下这两类漏配：`minAppVersion` 未钉定、
-以及已登记插件声明了宿主尚未提供的清单能力。
+`tests/marketplace.test.mjs` 里的两条回归测试会拦下两类漏配：`minAppVersion` 未钉定、
+以及已登记插件的 `minAppVersion` 低于宿主能力落地版本。

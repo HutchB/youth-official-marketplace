@@ -1017,6 +1017,102 @@
     },
     {
       "type": "plugin",
+      "slug": "vetta-billion-context",
+      "name": "Billion Context",
+      "description": "Compress long conversations for the model providers you already use in Youth, with a service that runs on your computer, so they stay within the model's context window.",
+      "version": "0.2.0",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth / ranxianglei",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "context",
+        "compression",
+        "proxy",
+        "models",
+        "gateway"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Billion Context",
+            "description": "用在你电脑上运行的服务，为 Youth 里已配置的模型服务商压缩长对话，让它们保持在模型的上下文窗口之内。",
+            "tags": [
+              "上下文",
+              "压缩",
+              "代理",
+              "模型",
+              "网关"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vetta-billion-context"
+      },
+      "minAppVersion": "0.6.38"
+    },
+    {
+      "type": "plugin",
+      "slug": "vetta-theme-pack",
+      "name": "Youth Theme Pack",
+      "description": "Nine classic palettes for Youth — GitHub, Nord, Ayu, Tokyo Night, Dracula, One Dark Pro, Monokai, Gruvbox and High Contrast — each with a light and a dark side.",
+      "version": "1.1.0",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Appearance",
+      "categoryI18n": {
+        "zh": "外观",
+        "en": "Appearance"
+      },
+      "tags": [
+        "theme",
+        "color",
+        "appearance",
+        "github",
+        "nord",
+        "ayu",
+        "tokyo night",
+        "dracula",
+        "one dark pro",
+        "monokai",
+        "gruvbox",
+        "high contrast"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Youth 主题包",
+            "description": "GitHub、Nord、Ayu、Tokyo Night、德古拉、One Dark Pro、Monokai、Gruvbox 与高对比九组配色，浅色与深色都齐，装上即用。",
+            "tags": [
+              "主题",
+              "配色",
+              "外观",
+              "GitHub",
+              "Nord",
+              "Ayu",
+              "Tokyo Night",
+              "德古拉",
+              "One Dark Pro",
+              "Monokai",
+              "Gruvbox",
+              "高对比"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vetta-theme-pack"
+      },
+      "minAppVersion": "0.6.38"
+    },
+    {
+      "type": "plugin",
       "slug": "side-chat",
       "name": "Side Chat",
       "description": "Ask quick questions about the current conversation in a side panel while the agent keeps working — no interruptions, no tools, your own models.",

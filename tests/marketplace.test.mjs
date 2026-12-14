@@ -605,6 +605,45 @@ test("Xiaohongshu plugin owns its managed service, account UI and service-backed
   assert.doesNotMatch(qrSource, /createQrCode/);
 });
 
+test("Billion Context runs a pinned, self-contained proxy and credits its author on every user-facing surface", () => {
+  const ability = bySlug.get("vetta-billion-context");
+  assert.equal(ability?.type, "plugin");
+  assert.equal(ability.minAppVersion, "0.6.38");
+  assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
+  assert.ok(ability.detail.i18n.zh.name.trim() && ability.detail.i18n.zh.description.trim());
+  const directory = packageFile(root, ability.source.path);
+  const plugin = readJson(packageFile(directory, "plugin.json"));
+  assert.equal(plugin.id, "vetta-billion-context");
+  assert.equal(plugin.version, ability.version);
+  assert.equal(ability.version, "0.2.0");
+  for (const file of ["package.json", "ability.json"]) assert.equal(readJson(packageFile(directory, file)).version, ability.version, file);
+  assert.equal(readJson(packageFile(directory, "package-lock.json")).packages[""].version, ability.version);
+  assert.equal(plugin.pluginApiVersion, "^2.19.0");
+  // Routes providers the user already configured; no provider of its own, no API keys in plugin hands.
+  assert.deepEqual([...plugin.permissions].sort(), [
+    "models.gateway", "shell.openExternal", "storage.read", "storage.write", "ui.slot.ability-detail", "ui.slot.workspace-view"
+  ]);
+  assert.equal("network" in plugin, false);
+  assert.equal("agent" in plugin, false);
+  const [service] = plugin.providers.services;
+  assert.equal(service.runtime.kind, "host-node");
+  assert.equal(service.runtime.entry, "service/node_modules/billion-context/dist/index.js");
+  assert.deepEqual(service.process.args.slice(-1), ["--no-auto-update"]);
+  assert.equal(service.process.env.XDG_CONFIG_HOME, "${VETTA_SERVICE_DATA_DIR}/config");
+  const archive = readFileSync(packageFile(directory, "service/billion-context-service.zip"));
+  const digest = createHash("sha256").update(archive).digest("hex");
+  for (const [platform, definition] of Object.entries(service.runtime.platforms)) {
+    assert.deepEqual(definition.artifacts, [{ sha256: digest, archive: "zip", destination: "service" }], platform);
+  }
+  const lock = readJson(packageFile(directory, "service/package-lock.json"));
+  assert.equal(lock.packages["node_modules/billion-context"].version, "0.1.219");
+  for (const file of ["README.md", "detail.json", "detail.zh.json", "LICENSE"]) {
+    assert.match(readFileSync(packageFile(directory, file), "utf8"), /https:\/\/github\.com\/ranxianglei\/billion-context/u, file);
+  }
+  const constants = readFileSync(packageFile(directory, "src/constants.ts"), "utf8");
+  assert.match(constants, /https:\/\/github\.com\/ranxianglei\/billion-context"/u);
+  assert.match(constants, /https:\/\/github\.com\/ranxianglei\/acp-kernel"/u);
+});
 test("only the Zhihu bundle is independently listed; both members retain bilingual metadata and stable identities", () => {
   const listed = new Set(catalog.abilities.map((ability) => ability.slug));
   assert.equal(listed.has("zhihu-research"), true);
@@ -911,20 +950,27 @@ test("every listed minAppVersion resolves to a published Desktop or a pinned can
 // `themes` / `backgrounds` / `ornaments` 与 `models.gateway` 都是较新的宿主能力，登记前
 // 先确认对应版本已发布；未落地时把插件留在目录里但不登记索引（见 docs/upstream-merge.md）。
 test("listed plugins only declare manifest features the host already ships", () => {
-  // 已发布且带这些能力的 Youth 版本；新增能力落地后在此追加。
+  // 能力的宿主落地版本：清单 themes/backgrounds/ornaments 与 models.gateway 都随 0.6.38
+  // 这条版本线进入宿主。市场允许领先于用户已安装的版本，但 minAppVersion 不得低于落地
+  // 版本，否则登记出来的条目在宿主上会让清单校验直接拒绝。新增能力落地后在此更新。
+  const APPEARANCE_FLOOR = "0.6.38";
+  const GATEWAY_FLOOR = "0.6.38";
+  const atLeast = (version, floor) => {
+    const left = version.split(".").map(Number);
+    const right = floor.split(".").map(Number);
+    return (left[0] - right[0]) || (left[1] - right[1]) || (left[2] - right[2]) >= 0;
+  };
   const APPEARANCE_FIELDS = ["themes", "backgrounds", "ornaments"];
   const GATEWAY_PERMISSION = "models.gateway";
-  const hostsWithAppearance = new Set();
-  const hostsWithGateway = new Set();
   const offenders = [];
   for (const ability of catalog.abilities) {
     if (ability.type !== "plugin") continue;
     const manifest = readJson(packageFile(root, `${ability.source.path}/plugin.json`));
-    if (APPEARANCE_FIELDS.some((field) => manifest[field]) && !hostsWithAppearance.has(ability.minAppVersion)) {
-      offenders.push(`${ability.slug} declares appearance (${ability.minAppVersion} does not ship it yet)`);
+    if (APPEARANCE_FIELDS.some((field) => manifest[field]) && !atLeast(ability.minAppVersion, APPEARANCE_FLOOR)) {
+      offenders.push(`${ability.slug} declares appearance below the host floor ${APPEARANCE_FLOOR}: ${ability.minAppVersion}`);
     }
-    if ((manifest.permissions ?? []).includes(GATEWAY_PERMISSION) && !hostsWithGateway.has(ability.minAppVersion)) {
-      offenders.push(`${ability.slug} needs ${GATEWAY_PERMISSION} (${ability.minAppVersion} does not ship it yet)`);
+    if ((manifest.permissions ?? []).includes(GATEWAY_PERMISSION) && !atLeast(ability.minAppVersion, GATEWAY_FLOOR)) {
+      offenders.push(`${ability.slug} needs ${GATEWAY_PERMISSION} below the host floor ${GATEWAY_FLOOR}: ${ability.minAppVersion}`);
     }
   }
   assert.deepEqual(offenders, []);
