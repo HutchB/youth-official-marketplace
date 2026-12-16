@@ -1,0 +1,103 @@
+/* 导入 theme 层 + utilities 层（不要 preflight，避免 reset 污染宿主全局）。
+   只 @import utilities 会漏掉依赖 theme 变量的工具类。 */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* 图标：用 iconify 的 `icon-[solar--*]` 工具类（依赖 devDependencies 的 @iconify/tailwind4）。 */
+@plugin "@iconify/tailwind4";
+
+/* 焦点态：宿主的 ring 工具类不一定编译过，用业务 CSS 直接描边。 */
+.mes-input:focus,
+.mes-textarea:focus {
+	outline: 2px solid color-mix(in srgb, var(--ring) 55%, transparent);
+	outline-offset: -1px;
+}
+
+/* 正在执行的步骤：用主题色做柔和脉冲，深浅色下都成立。 */
+@keyframes mes-step-pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 25%, transparent);
+	}
+	50% {
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--primary) 45%, transparent),
+			0 0 16px -2px color-mix(in srgb, var(--primary) 35%, transparent);
+	}
+}
+
+.mes-step-running {
+	animation: mes-step-pulse 2s ease-in-out infinite;
+}
+
+/* 细滚动条：工作台和卡片里的 JSON 预览都会滚动。 */
+.mes-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--foreground) 20%, transparent) transparent;
+}
+
+/* 工作台画布：用 muted 与 background 混合出的浅灰底衬托卡片（深浅主题自动适配）。 */
+.mes-canvas {
+	background: color-mix(in srgb, var(--muted) 55%, var(--background));
+}
+
+/* 登录页顶部柔和主色光晕。 */
+.mes-login-glow {
+	background: radial-gradient(
+		640px 280px at 50% -60px,
+		color-mix(in srgb, var(--primary) 10%, transparent),
+		transparent 70%
+	);
+}
+
+/* 登录卡片阴影：比普通卡片略抬升。 */
+.mes-login-card {
+	box-shadow:
+		0 1px 2px rgba(16, 16, 28, 0.04),
+		0 10px 30px -18px rgba(16, 16, 28, 0.18);
+}
+
+/* 需要优先处理的指标卡：淡玫红底 + 描边。 */
+.mes-hot-card {
+	border-color: color-mix(in srgb, #f43f5e 28%, var(--border));
+	background: color-mix(in srgb, #f43f5e 3%, var(--card));
+}
+
+/* 设备授权等待态的授权码框：虚线主色框，供用户与网页比对。 */
+.mes-code-box {
+	border: 1px dashed color-mix(in srgb, var(--primary) 45%, transparent);
+	background: color-mix(in srgb, var(--primary) 5%, transparent);
+}
+
+/* 运营指标网格：细线分隔的指标条（手机 2 列、桌面 4 列）。 */
+.mes-metrics {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mes-metric {
+	padding: 10px 14px;
+	border-left: 1px solid var(--border);
+}
+.mes-metric:nth-child(2n + 1) {
+	border-left: 0;
+}
+.mes-metric:nth-child(n + 3) {
+	border-top: 1px solid var(--border);
+}
+@media (min-width: 1024px) {
+	.mes-metrics {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.mes-metric:nth-child(2n + 1) {
+		border-left: 1px solid var(--border);
+	}
+	.mes-metric:nth-child(4n + 1) {
+		border-left: 0;
+	}
+	.mes-metric:nth-child(n + 3) {
+		border-top: 0;
+	}
+	.mes-metric:nth-child(n + 5) {
+		border-top: 1px solid var(--border);
+	}
+}

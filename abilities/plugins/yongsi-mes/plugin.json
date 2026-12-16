@@ -1,0 +1,62 @@
+{
+	"id": "yongsi-mes",
+	"name": "%plugin.name%",
+	"icon": "assets/icon.svg",
+	"version": "0.1.0",
+	"pluginApiVersion": "^2.0.0",
+	"entry": "dist/mf-manifest.json",
+	"moduleFederation": {
+		"remoteName": "yongsi_mes",
+		"expose": "./plugin"
+	},
+	"styles": ["dist/style.css"],
+	"permissions": [
+		"ui.slot.workspace-view",
+		"ui.slot.ability-detail",
+		"ui.slot.message",
+		"shell.openExternal",
+		"agent.tools.register",
+		"agent.toolHandler.execute",
+		"agent.skills.control",
+		"network.fetch",
+		"storage.read",
+		"storage.write",
+		"secrets.read",
+		"secrets.write"
+	],
+	"network": {
+		"allowedHosts": ["*"]
+	},
+	"agent": {
+		"skillPaths": ["agent/skills"],
+		"skillPresentation": {
+			"defaultVisibility": "hidden",
+			"skills": {
+				"yongsi-mes-overview": {
+					"defaultVisibility": "visible",
+					"displayName": "%skill.overview.name%"
+				}
+			}
+		},
+		"agents": [
+			{
+				"id": "mes-assistant",
+				"name": "%agent.assistant.name%",
+				"description": "%agent.assistant.description%",
+				"mentionHandle": "mes",
+				"avatar": "agent/avatars/mes-assistant.svg",
+				"systemPromptPath": "agent/agents/mes-assistant.md",
+				"abilities": "all"
+			}
+		]
+	},
+	"defaultLocale": "zh",
+	"description": "%plugin.description%",
+	"author": "Youth",
+	"guidingWords": [
+		"%guidingWords.todayOverview%",
+		"%guidingWords.stockCheck%",
+		"%guidingWords.shortage%",
+		"%guidingWords.workorderTrace%"
+	]
+}

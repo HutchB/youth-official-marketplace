@@ -1,0 +1,166 @@
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import { MES_SKILLS } from "../domain/skill-catalog.js";
+import { DOMAIN_SKILL, MES_DOMAIN_ORDER } from "../domain/tool-catalog.js";
+
+const ROOT = resolve(import.meta.dirname, "..", "..");
+
+interface PluginManifest {
+	id: string;
+	name: string;
+	icon?: string;
+	permissions?: string[];
+	network?: { allowedHosts?: string[] };
+	agent?: {
+		skillPaths?: string[];
+		skillPresentation?: { skills?: Record<string, { defaultVisibility?: string }> };
+		agents?: Array<{ id: string; name: string; description?: string; avatar?: string; systemPromptPath?: string; abilities?: string }>;
+	};
+	guidingWords?: string[];
+}
+
+function readJson<T>(path: string): T {
+	return JSON.parse(readFileSync(join(ROOT, path), "utf8")) as T;
+}
+
+function readLocale(locale: string): Record<string, string> {
+	return readJson<Record<string, string>>(`locales/${locale}.json`);
+}
+
+function placeholders(value: unknown): string[] {
+	const found = new Set<string>();
+	const visit = (input: unknown): void => {
+		if (typeof input === "string") {
+			for (const match of input.matchAll(/%([a-zA-Z0-9_.-]+)%/g)) found.add(match[1] as string);
+		} else if (Array.isArray(input)) {
+			input.forEach(visit);
+		} else if (input && typeof input === "object") {
+			Object.values(input).forEach(visit);
+		}
+	};
+	visit(value);
+	return [...found];
+}
+
+function walkFiles(dir: string, out: string[] = []): string[] {
+	for (const entry of readdirSync(dir)) {
+		const full = join(dir, entry);
+		if (statSync(full).isDirectory()) walkFiles(full, out);
+		else if (/\.(ts|tsx)$/.test(entry)) out.push(full);
+	}
+	return out;
+}
+
+describe("yongsi-mes manifest", () => {
+	const manifest = readJson<PluginManifest>("plugin.json");
+	const zh = readLocale("zh");
+	const en = readLocale("en");
+
+	it("identifies the plugin and its declared resources", () => {
+		expect(manifest.id).toBe("yongsi-mes");
+		expect(manifest.name).toBe("%plugin.name%");
+		expect(manifest.icon && existsSync(join(ROOT, manifest.icon))).toBe(true);
+		expect(manifest.network?.allowedHosts?.length).toBeGreaterThan(0);
+	});
+
+	it("declares every permission the plugin uses", () => {
+		const required = [
+			"ui.slot.workspace-view",
+			"ui.slot.ability-detail",
+			"ui.slot.message",
+			"shell.openExternal",
+			"agent.tools.register",
+			"agent.toolHandler.execute",
+			"agent.skills.control",
+			"network.fetch",
+			"storage.read",
+			"storage.write",
+			"secrets.read",
+			"secrets.write",
+		];
+		for (const permission of required) expect(manifest.permissions).toContain(permission);
+	});
+
+	it("ships every skill referenced by the domain map and skill presentation", () => {
+		const skillDirs = new Set(readdirSync(join(ROOT, "agent/skills")));
+		for (const skill of new Set(Object.values(DOMAIN_SKILL))) expect(skillDirs).toContain(skill);
+		for (const skill of Object.keys(manifest.agent?.skillPresentation?.skills ?? {})) expect(skillDirs).toContain(skill);
+		for (const skill of skillDirs) {
+			const content = readFileSync(join(ROOT, "agent/skills", skill, "SKILL.md"), "utf8");
+			expect(content).toMatch(new RegExp(`^---\\nname: ${skill}\\n`));
+			expect(content).toMatch(/\ndescription: "/);
+		}
+	});
+
+	it("keeps the workbench skill catalog aligned with agent/skills and skillPresentation", () => {
+		const skillDirs = new Set(readdirSync(join(ROOT, "agent/skills")));
+		expect(new Set(MES_SKILLS.map((skill) => skill.id))).toEqual(skillDirs);
+		const overrides = manifest.agent?.skillPresentation?.skills ?? {};
+		expect(MES_SKILLS.filter((skill) => skill.visible).map((skill) => skill.id)).toEqual(["yongsi-mes-overview"]);
+		for (const skill of MES_SKILLS) {
+			expect(overrides[skill.id]?.defaultVisibility === "visible", skill.id).toBe(skill.visible);
+		}
+	});
+
+	it("ships the MES Specialist agent with its prompt and avatar", () => {
+		const agent = manifest.agent?.agents?.[0];
+		expect(agent?.id).toBe("mes-assistant");
+		expect(agent?.abilities).toBe("all");
+		expect(agent?.systemPromptPath && existsSync(join(ROOT, agent.systemPromptPath))).toBe(true);
+		expect(agent?.avatar && existsSync(join(ROOT, agent.avatar))).toBe(true);
+		expect(readFileSync(join(ROOT, agent?.systemPromptPath ?? ""), "utf8")).toContain("confirm=true");
+	});
+
+	it("resolves every %key% placeholder in plugin.json from both locales", () => {
+		for (const key of placeholders(manifest)) {
+			expect(zh[key], `zh missing ${key}`).toBeTruthy();
+			expect(en[key], `en missing ${key}`).toBeTruthy();
+		}
+	});
+
+	it("keeps zh and en locale catalogs in sync", () => {
+		expect(Object.keys(en).sort()).toEqual(Object.keys(zh).sort());
+	});
+
+	it("has locale labels for every business domain", () => {
+		for (const domain of MES_DOMAIN_ORDER) {
+			expect(zh[`domains.${domain}`], `zh missing domains.${domain}`).toBeTruthy();
+			expect(en[`domains.${domain}`], `en missing domains.${domain}`).toBeTruthy();
+		}
+	});
+
+	it("has locale entries for every static t(\"…\") key used in src", () => {
+		const missing: string[] = [];
+		for (const file of walkFiles(join(ROOT, "src"))) {
+			if (file.includes(`${sep()}test${sep()}`)) continue;
+			const source = readFileSync(file, "utf8");
+			for (const match of source.matchAll(/\bt\("([a-zA-Z0-9_.-]+)"/g)) {
+				const key = match[1] as string;
+				if (!(key in zh)) missing.push(`${key} (${file.slice(ROOT.length + 1)})`);
+			}
+		}
+		expect(missing).toEqual([]);
+	});
+
+	it("keeps ability.json identity and referenced detail files consistent", () => {
+		const ability = readJson<{
+			slug: string;
+			type: string;
+			version: string;
+			icon?: string;
+			detail: { path?: string; i18n?: { zh?: { path?: string } } };
+		}>("ability.json");
+		expect(ability.slug).toBe(manifest.id);
+		expect(ability.type).toBe("plugin");
+		expect(ability.version).toBe(readJson<{ version: string }>("plugin.json").version);
+		if (ability.icon) expect(existsSync(join(ROOT, ability.icon))).toBe(true);
+		for (const path of [ability.detail.path, ability.detail.i18n?.zh?.path]) {
+			if (path) expect(existsSync(join(ROOT, path)), `missing ${path}`).toBe(true);
+		}
+	});
+});
+
+function sep(): string {
+	return process.platform === "win32" ? "\\" : "/";
+}
