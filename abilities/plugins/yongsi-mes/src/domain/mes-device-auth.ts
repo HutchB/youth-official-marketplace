@@ -191,10 +191,14 @@ export class MesDeviceAuthFlow {
 			timeoutMs: 15_000,
 		});
 		const bodyData = response.body;
-		if (response.status !== 200 || bodyData?.code !== 200) {
-			throw new Error(bodyData?.msg || `涌思&城资MES 设备授权接口返回异常（HTTP ${response.status}）`);
+		if (response.status === 200 && bodyData && typeof bodyData === "object") {
+			// 标准 OAuth 端点直接返回载荷（RFC 8628 响应无若依 AjaxResult 包裹）；
+			// 网关若包了 {code,msg,data}（AjaxResult）也兼容，载荷取 data。
+			if (bodyData.code === undefined) return bodyData as unknown as T;
+			if (bodyData.code === 200) return (bodyData.data ?? ({} as T)) as T;
 		}
-		return (bodyData.data ?? ({} as T)) as T;
+		// 失败（含网关 500 AjaxResult.error）优先透出后端 msg，便于定位服务器问题。
+		throw new Error(bodyData?.msg || `涌思&城资MES 设备授权接口返回异常（HTTP ${response.status}）`);
 	}
 }
 
