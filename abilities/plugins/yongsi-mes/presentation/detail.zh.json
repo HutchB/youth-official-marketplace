@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "涌思&城资MES",
+      "title": "把涌思&城资MES 装进 Youth：登录一次，AI 按流程办事",
+      "description": "72 个业务工具随插件就位，按业务域附流程说明书；AI 先查后写、复述再确认，写入前停下来等你点头。",
+      "badges": [
+        "加密凭据",
+        "流程说明书",
+        "写入确认"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "brand_name": "涌思&城资MES 工作台",
+        "user_prompt": "哪些工单缺料？把缺料转成采购申请。",
+        "assistant_reply": "我先用 workorder_query 汇总缺料，复述清单后等你确认，再生成草稿采购申请。"
+      }
+    },
+    {
+      "type": "stats",
+      "title": "接入之后你得到什么",
+      "items": [
+        {
+          "value": "72",
+          "label": "涌思&城资MES 工具",
+          "description": "查询 + 受控写入"
+        },
+        {
+          "value": "11",
+          "label": "业务域",
+          "description": "生产 · 仓储 · 采购 · 销售 · 质量…"
+        },
+        {
+          "value": "7",
+          "label": "分域技能",
+          "description": "按域编写的智能体说明书"
+        },
+        {
+          "value": "1",
+          "label": "次登录",
+          "description": "Token/密码存加密凭据库"
+        }
+      ]
+    },
+    {
+      "type": "feature-grid",
+      "title": "主要能力",
+      "items": [
+        {
+          "title": "连接与鉴权",
+          "description": "账号密码登录，或在浏览器打开涌思&城资MES 网页完成设备授权；插件只保存 Token，密码不落盘。",
+          "icon": "solar:lock-keyhole-minimistic-linear"
+        },
+        {
+          "title": "详情页快速配置与引导",
+          "description": "插件详情页顶部直接完成连接配置、测试连接与查看状态，三步引导告诉你装完去哪里用；设备授权在浏览器打开涌思&城资MES 网页确认。",
+          "icon": "solar:widget-add-linear"
+        },
+        {
+          "title": "AI 直接调用涌思&城资MES",
+          "description": "每个涌思&城资MES 接口都是智能体可见的 mes_* 工具，带业务域标签与写入纪律；顶部标签显示插件全名「涌思&城资MES」。",
+          "icon": "solar:magic-stick-3-linear"
+        },
+        {
+          "title": "分域技能说明书",
+          "description": "工单下达→入库、申请→审批→下单、订单→发货等端到端步骤，按业务域打包为 skill，在普通对话中按需加载。",
+          "icon": "solar:route-linear"
+        },
+        {
+          "title": "写入前确认",
+          "description": "AI 先查后写、复述内容；取得你的明确同意后才带 confirm=true 执行。",
+          "icon": "solar:shield-check-linear"
+        },
+        {
+          "title": "经营看板",
+          "description": "未完工、逾期、待检与质检分布、待审批、待领料待入库待发货、库存预警与设备运行，与涌思&城资MES 首页同口径；另附实时工具清单与技能页。",
+          "icon": "solar:chart-square-linear"
+        },
+        {
+          "title": "涌思&城资MES 专员智能体",
+          "description": "插件自带一个专员人设：涌思&城资MES 工具随插件强制可用，同时继承你已启用的全部能力，读文件、检索、查资料照常能做。",
+          "icon": "solar:user-circle-linear"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "开始使用",
+      "items": [
+        {
+          "title": "启用插件",
+          "description": "授予网络、存储、密钥、外部浏览器与工具注册权限。"
+        },
+        {
+          "title": "在详情页或工作台完成连接",
+          "description": "账号密码，或在浏览器打开涌思&城资MES 网页授权（默认 http://39.106.67.57）；连接后自动拉取 72 个工具。"
+        },
+        {
+          "title": "开始使用",
+          "description": "打开涌思&城资MES 工作台看经营看板与工具清单；提问请在普通对话里选中涌思&城资MES / @涌思&城资MES 专员，不在插件内直接提问。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "工具清单的操作标签",
+      "content": "工作台「工具」页按 查 / 增 / 改 / 删 给每个涌思&城资MES 工具打标；改和删单独标记风险。分类由插件根据工具语义推断与维护，不需要修改涌思&城资MES 服务端配置。"
+    },
+    {
+      "type": "markdown",
+      "content": "## 范围说明\n\n- 技能说明书覆盖主链路，字段级细节以工具描述为准，按域逐步补充。\n- 提问在普通 Youth 对话中选中插件 / 涌思&城资MES 专员进行；插件工作台负责看板、工具清单与技能页，不内置对话。\n- 写入有双重闸门：服务端拒绝 `confirm=false`，涌思&城资MES 专员也会先复述内容，取得你的明确同意后才发送 `confirm=true`。\n"
+    }
+  ]
+}
