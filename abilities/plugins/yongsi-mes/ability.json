@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "yongsi-mes",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "assets/icon.svg",
   "name": "Yongsi & Chengzi MES",
-  "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring 72 business tools to the agent, with per-domain flow playbooks, an operations dashboard, and write confirmation before anything lands in the system.",
+  "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring MES business tools to the agent, with per-domain flow playbooks, an operations dashboard, and write confirmation before anything lands in the system.",
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
@@ -29,7 +29,7 @@
       "zh": {
         "path": "presentation/detail.zh.json",
         "name": "涌思&城资MES",
-        "description": "涌思&城资MES 是面向涌思&城资的定制化 MES 版本：登录一次即可把 72 个工具接入智能体，配套分域流程说明书、经营看板与写入确认。",
+        "description": "涌思&城资MES 是面向涌思&城资的定制化 MES 版本：登录一次即可把 MES 业务工具接入智能体，配套按业务域整理的流程说明书、经营看板与写入确认。",
         "tags": [
           "MES",
           "制造执行",

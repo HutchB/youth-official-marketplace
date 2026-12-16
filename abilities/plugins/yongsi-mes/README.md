@@ -62,13 +62,12 @@ bundled skills and never runs a chat of its own.
 
 ## Skills & coexistence
 
-The plugin ships seven skills under `agent/skills/` (`yongsi-mes-overview` plus six domain
-playbooks). Skill names are namespaced with the `yongsi-mes-` prefix: Youth keeps skills in a
+The plugin ships an overview skill plus domain playbooks under `agent/skills/`. Skill names are namespaced with the `yongsi-mes-` prefix: Youth keeps skills in a
 global name table where a duplicate name is shadowed by the first loaded one, so a second MES
 plugin (or any other plugin) must use its own prefix to coexist. Tool descriptions and the MES
 Specialist prompt reference these namespaced skills so the model loads the right playbook.
 The workbench's skills tab renders the same catalog (`src/domain/skill-catalog.ts`): the MES
-Specialist card, the agent → 7 playbooks → tools relationship, each skill's flow steps and the
+Specialist card, the agent → playbooks → tools relationship, each skill's flow steps and the
 write tools it covers. `manifest.test.ts` keeps the catalog aligned with `agent/skills/` and
 `plugin.json#agent.skillPresentation`.
 

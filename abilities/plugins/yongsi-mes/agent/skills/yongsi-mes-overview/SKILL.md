@@ -1,6 +1,6 @@
 ---
 name: yongsi-mes-overview
-description: "涌思&城资MES（KTG-MES）操作总览与写入纪律。任何要查询或操作 MES 数据的任务（库存、工单、采购、销售、质量、设备、主数据、排班、审批、消息）都先加载本 skill：它给出 72 个 mes_* 工具的业务域地图、中文问法到工具的速查、以及「先查后写 → 复述 → confirm=true」的硬约束；具体域的流程再加载对应 skill（yongsi-mes-production / yongsi-mes-warehouse / yongsi-mes-purchase / yongsi-mes-sales / yongsi-mes-quality / yongsi-mes-master-data）。"
+description: "涌思&城资MES（KTG-MES）操作总览与写入纪律。任何要查询或操作 MES 数据的任务（库存、工单、采购、销售、质量、设备、主数据、排班、审批、消息）都先加载本 skill：它给出 mes_* 工具的业务域地图、中文问法到工具的速查、以及「先查后写 → 复述 → confirm=true」的硬约束；具体域的流程再加载对应 skill（yongsi-mes-production / yongsi-mes-warehouse / yongsi-mes-purchase / yongsi-mes-sales / yongsi-mes-quality / yongsi-mes-master-data）。"
 ---
 
 # 涌思&城资MES 操作总览

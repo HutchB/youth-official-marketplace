@@ -5,7 +5,7 @@
       "type": "hero",
       "eyebrow": "YONGSI & CHENGZI Yongsi & Chengzi MES",
       "title": "Bring the Yongsi & Chengzi MES into Youth: sign in once, let AI run the flows",
-      "description": "72 business tools arrive with the plugin, plus per-domain skills; the AI queries before writing, restates before confirming, and pauses for your approval.",
+      "description": "MES business tools arrive with the plugin alongside per-domain flow playbooks; the AI queries before writing, restates before confirming, and pauses for your approval.",
       "badges": [
         "Encrypted credentials",
         "Flow playbooks",
@@ -19,34 +19,8 @@
         "canvas": "generic",
         "brand_name": "Yongsi & Chengzi MES Workbench",
         "user_prompt": "Which work orders are short of material? Turn them into purchase requisitions.",
-        "assistant_reply": "I'll summarize shortages with workorder_query, restate the list for your approval, then create draft requisitions."
+        "assistant_reply": "I'll summarize the shortage list, restate it for your approval, then create draft purchase requisitions."
       }
-    },
-    {
-      "type": "stats",
-      "title": "What you get",
-      "items": [
-        {
-          "value": "72",
-          "label": "Yongsi & Chengzi MES tools",
-          "description": "Queries + controlled writes"
-        },
-        {
-          "value": "11",
-          "label": "Business domains",
-          "description": "Production · Warehouse · Purchase · Sales · Quality…"
-        },
-        {
-          "value": "7",
-          "label": "Skills",
-          "description": "Per-domain agent playbooks"
-        },
-        {
-          "value": "1",
-          "label": "sign-in",
-          "description": "Token/password in the encrypted credential store"
-        }
-      ]
     },
     {
       "type": "feature-grid",
@@ -54,37 +28,37 @@
       "items": [
         {
           "title": "Connection & auth",
-          "description": "Sign in with account & password, or device authorization: the plugin opens the Yongsi & Chengzi MES web page, you confirm there, and only the token (never the password) is stored in the encrypted credential store.",
+          "description": "Sign in with account & password, or device authorization via the Yongsi & Chengzi MES web page; credentials stay in Youth's encrypted credential store and never enter the plugin package or config files.",
           "icon": "solar:lock-keyhole-minimistic-linear"
         },
         {
           "title": "Quick setup & guide on the detail page",
-          "description": "Connect, test and check status right at the top of the plugin detail page, with a three-step guide on where to go after install; device authorization opens the Yongsi & Chengzi MES web page for a one-click authorization.",
+          "description": "Connect, test and check status right at the top of the plugin detail page, with a step-by-step guide on where to go after install; device authorization opens the Yongsi & Chengzi MES web page for confirmation.",
           "icon": "solar:widget-add-linear"
         },
         {
           "title": "AI calls the Yongsi & Chengzi MES directly",
-          "description": "Every Yongsi & Chengzi MES endpoint becomes an agent-visible mes_* tool with a domain tag and write discipline; no more hand-configured MCP servers and skills.",
+          "description": "MES endpoints are exposed as agent-visible tools with domain and write hints; available tools follow the live catalog returned after connecting, with no manual MCP server or skill setup.",
           "icon": "solar:magic-stick-3-linear"
         },
         {
-          "title": "Skill playbooks",
-          "description": "Per-domain skills with end-to-end steps such as work order → receipt, requisition → approve → order, sales order → shipping; loaded on demand in normal conversations.",
+          "title": "Domain flow playbooks",
+          "description": "Per-domain playbooks turn common end-to-end steps into on-demand guidance in normal conversations; they are expanded and improved over releases, with field-level details following each tool's live description.",
           "icon": "solar:route-linear"
         },
         {
           "title": "Confirm before writing",
-          "description": "The AI queries first and restates the change; it only sends confirm=true after you agree.",
+          "description": "The AI queries first and restates the change; it only writes after you explicitly agree.",
           "icon": "solar:shield-check-linear"
         },
         {
-          "title": "Operations dashboard",
-          "description": "Open work orders, overdue, pending inspections with IQC/PQC/OQC/RQC breakdown, approvals, issue/receipt/shipment queues, stock alarms and equipment status, same figures as the Yongsi & Chengzi MES home page, plus a live tool catalog classified by query / create / update / delete and a bundled skills page.",
+          "title": "Operations dashboard & tool catalog",
+          "description": "The workbench provides an operations dashboard, tool catalog and skills page; dashboard metrics align with the Yongsi & Chengzi MES home page, and catalog and skill content update with your connection and plugin version.",
           "icon": "solar:chart-square-linear"
         },
         {
           "title": "Yongsi & Chengzi MES Specialist agent",
-          "description": "The plugin ships a specialist persona whose Yongsi & Chengzi MES tools are always active; it also inherits every ability you have enabled, so ordinary file, search and research work stays available.",
+          "description": "The plugin ships a specialist persona; once connected, MES tools are available and it also inherits every ability you have enabled, so ordinary file, search and research work stays available.",
           "icon": "solar:user-circle-linear"
         }
       ]
@@ -99,23 +73,23 @@
         },
         {
           "title": "Connect on the detail page or workbench",
-          "description": "Account & password, or device authorization via the Yongsi & Chengzi MES web page (default http://39.106.67.57); either way saving fetches all 72 tools."
+          "description": "Account & password, or device authorization via the Yongsi & Chengzi MES web page; after connecting, the current tool catalog is fetched."
         },
         {
           "title": "Start working",
-          "description": "Open the Yongsi & Chengzi MES workbench for the dashboard, tool catalog and bundled skills, or mention the Yongsi & Chengzi MES Specialist / select this plugin in a normal conversation to ask."
+          "description": "Open the Yongsi & Chengzi MES workbench for the dashboard and tool catalog, or mention the Yongsi & Chengzi MES Specialist / select this plugin in a normal conversation to ask."
         }
       ]
     },
     {
       "type": "callout",
       "tone": "info",
-      "title": "Tool catalog",
-      "content": "The workbench tool catalog tags each Yongsi & Chengzi MES tool as Query / Create / Update / Delete. Update and Delete are marked high-risk; the plugin derives these from each tool's action semantics, no Yongsi & Chengzi MES server change needed."
+      "title": "About tools and playbooks",
+      "content": "The tools, business domains and flow playbooks shown here are expanded and improved over plugin releases; the live catalog after connecting and the MES server response are the source of truth. The workbench hints at each tool's operation and risk, flagging write operations separately; the plugin maintains these hints from tool semantics, with no Yongsi & Chengzi MES server change needed."
     },
     {
       "type": "markdown",
-      "content": "## Scope\n\n- Skill playbooks cover the main chains; detailed fields follow the tool descriptions and are expanded per domain over time.\n- Questions are asked in normal Youth conversations with the plugin / Yongsi & Chengzi MES Specialist selected; the workbench shows the dashboard, tool catalog and bundled skills.\n- Write actions are guarded twice: the server rejects `confirm=false`, and the Yongsi & Chengzi MES Specialist restates the change and only sends `confirm=true` after you agree.\n"
+      "content": "## Scope\n\n- Tools, business domains and flow playbooks currently cover the main chains and will be expanded and improved per domain; field-level details follow each tool's actual description.\n- Questions are asked in normal Youth conversations with the plugin / Yongsi & Chengzi MES Specialist selected; the workbench shows the dashboard, tool catalog and skills and never runs a chat of its own.\n- Write actions are guarded twice: the server rejects unconfirmed writes, and the Yongsi & Chengzi MES Specialist restates the change and only submits after you explicitly agree; writes are also subject to your button-level permissions in the Yongsi & Chengzi MES.\n"
     }
   ]
 }
