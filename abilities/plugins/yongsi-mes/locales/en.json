@@ -133,7 +133,7 @@
   "dashboard.trendPeak": "Peak {{value}}",
   "tools.filterAll": "All",
   "notify.openWebFailed": "Failed to open the Yongsi & Chengzi MES web page",
-  "notify.setupGuide": "Enabled. Open the plugin detail page or the Yongsi & Chengzi MES workbench to enter the MCP server URL and sign in with an account or device authorization, then mention the Yongsi & Chengzi MES Specialist in a conversation to get work done.",
+  "notify.setupGuide": "Enabled. Finish connecting in the workbench, then mention the Yongsi & Chengzi MES Specialist in a conversation.",
   "wb.tab.overview": "Overview",
   "wb.tab.tools": "Tools",
   "wb.allMetrics": "All metrics",

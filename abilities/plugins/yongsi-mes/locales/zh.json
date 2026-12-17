@@ -133,7 +133,7 @@
   "dashboard.trendPeak": "峰值 {{value}}",
   "tools.filterAll": "全部",
   "notify.openWebFailed": "打开涌思&城资MES 网页失败",
-  "notify.setupGuide": "已启用。请到插件详情页或「涌思&城资MES」填写 MCP 服务地址，并选择账号密码或设备授权登录完成连接，之后即可在对话里 @涌思&城资MES 专员办事。",
+  "notify.setupGuide": "已启用，请到工作台完成连接，之后即可在对话里 @涌思&城资MES 专员。",
   "wb.tab.overview": "概览",
   "wb.tab.tools": "工具",
   "wb.allMetrics": "全部指标",

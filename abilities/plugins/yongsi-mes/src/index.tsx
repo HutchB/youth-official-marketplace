@@ -94,7 +94,7 @@ async function announceOnboardingOnce(ctx: PluginContext, t: Translate): Promise
 			title: t("plugin.name"),
 			message: t("notify.setupGuide"),
 			variant: "info",
-			durationMs: 9000,
+			durationMs: 6000,
 		});
 		await ctx.storage.writeFile(ONBOARDING_FILE, JSON.stringify({ notifiedAt: Date.now() }), "utf8");
 	} catch {
