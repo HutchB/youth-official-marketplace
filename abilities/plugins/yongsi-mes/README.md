@@ -41,7 +41,11 @@ bundled skills and never runs a chat of its own.
   before confirming. The returned MES JWT is stored in the encrypted credential store and
   every MCP call switches to `Authorization: Bearer <token>`. Authorizing clears the stored
   password; when the token expires, authorize again from the connection card (`authUrl`
-  overrides the web URL, otherwise it is derived from the server URL).
+  overrides the web URL, otherwise it is derived from the server URL). The device
+  authorization form also carries the MCP server URL (saved before the flow starts), so
+  mixed setups (local MCP + remote web, or the reverse) don't need a detour through the
+  password tab; if the token is granted but the MCP reconnect fails, the card shows the
+  failure and the status pill turns red instead of claiming a successful connection.
 - **Tool surface**: on connect the plugin fetches `tools/list` from the MES MCP endpoint
   (stateless Streamable HTTP over plain JSON-RPC POST) and registers each tool as `mes_<name>`
   with an enriched description (domain tag, write discipline, skill pointer). The catalog is
@@ -99,9 +103,18 @@ There are two places to configure the connection; they share one runtime config:
 
 The workbench ships with the deployment URL pre-filled (`DEFAULT_BASE_URL` in
 `src/domain/connection-settings.ts`); users enter their own MES account in the connection form.
-The optional **MES web URL** (`authUrl`, stored in `settings.json`) drives two things: the
-"Open MES web" shortcut in the header/status bar, and the device authorization page location (when
-empty, the web URL is derived from the server URL by dropping the `:8765` port). "Disconnect"
+Normally **only the server URL is needed** (e.g. `http://127.0.0.1:8765` or
+`http://39.106.67.57:8765`); the device authorization form collapses the web URL into an
+optional advanced section. The **MES web URL** (`authUrl`, stored in `settings.json`) is the
+**site root URL** (`scheme://host[:port]`, e.g. `http://localhost:8081` or `http://39.106.67.57`),
+not a full page URL; only set it when the web page lives on a different host/port than MCP
+(local dev: MCP `:8765`, web dev server `:8081`). The plugin appends the fixed paths itself:
+`/prod-api/oauth/device_authorization` and `/prod-api/oauth/token` for the RFC 8628 endpoints,
+the server-issued `verification_uri_complete` (`/device-auth/authorize?user_code=…`) for the
+authorize page, and opens the root URL for the "Open MES web" shortcut. A pasted full
+authorize/API URL is normalized back to its origin on save. When empty, the web URL is derived
+from the server URL by dropping the `:8765` port (so `http://127.0.0.1:8765` derives
+`http://127.0.0.1`) and the derived value is **not** persisted to `settings.json`. "Disconnect"
 clears the stored password/token but keeps the URL/username.
 
 On the first activation while still unconfigured, the plugin shows a one-time toast pointing to
@@ -137,6 +150,8 @@ column), defaulting to `unknown` when a client sends no headers.
 | Login check fails with 用户不存在/密码错误 | Wrong credentials | Re-enter the account in the connection card |
 | 设备授权页打不开 / 授权一直等待 | MES web URL wrong or `/device-auth/authorize` page not deployed, or backend lacks `/oauth/device_authorization` + `/oauth/token` | Check the web URL (derived from the server URL unless `authUrl` is set); deploy the MES frontend page and backend RFC 8628 endpoints |
 | 发起授权报 HTTP 429 / too many requests | Same public IP created too many device codes in a minute (server-side rate limit) | Wait about a minute and start again |
+| 发起授权报 OutOfMemoryError / 系统异常 | MES backend predates 2026-12-17: its JSON body reader looped forever on `application/json` requests (see the backend bug-fix note 设备授权JSON请求体读取死循环) | Upgrade/deploy the MES backend with the fixed `OAuthDeviceTokenController` |
+| 授权成功但插件显示连接失败 | Token granted but the MCP reconnect failed (`check_login` / `tools/list`) | Check the MCP server URL on the card and that the local/remote MCP service is running; the exact error is shown on the card |
 | Bearer token 已失效（设备授权模式连接报错） | MES JWT expired | Re-run 「在浏览器登录并授权」 from the connection card |
 | Tools list empty after connect | `tools/list` failed | Check the server URL; the error is shown on the card and as a toast |
 | Agent says 未连接 | Plugin not connected | Open the workbench, sign in; the agent's `mes_status` / `mes_open_workbench` tools guide this |
