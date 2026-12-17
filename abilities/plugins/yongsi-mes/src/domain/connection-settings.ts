@@ -44,6 +44,21 @@ export function isValidAuthUrl(raw: string): boolean {
 	return trimmed.length === 0 || /^https?:\/\/[^\s]+$/i.test(trimmed);
 }
 
+/**
+ * MES 网页地址只保留站点根地址（协议 + 主机 + 端口）：
+ * 设备授权 API（`/prod-api/oauth/*`）、授权页（`/device-auth/authorize`）与「打开 MES 网页」
+ * 都会在根地址后拼接固定路径。用户若粘贴了完整授权页/接口地址，收敛回 origin，避免拼出错误 URL。
+ */
+export function normalizeAuthUrl(raw: string): string {
+	const trimmed = raw.trim();
+	if (trimmed.length === 0) return "";
+	try {
+		return new URL(trimmed).origin;
+	} catch {
+		return trimmed;
+	}
+}
+
 /** 由 MCP 服务地址推导 MES 网页地址：默认部署里网页与 MCP 同主机，网页不带 8765 端口。 */
 export function suggestWebUrl(baseUrl: string): string {
 	try {
@@ -56,6 +71,24 @@ export function suggestWebUrl(baseUrl: string): string {
 export function normalizeLoginMode(raw: unknown): MesLoginMode {
 	// 兼容历史配置里的 "sso"：语义就是设备授权登录，读取时归一到 deviceAuth。
 	return raw === "deviceAuth" || raw === "sso" ? "deviceAuth" : "password";
+}
+
+/**
+ * 仅凭 `settings.json` 文本快速判断是否已有连接身份（不读凭据库）：
+ * 用于激活瞬间的首次引导通知，避免等待 secrets I/O 把通知拖慢几秒。
+ * deviceAuth 模式或填过账号即视为已有配置；引导通知只在全新未配置时弹一次。
+ */
+export function hasConnectionSettings(text: string | null): boolean {
+	if (text === null) return false;
+	try {
+		const parsed: unknown = JSON.parse(text);
+		if (typeof parsed !== "object" || parsed === null) return false;
+		const record = parsed as Partial<MesConnectionConfig>;
+		if (normalizeLoginMode(record.mode) === "deviceAuth") return true;
+		return typeof record.username === "string" && record.username.trim().length > 0;
+	} catch {
+		return false;
+	}
 }
 
 /**
@@ -82,20 +115,23 @@ export class MesSettingsStore {
 	}
 
 	async load(): Promise<MesConnectionConfig> {
-		const text = await this.storage.readFile(SETTINGS_FILE, "utf8");
+		// 并发读配置与凭据：逐个 await 会让 Windows 凭据库/存储 IPC 串行叠加，拖慢激活。
+		const [text, password, deviceAuthToken, legacyToken] = await Promise.all([
+			this.storage.readFile(SETTINGS_FILE, "utf8"),
+			this.secrets.get(PASSWORD_SECRET_KEY),
+			this.secrets.get(DEVICE_AUTH_TOKEN_SECRET_KEY),
+			this.secrets.get(LEGACY_DEVICE_AUTH_TOKEN_SECRET_KEY),
+		]);
 		if (text !== null) {
 			this.current = normalizeConfig(safeParseConfig(text));
 		}
-		this.password = await this.secrets.get(PASSWORD_SECRET_KEY);
-		this.deviceAuthToken = await this.secrets.get(DEVICE_AUTH_TOKEN_SECRET_KEY);
-		if (this.deviceAuthToken === undefined) {
+		this.password = password;
+		this.deviceAuthToken = deviceAuthToken;
+		if (this.deviceAuthToken === undefined && legacyToken) {
 			// 旧版本把 token 存在 mes.ssoToken：迁移到新键后删除旧键。
-			const legacy = await this.secrets.get(LEGACY_DEVICE_AUTH_TOKEN_SECRET_KEY);
-			if (legacy) {
-				this.deviceAuthToken = legacy;
-				await this.secrets.set(DEVICE_AUTH_TOKEN_SECRET_KEY, legacy);
-				await this.secrets.delete(LEGACY_DEVICE_AUTH_TOKEN_SECRET_KEY);
-			}
+			this.deviceAuthToken = legacyToken;
+			await this.secrets.set(DEVICE_AUTH_TOKEN_SECRET_KEY, legacyToken);
+			await this.secrets.delete(LEGACY_DEVICE_AUTH_TOKEN_SECRET_KEY);
 		}
 		this.loaded = true;
 		return this.current;
@@ -175,7 +211,7 @@ function normalizeConfig(raw: MesConnectionConfig): MesConnectionConfig {
 	return {
 		baseUrl: normalizeBaseUrl(raw.baseUrl || DEFAULT_BASE_URL),
 		username: raw.username.trim(),
-		authUrl: typeof raw.authUrl === "string" ? raw.authUrl.trim() : "",
+		authUrl: normalizeAuthUrl(typeof raw.authUrl === "string" ? raw.authUrl : ""),
 		mode: normalizeLoginMode(raw.mode),
 		rememberPassword: raw.rememberPassword !== false,
 	};

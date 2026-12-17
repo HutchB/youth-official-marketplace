@@ -1,4 +1,5 @@
 import { definePlugin, type PluginContext } from "@vetta-org/plugin-sdk";
+import { hasConnectionSettings, SETTINGS_FILE } from "./domain/connection-settings.js";
 import { MesRuntime } from "./domain/mes-runtime.js";
 import { RESULT_CARD_TYPE, type ToolResultText } from "./domain/tool-results.js";
 import { isEntryToolName, registerMesAgentTools } from "./tools/register-tools.js";
@@ -62,12 +63,12 @@ export default definePlugin({
 		});
 
 
-		void runtime
-			.initialize()
-			.then(() => announceOnboardingOnce(ctx, t, runtime.getSnapshot().state.status === "unconfigured"))
-			.catch((error) => {
-				notify({ message: t("notify.connectionFailed"), error });
-			});
+		// 首次启用引导通知不等 runtime.initialize()（凭据库/缓存/连接串行等待会拖几秒），
+		// 激活后立刻并发检查 onboarding + settings 两个存储文件即可发出。
+		void announceOnboardingOnce(ctx, t);
+		void runtime.initialize().catch((error) => {
+			notify({ message: t("notify.connectionFailed"), error });
+		});
 
 		return () => {
 			toolsDisposable.dispose();
@@ -77,14 +78,18 @@ export default definePlugin({
 });
 
 /**
- * 安装 / 首次启用后的引导提示：只在从未提示过且尚未连接时弹一次全局 Toast，
+ * 安装 / 首次启用后的引导提示：只在从未提示过且尚未配置时弹一次全局 Toast，
  * 告诉用户去哪里配置、去哪里使用。提示过之后持久化标记，避免每次启动都打扰。
+ * 只读 onboarding.json + settings.json（不碰加密凭据库），激活时即时发出。
  */
-async function announceOnboardingOnce(ctx: PluginContext, t: Translate, unconfigured: boolean): Promise<void> {
-	if (!unconfigured) return;
+async function announceOnboardingOnce(ctx: PluginContext, t: Translate): Promise<void> {
 	try {
-		const existing = await ctx.storage.readFile(ONBOARDING_FILE, "utf8");
+		const [existing, settingsText] = await Promise.all([
+			ctx.storage.readFile(ONBOARDING_FILE, "utf8"),
+			ctx.storage.readFile(SETTINGS_FILE, "utf8"),
+		]);
 		if (existing !== null) return;
+		if (hasConnectionSettings(settingsText)) return;
 		ctx.ui.notify({
 			title: t("plugin.name"),
 			message: t("notify.setupGuide"),

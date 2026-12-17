@@ -101,7 +101,11 @@ describe("MesMcpClient", () => {
 
 	it("throws MesNetworkError on a non-2xx response", async () => {
 		const { port } = fakeNetwork(null, { ok: false, status: 401, raw: "Unauthorized" });
-		await expect(new MesMcpClient(port, "http://mes.local", auth).listTools()).rejects.toBeInstanceOf(MesNetworkError);
+		const error = await new MesMcpClient(port, "http://mes.local", auth).listTools().catch((reason: unknown) => reason);
+		expect(error).toBeInstanceOf(MesNetworkError);
+		// 错误里必须带实际请求的 MCP 地址，方便定位「服务地址填成前端端口」这类配置错误。
+		expect((error as Error).message).toContain("HTTP 401");
+		expect((error as Error).message).toContain("http://mes.local/mcp");
 	});
 
 	it("stamps each request with a unique request id and lets callers override the client identity", async () => {

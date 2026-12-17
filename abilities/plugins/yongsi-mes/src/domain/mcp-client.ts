@@ -132,7 +132,10 @@ export class MesMcpClient {
 		}
 		signal?.throwIfAborted();
 		if (!response.ok) {
-			throw new MesNetworkError(response.status, `MES responded HTTP ${response.status} ${response.statusText}`.trim());
+			throw new MesNetworkError(
+				response.status,
+				`MES MCP 请求失败：HTTP ${response.status} ${response.statusText}（POST ${this.endpoint}）`.trim(),
+			);
 		}
 		return pickResult(parseJsonRpcMessages(response.body), id);
 	}

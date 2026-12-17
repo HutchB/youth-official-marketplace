@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
 	DEFAULT_BASE_URL,
 	DEFAULT_CONFIG,
+	hasConnectionSettings,
 	isValidBaseUrl,
 	MesSettingsStore,
+	normalizeAuthUrl,
 	normalizeBaseUrl,
 	PASSWORD_SECRET_KEY,
 	SETTINGS_FILE,
@@ -37,6 +39,17 @@ function createPorts(initial: Record<string, string> = {}) {
 }
 
 describe("MesSettingsStore", () => {
+	it("treats settings.json with a deviceAuth mode or a filled username as configured for onboarding", () => {
+		expect(hasConnectionSettings(null)).toBe(false);
+		expect(hasConnectionSettings("")).toBe(false);
+		expect(hasConnectionSettings("not json")).toBe(false);
+		expect(hasConnectionSettings("{}")).toBe(false);
+		expect(hasConnectionSettings(DEFAULT_CONFIG ? JSON.stringify(DEFAULT_CONFIG) : "{}")).toBe(false);
+		expect(hasConnectionSettings(JSON.stringify({ ...DEFAULT_CONFIG, username: "admin" }))).toBe(true);
+		expect(hasConnectionSettings(JSON.stringify({ ...DEFAULT_CONFIG, mode: "deviceAuth" }))).toBe(true);
+		expect(hasConnectionSettings(JSON.stringify({ ...DEFAULT_CONFIG, mode: "sso" }))).toBe(true);
+	});
+
 	it("falls back to defaults when nothing is stored", async () => {
 		const { storage, secretPort } = createPorts();
 		const store = new MesSettingsStore(storage, secretPort);
@@ -130,6 +143,21 @@ describe("MesSettingsStore", () => {
 		await store.load();
 		await store.save({ baseUrl: "http://mes.local", username: "admin", authUrl: "", mode: "password", rememberPassword: true }, "pw");
 		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}").authUrl).toBe("");
+	});
+
+	it("normalizes a pasted authorize page URL down to the site root before saving", async () => {
+		expect(normalizeAuthUrl("http://localhost:8081/device-auth/authorize?user_code=ABCD-2345")).toBe("http://localhost:8081");
+		expect(normalizeAuthUrl("http://localhost:8081/prod-api/oauth/device_authorization")).toBe("http://localhost:8081");
+		expect(normalizeAuthUrl("  ")).toBe("");
+
+		const { files, storage, secretPort } = createPorts();
+		const store = new MesSettingsStore(storage, secretPort);
+		await store.load();
+		await store.save(
+			{ baseUrl: "http://mes.local", username: "admin", authUrl: "http://localhost:8081/device-auth/authorize?user_code=X", mode: "deviceAuth", rememberPassword: true },
+		);
+		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}").authUrl).toBe("http://localhost:8081");
+		expect(store.config.authUrl).toBe("http://localhost:8081");
 	});
 
 	it("clears the password from memory and the secrets store", async () => {

@@ -1,5 +1,11 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { isValidAuthUrl, isValidBaseUrl } from "../../../domain/connection-settings.js";
+import {
+	isValidAuthUrl,
+	isValidBaseUrl,
+	normalizeAuthUrl,
+	normalizeBaseUrl,
+	suggestWebUrl,
+} from "../../../domain/connection-settings.js";
 import type { MesLoginInfo } from "../../../domain/mes-types.js";
 import { ActionButton } from "../../../shared/components/action-button.js";
 import { LoadingSpinner } from "../../../shared/components/loading-spinner.js";
@@ -47,7 +53,12 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 	const [method, setMethod] = useState<LoginMethod>(state.config.mode === "deviceAuth" ? "deviceAuth" : "password");
 	const [baseUrl, setBaseUrl] = useState(state.config.baseUrl);
 	const [username, setUsername] = useState(state.config.username);
-	const [authUrl, setAuthUrl] = useState(state.config.authUrl);
+	// 历史版本会把推导出的网页地址写回配置；与当前服务地址推导结果一致时按「自动」处理，不再展示成第二个必填项。
+	const [authUrl, setAuthUrl] = useState(() => {
+		const saved = state.config.authUrl.trim();
+		return saved.length > 0 && saved !== suggestWebUrl(state.config.baseUrl) ? saved : "";
+	});
+	const [showWebUrl, setShowWebUrl] = useState(() => authUrl.length > 0);
 	const [password, setPassword] = useState("");
 	const [showPassword, setShowPassword] = useState(false);
 	const [remember, setRemember] = useState(state.config.rememberPassword);
@@ -56,6 +67,9 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 
 	const testing = busy === "test";
 	const saving = busy === "save";
+	const derivedWebUrl = suggestWebUrl(baseUrl);
+	const effectiveWebUrl = showWebUrl && authUrl.trim() ? normalizeAuthUrl(authUrl.trim()) : derivedWebUrl;
+	const serverLooksLikeWeb = isValidBaseUrl(baseUrl) && normalizeBaseUrl(baseUrl) === effectiveWebUrl;
 
 	const validate = (): string | null => {
 		if (!isValidBaseUrl(baseUrl)) return t("connection.invalidUrl");
@@ -114,13 +128,16 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 	};
 
 	const startDeviceAuth = async () => {
-		const target = authUrl.trim();
-		if (!isValidAuthUrl(target)) {
+		// 默认只填服务地址；网页地址仅在「高级」展开且显式填写时提交，留空由运行态按服务地址推导。
+		const target = showWebUrl ? authUrl.trim() : "";
+		if (!isValidBaseUrl(baseUrl) || !isValidAuthUrl(target)) {
+			setTestResult({ ok: false, text: t("connection.invalidUrl") });
 			return;
 		}
 		setBusy("deviceAuth");
+		setTestResult(null);
 		try {
-			await runtime.beginDeviceAuth(target || undefined);
+			await runtime.beginDeviceAuth(target || undefined, baseUrl);
 		} catch (error) {
 			notify({ message: t("notify.connectionFailed"), error });
 		} finally {
@@ -235,15 +252,49 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 			) : (
 				<div className="flex flex-col gap-3.5">
 					<p className="text-xs leading-5 text-muted-foreground">{t("connection.deviceAuthDesc")}</p>
-					<FieldShell label={t("connection.webUrl")} icon="icon-[solar--global-linear]" hint={t("connection.webUrlHint")}>
+					<FieldShell
+						label={t("connection.server")}
+						icon="icon-[solar--server-square-linear]"
+						hint={t("connection.serverHint", { url: derivedWebUrl || "—" })}
+					>
 						<input
 							className={`${INPUT_CLASS} pl-9`}
-							value={authUrl}
-							onChange={(event) => setAuthUrl(event.target.value)}
-							placeholder={t("connection.webUrlPlaceholder")}
+							value={baseUrl}
+							onChange={(event) => setBaseUrl(event.target.value)}
+							placeholder={t("connection.serverPlaceholder")}
 							spellCheck={false}
 						/>
 					</FieldShell>
+					{serverLooksLikeWeb ? (
+						<p
+							className="rounded-xl px-3 py-2 text-xs leading-5"
+							style={{ border: "1px solid rgba(245, 158, 11, 0.4)", background: "rgba(245, 158, 11, 0.08)", color: "#b45309" }}
+						>
+							{t("connection.serverSameAsWebHint", { url: effectiveWebUrl || baseUrl })}
+						</p>
+					) : null}
+					<button
+						type="button"
+						onClick={() => {
+							const next = !showWebUrl;
+							setShowWebUrl(next);
+							if (!next) setAuthUrl("");
+						}}
+						className="self-start text-xs text-muted-foreground underline decoration-dotted underline-offset-4 transition-colors hover:text-foreground"
+					>
+						{showWebUrl ? t("connection.webUrlHide") : t("connection.webUrlAdvanced")}
+					</button>
+					{showWebUrl ? (
+						<FieldShell label={t("connection.webUrlOptional")} icon="icon-[solar--global-linear]" hint={t("connection.webUrlHint")}>
+							<input
+								className={`${INPUT_CLASS} pl-9`}
+								value={authUrl}
+								onChange={(event) => setAuthUrl(event.target.value)}
+								placeholder={t("connection.webUrlPlaceholder")}
+								spellCheck={false}
+							/>
+						</FieldShell>
+					) : null}
 					<ActionButton
 						type="button"
 						size="lg"
@@ -255,6 +306,19 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 						<span className="icon-[solar--square-arrow-right-up-linear]" />
 						{t("connection.deviceAuthStart")}
 					</ActionButton>
+					{state.status === "error" && state.error ? (
+						<p
+							className="rounded-xl px-3 py-2 text-xs"
+							style={{ border: "1px solid rgba(244, 63, 94, 0.3)", background: TONES.rose.background, color: TONES.rose.color }}
+						>
+							{state.error}
+						</p>
+					) : null}
+					{testResult ? (
+						<p className="text-xs" style={{ color: testResult.ok ? TONES.emerald.color : TONES.rose.color }}>
+							{testResult.text}
+						</p>
+					) : null}
 					{state.deviceAuth.phase === "waiting" ? (
 						<div className="flex flex-col gap-3 rounded-xl border border-border bg-background p-3.5">
 							<div className="flex items-center gap-2 text-xs text-muted-foreground">

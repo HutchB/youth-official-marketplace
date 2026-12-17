@@ -256,6 +256,22 @@ describe("MesDeviceAuthFlow (RFC 8628)", () => {
 		expect(phases.at(-1)?.message).toContain("设备授权服务不可用");
 	});
 
+	it("surfaces the failed device authorization URL when the network rejects", async () => {
+		vi.useFakeTimers();
+		const failingPort: MesNetworkPort = {
+			request: async <T = unknown>(): Promise<PluginNetworkResponse<T>> => {
+				throw new Error("ERR_CONNECTION_REFUSED");
+			},
+		};
+		const { ports, phases } = createPorts(failingPort);
+		new MesDeviceAuthFlow(ports).start("http://127.0.0.1");
+		await settle(POLL_MS);
+
+		const failed = phases.find((entry) => entry.phase === "failed");
+		expect(failed?.message).toContain("http://127.0.0.1/prod-api/oauth/device_authorization");
+		expect(failed?.message).toContain("ERR_CONNECTION_REFUSED");
+	});
+
 	it("cancel stops polling and resets the phase to idle", async () => {
 		vi.useFakeTimers();
 		const { port, requests } = createNetwork([{ status: 400, body: { error: "authorization_pending" } }]);

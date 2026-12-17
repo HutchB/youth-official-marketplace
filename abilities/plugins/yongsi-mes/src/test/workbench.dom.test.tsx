@@ -14,7 +14,7 @@ afterEach(cleanup);
 interface BoundaryLog {
 	files: Map<string, string>;
 	secrets: Map<string, string>;
-	beginDeviceAuth: Array<string | null>;
+	beginDeviceAuth: Array<{ webUrl: string | null; baseUrl: string }>;
 	deviceAuthCancelled: boolean;
 	openedUrls: string[];
 	openedViews: string[];
@@ -182,8 +182,8 @@ function createDeps(
 		saveAuthUrl: async (authUrl: string) => {
 			await settings.save({ ...settings.config, authUrl });
 		},
-		beginDeviceAuth: async (webUrl?: string) => {
-			log.beginDeviceAuth.push(webUrl ?? null);
+		beginDeviceAuth: async (webUrl?: string, baseUrl?: string) => {
+			log.beginDeviceAuth.push({ webUrl: webUrl ?? null, baseUrl: baseUrl ?? "" });
 		},
 		cancelDeviceAuth: () => {
 			log.deviceAuthCancelled = true;
@@ -263,16 +263,20 @@ describe("MES workbench", () => {
 		expect(log.secrets.size).toBe(0);
 	});
 
-	it("starts browser device authorization from the connection form and cancels it while waiting", async () => {
+	it("starts browser device authorization with the server and web URLs, and cancels it while waiting", async () => {
 		const { deps, log } = createDeps({ connected: false, deviceAuthPhase: "waiting", deviceAuthUserCode: "ABCD-2345" });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
 		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
-		fireEvent.change(screen.getByPlaceholderText("connection.webUrlPlaceholder"), { target: { value: "http://39.106.67.57" } });
+		// 默认只展示一个服务地址；网页地址收在高级里。
+		expect(screen.queryByPlaceholderText("connection.webUrlPlaceholder")).toBeNull();
+		fireEvent.click(screen.getByText("connection.webUrlAdvanced"));
+		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://127.0.0.1:8766" } });
+		fireEvent.change(screen.getByPlaceholderText("connection.webUrlPlaceholder"), { target: { value: "http://localhost:8081" } });
 		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
 
-		await waitFor(() => expect(log.beginDeviceAuth).toEqual(["http://39.106.67.57"]));
+		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: "http://localhost:8081", baseUrl: "http://127.0.0.1:8766" }]));
 		expect(screen.getByText("connection.deviceAuthWaiting")).toBeTruthy();
 		// 等待态要展示 user_code 供用户与浏览器授权页比对（防钓鱼）。
 		expect(screen.getByText("connection.deviceAuthCodeHint")).toBeTruthy();
@@ -280,6 +284,31 @@ describe("MES workbench", () => {
 
 		fireEvent.click(screen.getByText("connection.deviceAuthCancel"));
 		expect(log.deviceAuthCancelled).toBe(true);
+	});
+
+	it("starts device authorization with only the server URL when the web URL stays on auto", async () => {
+		const { deps, log } = createDeps({ connected: false });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
+		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://127.0.0.1:8765" } });
+		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
+
+		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: null, baseUrl: "http://127.0.0.1:8765" }]));
+	});
+
+	it("blocks device authorization when the server URL is malformed", async () => {
+		const { deps, log } = createDeps({ connected: false });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
+		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "ftp://bad" } });
+		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
+
+		expect(await screen.findByText("connection.invalidUrl")).toBeTruthy();
+		expect(log.beginDeviceAuth).toEqual([]);
 	});
 
 	it("toggles password visibility with the eye button", async () => {

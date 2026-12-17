@@ -125,9 +125,12 @@ export class MesDeviceAuthFlow {
 				}
 				switch (outcome.kind) {
 					case "authorized":
+						// 先把 token 交给运行态保存并重连，成功后才报 success：
+						// 连接失败（MCP 不可达 / token 无效）由外层 catch 报 failed，UI 不再显示「已连接」。
+						if (id !== this.run) return;
+						await this.ports.onToken(outcome.token, webUrl);
 						if (id !== this.run) return;
 						this.ports.onPhase("success");
-						await this.ports.onToken(outcome.token, webUrl);
 						return;
 					case "pending":
 						break;
@@ -183,13 +186,20 @@ export class MesDeviceAuthFlow {
 	}
 
 	private async postJson<T>(url: string, body: Record<string, string>): Promise<T> {
-		const response = await this.ports.network.request<{ code?: number; msg?: string; data?: T }>({
-			url,
-			method: "POST",
-			body: { type: "json", value: body },
-			responseType: "json",
-			timeoutMs: 15_000,
-		});
+		let response;
+		try {
+			response = await this.ports.network.request<{ code?: number; msg?: string; data?: T }>({
+				url,
+				method: "POST",
+				body: { type: "json", value: body },
+				responseType: "json",
+				timeoutMs: 15_000,
+			});
+		} catch (error) {
+			// 网络层失败（如 ERR_CONNECTION_REFUSED）带上实际请求的 URL，一眼定位网页地址填错。
+			const detail = error instanceof Error ? error.message : String(error);
+			throw new Error(`无法连接 MES 设备授权接口（${url}）：${detail}`);
+		}
 		const bodyData = response.body;
 		if (response.status === 200 && bodyData && typeof bodyData === "object") {
 			// 标准 OAuth 端点直接返回载荷（RFC 8628 响应无若依 AjaxResult 包裹）；

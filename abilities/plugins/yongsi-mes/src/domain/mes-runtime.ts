@@ -1,7 +1,7 @@
 import type { Disposable } from "@vetta-org/plugin-sdk";
 import { MesMcpClient, DEFAULT_MES_CLIENT, type MesAuth, type MesNetworkPort } from "./mcp-client.js";
 import type { SettingsSecretsPort, SettingsStoragePort } from "./connection-settings.js";
-import { MesSettingsStore, normalizeBaseUrl, suggestWebUrl } from "./connection-settings.js";
+import { MesSettingsStore, isValidBaseUrl, normalizeAuthUrl, normalizeBaseUrl, suggestWebUrl } from "./connection-settings.js";
 import { MesDeviceAuthFlow } from "./mes-device-auth.js";
 import type { ToolResultText } from "./tool-results.js";
 import {
@@ -16,6 +16,7 @@ import {
 import type {
 	MesConnectionConfig,
 	MesConnectionState,
+	MesConnectionStatus,
 	MesHomeSummary,
 	MesLoginInfo,
 	MesMessageItem,
@@ -83,6 +84,8 @@ export class MesRuntime {
 	private deviceAuthPhase: MesDeviceAuthPhase = "idle";
 	private deviceAuthMessage: string | undefined;
 	private deviceAuthUserCode: string | undefined;
+	/** 设备授权开始前的连接状态：等待/取消/过期时恢复显示，不再把「等待授权」误报成未配置。 */
+	private statusBeforeDeviceAuth: MesConnectionStatus = "unconfigured";
 	private deviceAuthFlow: MesDeviceAuthFlow;
 
 	constructor(private readonly ports: MesRuntimePorts) {
@@ -96,16 +99,24 @@ export class MesRuntime {
 				this.deviceAuthMessage = message;
 				// 授权码只在等待确认期间有意义，离开 waiting 就清掉。
 				if (phase !== "waiting") this.deviceAuthUserCode = undefined;
+				// 等待授权期间状态灯显示「连接中」；取消/过期/失败（尚未走到换 token）恢复原状态。
+				// 授权成功后的失败走 connect 的 error，不能在这里覆盖。
+				if ((phase === "idle" || phase === "expired" || phase === "failed") && this.status === "connecting") {
+					this.status = this.statusBeforeDeviceAuth;
+				}
 				this.emit();
 			},
 			onCode: (userCode) => {
 				this.deviceAuthUserCode = userCode;
 				this.emit();
 			},
-			onToken: async (token, webUrl) => {
-				await this.settings.saveDeviceAuthToken(token, webUrl);
+			onToken: async (token) => {
+				// 不把流程里推导出的网页地址写回配置：留空就保持留空，下次仍按服务地址推导。
+				await this.settings.saveDeviceAuthToken(token);
 				this.emit();
-				await this.connect().catch(() => undefined);
+				// 连接失败要抛回授权流程（phase=failed + 状态灯 error），
+				// 不能吞掉后还显示「授权成功，已连接」。
+				await this.connect();
 			},
 		});
 	}
@@ -167,9 +178,9 @@ export class MesRuntime {
 
 	/** 启动：读配置 → 有账号就用缓存工具先注册 → 后台真正连接。 */
 	async initialize(): Promise<void> {
-		await this.settings.load();
+		// 配置与工具缓存互不依赖，并行读取缩短激活等待。
+		const [, cached] = await Promise.all([this.settings.load(), readCachedTools(this.ports.storage)]);
 		this.status = this.settings.isConfigured() ? "connecting" : "unconfigured";
-		const cached = await readCachedTools(this.ports.storage);
 		if (cached) this.applyTools(cached);
 		this.emit();
 		if (this.settings.isConfigured()) {
@@ -227,12 +238,27 @@ export class MesRuntime {
 
 	/**
 	 * 发起设备授权：在网页上确认授权后自动换 token 并重连。
-	 * `webUrlInput` 为空时按 MCP 服务地址推导（同主机、去 8765 端口）。
+	 * 默认只需要 MCP 服务地址：`webUrlInput` 为空时按服务地址推导网页地址（同主机、去 8765 端口），
+	 * 且**只落盘显式填写的网页地址**（留空保持空串，不把推导值固化进配置）；
+	 * 只有网页与 MCP 不同主机/端口时才需要显式传 `webUrlInput`。
 	 */
-	async beginDeviceAuth(webUrlInput?: string): Promise<void> {
-		const webUrl = (webUrlInput ?? this.settings.config.authUrl ?? suggestWebUrl(this.settings.config.baseUrl)).trim() ||
-			suggestWebUrl(this.settings.config.baseUrl);
-		await this.settings.save({ ...this.settings.config, authUrl: webUrl });
+	async beginDeviceAuth(webUrlInput?: string, baseUrlInput?: string): Promise<void> {
+		const baseUrl = baseUrlInput?.trim() ? normalizeBaseUrl(baseUrlInput) : this.settings.config.baseUrl;
+		if (!isValidBaseUrl(baseUrl)) {
+			throw new Error("Invalid MES server URL");
+		}
+		const derivedWebUrl = suggestWebUrl(baseUrl);
+		const requestedWebUrl = normalizeAuthUrl((webUrlInput ?? this.settings.config.authUrl ?? "").trim());
+		// 历史配置里可能存着与推导结果相同的网页地址；视为「自动」，不固化为显式配置。
+		const explicitAuthUrl = requestedWebUrl && requestedWebUrl !== derivedWebUrl ? requestedWebUrl : "";
+		const webUrl = explicitAuthUrl || derivedWebUrl;
+		if (!/^https?:\/\//i.test(webUrl)) {
+			throw new Error("Invalid MES auth center URL");
+		}
+		await this.settings.save({ ...this.settings.config, baseUrl, authUrl: explicitAuthUrl });
+		this.statusBeforeDeviceAuth = this.status === "connecting" ? "unconfigured" : this.status;
+		this.status = "connecting";
+		this.error = null;
 		this.deviceAuthPhase = "waiting";
 		this.deviceAuthMessage = undefined;
 		this.deviceAuthUserCode = undefined;

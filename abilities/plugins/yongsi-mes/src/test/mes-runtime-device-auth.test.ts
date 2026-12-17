@@ -27,7 +27,7 @@ function mcpResult(result: unknown): string {
  */
 interface FakeTokenEntry { status: number; body: Record<string, unknown>; }
 
-function createNetwork(options: { tokenQueue: FakeTokenEntry[] }) {
+function createNetwork(options: { tokenQueue: FakeTokenEntry[]; loginFails?: boolean }) {
 	const requests: Array<{ url: string; headers: Record<string, string> }> = [];
 	const network = {
 		request: async <T = unknown>(request: PluginNetworkRequest): Promise<PluginNetworkResponse<T>> => {
@@ -38,17 +38,23 @@ function createNetwork(options: { tokenQueue: FakeTokenEntry[] }) {
 				// MCP 协议：tools/list 的 result 顶层就是 { tools }；tools/call 的 result 是工具结果。
 				const result =
 					tool === "check_login"
-						? {
-								content: [],
-								structuredContent: {
-									authenticated: true,
-									username: "admin",
-									nick_name: "管理员",
-									roles: ["admin"],
-									server_version: "1.6.0",
-								},
-								isError: false,
-							}
+						? options.loginFails
+							? {
+									content: [],
+									structuredContent: { authenticated: false, message: "MES 登录授权校验失败：token 已失效" },
+									isError: false,
+								}
+							: {
+									content: [],
+									structuredContent: {
+										authenticated: true,
+										username: "admin",
+										nick_name: "管理员",
+										roles: ["admin"],
+										server_version: "1.6.0",
+									},
+									isError: false,
+								}
 						: { tools: [{ name: "query_stock", inputSchema: { type: "object" } }] };
 				return {
 					ok: true,
@@ -141,7 +147,8 @@ describe("MesRuntime device auth", () => {
 
 		await runtime.beginDeviceAuth("http://39.106.67.57");
 		await settle(1);
-		// 等待期间要能拿到 user_code 供用户与授权页比对（防钓鱼）。
+		// 等待期间要能拿到 user_code 供用户与授权页比对（防钓鱼），状态灯进入「连接中」。
+		expect(runtime.getSnapshot().state.status).toBe("connecting");
 		expect(runtime.getSnapshot().state.deviceAuth).toMatchObject({ phase: "waiting", userCode: "ABCD-2345" });
 
 		await settle(1);
@@ -165,5 +172,89 @@ describe("MesRuntime device auth", () => {
 		await runtime.disconnect();
 		expect(secrets.has(DEVICE_AUTH_TOKEN_SECRET_KEY)).toBe(false);
 		expect(runtime.getSnapshot().state.status).toBe("unconfigured");
+	});
+
+	it("persists the server URL entered beside the web URL before starting device authorization", async () => {
+		vi.useFakeTimers();
+		const { network, requests } = createNetwork({
+			tokenQueue: [
+				{ status: 400, body: { error: "authorization_pending" } },
+				{ status: 200, body: { access_token: "device-auth-jwt" } },
+			],
+		});
+		const { files, openedUrls, ports } = createPorts(network);
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.0" });
+		await runtime.initialize();
+
+		// 本地联调形态：MCP 在 127.0.0.1:8766，授权页走前端 dev server（与 MCP 不同源）。
+		await runtime.beginDeviceAuth("http://localhost:8081", "http://127.0.0.1:8766/mcp");
+		await settle(1);
+
+		expect(requests.find((request) => request.url.includes("/oauth/device_authorization"))?.url).toBe(
+			"http://localhost:8081/prod-api/oauth/device_authorization",
+		);
+		await settle(1);
+
+		expect(runtime.getSnapshot().state.status).toBe("connected");
+		const saved = JSON.parse(files.get(SETTINGS_FILE) ?? "{}");
+		expect(saved).toMatchObject({ baseUrl: "http://127.0.0.1:8766", authUrl: "http://localhost:8081", mode: "deviceAuth" });
+		// 授权页地址来自服务端下发的 verification_uri_complete（fake 固定为远端演示地址）。
+		expect(openedUrls).toEqual(["http://39.106.67.57/device-auth/authorize?user_code=ABCD-2345"]);
+		const mcpCalls = requests.filter((request) => request.url.endsWith("/mcp"));
+		expect(mcpCalls.length).toBeGreaterThanOrEqual(2);
+		for (const call of mcpCalls) {
+			expect(call.url).toBe("http://127.0.0.1:8766/mcp");
+		}
+	});
+
+	it("derives the web URL from the single server address without persisting the derived value", async () => {
+		vi.useFakeTimers();
+		const { network, requests } = createNetwork({
+			tokenQueue: [
+				{ status: 400, body: { error: "authorization_pending" } },
+				{ status: 200, body: { access_token: "derived-jwt" } },
+			],
+		});
+		const { files, ports } = createPorts(network);
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.3" });
+		await runtime.initialize();
+
+		// 正常部署形态：只填 MCP 服务地址，网页地址按同主机推导（去掉 :8765）。
+		await runtime.beginDeviceAuth(undefined, "http://127.0.0.1:8765");
+		await settle(1);
+
+		expect(requests.find((request) => request.url.includes("/oauth/device_authorization"))?.url).toBe(
+			"http://127.0.0.1/prod-api/oauth/device_authorization",
+		);
+		// 推导值不写回 settings.json：留空保持空串，下次仍自动推导。
+		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}")).toMatchObject({ baseUrl: "http://127.0.0.1:8765", authUrl: "" });
+		await settle(1);
+		expect(runtime.getSnapshot().state.status).toBe("connected");
+		expect(runtime.getSnapshot().state.config.authUrl).toBe("");
+		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}").authUrl).toBe("");
+	});
+
+	it("reports a failed phase instead of success when the token is granted but the MCP reconnect fails", async () => {
+		vi.useFakeTimers();
+		const { network } = createNetwork({
+			tokenQueue: [{ status: 200, body: { access_token: "expired-jwt" } }],
+			loginFails: true,
+		});
+		const { files, secrets, ports } = createPorts(network);
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.0" });
+		await runtime.initialize();
+
+		await runtime.beginDeviceAuth("http://39.106.67.57");
+		await settle(2);
+
+		// 拿到 token 但 check_login 失败：状态灯是 error、授权态是 failed，绝不能显示「已连接」。
+		expect(runtime.getSnapshot().state.status).toBe("error");
+		expect(runtime.getSnapshot().state.deviceAuth.phase).toBe("failed");
+		expect(runtime.getSnapshot().state.deviceAuth.message).toContain("token 已失效");
+		expect(runtime.getSnapshot().state.error).toContain("token 已失效");
+		// token 已经落库（下次启动可以直接重连），密码保持清空。
+		expect(secrets.get(DEVICE_AUTH_TOKEN_SECRET_KEY)).toBe("expired-jwt");
+		expect(secrets.has(PASSWORD_SECRET_KEY)).toBe(false);
+		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}").mode).toBe("deviceAuth");
 	});
 });
