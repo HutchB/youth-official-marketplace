@@ -21,12 +21,24 @@ interface BoundaryLog {
 }
 
 function createDeps(
-	options: { connected?: boolean; authUrl?: string; deviceAuthPhase?: "idle" | "waiting" | "success"; deviceAuthUserCode?: string } = {},
+	options: {
+		connected?: boolean;
+		authUrl?: string;
+		deviceAuthPhase?: "idle" | "waiting" | "success";
+		deviceAuthUserCode?: string;
+		/** 未连接时的连接状态：默认 unconfigured；`error` 模拟启动自动重连/保存失败后的登录卡。 */
+		status?: "unconfigured" | "error";
+		error?: string | null;
+		mode?: "password" | "deviceAuth";
+	} = {},
 ) {
 	const connected = options.connected !== false;
 	const authUrl = options.authUrl ?? "";
 	const deviceAuthPhase = options.deviceAuthPhase ?? "idle";
 	const deviceAuthUserCode = options.deviceAuthUserCode;
+	const loginMode = options.mode ?? "password";
+	const connectionStatus = connected ? ("connected" as const) : (options.status ?? "unconfigured");
+	const connectionError = connected ? null : (options.error ?? null);
 	const log: BoundaryLog = {
 		files: new Map(),
 		secrets: new Map(),
@@ -63,12 +75,12 @@ function createDeps(
 
 	const snapshot: MesRuntimeSnapshot = {
 		state: {
-			status: connected ? "connected" : "unconfigured",
+			status: connectionStatus,
 			config: {
 				baseUrl: "http://mes.local:8765",
 				username: connected ? "admin" : "",
 				authUrl,
-				mode: "password",
+				mode: loginMode,
 				rememberPassword: true,
 			},
 			hasPassword: connected,
@@ -100,7 +112,7 @@ function createDeps(
 						},
 					]
 				: [],
-			error: null,
+			error: connectionError,
 		},
 		home: connected
 			? {
@@ -442,6 +454,25 @@ describe("MES workbench", () => {
 
 		fireEvent.click(await screen.findByText("connection.openWeb"));
 		await waitFor(() => expect(log.openedUrls).toEqual(["http://39.106.67.57"]));
+	});
+
+	it("presents startup token failures as an expired sign-in with re-auth guidance", () => {
+		const { deps } = createDeps({
+			connected: false,
+			mode: "deviceAuth",
+			status: "error",
+			error: "MES 登录授权校验失败：MES token 已失效或被吊销（Authorization: Bearer 模式不支持自动续期）。请重新登录 MES 获取新 token。",
+		});
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		// 设备授权登录卡：错误块带「登录已过期」标题、原文与服务端原因，并引导点上方按钮重新授权。
+		expect(screen.getByText("connection.reauthTitle")).toBeTruthy();
+		expect(screen.getByText(/MES token 已失效或被吊销/)).toBeTruthy();
+		expect(screen.getByText("connection.reauthHint")).toBeTruthy();
+		expect(screen.getByRole("button", { name: "connection.deviceAuthStart" })).toBeTruthy();
+		// 启动自动重连失败不走全局错误 Toast：没有用户操作时 notify 必须保持沉默。
+		expect(vi.mocked(deps.notify)).not.toHaveBeenCalled();
 	});
 });
 

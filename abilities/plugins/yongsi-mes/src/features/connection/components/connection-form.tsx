@@ -42,6 +42,33 @@ function FieldShell({
 }
 
 /**
+ * 连接失败错误块（登录卡两种方式共用）。设备授权面板区分「登录已过期」：token 失效
+ * 不需要改配置，点上方按钮重新授权即可；账号密码面板则提示检查地址与账号密码。
+ */
+function ConnectionErrorBox({
+	message,
+	t,
+	variant,
+}: {
+	message: string;
+	t: MesUiDeps["t"];
+	variant: "password" | "deviceAuth";
+}) {
+	const title = variant === "deviceAuth" ? t("connection.reauthTitle") : t("connection.failed");
+	const hint = variant === "deviceAuth" ? t("connection.reauthHint") : t("connection.errorHint");
+	return (
+		<div
+			className="flex flex-col gap-1 rounded-xl px-3 py-2 text-xs"
+			style={{ border: "1px solid rgba(244, 63, 94, 0.3)", background: TONES.rose.background, color: TONES.rose.color }}
+		>
+			<span className="font-semibold">{title}</span>
+			<span className="leading-5">{message}</span>
+			<span className="leading-4 opacity-80">{hint}</span>
+		</div>
+	);
+}
+
+/**
  * MES 连接表单：详情页配置槽与工作台登录页共用同一份，支持两种登录方式：
  * - 账号密码：地址 / 账号 / 密码（密码进加密凭据库）；
  * - 设备授权登录：打开 MES 网页授权页，登录态下点确认后插件自动换 token 并连接（不保存密码）。
@@ -224,14 +251,7 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 						<span className="text-[11px] text-muted-foreground">{t("connection.passwordStoredHint")}</span>
 					</div>
 
-					{state.status === "error" && state.error ? (
-						<p
-							className="rounded-xl px-3 py-2 text-xs"
-							style={{ border: "1px solid rgba(244, 63, 94, 0.3)", background: TONES.rose.background, color: TONES.rose.color }}
-						>
-							{state.error}
-						</p>
-					) : null}
+					{state.status === "error" && state.error ? <ConnectionErrorBox message={state.error} t={t} variant="password" /> : null}
 					{testResult ? (
 						<p className="text-xs" style={{ color: testResult.ok ? TONES.emerald.color : TONES.rose.color }}>
 							{testResult.text}
@@ -306,14 +326,7 @@ export function ConnectionForm({ deps, onSaved }: { deps: MesUiDeps; onSaved?: (
 						<span className="icon-[solar--square-arrow-right-up-linear]" />
 						{t("connection.deviceAuthStart")}
 					</ActionButton>
-					{state.status === "error" && state.error ? (
-						<p
-							className="rounded-xl px-3 py-2 text-xs"
-							style={{ border: "1px solid rgba(244, 63, 94, 0.3)", background: TONES.rose.background, color: TONES.rose.color }}
-						>
-							{state.error}
-						</p>
-					) : null}
+					{state.status === "error" && state.error ? <ConnectionErrorBox message={state.error} t={t} variant="deviceAuth" /> : null}
 					{testResult ? (
 						<p className="text-xs" style={{ color: testResult.ok ? TONES.emerald.color : TONES.rose.color }}>
 							{testResult.text}

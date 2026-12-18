@@ -273,5 +273,8 @@
   "overview.workorderStatus.canceled": "Canceled",
   "skills.viewSource": "View source",
   "skills.hideSource": "Hide source",
-  "skills.sourceLabel": "Skill source"
+  "skills.sourceLabel": "Skill source",
+  "connection.reauthTitle": "Sign-in expired",
+  "connection.reauthHint": "The token expired or was revoked: tap the button above to sign in and authorize again in the browser — no settings need to change.",
+  "connection.errorHint": "Check the MCP server URL and the account credentials, then retry; if a device token expired, switch to device authorization and sign in again."
 }

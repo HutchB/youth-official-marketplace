@@ -257,4 +257,23 @@ describe("MesRuntime device auth", () => {
 		expect(secrets.has(PASSWORD_SECRET_KEY)).toBe(false);
 		expect(JSON.parse(files.get(SETTINGS_FILE) ?? "{}").mode).toBe("deviceAuth");
 	});
+
+	it("keeps startup auto-reconnect failures in runtime state instead of rejecting toward the activation toast", async () => {
+		const { network } = createNetwork({ tokenQueue: [], loginFails: true });
+		const { files, secrets, ports } = createPorts(network);
+		// 已保存过设备授权连接：模拟应用重启后的自动重连，token 已被服务端判定失效。
+		files.set(
+			SETTINGS_FILE,
+			JSON.stringify({ baseUrl: "http://mes.local:8765", username: "", authUrl: "", mode: "deviceAuth", rememberPassword: false }),
+		);
+		secrets.set(DEVICE_AUTH_TOKEN_SECRET_KEY, "expired-jwt");
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.0" });
+
+		// initialize 必须正常结束：激活路径据是否 reject 决定要不要弹全局错误 Toast，
+		// 自动重连失败只留在 runtime 状态里，由工作台登录卡展示并引导重新授权。
+		await expect(runtime.initialize()).resolves.toBeUndefined();
+		expect(runtime.getSnapshot().state.status).toBe("error");
+		expect(runtime.getSnapshot().state.error).toContain("token 已失效");
+		expect(runtime.hasDeviceAuthToken).toBe(true);
+	});
 });

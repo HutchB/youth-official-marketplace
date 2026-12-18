@@ -183,8 +183,13 @@ export class MesRuntime {
 		this.status = this.settings.isConfigured() ? "connecting" : "unconfigured";
 		if (cached) this.applyTools(cached);
 		this.emit();
-		if (this.settings.isConfigured()) {
+		if (!this.settings.isConfigured()) return;
+		try {
 			await this.connect();
+		} catch {
+			// 启动自动重连失败是常态（token 过期/被吊销、MCP 服务未启动）：connect 已把
+			// 失败写进 status/error 并由工作台登录卡展示，这里不再向外抛——激活路径据此
+			// 区分「启动自动重连失败」（不弹全局 Toast）与用户主动操作失败（弹）。
 		}
 	}
 

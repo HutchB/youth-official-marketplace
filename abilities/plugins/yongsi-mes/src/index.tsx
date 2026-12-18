@@ -67,6 +67,9 @@ export default definePlugin({
 		// 激活后立刻并发检查 onboarding + settings 两个存储文件即可发出。
 		void announceOnboardingOnce(ctx, t);
 		void runtime.initialize().catch((error) => {
+			// 启动自动重连失败（token 过期、服务未启动）已在 runtime 状态里，由工作台
+			// 登录卡展示「登录已过期 + 重新授权」，不在这里弹全局错误 Toast；
+			// 走到 catch 的只剩读配置/凭据库等意外失败。
 			notify({ message: t("notify.connectionFailed"), error });
 		});
 

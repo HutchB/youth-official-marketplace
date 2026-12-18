@@ -273,5 +273,8 @@
   "overview.workorderStatus.canceled": "已取消",
   "skills.viewSource": "查看原文",
   "skills.hideSource": "收起原文",
-  "skills.sourceLabel": "技能原文"
+  "skills.sourceLabel": "技能原文",
+  "connection.reauthTitle": "登录已过期",
+  "connection.reauthHint": "Token 已失效或被服务端吊销：点上方「在浏览器登录并授权」重新授权即可，无需修改任何配置。",
+  "connection.errorHint": "请检查 MCP 服务地址与账号密码后重试；若是设备授权 Token 失效，请切到设备授权登录重新授权。"
 }
