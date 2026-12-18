@@ -33,6 +33,11 @@ The model-facing schema describes nested container blocks by reference to keep i
 - `window.vetta.sendPrompt(text)` posts to the host. The host accepts messages only from that iframe's window and asks the user to confirm before sending.
 - Height follows content (120–1600 px) unless `height` is set. Partial HTML is not mounted while the call is streaming.
 
+### Side panel and browser
+
+- **Open in side panel**: the completed view's header has an entry that shows the same sandboxed view full-height in Youth's right-side activity panel. The panel only appears once something was opened there; it keeps the latest opened view while you switch around (in-memory, cleared when Youth restarts).
+- **Open in browser**: hands the built document (theme, vendored libs and all) to Youth, which writes it to a temp file and opens it with the OS default application — a real browser tab. The document leaves the app sandbox and gains full network access, so the entry only exists on hosts with `ui.openHtmlDocument` (Plugin API 2.27+, Youth 0.6.41+); it stays hidden on older hosts.
+
 ## Development
 
 ```bash

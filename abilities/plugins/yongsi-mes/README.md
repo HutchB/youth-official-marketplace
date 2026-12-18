@@ -46,6 +46,12 @@ bundled skills and never runs a chat of its own.
   mixed setups (local MCP + remote web, or the reverse) don't need a detour through the
   password tab; if the token is granted but the MCP reconnect fails, the card shows the
   failure and the status pill turns red instead of claiming a successful connection.
+
+  When the app starts, the plugin auto-reconnects with the saved credentials; a failed
+  auto-reconnect (expired/revoked token, unreachable MCP server) stays in the workbench login
+  card as an "expired sign-in" state with a re-authorize button — it does not pop a global
+  error toast. Only actions you trigger yourself (save/test/authorize) surface a toast on
+  failure.
 - **Tool surface**: on connect the plugin fetches `tools/list` from the MES MCP endpoint
   (stateless Streamable HTTP over plain JSON-RPC POST) and registers each tool as `mes_<name>`
   with an enriched description (domain tag, write discipline, skill pointer). The catalog is
