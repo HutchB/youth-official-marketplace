@@ -1889,7 +1889,7 @@
       "slug": "yongsi-mes",
       "name": "Yongsi & Chengzi MES",
       "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring MES business tools to the agent, with per-domain flow playbooks, an operations dashboard, and write confirmation before anything lands in the system.",
-      "version": "0.1.9",
+      "version": "0.1.11",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2092,6 +2092,30 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-yongsi-mes/yongsi-mes-0.1.9.vettapkg",
             "sha256": "a75da63e2d2b8ec6041c34df991ed82bd1e3d048e1d4ee909a82a9da80548ac6"
           }
+        },
+        {
+          "version": "0.1.11",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "ui.slot.message",
+            "shell.openExternal",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "network.fetch",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-yongsi-mes/yongsi-mes-0.1.11.vettapkg",
+            "sha256": "23e2949332fcbee5419ef8b8d5e09a1887e54d12491718a02872ede456cbfb74"
+          }
         }
       ]
     },
@@ -2135,5 +2159,5 @@
       }
     }
   ],
-  "marketplaceVersion": "2026.12.18-2"
+  "marketplaceVersion": "2026.12.18-3"
 }
