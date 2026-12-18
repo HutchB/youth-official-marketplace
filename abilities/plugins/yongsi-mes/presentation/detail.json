@@ -43,7 +43,7 @@
         },
         {
           "title": "Domain flow playbooks",
-          "description": "Per-domain playbooks turn common end-to-end steps into on-demand guidance in normal conversations; they are expanded and improved over releases, with field-level details following each tool's live description.",
+          "description": "9 per-domain playbooks (public requests/approvals/messages/master data, production, feedback, process, warehouse, purchase, sales, quality, equipment) turn common end-to-end steps into on-demand guidance in normal conversations; content updates over releases, with field-level details following each tool's live description.",
           "icon": "solar:route-linear"
         },
         {
