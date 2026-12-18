@@ -81,6 +81,8 @@ export class MesRuntime {
 	private readonly listeners = new Set<Listener>();
 	private readonly toolListeners = new Set<ToolListener>();
 	private connectSeq = 0;
+	/** 看板刷新的代次：刷新连接/断开时递增，进行中的旧 refreshHome 结果作废。 */
+	private homeSeq = 0;
 	private deviceAuthPhase: MesDeviceAuthPhase = "idle";
 	private deviceAuthMessage: string | undefined;
 	private deviceAuthUserCode: string | undefined;
@@ -301,6 +303,8 @@ export class MesRuntime {
 
 	async disconnect(): Promise<void> {
 		this.connectSeq += 1;
+		this.homeSeq += 1;
+		this.homeLoading = false;
 		this.deviceAuthFlow.cancel();
 		this.client = null;
 		this.login = null;
@@ -317,18 +321,52 @@ export class MesRuntime {
 		this.emit();
 	}
 
+	/**
+	 * 刷新/重置登录状态：取消进行中的设备授权，清掉上一次的失败与结果（错误提示、授权阶段、
+	 * 看板/工单/消息数据、工具结果缓存与工具清单），重新读取已保存配置；
+	 * 有可用凭据就重新连接，没有就回到干净的未配置登录卡。
+	 */
+	async refreshConnection(): Promise<void> {
+		this.connectSeq += 1;
+		this.homeSeq += 1;
+		this.deviceAuthFlow.cancel();
+		this.deviceAuthPhase = "idle";
+		this.deviceAuthMessage = undefined;
+		this.deviceAuthUserCode = undefined;
+		this.client = null;
+		this.login = null;
+		this.error = null;
+		this.home = null;
+		this.homeLoading = false;
+		this.workorders = [];
+		this.workordersTotal = 0;
+		this.messages = [];
+		this.refreshedAt = null;
+		this.results.clear();
+		this.applyTools([]);
+		this.status = "unconfigured";
+		this.emit();
+		await this.settings.load();
+		this.emit();
+		if (!this.settings.isConfigured() || !this.buildAuth()) return;
+		await this.connect();
+	}
+
 	/** 刷新看板数据：首页汇总、生产中工单进度、我的消息三个 MCP 调用并发执行；附加面板失败不影响主看板。 */
 	async refreshHome(): Promise<void> {
 		if (!this.client || this.homeLoading) return;
+		const seq = ++this.homeSeq;
+		const client = this.client;
 		this.homeLoading = true;
 		this.emit();
 		try {
-			const client = this.client;
 			const [homeResult, workordersResult, messagesResult] = await Promise.allSettled([
 				client.callTool("home_summary", {}),
 				client.callTool("workorder_query", { scope: "with_tasks", status: "PRODUCING", page_num: 1, page_size: 4 }),
 				client.callTool("message_query", { scope: "my_list", page_num: 1, page_size: 4 }),
 			]);
+			// 刷新连接/断开会使本轮结果作废，不能把旧会话的数据写回新状态。
+			if (seq !== this.homeSeq) return;
 			if (homeResult.status === "fulfilled") {
 				const summary = parseHomeSummary(homeResult.value);
 				if (summary) this.home = summary;
@@ -344,8 +382,10 @@ export class MesRuntime {
 			if (homeResult.status === "fulfilled") this.refreshedAt = Date.now();
 			if (homeResult.status === "rejected") throw homeResult.reason;
 		} finally {
-			this.homeLoading = false;
-			this.emit();
+			if (seq === this.homeSeq) {
+				this.homeLoading = false;
+				this.emit();
+			}
 		}
 	}
 

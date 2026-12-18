@@ -51,7 +51,11 @@ bundled skills and never runs a chat of its own.
   auto-reconnect (expired/revoked token, unreachable MCP server) stays in the workbench login
   card as an "expired sign-in" state with a re-authorize button — it does not pop a global
   error toast. Only actions you trigger yourself (save/test/authorize) surface a toast on
-  failure.
+  failure. The login card also has a **Refresh** action (top-right, and inside the red error
+  box) for any unconnected state: it cancels an in-flight device authorization, clears the
+  stale error/authorization result plus the cached dashboard, workorder and message data and
+  the tool-result cache, reloads the saved settings, and retries the connection with the
+  saved credentials — or falls back to a clean login card when nothing is saved.
 - **Tool surface**: on connect the plugin fetches `tools/list` from the MES MCP endpoint
   (stateless Streamable HTTP over plain JSON-RPC POST) and registers each tool as `mes_<name>`
   with an enriched description (domain tag, write discipline, skill pointer). The catalog is
@@ -110,14 +114,14 @@ There are two places to configure the connection; they share one runtime config:
 - **MES workbench**: the connection card (with the same onboarding steps and form) while
   unconfigured, and a compact status summary once connected.
 
-The workbench ships with the deployment URL pre-filled (`DEFAULT_BASE_URL` in
-`src/domain/connection-settings.ts`); users enter their own MES account in the connection form.
-Normally **only the server URL is needed** (e.g. `http://127.0.0.1:8765` or
-`http://39.106.67.57:8765`); the device authorization form collapses the web URL into an
-optional advanced section. The **MES web URL** (`authUrl`, stored in `settings.json`) is the
-**site root URL** (`scheme://host[:port]`, e.g. `http://localhost:8081` or `http://39.106.67.57`),
+The login card defaults to **device authorization** and shows no address fields by default:
+the MCP server URL ships pre-filled (`DEFAULT_BASE_URL` in `src/domain/connection-settings.ts`),
+and both it and the optional MES web URL live behind the 「高级设置 / Advanced」 toggle. The
+**MES web URL** (`authUrl`, stored in `settings.json`) is the **site root URL**
+(`scheme://host[:port]`, e.g. `http://localhost:8081` or `http://39.106.67.57`),
 not a full page URL; only set it when the web page lives on a different host/port than MCP
-(local dev: MCP `:8765`, web dev server `:8081`). The plugin appends the fixed paths itself:
+(local dev: MCP `:8765`, web dev server `:8081`). A saved explicit web URL stays effective
+even while the advanced section is collapsed. The plugin appends the fixed paths itself:
 `/prod-api/oauth/device_authorization` and `/prod-api/oauth/token` for the RFC 8628 endpoints,
 the server-issued `verification_uri_complete` (`/device-auth/authorize?user_code=…`) for the
 authorize page, and opens the root URL for the "Open MES web" shortcut. A pasted full
@@ -161,6 +165,7 @@ column), defaulting to `unknown` when a client sends no headers.
 | 发起授权报 HTTP 429 / too many requests | Same public IP created too many device codes in a minute (server-side rate limit) | Wait about a minute and start again |
 | 发起授权报 OutOfMemoryError / 系统异常 | MES backend predates 2026-12-17: its JSON body reader looped forever on `application/json` requests (see the backend bug-fix note 设备授权JSON请求体读取死循环) | Upgrade/deploy the MES backend with the fixed `OAuthDeviceTokenController` |
 | 授权成功但插件显示连接失败 | Token granted but the MCP reconnect failed (`check_login` / `tools/list`) | Check the MCP server URL on the card and that the local/remote MCP service is running; the exact error is shown on the card |
+| 登录失败 / 授权失败后红色提示一直留着 | Stale error or authorization result stays on the card | Click 「刷新」 on the login card (top-right, or inside the red error box): it clears the result, retries with the saved credentials, or returns to a clean login card |
 | Bearer token 已失效（设备授权模式连接报错） | MES JWT expired | Re-run 「在浏览器登录并授权」 from the connection card |
 | Tools list empty after connect | `tools/list` failed | Check the server URL; the error is shown on the card and as a toast |
 | Agent says 未连接 | Plugin not connected | Open the workbench, sign in; the agent's `mes_status` / `mes_open_workbench` tools guide this |

@@ -51,6 +51,11 @@ export class MesResultCache {
 	get(id: string): MesToolOutcome | undefined {
 		return this.items.get(id);
 	}
+
+	/** 清空缓存（重新登录/刷新时丢弃旧会话的结果）；`seq` 不复位，避免旧卡片 id 撞上新结果。 */
+	clear(): void {
+		this.items.clear();
+	}
 }
 
 const CONFIRM_REJECTED_PATTERNS = ["confirm", "未确认", "复述"];

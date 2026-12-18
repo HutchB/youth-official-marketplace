@@ -1157,7 +1157,7 @@
       "slug": "yongsi-mes",
       "name": "Yongsi & Chengzi MES",
       "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring MES business tools to the agent, with per-domain flow playbooks, an operations dashboard, and write confirmation before anything lands in the system.",
-      "version": "0.1.9",
+      "version": "0.1.11",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",

@@ -16,6 +16,7 @@ interface BoundaryLog {
 	secrets: Map<string, string>;
 	beginDeviceAuth: Array<{ webUrl: string | null; baseUrl: string }>;
 	deviceAuthCancelled: boolean;
+	refreshCount: number;
 	openedUrls: string[];
 	openedViews: string[];
 }
@@ -24,7 +25,8 @@ function createDeps(
 	options: {
 		connected?: boolean;
 		authUrl?: string;
-		deviceAuthPhase?: "idle" | "waiting" | "success";
+		deviceAuthPhase?: "idle" | "waiting" | "success" | "expired" | "failed";
+		deviceAuthMessage?: string;
 		deviceAuthUserCode?: string;
 		/** 未连接时的连接状态：默认 unconfigured；`error` 模拟启动自动重连/保存失败后的登录卡。 */
 		status?: "unconfigured" | "error";
@@ -35,6 +37,7 @@ function createDeps(
 	const connected = options.connected !== false;
 	const authUrl = options.authUrl ?? "";
 	const deviceAuthPhase = options.deviceAuthPhase ?? "idle";
+	const deviceAuthMessage = options.deviceAuthMessage;
 	const deviceAuthUserCode = options.deviceAuthUserCode;
 	const loginMode = options.mode ?? "password";
 	const connectionStatus = connected ? ("connected" as const) : (options.status ?? "unconfigured");
@@ -46,6 +49,7 @@ function createDeps(
 		openedViews: [],
 		beginDeviceAuth: [],
 		deviceAuthCancelled: false,
+		refreshCount: 0,
 	};
 	const settings = new MesSettingsStore(
 		{
@@ -87,6 +91,7 @@ function createDeps(
 			hasDeviceAuthToken: false,
 			deviceAuth: {
 				phase: deviceAuthPhase,
+				...(deviceAuthMessage ? { message: deviceAuthMessage } : {}),
 				...(deviceAuthUserCode ? { userCode: deviceAuthUserCode } : {}),
 			},
 			login: connected ? { authenticated: true, username: "admin", roles: ["admin"], server_version: "1.6.0" } : null,
@@ -182,9 +187,16 @@ function createDeps(
 		refreshedAt: connected ? 1770000000000 : null,
 	};
 
+	let currentSnapshot = snapshot;
+	const listeners = new Set<() => void>();
 	const runtime = {
-		getSnapshot: () => snapshot,
-		subscribe: () => () => undefined,
+		getSnapshot: () => currentSnapshot,
+		subscribe: (listener: () => void) => {
+			listeners.add(listener);
+			return () => {
+				listeners.delete(listener);
+			};
+		},
 		saveConnection: async (
 			config: { baseUrl: string; username: string; authUrl: string; mode: "password" | "deviceAuth"; rememberPassword: boolean },
 			password?: string,
@@ -199,6 +211,27 @@ function createDeps(
 		},
 		cancelDeviceAuth: () => {
 			log.deviceAuthCancelled = true;
+		},
+		refreshConnection: async () => {
+			log.refreshCount += 1;
+			currentSnapshot = {
+				...currentSnapshot,
+				home: null,
+				homeLoading: false,
+				workorders: [],
+				workordersTotal: 0,
+				messages: [],
+				refreshedAt: null,
+				state: {
+					...currentSnapshot.state,
+					status: "unconfigured",
+					error: null,
+					deviceAuth: { phase: "idle" },
+					login: null,
+					tools: [],
+				},
+			};
+			for (const listener of listeners) listener();
 		},
 		testConnection: async () => ({ authenticated: true, username: "admin", roles: ["admin"], server_version: "1.6.0" }),
 		disconnect: async () => undefined,
@@ -238,11 +271,24 @@ function createDeps(
 }
 
 describe("MES workbench", () => {
+	it("defaults to the device authorization tab with all address fields hidden", async () => {
+		const { deps } = createDeps({ connected: false });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		expect(screen.getByText("connection.deviceAuthDesc")).toBeTruthy();
+		expect(screen.queryByPlaceholderText("connection.serverPlaceholder")).toBeNull();
+		expect(screen.queryByPlaceholderText("connection.webUrlPlaceholder")).toBeNull();
+		expect(screen.queryByPlaceholderText("connection.passwordPlaceholder")).toBeNull();
+	});
+
 	it("persists the connection form to settings and the encrypted secret store", async () => {
 		const { deps, log } = createDeps({ connected: false });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
+		fireEvent.click(screen.getByText("connection.methodPassword"));
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
 		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://39.106.67.57:8765" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.usernamePlaceholder"), { target: { value: "admin" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.passwordPlaceholder"), { target: { value: "admin@2026" } });
@@ -265,6 +311,8 @@ describe("MES workbench", () => {
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
+		fireEvent.click(screen.getByText("connection.methodPassword"));
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
 		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "ftp://bad" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.usernamePlaceholder"), { target: { value: "admin" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.passwordPlaceholder"), { target: { value: "pw" } });
@@ -280,10 +328,8 @@ describe("MES workbench", () => {
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
-		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
-		// 默认只展示一个服务地址；网页地址收在高级里。
-		expect(screen.queryByPlaceholderText("connection.webUrlPlaceholder")).toBeNull();
-		fireEvent.click(screen.getByText("connection.webUrlAdvanced"));
+		// 设备授权是默认页签；服务地址与网页地址都在高级设置里。
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
 		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://127.0.0.1:8766" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.webUrlPlaceholder"), { target: { value: "http://localhost:8081" } });
 		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
@@ -298,16 +344,26 @@ describe("MES workbench", () => {
 		expect(log.deviceAuthCancelled).toBe(true);
 	});
 
-	it("starts device authorization with only the server URL when the web URL stays on auto", async () => {
+	it("starts device authorization with the pre-filled defaults when no address is touched", async () => {
 		const { deps, log } = createDeps({ connected: false });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
-		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
-		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://127.0.0.1:8765" } });
+		// 高级设置保持收起：直接用已保存的服务地址，网页地址走自动推导。
 		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
 
-		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: null, baseUrl: "http://127.0.0.1:8765" }]));
+		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: null, baseUrl: "http://mes.local:8765" }]));
+	});
+
+	it("keeps a saved explicit web URL even when advanced settings stay collapsed", async () => {
+		const { deps, log } = createDeps({ connected: false, authUrl: "http://web.local:8081" });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		expect(screen.queryByPlaceholderText("connection.webUrlPlaceholder")).toBeNull();
+		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
+
+		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: "http://web.local:8081", baseUrl: "http://mes.local:8765" }]));
 	});
 
 	it("blocks device authorization when the server URL is malformed", async () => {
@@ -315,7 +371,7 @@ describe("MES workbench", () => {
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
-		fireEvent.click(screen.getByText("connection.methodDeviceAuth"));
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
 		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "ftp://bad" } });
 		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
 
@@ -323,11 +379,69 @@ describe("MES workbench", () => {
 		expect(log.beginDeviceAuth).toEqual([]);
 	});
 
+	it("clears login errors, test results and advanced inputs when the card is refreshed", async () => {
+		const { deps, log } = createDeps({ connected: false, status: "error", error: "MES token 已失效或被吊销" });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		expect(screen.getByText("MES token 已失效或被吊销")).toBeTruthy();
+		// 登录卡头部与红色错误块里各有一个「刷新」。
+		expect(screen.getAllByRole("button", { name: "common.refresh" }).length).toBe(2);
+
+		// 展开高级设置改坏地址触发一次失败提示，再从错误块里点刷新。
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
+		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "ftp://bad" } });
+		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
+		expect(await screen.findByText("connection.invalidUrl")).toBeTruthy();
+
+		const refreshButtons = screen.getAllByRole("button", { name: "common.refresh" });
+		fireEvent.click(refreshButtons[refreshButtons.length - 1]);
+
+		await waitFor(() => expect(log.refreshCount).toBe(1));
+		await waitFor(() => expect(screen.queryByText("MES token 已失效或被吊销")).toBeNull());
+		expect(screen.queryByText("connection.invalidUrl")).toBeNull();
+		expect(screen.queryByPlaceholderText("connection.serverPlaceholder")).toBeNull();
+	});
+
+	it("resets the form back to the saved server URL and the default device-auth tab on refresh", async () => {
+		const { deps, log } = createDeps({ connected: false });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		// 切到账号密码页签并改掉服务地址，然后点刷新。
+		fireEvent.click(screen.getByText("connection.methodPassword"));
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
+		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://other.local:9999" } });
+		fireEvent.click(screen.getByText("common.refresh"));
+
+		await waitFor(() => expect(log.refreshCount).toBe(1));
+		// 回到默认设备授权页签、高级设置收起；直接授权用的是已保存的服务地址。
+		expect(screen.getByText("connection.deviceAuthDesc")).toBeTruthy();
+		expect(screen.queryByPlaceholderText("connection.serverPlaceholder")).toBeNull();
+		fireEvent.click(screen.getByText("connection.deviceAuthStart"));
+		await waitFor(() => expect(log.beginDeviceAuth).toEqual([{ webUrl: null, baseUrl: "http://mes.local:8765" }]));
+	});
+
+	it("returns a failed device authorization to the clean login card on refresh", async () => {
+		const { deps, log } = createDeps({ connected: false, deviceAuthPhase: "failed", deviceAuthMessage: "access_denied" });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		expect(screen.getByText("connection.deviceAuthFailed · access_denied")).toBeTruthy();
+
+		fireEvent.click(screen.getByText("common.refresh"));
+		await waitFor(() => expect(log.refreshCount).toBe(1));
+		await waitFor(() => expect(screen.queryByText(/connection.deviceAuthFailed/)).toBeNull());
+		expect(screen.getByText("connection.deviceAuthDesc")).toBeTruthy();
+		expect(screen.getByRole("button", { name: "connection.deviceAuthStart" })).toBeTruthy();
+	});
+
 	it("toggles password visibility with the eye button", async () => {
 		const { deps } = createDeps({ connected: false });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
+		fireEvent.click(screen.getByText("connection.methodPassword"));
 		const password = screen.getByPlaceholderText("connection.passwordPlaceholder");
 		expect(password.getAttribute("type")).toBe("password");
 
@@ -485,6 +599,8 @@ describe("MES ability detail setup panel", () => {
 		expect(screen.getByText("abilitySetup.title")).toBeTruthy();
 		expect(screen.getByText("onboarding.step1.title")).toBeTruthy();
 
+		fireEvent.click(screen.getByText("connection.methodPassword"));
+		fireEvent.click(screen.getByText("connection.advancedToggle"));
 		fireEvent.change(screen.getByPlaceholderText("connection.serverPlaceholder"), { target: { value: "http://39.106.67.57:8765" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.usernamePlaceholder"), { target: { value: "admin" } });
 		fireEvent.change(screen.getByPlaceholderText("connection.passwordPlaceholder"), { target: { value: "admin@2026" } });

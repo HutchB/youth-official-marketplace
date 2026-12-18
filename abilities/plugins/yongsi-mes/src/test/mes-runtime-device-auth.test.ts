@@ -277,3 +277,98 @@ describe("MesRuntime device auth", () => {
 		expect(runtime.hasDeviceAuthToken).toBe(true);
 	});
 });
+
+describe("MesRuntime refresh", () => {
+	it("clears a failed authorization back to a clean login card", async () => {
+		vi.useFakeTimers();
+		const { network } = createNetwork({
+			tokenQueue: [{ status: 400, body: { error: "access_denied" } }],
+		});
+		const { ports } = createPorts(network);
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.11" });
+		await runtime.initialize();
+
+		await runtime.beginDeviceAuth("http://39.106.67.57");
+		await settle(1);
+		expect(runtime.getSnapshot().state.deviceAuth).toMatchObject({ phase: "failed", message: "access_denied" });
+
+		await runtime.refreshConnection();
+		expect(runtime.getSnapshot().state.deviceAuth).toEqual({ phase: "idle" });
+		expect(runtime.getSnapshot().state.error).toBeNull();
+		expect(runtime.getSnapshot().state.status).toBe("unconfigured");
+	});
+
+	it("cancels a waiting authorization on refresh, clears the user code and stops polling", async () => {
+		vi.useFakeTimers();
+		const { network, requests } = createNetwork({ tokenQueue: [] });
+		const { ports } = createPorts(network);
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.11" });
+		await runtime.initialize();
+
+		await runtime.beginDeviceAuth("http://39.106.67.57");
+		await settle(1);
+		expect(runtime.getSnapshot().state.deviceAuth).toMatchObject({ phase: "waiting", userCode: "ABCD-2345" });
+		expect(runtime.getSnapshot().state.status).toBe("connecting");
+
+		await runtime.refreshConnection();
+		expect(runtime.getSnapshot().state.deviceAuth).toEqual({ phase: "idle" });
+		expect(runtime.getSnapshot().state.status).toBe("unconfigured");
+		expect(runtime.getSnapshot().state.error).toBeNull();
+
+		const tokenRequestsBefore = requests.filter((request) => request.url.includes("/oauth/token")).length;
+		await settle(4);
+		expect(requests.filter((request) => request.url.includes("/oauth/token")).length).toBe(tokenRequestsBefore);
+	});
+
+	it("clears stale results and reconnects with the saved credentials on refresh", async () => {
+		const networkOptions: { tokenQueue: FakeTokenEntry[]; loginFails?: boolean } = { tokenQueue: [], loginFails: true };
+		const { network } = createNetwork(networkOptions);
+		const { files, secrets, ports } = createPorts(network);
+		files.set(
+			SETTINGS_FILE,
+			JSON.stringify({ baseUrl: "http://mes.local:8765", username: "", authUrl: "", mode: "deviceAuth", rememberPassword: false }),
+		);
+		secrets.set(DEVICE_AUTH_TOKEN_SECRET_KEY, "saved-jwt");
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.11" });
+		await runtime.initialize();
+		expect(runtime.getSnapshot().state.status).toBe("error");
+		expect(runtime.getSnapshot().state.error).toContain("token 已失效");
+
+		const cacheId = runtime.results.put({ ok: true, tool: "query_stock", action: "query", data: null });
+		// 服务端恢复：刷新按已保存的 token 重连成功，旧结果缓存被清空。
+		networkOptions.loginFails = false;
+		await runtime.refreshConnection();
+		expect(runtime.getSnapshot().state.status).toBe("connected");
+		expect(runtime.getSnapshot().state.error).toBeNull();
+		expect(runtime.getSnapshot().state.login?.username).toBe("admin");
+		expect(runtime.results.get(cacheId)).toBeUndefined();
+	});
+
+	it("clears dashboard data, tools and login state when the refresh retry fails again", async () => {
+		const networkOptions: { tokenQueue: FakeTokenEntry[]; loginFails?: boolean } = { tokenQueue: [], loginFails: false };
+		const { network } = createNetwork(networkOptions);
+		const { files, secrets, ports } = createPorts(network);
+		files.set(
+			SETTINGS_FILE,
+			JSON.stringify({ baseUrl: "http://mes.local:8765", username: "admin", authUrl: "", mode: "password", rememberPassword: true }),
+		);
+		secrets.set(PASSWORD_SECRET_KEY, "saved-pw");
+		const runtime = new MesRuntime({ ...ports, network, pluginVersion: "0.1.11" });
+		await runtime.initialize();
+		expect(runtime.getSnapshot().state.status).toBe("connected");
+		expect(runtime.getSnapshot().state.tools.length).toBeGreaterThan(0);
+
+		const cacheId = runtime.results.put({ ok: true, tool: "query_stock", action: "query", data: null });
+		networkOptions.loginFails = true;
+		await expect(runtime.refreshConnection()).rejects.toThrow();
+
+		const snapshot = runtime.getSnapshot();
+		expect(snapshot.state.status).toBe("error");
+		expect(snapshot.state.error).toContain("token 已失效");
+		expect(snapshot.state.login).toBeNull();
+		expect(snapshot.state.tools).toEqual([]);
+		expect(snapshot.home).toBeNull();
+		expect(snapshot.refreshedAt).toBeNull();
+		expect(runtime.results.get(cacheId)).toBeUndefined();
+	});
+});

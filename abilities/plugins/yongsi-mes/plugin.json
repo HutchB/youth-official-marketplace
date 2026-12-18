@@ -2,7 +2,7 @@
 	"id": "yongsi-mes",
 	"name": "%plugin.name%",
 	"icon": "assets/icon.svg",
-	"version": "0.1.9",
+	"version": "0.1.11",
 	"pluginApiVersion": "^2.0.0",
 	"entry": "dist/mf-manifest.json",
 	"moduleFederation": {
