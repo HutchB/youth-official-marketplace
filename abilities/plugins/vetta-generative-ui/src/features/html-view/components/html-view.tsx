@@ -1,11 +1,12 @@
 import { useTranslation } from "@vetta-org/plugin-sdk";
-import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
+import { type CSSProperties, useMemo, useRef, useState } from "react";
 import { buildHtmlDocument, themeMessage } from "../../../domain/html-document";
 import type { HtmlDocument } from "../../../domain/ui-schema";
 import type { GenerativeUiDeps } from "../../../shared/state/generative-ui-deps";
 import { useHostPalette } from "../hooks/use-host-palette";
 import { useHtmlBridge } from "../hooks/use-html-bridge";
 import { useSandboxLibs } from "../hooks/use-sandbox-libs";
+import { useSandboxTheme } from "../hooks/use-sandbox-theme";
 import { PaletteProbe } from "./palette-probe";
 import { PromptConfirmBar } from "./prompt-confirm-bar";
 
@@ -23,6 +24,9 @@ function fadeMask({ top, bottom }: { top: boolean; bottom: boolean }): CSSProper
     return { maskImage: mask, WebkitMaskImage: mask };
 }
 
+const HEADER_BUTTON_CLASS =
+    "cursor-pointer rounded-md p-0.5 text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-muted-foreground";
+
 export function HtmlView({ document: view, deps }: { document: HtmlDocument; deps: GenerativeUiDeps }) {
     const { t } = useTranslation();
     const probeRef = useRef<HTMLDivElement>(null);
@@ -33,12 +37,7 @@ export function HtmlView({ document: view, deps }: { document: HtmlDocument; dep
     const [sending, setSending] = useState(false);
 
     // Built once per HTML from the first palette; later theme switches are pushed in, so the view keeps its state.
-    const [basePalette, setBasePalette] = useState(palette);
-    useEffect(() => {
-        if (!palette) return;
-        if (!basePalette) setBasePalette(palette);
-        else frameRef.current?.contentWindow?.postMessage(themeMessage(palette), "*");
-    }, [palette, basePalette]);
+    const basePalette = useSandboxTheme(frameRef, palette);
     const srcDoc = useMemo(() => (basePalette && libs ? buildHtmlDocument(view.html, basePalette, libs) : null), [view.html, basePalette, libs]);
 
     const send = async () => {
@@ -55,21 +54,47 @@ export function HtmlView({ document: view, deps }: { document: HtmlDocument; dep
         }
     };
 
+    const title = view.title ?? t("html.untitled");
+
     return (
         <div className="relative my-2 w-full max-w-3xl overflow-hidden rounded-2xl bg-muted/50">
             <PaletteProbe probeRef={probeRef} />
             <div className="flex items-center gap-2 px-4 pt-3 pb-1">
                 <span aria-hidden="true" className="icon-[solar--code-square-linear] size-4 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{view.title ?? t("html.untitled")}</span>
+                <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{title}</span>
                 <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground" title={t("html.sandboxHint")}>
                     <span aria-hidden="true" className="icon-[solar--shield-check-linear] size-3.5" />
                     {t("html.sandbox")}
                 </span>
+                <button
+                    type="button"
+                    title={t("html.openPanel")}
+                    aria-label={t("html.openPanel")}
+                    onClick={() => deps.openSidePanel(view)}
+                    className={HEADER_BUTTON_CLASS}
+                >
+                    <span aria-hidden="true" className="icon-[solar--sidebar-code-linear] size-4" />
+                </button>
+                {deps.browserOpenSupported ? (
+                    <button
+                        type="button"
+                        title={t("html.openBrowser")}
+                        aria-label={t("html.openBrowser")}
+                        disabled={!srcDoc}
+                        onClick={() => {
+                            if (!srcDoc) return;
+                            void deps.openInBrowser(srcDoc, view.title ?? undefined);
+                        }}
+                        className={HEADER_BUTTON_CLASS}
+                    >
+                        <span aria-hidden="true" className="icon-[solar--global-linear] size-4" />
+                    </button>
+                ) : null}
             </div>
             {srcDoc ? (
                 <iframe
                     ref={frameRef}
-                    title={view.title ?? t("html.untitled")}
+                    title={title}
                     sandbox={HTML_SANDBOX}
                     referrerPolicy="no-referrer"
                     srcDoc={srcDoc}

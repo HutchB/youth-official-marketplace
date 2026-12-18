@@ -30,8 +30,17 @@ afterEach(cleanup);
 function setup(storage = new FakeStorage()) {
     const sendPrompt = vi.fn(async () => ({ status: "sent" as const }));
     const notify = vi.fn();
-    const deps: GenerativeUiDeps = { sendPrompt, notify, interactions: new InteractionStore(storage) };
-    return { deps, sendPrompt, notify, storage, user: userEvent.setup() };
+    const openSidePanel = vi.fn();
+    const openInBrowser = vi.fn(async () => {});
+    const deps: GenerativeUiDeps = {
+        sendPrompt,
+        notify,
+        interactions: new InteractionStore(storage),
+        openSidePanel,
+        openInBrowser,
+        browserOpenSupported: true,
+    };
+    return { deps, sendPrompt, notify, openSidePanel, openInBrowser, storage, user: userEvent.setup() };
 }
 
 const call = (toolName: string, args: Record<string, unknown>, status: PluginToolCallSlotToolCall["status"] = "success"): PluginToolCallSlotToolCall => ({

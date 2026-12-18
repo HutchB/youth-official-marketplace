@@ -935,7 +935,7 @@
       "slug": "vetta-generative-ui",
       "name": "Youth Generative UI",
       "description": "Lets the AI answer with interactive views: forms, quick replies, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -969,7 +969,7 @@
       "source": {
         "path": "abilities/plugins/vetta-generative-ui"
       },
-      "minAppVersion": "0.5.59"
+      "minAppVersion": "0.6.38"
     },
     {
       "type": "plugin",

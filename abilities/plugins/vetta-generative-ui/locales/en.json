@@ -28,5 +28,12 @@
   "html.confirmTitle": "This view wants to send a message",
   "html.send": "Send",
   "error.libs": "Could not load the view's libraries",
-  "notice.details": "Details"
+  "notice.details": "Details",
+  "html.openPanel": "Open in side panel",
+  "html.openBrowser": "Open in browser",
+  "html.browserUnavailable": "This Youth version can't open views in the browser yet. Update Youth to use this.",
+  "html.browserFailed": "Could not open the view in the browser",
+  "panel.tab": "View",
+  "panel.empty": "No view is open here yet.",
+  "panel.emptyHint": "In a conversation, use “Open in side panel” on a sandboxed view and it shows up here."
 }

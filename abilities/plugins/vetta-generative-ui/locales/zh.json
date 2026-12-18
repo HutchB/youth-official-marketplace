@@ -28,5 +28,12 @@
   "html.confirmTitle": "该视图请求发送一条消息",
   "html.send": "发送",
   "error.libs": "界面所需的组件库加载失败",
-  "notice.details": "详情"
+  "notice.details": "详情",
+  "html.openPanel": "在右侧面板打开",
+  "html.openBrowser": "浏览器打开",
+  "html.browserUnavailable": "当前 Youth 版本还不支持在浏览器打开界面，请更新 Youth 后使用。",
+  "html.browserFailed": "浏览器打开失败",
+  "panel.tab": "界面",
+  "panel.empty": "这里还没有打开的界面。",
+  "panel.emptyHint": "在对话里点沙箱界面卡片上的「在右侧面板打开」，界面就会显示在这里。"
 }

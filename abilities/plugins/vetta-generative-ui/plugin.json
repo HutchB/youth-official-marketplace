@@ -1,7 +1,7 @@
 {
   "id": "vetta-generative-ui",
   "name": "%name%",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -13,10 +13,12 @@
   ],
   "permissions": [
     "ui.slot.tool-call",
+    "ui.slot.activity-tab",
     "agent.tools.register",
     "agent.toolHandler.execute",
     "agent.systemPrompt.write",
     "agent.session.write",
+    "shell.openExternal",
     "storage.read",
     "storage.write"
   ],
