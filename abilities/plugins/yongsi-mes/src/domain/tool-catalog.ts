@@ -2,6 +2,8 @@ import type { MesTool } from "./mes-types.js";
 
 export type MesDomain =
 	| "production"
+	| "feedback"
+	| "process"
 	| "warehouse"
 	| "purchase"
 	| "sales"
@@ -15,6 +17,8 @@ export type MesDomain =
 
 export const MES_DOMAIN_ORDER: readonly MesDomain[] = [
 	"production",
+	"feedback",
+	"process",
 	"warehouse",
 	"purchase",
 	"sales",
@@ -27,21 +31,24 @@ export const MES_DOMAIN_ORDER: readonly MesDomain[] = [
 	"system",
 ];
 
-export const OVERVIEW_SKILL = "yongsi-mes-overview";
+/** 跨环节公共入口技能（申请/审批/消息/主数据），没有专册的域回落到它。 */
+export const PUBLIC_SKILL = "mes-public";
 
-/** 每个业务域对应的流程说明书（skill）；没有专册的域回落到总览。 */
+/** 每个业务域对应的流程说明书（skill）。 */
 export const DOMAIN_SKILL: Record<MesDomain, string> = {
-	production: "yongsi-mes-production",
-	warehouse: "yongsi-mes-warehouse",
-	purchase: "yongsi-mes-purchase",
-	sales: "yongsi-mes-sales",
-	quality: "yongsi-mes-quality",
-	equipment: OVERVIEW_SKILL,
-	masterData: "yongsi-mes-master-data",
-	scheduling: OVERVIEW_SKILL,
-	approval: OVERVIEW_SKILL,
-	message: OVERVIEW_SKILL,
-	system: OVERVIEW_SKILL,
+	production: "mes-production",
+	feedback: "mes-feedback",
+	process: "mes-process",
+	warehouse: "mes-warehouse",
+	purchase: "mes-purchase",
+	sales: "mes-sales",
+	quality: "mes-quality",
+	equipment: "mes-equipment",
+	masterData: PUBLIC_SKILL,
+	scheduling: PUBLIC_SKILL,
+	approval: PUBLIC_SKILL,
+	message: PUBLIC_SKILL,
+	system: PUBLIC_SKILL,
 };
 
 /** 按服务端 tools/list 的实际工具名划分业务域。 */
@@ -57,20 +64,23 @@ const TOOL_DOMAIN: Record<string, MesDomain> = {
 	workorder_write: "production",
 	task_query: "production",
 	task_write: "production",
-	feedback_query: "production",
-	feedback_write: "production",
 	production_order_query: "production",
 	production_order_write: "production",
 	get_production_order_full: "production",
-	get_task_feedback: "production",
 	trace_workorder: "production",
 	issue_write: "production",
 	rt_issue_write: "production",
 	product_recpt_write: "production",
+	bom_query: "production",
+	bom_write: "production",
 	shortage_to_requisition: "purchase",
+	// 报工
+	feedback_query: "feedback",
+	feedback_write: "feedback",
+	get_task_feedback: "feedback",
 	// 工艺
-	route_query: "masterData",
-	route_write: "masterData",
+	route_query: "process",
+	route_write: "process",
 	// 仓储
 	query_stock: "warehouse",
 	list_transaction: "warehouse",
@@ -96,8 +106,6 @@ const TOOL_DOMAIN: Record<string, MesDomain> = {
 	// 主数据
 	item_query: "masterData",
 	list_unit_measure: "masterData",
-	bom_query: "masterData",
-	bom_write: "masterData",
 	md_write: "masterData",
 	org_query: "masterData",
 	partner_query: "masterData",
@@ -238,6 +246,8 @@ export const MODEL_TEXT: ToolDescriptionText = {
 
 export const DOMAIN_LABEL: Record<MesDomain, string> = {
 	production: "生产",
+	feedback: "报工",
+	process: "工艺",
 	warehouse: "仓储",
 	purchase: "采购",
 	sales: "销售",

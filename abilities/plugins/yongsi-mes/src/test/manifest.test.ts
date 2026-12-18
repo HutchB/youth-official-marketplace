@@ -89,7 +89,7 @@ describe("yongsi-mes manifest", () => {
 		for (const skill of skillDirs) {
 			const content = readFileSync(join(ROOT, "agent/skills", skill, "SKILL.md"), "utf8");
 			expect(content).toMatch(new RegExp(`^---\\nname: ${skill}\\n`));
-			expect(content).toMatch(/\ndescription: "/);
+			expect(content).toMatch(/\ndescription: \S/);
 		}
 	});
 
@@ -97,7 +97,7 @@ describe("yongsi-mes manifest", () => {
 		const skillDirs = new Set(readdirSync(join(ROOT, "agent/skills")));
 		expect(new Set(MES_SKILLS.map((skill) => skill.id))).toEqual(skillDirs);
 		const overrides = manifest.agent?.skillPresentation?.skills ?? {};
-		expect(MES_SKILLS.filter((skill) => skill.visible).map((skill) => skill.id)).toEqual(["yongsi-mes-overview"]);
+		expect(MES_SKILLS.filter((skill) => skill.visible).map((skill) => skill.id)).toEqual(["mes-public"]);
 		for (const skill of MES_SKILLS) {
 			expect(overrides[skill.id]?.defaultVisibility === "visible", skill.id).toBe(skill.visible);
 		}

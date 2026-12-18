@@ -404,26 +404,26 @@ describe("MES workbench", () => {
 		expect(screen.getByText("skills.title")).toBeTruthy();
 		expect(screen.getByText("agent.assistant.name")).toBeTruthy();
 		expect(screen.getByText("skills.visible")).toBeTruthy();
-		expect(screen.getAllByText("skills.autoLoaded")).toHaveLength(6);
-		expect(screen.getByText("yongsi-mes-production")).toBeTruthy();
+		expect(screen.getAllByText("skills.autoLoaded")).toHaveLength(8);
+		expect(screen.getByText("mes-production")).toBeTruthy();
 		expect(screen.getByText("skills.production.name")).toBeTruthy();
 
 		const flowButtons = screen.getAllByText("skills.viewFlow");
-		expect(flowButtons).toHaveLength(6);
+		expect(flowButtons).toHaveLength(9);
 		fireEvent.click(flowButtons[0] as HTMLElement);
-		expect(screen.getByText("skills.step.confirm")).toBeTruthy();
-		expect(screen.getByText("skills.step.productReceipt")).toBeTruthy();
-		expect(screen.getByText("workorder_write")).toBeTruthy();
+		expect(screen.getByText("skills.step.apply")).toBeTruthy();
+		expect(screen.getByText("skills.step.masterData")).toBeTruthy();
+		expect(screen.getByText("requisition_write")).toBeTruthy();
 		expect(screen.getByText("tools.collapse")).toBeTruthy();
 
 		// 可以查看技能原文（SKILL.md 原始内容），再次点击收起
 		const sourceButtons = screen.getAllByText("skills.viewSource");
-		expect(sourceButtons).toHaveLength(7);
+		expect(sourceButtons).toHaveLength(9);
 		fireEvent.click(sourceButtons[0] as HTMLElement);
 		expect(screen.getByText("skills.sourceLabel")).toBeTruthy();
-		expect(screen.getByText(/name: yongsi-mes-overview/)).toBeTruthy();
+		expect(screen.getByText(/name: mes-public/)).toBeTruthy();
 		fireEvent.click(screen.getByText("skills.hideSource"));
-		expect(screen.queryByText(/name: yongsi-mes-overview/)).toBeNull();
+		expect(screen.queryByText(/name: mes-public/)).toBeNull();
 	});
 
 	it("shows operation tags with risk marks and filters tools by operation", async () => {

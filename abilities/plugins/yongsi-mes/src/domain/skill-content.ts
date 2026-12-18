@@ -1,10 +1,12 @@
-import masterData from "../../agent/skills/yongsi-mes-master-data/SKILL.md?raw";
-import overview from "../../agent/skills/yongsi-mes-overview/SKILL.md?raw";
-import production from "../../agent/skills/yongsi-mes-production/SKILL.md?raw";
-import purchase from "../../agent/skills/yongsi-mes-purchase/SKILL.md?raw";
-import quality from "../../agent/skills/yongsi-mes-quality/SKILL.md?raw";
-import sales from "../../agent/skills/yongsi-mes-sales/SKILL.md?raw";
-import warehouse from "../../agent/skills/yongsi-mes-warehouse/SKILL.md?raw";
+import equipment from "../../agent/skills/mes-equipment/SKILL.md?raw";
+import feedback from "../../agent/skills/mes-feedback/SKILL.md?raw";
+import process from "../../agent/skills/mes-process/SKILL.md?raw";
+import production from "../../agent/skills/mes-production/SKILL.md?raw";
+import publicSkill from "../../agent/skills/mes-public/SKILL.md?raw";
+import purchase from "../../agent/skills/mes-purchase/SKILL.md?raw";
+import quality from "../../agent/skills/mes-quality/SKILL.md?raw";
+import sales from "../../agent/skills/mes-sales/SKILL.md?raw";
+import warehouse from "../../agent/skills/mes-warehouse/SKILL.md?raw";
 import type { SkillKey } from "./skill-catalog.js";
 
 /**
@@ -12,11 +14,13 @@ import type { SkillKey } from "./skill-catalog.js";
  * 工作台「技能」页的「查看原文」面板展示的就是这份内容。
  */
 export const MES_SKILL_CONTENT: Record<SkillKey, string> = {
-	overview,
+	public: publicSkill,
 	production,
+	feedback,
+	process,
 	warehouse,
 	purchase,
 	sales,
 	quality,
-	masterData,
+	equipment,
 };

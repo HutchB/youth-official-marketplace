@@ -8,12 +8,12 @@ import { DOMAIN_STYLE } from "../../../shared/styles/domain-style.js";
 import { TONES } from "../../../shared/styles/palette.js";
 import type { MesUiDeps } from "../../../shared/plugin-deps.js";
 
-const OVERVIEW_STYLE = { icon: "icon-[solar--document-text-linear]", tone: "sky" as const };
+const PUBLIC_STYLE = { icon: "icon-[solar--document-text-linear]", tone: "sky" as const };
 
 const AGENT_RULE_KEYS = ["skills.agentRule1", "skills.agentRule2", "skills.agentRule3"] as const;
 
 /**
- * 工作台「技能」页：展示插件内置的 MES 专员、7 份流程说明书与 MCP 工具的配套关系。
+ * 工作台「技能」页：展示插件内置的 MES 专员、9 份流程说明书与 MCP 工具的配套关系。
  * 技能清单是随包静态数据（见 skill-catalog.ts），工具数来自当前已连接的工具目录。
  */
 export function SkillsPanel({ deps }: { deps: MesUiDeps }) {
@@ -95,14 +95,14 @@ export function SkillsPanel({ deps }: { deps: MesUiDeps }) {
 			</div>
 
 			<div className="grid gap-3 md:grid-cols-2">
-				{MES_SKILLS.map((skill) => {
-					const style = skill.domain ? DOMAIN_STYLE[skill.domain] : OVERVIEW_STYLE;
-					const open = expanded === skill.id;
-					return (
-						<article
-							key={skill.id}
-							className={`flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm ${skill.key === "overview" ? "md:col-span-2" : ""}`}
-						>
+			{MES_SKILLS.map((skill) => {
+				const style = skill.domain ? DOMAIN_STYLE[skill.domain] : PUBLIC_STYLE;
+				const open = expanded === skill.id;
+				return (
+					<article
+						key={skill.id}
+						className={`flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm ${skill.key === "public" ? "md:col-span-2" : ""}`}
+					>
 							<div className="flex items-start gap-3">
 								<IconTile icon={style.icon} tone={style.tone} />
 								<div className="min-w-0">
@@ -123,8 +123,8 @@ export function SkillsPanel({ deps }: { deps: MesUiDeps }) {
 							<p className="text-xs leading-5 text-muted-foreground">{t(`skills.${skill.key}.desc`)}</p>
 
 							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
-								{skill.key === "overview" ? (
-									<span>{t("skills.overviewFoot", { count: tools.length })}</span>
+								{skill.key === "public" ? (
+									<span>{t("skills.publicFoot")}</span>
 								) : (
 									<>
 										<span>{t("skills.toolCount", { count: toolCountFor(skill) })}</span>

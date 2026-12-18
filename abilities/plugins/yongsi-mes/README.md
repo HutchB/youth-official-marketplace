@@ -62,7 +62,7 @@ bundled skills and never runs a chat of its own.
 - **No in-plugin chat**: the workbench shows the operations dashboard, the tool catalog and the
   bundled skills & specialist page, but never runs a chat of its own.
   Questions go through normal Youth conversations where the user selects the plugin / MES
-  Specialist; skills are loaded there (for example via `@skill:yongsi-mes-*`). The model follows the
+  Specialist; skills are loaded there (for example via `@skill:mes-public`). The model follows the
   session's model selection (the manifest cannot pin one).
 - **Tool catalog**: the workbench tools tab classifies every MES tool into 查 / 增 / 改 / 删
   (query / create / update / delete). MES server annotations only expose readOnly/destructive
@@ -72,10 +72,13 @@ bundled skills and never runs a chat of its own.
 
 ## Skills & coexistence
 
-The plugin ships an overview skill plus domain playbooks under `agent/skills/`. Skill names are namespaced with the `yongsi-mes-` prefix: Youth keeps skills in a
-global name table where a duplicate name is shadowed by the first loaded one, so a second MES
-plugin (or any other plugin) must use its own prefix to coexist. Tool descriptions and the MES
-Specialist prompt reference these namespaced skills so the model loads the right playbook.
+The plugin ships the YouthClaw MES skill pack under `agent/skills/`: `mes-public` (purchase
+requisitions / approvals / messages / master data — the user-visible entry skill) plus domain
+playbooks `mes-production`, `mes-feedback`, `mes-process`, `mes-warehouse`, `mes-purchase`,
+`mes-sales`, `mes-quality` and `mes-equipment`. Skill names use the `mes-` prefix: Youth keeps
+skills in a global name table where a duplicate name is shadowed by the first loaded one, so any
+other plugin shipping skills with the same names would conflict. Tool descriptions and the MES
+Specialist prompt reference these skills so the model loads the right playbook.
 The workbench's skills tab renders the same catalog (`src/domain/skill-catalog.ts`): the MES
 Specialist card, the agent → playbooks → tools relationship, each skill's flow steps and the
 write tools it covers. `manifest.test.ts` keeps the catalog aligned with `agent/skills/` and
