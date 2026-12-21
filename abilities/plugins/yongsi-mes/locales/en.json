@@ -3,7 +3,6 @@
   "plugin.description": "Bring the Yongsi & Chengzi MES into Youth: sign in once, let AI check stock, trace work orders and run full business flows, with every write restated and confirmed first.",
   "view.workbench.label": "Yongsi & Chengzi MES",
   "view.workbench.description": "Yongsi & Chengzi MES connection, operations dashboard and tool catalog",
-  "skill.public.name": "Public affairs (requests · approvals · messages · master data)",
   "agent.assistant.name": "Yongsi & Chengzi MES Specialist",
   "agent.assistant.description": "Assistant for the Yongsi & Chengzi MES: check stock, trace work orders, process documents. Writes are restated and confirmed before execution.",
   "guidingWords.todayOverview": "What are today's operations overview and to-dos?",

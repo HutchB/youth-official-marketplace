@@ -3,7 +3,6 @@
   "plugin.description": "把涌思&城资MES 接进 Youth：登录一次，AI 直接查库存、追工单、走完整业务流程，写操作先复述再确认。",
   "view.workbench.label": "涌思&城资MES",
   "view.workbench.description": "涌思&城资MES 连接、经营看板与工具清单",
-  "skill.public.name": "公共事务（申请·审批·消息·主数据）",
   "agent.assistant.name": "涌思&城资MES 专员",
   "agent.assistant.description": "涌思&城资MES 业务助手：查库存、追工单、办单据。写入前先复述、经确认再执行。",
   "guidingWords.todayOverview": "今天的经营概况和待办有哪些？",

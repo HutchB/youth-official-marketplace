@@ -2,7 +2,7 @@
 	"id": "yongsi-mes",
 	"name": "%plugin.name%",
 	"icon": "assets/icon.svg",
-	"version": "0.1.11",
+	"version": "0.1.12",
 	"pluginApiVersion": "^2.0.0",
 	"entry": "dist/mf-manifest.json",
 	"moduleFederation": {
@@ -34,7 +34,8 @@
 			"skills": {
 				"mes-public": {
 					"defaultVisibility": "visible",
-					"displayName": "%skill.public.name%"
+					"displayName": "%plugin.name%",
+					"displayDescription": "%plugin.description%"
 				}
 			}
 		},

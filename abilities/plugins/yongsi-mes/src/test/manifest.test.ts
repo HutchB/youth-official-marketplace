@@ -14,7 +14,9 @@ interface PluginManifest {
 	network?: { allowedHosts?: string[] };
 	agent?: {
 		skillPaths?: string[];
-		skillPresentation?: { skills?: Record<string, { defaultVisibility?: string }> };
+		skillPresentation?: {
+			skills?: Record<string, { defaultVisibility?: string; displayName?: string; displayDescription?: string }>;
+		};
 		agents?: Array<{ id: string; name: string; description?: string; avatar?: string; systemPromptPath?: string; abilities?: string }>;
 	};
 	guidingWords?: string[];
@@ -101,6 +103,14 @@ describe("yongsi-mes manifest", () => {
 		for (const skill of MES_SKILLS) {
 			expect(overrides[skill.id]?.defaultVisibility === "visible", skill.id).toBe(skill.visible);
 		}
+	});
+
+	it("presents the visible skill in the host command palette under the plugin identity", () => {
+		// 斜杠命令面板等宿主入口按 skillPresentation 的展示名显示；对外入口必须用插件名，
+		// 不能露出技能包标题（如「公共事务（…）」）。
+		const presented = manifest.agent?.skillPresentation?.skills?.["mes-public"];
+		expect(presented?.displayName).toBe("%plugin.name%");
+		expect(presented?.displayDescription).toBe("%plugin.description%");
 	});
 
 	it("ships the MES Specialist agent with its prompt and avatar", () => {
