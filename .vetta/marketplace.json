@@ -860,8 +860,8 @@
       "type": "plugin",
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
-      "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, triage or draft a reply.",
-      "version": "0.2.0",
+      "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, diagnose, draft a reply or resolve an issue.",
+      "version": "0.3.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -882,7 +882,7 @@
         "i18n": {
           "zh": {
             "name": "GitHub 工作台",
-            "description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、分诊或起草回复。",
+            "description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、诊断、起草回复或直接处理 Issue。",
             "tags": [
               "GitHub",
               "PR",
@@ -922,6 +922,32 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.2.0.vettapkg",
             "sha256": "06113efe2351120fad35ebc53ea3c5e796885bc1f01c6b3f8f505b87ee80dc3a"
+          }
+        },
+        {
+          "version": "0.3.0",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gh",
+            "git",
+            "find"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.0.vettapkg",
+            "sha256": "6b3b7376402464819dc5ea90ef8b4e9e65fe7ef3fc9d1bcc219c2864977400ab"
           }
         }
       ]
@@ -2181,7 +2207,68 @@
       "source": {
         "path": "abilities/skills/bug-report"
       }
+    },
+    {
+      "type": "plugin",
+      "slug": "ppt-toolbox",
+      "name": "PPT Toolkit",
+      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering).",
+      "version": "0.2.0",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "rggameffl1",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "presentation",
+        "powerpoint",
+        "pptx",
+        "slides",
+        "python",
+        "animation",
+        "template",
+        "image"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "PPT工具箱",
+            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx）。",
+            "tags": [
+              "演示文稿",
+              "PowerPoint",
+              "PPT",
+              "幻灯片",
+              "Python",
+              "动画",
+              "模板",
+              "图片"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/ppt-toolbox"
+      },
+      "releases": [
+        {
+          "version": "0.2.0",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.skills.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.2.0.vettapkg",
+            "sha256": "ac3284fb69a1ec253eeb70655e2707006cc03e78394b42ef308ae817d9b98edd"
+          }
+        }
+      ]
     }
   ],
-  "marketplaceVersion": "2026.12.21-1"
+  "marketplaceVersion": "2026.12.23-1"
 }
