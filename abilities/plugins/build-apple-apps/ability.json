@@ -9,7 +9,7 @@
     "path": "detail.json",
     "fallback": "README.md",
     "meta": [
-      { "key": "repository", "value": "https://github.com/openvetta/vetta-official-marketplace" }
+      { "key": "repository", "value": "https://github.com/HutchB/youth-official-marketplace" }
     ],
     "i18n": {
       "zh": {

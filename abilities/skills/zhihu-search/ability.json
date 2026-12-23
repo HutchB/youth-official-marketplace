@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "zhihu-search",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -14,7 +14,7 @@
       },
       {
         "key": "docs",
-        "value": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/skills/zhihu-search/README.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/skills/zhihu-search/README.md"
       },
       {
         "key": "license",

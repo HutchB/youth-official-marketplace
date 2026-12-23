@@ -1,11 +1,18 @@
 {
   "schemaVersion": 1,
   "slug": "zhihu-search-mcp",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "server": {
     "type": "stdio",
     "command": "uvx",
-    "args": ["--from", "zhihu-search==2.0.0", "zhihu-search", "serve", "--tools", "compact"]
+    "args": [
+      "--from",
+      "zhihu-search==2.0.0",
+      "zhihu-search",
+      "serve",
+      "--tools",
+      "compact"
+    ]
   },
   "parameters": [
     {
