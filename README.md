@@ -39,8 +39,6 @@ abilities/<type>/<slug>/assets/
 
 The protected **main** branch contains ability declarations and source code. CI publishes immutable plugin packages to GitHub Releases and generates a schema v3 distribution on **gh-pages**. Desktop uses this repository with branch **gh-pages**. The distribution contains presentation and installable Skill/MCP/Bundle content, without plugin source or build output.
 
-Domestic Youth clients default to the Gitee mirror (`ztq772244/youth-official-marketplace` `gh-pages`). GitHub Actions does not push to Gitee; after every successful publication run `node scripts/sync-gitee-mirror.mjs` to fast-forward Gitee `main`, mirror `.vettapkg` and `runtime-lock.json` assets to the Gitee-only `release-assets` branch, and regenerate Gitee `gh-pages` with every `artifact.url` rewritten to Gitee raw URLs (same `sha256`, no App update required). See [release and distribution flow](docs/release-flow.md) and [Gitee mirror sync](docs/gitee-mirror-sync.md).
-
 This follows the [Helm chart-releaser model](https://github.com/helm/chart-releaser-action). See [the publication guide](docs/marketplace-v3.md).
 
 ## Create your own marketplace with an Agent
@@ -109,7 +107,6 @@ fails the whole source; the client reports `sync-failed` and retains a usable pr
 - CI assigns marketplaceVersion only when distributed content changes. Never manually edit gh-pages or overwrite a Release asset.
 - Presentation changes may update the generated index without rebuilding an unchanged plugin version.
 - Desktop reads the gh-pages branch. The generated index stays on that branch.
-- After each GitHub publication, run `node scripts/sync-gitee-mirror.mjs` and require its `verify: ... 可下载且 sha256 一致` output before announcing the release; the Gitee index must contain no GitHub artifact URLs.
 
 Run with Node.js 22.21.1+ and Python 3:
 

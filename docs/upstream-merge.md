@@ -27,14 +27,8 @@ git merge vetta-marketplace/main
 如果上游能力的 `slug` / `id` 本身含 `vetta`（如 `vetta-memory`），展示名、侧边栏 label 与页面标题
 必须带 Youth 品牌（`Youth Memory` / `Youth 记忆`），不能让用户看到 `vetta`；`slug` 与包名仍保持不变。
 
-保持不动的技术标识：`slug`、包名 `@vetta-marketplace/*`、环境变量、`install:vetta` 脚本名、
-User-Agent、运行时下载地址（如 `xiaohongshu/runtime-lock.json` 里指向 GitHub Release 的资产 URL）等协议标识。
-
-面向用户的展示链接（`ability.json` 的 `detail.meta`、`detail*.json` 里的 README/docs 链接）
-统一指向 Youth 仓库 `https://github.com/HutchB/youth-official-marketplace`，不再保留上游
-`openvetta/vetta-official-marketplace` 地址；改写时确认目标路径在 Youth 仓库存在。
-插件展示文件每次发布都会重新拷贝到 gh-pages，无需升插件版本；技能/MCP/Bundle 同版本会复用
-已发布快照，改了展示文件要同步提升一次补丁版本才会重新发布。
+保持不动的技术标识：`slug`、包名 `@vetta-marketplace/*`、仓库/文档 URL、环境变量、
+`install:vetta` 脚本名、User-Agent 等协议标识。
 
 `tests/marketplace.test.mjs` 的品牌测试会扫描索引、`ability.json`、详情页、locales、
 `plugin.json` 与能力文档，遗漏会直接失败。测试夹具里模拟外部搜索结果的 `Vetta` 不算展示文案。
@@ -63,9 +57,7 @@ node --test tests/*.test.mjs
 按该测试的期望临时转 LF 验证即可，CI 使用 Linux 不受影响。
 
 推送 `main` 后 `Publish ability marketplace` 会自动发布新能力并推进 GitHub 的 `gh-pages`；
-Gitee 镜像不会自动更新，每次发布后必须运行 `node scripts/sync-gitee-mirror.mjs` 同步 `main`、
-`release-assets` 与改写后的 `gh-pages` 索引，并确认输出 `verify: ... 可下载且 sha256 一致`。
-完整流程与防回归要求见 [发布与分发流程](release-flow.md) 与 [Gitee 镜像同步](gitee-mirror-sync.md)。
+Gitee 镜像不会自动更新，按 [Gitee 镜像手动同步](gitee-mirror-sync.md) 单独同步 `main` 与 `gh-pages`。
 
 ## 5. 与内置能力重名
 

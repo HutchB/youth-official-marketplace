@@ -451,17 +451,10 @@ test("Cloudflare is one listed bundle with five independently installable member
 
   const listed = new Set(catalog.abilities.map((ability) => ability.slug));
   assert.equal(listed.has(bundle.slug), true);
-  const expectedVersions = new Map([
-    ["cloudflare", "1.0.0"],
-    ["wrangler", "1.0.0"],
-    ["workers-best-practices", "1.0.0"],
-    ["cloudflare-docs", "1.0.1"],
-    ["cloudflare-api", "1.0.1"],
-  ]);
   for (const member of bundle.config.members) {
     assert.equal(listed.has(member.slug), false, member.slug);
     const ability = bySlug.get(member.slug);
-    assert.equal(ability.version, expectedVersions.get(member.slug), member.slug);
+    assert.equal(ability.version, "1.0.0");
     assert.equal(ability.configVersion, 1);
     assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
   }
@@ -610,43 +603,6 @@ test("Xiaohongshu plugin owns its managed service, account UI and service-backed
   const qrSource = readFileSync(packageFile(root, `${ability.source.path}/src/features/account-connection/services/qr-code.ts`), "utf8");
   assert.match(qrSource, /from "qrcode"/);
   assert.doesNotMatch(qrSource, /createQrCode/);
-  // 运行时服务包必须走 Gitee 镜像（含 raw 重定向落点），保证国内无 GitHub 也能安装。
-  assert.deepEqual([...plugin.network.allowedHosts].sort(), ["gitee.com", "raw.giteeusercontent.com"]);
-  const runtimeLock = readJson(packageFile(root, `${ability.source.path}/runtime-lock.json`));
-  for (const assets of Object.values(runtimeLock.platforms)) {
-    for (const asset of assets) {
-      assert.equal(asset.url, "https://gitee.com/ztq772244/youth-official-marketplace/raw/release-assets/xiaohongshu-service.zip");
-      assert.equal(asset.sha256, "11b57b5071a614ba7768fb0371cd9d2c0dd9d3130bef4f246ee7546c139f5afc");
-    }
-  }
-});
-
-test("runtime-lock assets never point at this marketplace's GitHub Releases", () => {
-  const walk = (directory, out = []) => {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-      if (entry.name === "node_modules" || entry.name === "dist") continue;
-      const full = resolve(directory, entry.name);
-      if (entry.isDirectory()) walk(full, out);
-      else if (entry.name === "runtime-lock.json") out.push(full);
-    }
-    return out;
-  };
-  const marketplaceHosts = [
-    "github.com/openvetta/vetta-official-marketplace",
-    "github.com/HutchB/youth-official-marketplace",
-  ];
-  const offenders = [];
-  for (const file of walk(resolve(root, "abilities"))) {
-    const lock = readJson(file);
-    for (const assets of Object.values(lock.platforms ?? {})) {
-      for (const asset of assets ?? []) {
-        if (typeof asset?.url === "string" && marketplaceHosts.some((host) => asset.url.includes(host))) {
-          offenders.push(`${relative(root, file)}: ${asset.url}`);
-        }
-      }
-    }
-  }
-  assert.deepEqual(offenders, []);
 });
 
 test("Billion Context runs a pinned, self-contained proxy and credits its author on every user-facing surface", () => {
@@ -694,7 +650,7 @@ test("only the Zhihu bundle is independently listed; both members retain bilingu
   for (const slug of ["zhihu-search", "zhihu-search-mcp"]) {
     assert.equal(listed.has(slug), false);
     const member = bySlug.get(slug);
-    assert.equal(member.version, "2.0.1");
+    assert.equal(member.version, "2.0.0");
     assert.equal(member.configVersion, 1);
     assert.ok(member.name.trim());
     assert.ok(member.detail.i18n.zh.name.trim());
@@ -743,7 +699,7 @@ for (const slug of ["zhihu-research", "zhihu-search", "zhihu-search-mcp"]) {
       assert.match(text, /Youth/u);
       assert.doesNotMatch(text, /uvx|--from|stdio|ZHIHU_ACCESS_SECRET|PyPI|SHA-256|configVersion/u);
       const links = blocks.filter((block) => block.type === "links").flatMap((block) => block.items);
-      assert.ok(links.some((link) => link.href.includes("youth-official-marketplace") && link.href.includes("README")));
+      assert.ok(links.some((link) => link.href.includes("vetta-official-marketplace") && link.href.includes("README")));
       if (slug !== "zhihu-search") {
         assert.match(text, /\buv\b/u, "Do not hide the current runtime prerequisite");
         assert.match(text, /Access Secret/u, "Name the credential the installation dialog asks for");

@@ -173,7 +173,7 @@
       "slug": "shimo",
       "name": "Shimo",
       "description": "An immersive bilingual reading workspace for books, poetry and study notes in Youth, with Shimo reading Skills shipped inside the reader plugin.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -235,7 +235,7 @@
       "slug": "cloudflare-developer-platform",
       "name": "Cloudflare Developer Platform",
       "description": "Build, review, deploy and operate Cloudflare projects with official guidance, live documentation and optional account access.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Cloudflare / Youth",
@@ -314,7 +314,7 @@
       "slug": "xlsx",
       "name": "Spreadsheet Toolkit",
       "description": "Create, read, analyze, edit, repair and validate spreadsheets (.xlsx/.xlsm/.csv/.tsv) without format loss, with first-class Chinese/CJK support.",
-      "version": "2.0.2",
+      "version": "2.0.1",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -345,7 +345,7 @@
       "slug": "docx",
       "name": "Word Document Toolkit",
       "description": "Create, edit, fill, reformat and convert Word documents with zero format loss via an OpenXML-level Python toolchain.",
-      "version": "2.0.1",
+      "version": "2.0.0",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -376,7 +376,7 @@
       "slug": "pdf",
       "name": "PDF Toolkit",
       "description": "Read, create and review PDFs where layout matters, verifying output by rendering pages instead of trusting the text layer.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "configVersion": 1,
       "license": "Apache-2.0",
       "category": "Documents",
@@ -406,7 +406,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "configVersion": 1,
       "category": "Development",
       "categoryI18n": {
@@ -436,7 +436,7 @@
       "slug": "xiaohongshu",
       "name": "Xiaohongshu Accounts",
       "description": "Manage multiple Xiaohongshu accounts and run built-in MCP tasks concurrently through the account selected for each task.",
-      "version": "1.1.24",
+      "version": "1.1.23",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth / xpzouying",
@@ -542,7 +542,7 @@
       "slug": "zhihu-research",
       "name": "Zhihu Research",
       "description": "Ask Youth to research Zhihu experiences and current discussions, compare viewpoints and return source links.",
-      "version": "1.0.1",
+      "version": "1.0.0",
       "configVersion": 1,
       "author": "Youth / Klarkxy",
       "category": "Social",
@@ -1193,6 +1193,45 @@
         "path": "abilities/plugins/yongsi-mes"
       },
       "minAppVersion": "0.6.38"
+    },
+    {
+      "type": "skill",
+      "slug": "bug-report",
+      "name": "Bug Report",
+      "description": "Describe a problem in chat and have Youth draft, check and submit a clear bug report to the official issue tracker.",
+      "version": "1.0.0",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Support",
+      "categoryI18n": {
+        "zh": "支持",
+        "en": "Support"
+      },
+      "tags": [
+        "bug",
+        "issue",
+        "github",
+        "feedback",
+        "support"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "问题反馈",
+            "description": "在对话里说明你遇到的问题，让 Youth 整理成清晰的 GitHub issue 并在你确认后提交。",
+            "tags": [
+              "问题反馈",
+              "bug",
+              "GitHub",
+              "issue"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/bug-report"
+      }
     },
     {
       "type": "plugin",
