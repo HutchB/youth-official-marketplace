@@ -47,7 +47,7 @@
       "items": [
         { "label": "Cloudflare MCP server catalog", "href": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/" },
         { "label": "Cloudflare developer documentation", "href": "https://developers.cloudflare.com/" },
-        { "label": "Technical setup", "href": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/mcp/cloudflare-docs/README.md" }
+        { "label": "Technical setup", "href": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/mcp/cloudflare-docs/README.md" }
       ]
     }
   ]
