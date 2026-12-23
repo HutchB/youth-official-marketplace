@@ -2,7 +2,7 @@
   "id": "xiaohongshu",
   "name": "%name%",
   "icon": "assets/icon.png",
-  "version": "1.1.23",
+  "version": "1.1.24",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "styles": [
@@ -24,8 +24,8 @@
   ],
   "network": {
     "allowedHosts": [
-      "github.com",
-      "release-assets.githubusercontent.com"
+      "gitee.com",
+      "raw.giteeusercontent.com"
     ]
   },
   "providers": {

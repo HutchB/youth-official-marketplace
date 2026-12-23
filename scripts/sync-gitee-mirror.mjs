@@ -89,6 +89,30 @@ function collectArtifacts(node, out = []) {
 	return out;
 }
 
+/** 插件运行时从 runtime-lock.json 下载的资产（如 xiaohongshu-service.zip）同样需要 Gitee 镜像。 */
+function collectRuntimeAssets(ref) {
+	const paths = git(["ls-tree", "-r", "--name-only", ref])
+		.split(/\r?\n/u)
+		.filter((path) => path.endsWith("/runtime-lock.json") || path === "runtime-lock.json");
+	const out = [];
+	for (const path of paths) {
+		const lock = JSON.parse(git(["show", `${ref}:${path}`]));
+		for (const assets of Object.values(lock.platforms ?? {})) {
+			if (!Array.isArray(assets)) continue;
+			for (const asset of assets) {
+				if (typeof asset?.url !== "string" || typeof asset?.sha256 !== "string") continue;
+				out.push({
+					filename: decodeURIComponent(basename(new URL(asset.url).pathname)),
+					url: asset.url,
+					sha256: asset.sha256,
+					source: path,
+				});
+			}
+		}
+	}
+	return out;
+}
+
 function nextMarketplaceVersion(current) {
 	const match = /^(\d{4}\.\d{2}\.\d{2})-(\d+)$/u.exec(current ?? "");
 	const date = new Date().toISOString().slice(0, 10).replaceAll("-", ".");
@@ -157,21 +181,30 @@ async function main() {
 		const githubRepoUrl = (manifest.repository ?? GITHUB_REPO_FALLBACK).replace(/\/+$/u, "");
 		const githubReleasePrefix = `${githubRepoUrl}/releases/download/`;
 		const rawBase = giteeRawBase();
-		const artifacts = collectArtifacts(manifest);
-		if (artifacts.length === 0) throw new Error("索引里没有找到任何插件包 artifact");
+		const manifestArtifacts = collectArtifacts(manifest);
+		if (manifestArtifacts.length === 0) throw new Error("索引里没有找到任何插件包 artifact");
+		const runtimeAssets = collectRuntimeAssets(githubMainRef);
 
 		const byFilename = new Map();
-		for (const artifact of artifacts) {
-			const url = artifact.artifact.url;
-			const filename = decodeURIComponent(basename(new URL(url).pathname));
+		const registerAsset = (filename, url, sha256, source) => {
 			if (!url.startsWith(githubReleasePrefix) && !url.startsWith(`${rawBase}/`)) {
 				throw new Error(`无法镜像的制品地址（既非 GitHub Release 也非 Gitee 镜像）：${url}`);
 			}
 			const existing = byFilename.get(filename);
-			if (existing && existing.sha256 !== artifact.artifact.sha256) {
-				throw new Error(`同名制品 sha256 冲突：${filename}`);
-			}
-			byFilename.set(filename, { filename, url, sha256: artifact.artifact.sha256 });
+			if (existing && existing.sha256 !== sha256) throw new Error(`同名制品 sha256 冲突：${filename}`);
+			if (!existing) byFilename.set(filename, { filename, url, sha256, source });
+		};
+		for (const artifact of manifestArtifacts) {
+			const url = artifact.artifact.url;
+			registerAsset(
+				decodeURIComponent(basename(new URL(url).pathname)),
+				url,
+				artifact.artifact.sha256,
+				"marketplace.json",
+			);
+		}
+		for (const asset of runtimeAssets) {
+			registerAsset(asset.filename, asset.url, asset.sha256, asset.source);
 		}
 
 		// 4) 把缺失的 .vettapkg 镜像进 Gitee packages 分支
@@ -189,7 +222,9 @@ async function main() {
 		const updates = [];
 		for (const item of pending) {
 			if (!item.url.startsWith(githubReleasePrefix)) {
-				throw new Error(`Gitee 镜像缺少制品且原地址不是 GitHub Release：${item.url}`);
+				throw new Error(
+					`Gitee 镜像缺少资产 ${item.filename}（来源 ${item.source}，${item.url}）：请先把该资产放入 release-assets 分支或改回 GitHub Release 地址后重试`,
+				);
 			}
 			const filePath = join(downloadDir, item.filename);
 			await downloadVerified(item.url, item.sha256, filePath);
@@ -216,7 +251,7 @@ async function main() {
 		}
 
 		// 5) 改写 Gitee gh-pages 索引里的 artifact.url 为 Gitee raw 地址
-		for (const artifact of artifacts) {
+		for (const artifact of manifestArtifacts) {
 			const url = artifact.artifact.url;
 			if (url.startsWith(`${rawBase}/`)) continue;
 			const filename = decodeURIComponent(basename(new URL(url).pathname));
@@ -259,23 +294,31 @@ async function main() {
 			]);
 			if (!dryRun) git(["push", giteeRemote, `${commit}:refs/heads/gh-pages`]);
 			console.log(
-				`gh-pages: ${nextManifest.marketplaceVersion}（${artifacts.length} 个包地址 -> ${rawBase}/）-> ${commit.slice(0, 7)}`,
+				`gh-pages: ${nextManifest.marketplaceVersion}（${manifestArtifacts.length} 个包地址 -> ${rawBase}/）-> ${commit.slice(0, 7)}`,
 			);
 		} else {
 			console.log(`gh-pages: 已是最新（${nextManifest.marketplaceVersion}）`);
 		}
 
-		// 6) 抽检一个镜像包：按客户端同样的方式下载并核对 sha256
-		const sample = [...byFilename.values()].sort((a, b) => a.sha256.localeCompare(b.sha256))[0];
-		const sampleUrl = `${rawBase}/${encodeURIComponent(sample.filename)}`;
-		const response = await fetch(sampleUrl, {
-			redirect: "follow",
-			headers: { Accept: "application/octet-stream", "User-Agent": "Youth-Desktop" },
-		});
-		if (!response.ok) throw new Error(`Gitee 镜像下载校验失败（HTTP ${response.status}）：${sampleUrl}`);
-		const bytes = Buffer.from(await response.arrayBuffer());
-		if (sha256(bytes) !== sample.sha256) throw new Error(`Gitee 镜像下载内容 sha256 不一致：${sampleUrl}`);
-		console.log(`verify: ${sampleUrl} 可下载且 sha256 一致（${bytes.byteLength} bytes）`);
+		// 6) 抽检镜像资产：按客户端同样的方式从 Gitee 下载并核对 sha256
+		const verifyTargets = [
+			...runtimeAssets.map((asset) => ({ filename: asset.filename, sha256: asset.sha256 })),
+			[...byFilename.values()].sort((a, b) => a.sha256.localeCompare(b.sha256))[0],
+		];
+		const verified = new Set();
+		for (const target of verifyTargets) {
+			if (verified.has(target.filename)) continue;
+			verified.add(target.filename);
+			const sampleUrl = `${rawBase}/${encodeURIComponent(target.filename)}`;
+			const response = await fetch(sampleUrl, {
+				redirect: "follow",
+				headers: { Accept: "application/octet-stream", "User-Agent": "Youth-Desktop" },
+			});
+			if (!response.ok) throw new Error(`Gitee 镜像下载校验失败（HTTP ${response.status}）：${sampleUrl}`);
+			const bytes = Buffer.from(await response.arrayBuffer());
+			if (sha256(bytes) !== target.sha256) throw new Error(`Gitee 镜像下载内容 sha256 不一致：${sampleUrl}`);
+			console.log(`verify: ${sampleUrl} 可下载且 sha256 一致（${bytes.byteLength} bytes）`);
+		}
 	} finally {
 		rmSync(tempDir, { recursive: true, force: true });
 	}

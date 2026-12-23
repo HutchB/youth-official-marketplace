@@ -436,7 +436,7 @@
       "slug": "xiaohongshu",
       "name": "Xiaohongshu Accounts",
       "description": "Manage multiple Xiaohongshu accounts and run built-in MCP tasks concurrently through the account selected for each task.",
-      "version": "1.1.23",
+      "version": "1.1.24",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth / xpzouying",
@@ -1193,45 +1193,6 @@
         "path": "abilities/plugins/yongsi-mes"
       },
       "minAppVersion": "0.6.38"
-    },
-    {
-      "type": "skill",
-      "slug": "bug-report",
-      "name": "Bug Report",
-      "description": "Describe a problem in chat and have Youth draft, check and submit a clear bug report to the official issue tracker.",
-      "version": "1.0.0",
-      "configVersion": 1,
-      "license": "MIT",
-      "author": "Youth",
-      "category": "Support",
-      "categoryI18n": {
-        "zh": "支持",
-        "en": "Support"
-      },
-      "tags": [
-        "bug",
-        "issue",
-        "github",
-        "feedback",
-        "support"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "问题反馈",
-            "description": "在对话里说明你遇到的问题，让 Youth 整理成清晰的 GitHub issue 并在你确认后提交。",
-            "tags": [
-              "问题反馈",
-              "bug",
-              "GitHub",
-              "issue"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/skills/bug-report"
-      }
     },
     {
       "type": "plugin",
