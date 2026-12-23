@@ -1,0 +1,6 @@
+{
+	"plugin.name": "PPT工具箱",
+	"plugin.description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿。",
+	"skill.name": "PPT工具箱",
+	"skill.description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx）。"
+}

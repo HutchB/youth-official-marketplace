@@ -1,0 +1,6 @@
+{
+	"plugin.name": "PPT Toolkit",
+	"plugin.description": "Create, edit, animate and visually verify PowerPoint presentations with a Python toolchain.",
+	"skill.name": "PPT Toolkit",
+	"skill.description": "Create, edit, animate and visually verify PowerPoint (.pptx) files with a Python toolchain (python-pptx + OOXML)."
+}

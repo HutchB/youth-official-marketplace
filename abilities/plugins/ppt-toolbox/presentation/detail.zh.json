@@ -1,0 +1,106 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "hero",
+			"eyebrow": "PowerPoint 工具链",
+			"title": "用 Python 工具链创建、编辑、加动画并渲染验收演示文稿",
+			"description": "PPT工具箱给 Agent 一套可运行的 Python 工具链（python-pptx + OOXML + LibreOffice 渲染），而不是受限的模板表单；让它用更少 token 生成更好的幻灯片，并自己看到渲染结果。",
+			"badges": ["原生图片、形状、图表", "切换动画与入场动画", "OOXML 零损失编辑", "PNG 渲染视觉验收"]
+		},
+		{
+			"type": "stats",
+			"title": "Agent 得到什么",
+			"items": [
+				{
+					"value": "9",
+					"label": "个工具链脚本",
+					"description": "doctor、reader、unpack、pack、validate、render、animations、run 与 ppt_lib 辅助库。"
+				},
+				{
+					"value": "∞",
+					"label": "设计自由度",
+					"description": "python-pptx 与 raw OOXML 扩展口让 Agent 表达任意版式、形状、图片与效果，不受固定枚举限制。"
+				},
+				{
+					"value": "0",
+					"label": "编辑版式损失",
+					"description": "解包 → 只改需要的 XML → 重打包，保留母版、主题、图片、媒体、切换与动画。"
+				},
+				{
+					"value": "PNG",
+					"label": "视觉反馈",
+					"description": "LibreOffice 把幻灯片转成 PDF/PNG，让 Agent 看到真实结果而不是凭空猜测。"
+				}
+			]
+		},
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-over-canvas",
+				"canvas": "docs",
+				"user_prompt": "做一份 6 页季度复盘演示文稿，包含封面图、数据页、图表和演讲备注，并加上淡入切换动画，完成后渲染出来给我检查版式。",
+				"assistant_reply": "已用 Python 工具链生成 季度复盘.pptx，包含原生图片、形状、表格与图表，为每一页添加淡入切换动画，校验通过并渲染 PNG 供检查。"
+			}
+		},
+		{
+			"type": "feature-grid",
+			"title": "可以做什么",
+			"items": [
+				{
+					"title": "创建丰富的原生页面",
+					"description": "图片支持 cover/contain 适配、圆角、透明度与 alt 文本；50 种形状；箭头与连接线；表格；柱状/折线/饼图/环形/面积/雷达图；富文本片段与演讲备注。",
+					"icon": "solar:presentation-graph-linear"
+				},
+				{
+					"title": "切换与入场动画",
+					"description": "直接注入标准 OOXML 切换动画（fade、push、wipe、dissolve、cut、cover）与入场动画（fade、appear、wipe-up），无需重建整个文件。",
+					"icon": "solar:play-circle-linear"
+				},
+				{
+					"title": "编辑不丢原内容",
+					"description": "解包 .pptx，只改必要的 XML/部件，再重打包并校验；原有主题、媒体、动画与切换全部保留。",
+					"icon": "solar:pen-new-square-linear"
+				},
+				{
+					"title": "用真实画面验收",
+					"description": "用 LibreOffice 把演示文稿渲染成 PNG 再检查，字体回退、文字溢出、图片裁切和图表标签不再靠猜。",
+					"icon": "solar:eye-linear"
+				}
+			]
+		},
+		{
+			"type": "steps",
+			"title": "开始使用",
+			"items": [
+				{
+					"title": "安装并启用",
+					"description": "从能力市场安装 PPT工具箱。它只申请 Skill 权限；Python 辅助脚本随 Skill 一起附带。"
+				},
+				{
+					"title": "运行 doctor",
+					"description": "在对话里让 Agent 运行 ppt_doctor.py；缺少的 python-pptx/lxml 可用 --install 安装。LibreOffice 用于可选的渲染检查。"
+				},
+				{
+					"title": "提出演示文稿需求",
+					"description": "说明主题、素材或修改要求；Agent 会写一段紧凑的 Python 构建脚本，校验 .pptx，并在可用时渲染 PNG。"
+				}
+			]
+		},
+		{
+			"type": "callout",
+			"tone": "info",
+			"content": "演示文稿始终是标准 .pptx，可在 PowerPoint、WPS、Keynote 打开。工具链用 OOXML 直接编辑来做动画与零损失修改，用 python-pptx 创建；辅助库之外的能力可直接用 python-pptx 或原始 XML 实现。"
+		},
+		{
+			"type": "links",
+			"title": "了解更多",
+			"items": [
+				{
+					"label": "工具链说明、脚本与速查文档",
+					"href": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/plugins/ppt-toolbox/README.md"
+				}
+			]
+		}
+	]
+}
