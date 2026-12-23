@@ -63,7 +63,9 @@ node --test tests/*.test.mjs
 按该测试的期望临时转 LF 验证即可，CI 使用 Linux 不受影响。
 
 推送 `main` 后 `Publish ability marketplace` 会自动发布新能力并推进 GitHub 的 `gh-pages`；
-Gitee 镜像不会自动更新，按 [Gitee 镜像手动同步](gitee-mirror-sync.md) 单独同步 `main` 与 `gh-pages`。
+Gitee 镜像不会自动更新，每次发布后必须运行 `node scripts/sync-gitee-mirror.mjs` 同步 `main`、
+`release-assets` 与改写后的 `gh-pages` 索引，并确认输出 `verify: ... 可下载且 sha256 一致`。
+完整流程与防回归要求见 [发布与分发流程](release-flow.md) 与 [Gitee 镜像同步](gitee-mirror-sync.md)。
 
 ## 5. 与内置能力重名
 

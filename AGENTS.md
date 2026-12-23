@@ -1,6 +1,6 @@
 # 能力编写手册
 
-本仓库是 Youth 桌面端「开放能力市场」的官方源。源码在 `main` 开发，由 CI 向 gh-pages 发布 schema v3 索引、向 GitHub Releases 发布固定 .vettapkg。Desktop 读取 `gh-pages`。
+本仓库是 Youth 桌面端「开放能力市场」的官方源。源码在 `main` 开发，由 CI 向 GitHub `gh-pages` 发布 schema v3 索引、向 GitHub Releases 发布固定 `.vettapkg`；国内客户端默认读取 Gitee 镜像的 `gh-pages`，插件包与运行时资产由 Gitee `release-assets` 分支镜像提供。完整发布与分发链路见 [发布与分发流程](docs/release-flow.md)。
 
 这份手册面向在本仓库中添加/修改能力的人与 AI。源码检查、发布检查与客户端校验分别保护不同边界；来源同步失败时查看主进程中的 open-marketplace 日志。
 
@@ -19,8 +19,7 @@
 - 完成时依次运行 node scripts/marketplace.mjs check、node scripts/marketplace.mjs build 与 node --test tests/*.test.mjs；内容测试同时检查生成后的插件资源，不能放在构建前。Windows Python shim 环境可将 VETTA_PYTHON 指向真实解释器。
 - 本地构建使用 node scripts/marketplace.mjs build；正式发布由 publish-marketplace.yml 执行。
 - Desktop 使用分支 `gh-pages`。生成索引只写在 `gh-pages`。
-- GitHub Actions 只发布 GitHub 的 `gh-pages`，不同步 Gitee；每次发布后按
-  [Gitee 镜像手动同步](docs/gitee-mirror-sync.md) 更新 Gitee 的 `main` 与 `gh-pages`。
+- GitHub Actions 只发布 GitHub 的 Releases 与 `gh-pages`，不会同步 Gitee；**每次 Actions 发布成功后必须执行 `node scripts/sync-gitee-mirror.mjs`**，把 `main`、`release-assets`（全部 `.vettapkg` 与 `runtime-lock.json` 引用的运行时资产）与改写 `artifact.url` 后的 Gitee `gh-pages` 同步过去，并把输出中的 `verify: ... 可下载且 sha256 一致` 作为发版必过项。当前由本地手动执行，接入 CI 需配置 Gitee 推送凭据。详见 [发布与分发流程](docs/release-flow.md) 与 [Gitee 镜像同步](docs/gitee-mirror-sync.md)。
 
 ### 开发版本与市场发布版本
 
