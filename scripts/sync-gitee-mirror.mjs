@@ -203,7 +203,12 @@ async function main() {
 				"marketplace.json",
 			);
 		}
-		for (const asset of runtimeAssets) {
+		// 只镜像本市场自己发布/托管的运行时资产；第三方仓库的下载地址（如 cli-proxy-api 的
+		// CLIProxyAPI 二进制）不属于本市场镜像范围，保持原样。
+		const managedRuntimeAssets = runtimeAssets.filter(
+			(asset) => asset.url.startsWith(githubReleasePrefix) || asset.url.startsWith(`${rawBase}/`),
+		);
+		for (const asset of managedRuntimeAssets) {
 			registerAsset(asset.filename, asset.url, asset.sha256, asset.source);
 		}
 
@@ -302,7 +307,7 @@ async function main() {
 
 		// 6) 抽检镜像资产：按客户端同样的方式从 Gitee 下载并核对 sha256
 		const verifyTargets = [
-			...runtimeAssets.map((asset) => ({ filename: asset.filename, sha256: asset.sha256 })),
+			...managedRuntimeAssets.map((asset) => ({ filename: asset.filename, sha256: asset.sha256 })),
 			[...byFilename.values()].sort((a, b) => a.sha256.localeCompare(b.sha256))[0],
 		];
 		const verified = new Set();
