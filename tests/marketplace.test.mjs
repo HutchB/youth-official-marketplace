@@ -451,10 +451,17 @@ test("Cloudflare is one listed bundle with five independently installable member
 
   const listed = new Set(catalog.abilities.map((ability) => ability.slug));
   assert.equal(listed.has(bundle.slug), true);
+  const expectedVersions = new Map([
+    ["cloudflare", "1.0.0"],
+    ["wrangler", "1.0.0"],
+    ["workers-best-practices", "1.0.0"],
+    ["cloudflare-docs", "1.0.1"],
+    ["cloudflare-api", "1.0.1"],
+  ]);
   for (const member of bundle.config.members) {
     assert.equal(listed.has(member.slug), false, member.slug);
     const ability = bySlug.get(member.slug);
-    assert.equal(ability.version, "1.0.0");
+    assert.equal(ability.version, expectedVersions.get(member.slug), member.slug);
     assert.equal(ability.configVersion, 1);
     assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
   }
@@ -650,7 +657,7 @@ test("only the Zhihu bundle is independently listed; both members retain bilingu
   for (const slug of ["zhihu-search", "zhihu-search-mcp"]) {
     assert.equal(listed.has(slug), false);
     const member = bySlug.get(slug);
-    assert.equal(member.version, "2.0.0");
+    assert.equal(member.version, "2.0.1");
     assert.equal(member.configVersion, 1);
     assert.ok(member.name.trim());
     assert.ok(member.detail.i18n.zh.name.trim());
@@ -699,7 +706,7 @@ for (const slug of ["zhihu-research", "zhihu-search", "zhihu-search-mcp"]) {
       assert.match(text, /Youth/u);
       assert.doesNotMatch(text, /uvx|--from|stdio|ZHIHU_ACCESS_SECRET|PyPI|SHA-256|configVersion/u);
       const links = blocks.filter((block) => block.type === "links").flatMap((block) => block.items);
-      assert.ok(links.some((link) => link.href.includes("vetta-official-marketplace") && link.href.includes("README")));
+      assert.ok(links.some((link) => link.href.includes("youth-official-marketplace") && link.href.includes("README")));
       if (slug !== "zhihu-search") {
         assert.match(text, /\buv\b/u, "Do not hide the current runtime prerequisite");
         assert.match(text, /Access Secret/u, "Name the credential the installation dialog asks for");
