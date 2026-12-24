@@ -353,7 +353,7 @@ bundle 只是一个可勾选安装的集合，自己没有可执行内容：
     "format": "blocks",
     "path": "detail.json",
     "fallback": "README.md",
-    "meta": [{ "key": "repository", "value": "https://github.com/openvetta/vetta-official-marketplace" }],
+    "meta": [{ "key": "repository", "value": "https://github.com/HutchB/youth-official-marketplace" }],
     "i18n": { "zh": { "path": "detail.zh.json" } }
   }
 }

@@ -56,7 +56,7 @@
         },
         {
           "title": "确认并提交",
-          "description": "Youth 用你的 GitHub 登录把 issue 提交到 github.com/openvetta/open-vetta。如果没有 GitHub CLI，会先询问你，再帮你安装，并给出登录链接和验证码，点一下就能授权。"
+          "description": "Youth 用你的 GitHub 登录把 issue 提交到 github.com/yongsiaigc-source/Youth。如果没有 GitHub CLI，会先询问你，再帮你安装，并给出登录链接和验证码，点一下就能授权。"
         }
       ]
     },
@@ -72,15 +72,15 @@
       "items": [
         {
           "label": "已有 issue",
-          "href": "https://github.com/openvetta/open-vetta/issues"
+          "href": "https://github.com/yongsiaigc-source/Youth/issues"
         },
         {
           "label": "Discussions",
-          "href": "https://github.com/openvetta/open-vetta/discussions"
+          "href": "https://github.com/yongsiaigc-source/Youth/discussions"
         },
         {
           "label": "报告安全问题",
-          "href": "https://github.com/openvetta/open-vetta/security/advisories/new"
+          "href": "https://github.com/yongsiaigc-source/Youth/security/advisories/new"
         }
       ]
     }

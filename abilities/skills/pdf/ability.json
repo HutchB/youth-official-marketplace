@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "pdf",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -11,7 +11,7 @@
     "meta": [
       {
         "key": "repository",
-        "value": "https://github.com/openvetta/vetta-official-marketplace"
+        "value": "https://github.com/HutchB/youth-official-marketplace"
       },
       {
         "key": "license",

@@ -1,7 +1,7 @@
 {
   "id": "vetta-generative-ui",
   "name": "%name%",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
