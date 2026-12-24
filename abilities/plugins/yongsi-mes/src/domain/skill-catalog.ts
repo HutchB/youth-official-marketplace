@@ -2,7 +2,7 @@ import type { MesDomain } from "./tool-catalog.js";
 
 /**
  * 内置技能清单：与 `agent/skills/<id>/SKILL.md` 及 `plugin.json#agent.skillPresentation` 保持一致。
- * 工作台「技能」页用它展示配套的流程说明书与 MES 专员的关系；
+ * 工作台「技能」页用目录 + 详情展示 9 份流程说明书及其与 MES 工具的配套关系；
  * 新增 / 改名 SKILL.md 时同步这里与 locales 的 `skills.*` 文案。
  * 技能包来源：YouthClaw MES 技能包（`mes-*`，按业务域拆分，`mes-public` 为跨环节公共入口）。
  */

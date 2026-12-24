@@ -3,9 +3,14 @@
 Marketplace plugin that connects the KTG-MES manufacturing execution system to Youth:
 sign in once, and the agent gets every MES endpoint as an agent-visible tool, plus per-domain
 flow playbooks (agent skills), an operations dashboard, a read-only tool catalog, and a
-skills & specialist overview. Questions are asked in normal Youth conversations with the
-plugin / MES Specialist selected; the plugin's workbench shows the dashboard, tool catalog and
-bundled skills and never runs a chat of its own.
+playbooks overview. Questions are asked in normal Youth conversations with the plugin's
+visible skill selected; the plugin's workbench shows the dashboard, tool catalog and bundled
+playbooks and never runs a chat of its own.
+
+The host retired agent profiles in ADR-0186 (the `agent.agents` manifest field is ignored).
+The plugin therefore no longer ships a specialist agent: the specialist's working method
+(domain routing, query-before-write, restate-and-confirm, communication habits) now lives in
+the visible `mes-public` skill so every conversation that loads it keeps the same discipline.
 
 ## Layout
 
@@ -17,7 +22,6 @@ bundled skills and never runs a chat of its own.
 | Workbench UI (connection / dashboard / tool catalog / skills) | `src/features/` |
 | Shared UI primitives and hooks | `src/shared/` |
 | Flow playbooks packaged as skills | `agent/skills/` |
-| Contributed MES Specialist agent | `agent/agents/mes-assistant.md` |
 | Runtime i18n catalogs | `locales/` |
 | Marketplace presentation | `ability.json`, `presentation/detail.json`, `presentation/detail.zh.json` |
 
@@ -61,12 +65,13 @@ bundled skills and never runs a chat of its own.
   with an enriched description (domain tag, write discipline, skill pointer). The catalog is
   cached in plugin storage so the tools register immediately on next launch.
 - **Write discipline**: write tools require `confirm=true`; the server rejects anything else.
-  The MES Specialist prompt and skills require the agent to restate every change and wait for
-  explicit user approval before sending `confirm=true`.
+  The playbooks (the visible `mes-public` skill carries the general working method) require the
+  agent to restate every change and wait for explicit user approval before sending `confirm=true`.
 - **No in-plugin chat**: the workbench shows the operations dashboard, the tool catalog and the
-  bundled skills & specialist page, but never runs a chat of its own.
-  Questions go through normal Youth conversations where the user selects the plugin / MES
-  Specialist; skills are loaded there (for example via `@skill:mes-public`). The model follows the
+  playbooks page, but never runs a chat of its own.
+  Questions go through normal Youth conversations where the user selects the Yongsi & Chengzi
+  MES skill (the visible `mes-public` skill, presented under the plugin name) or just asks;
+  skills are loaded there (for example via `@skill:mes-public`). The model follows the
   session's model selection (the manifest cannot pin one).
 - **Tool catalog**: the workbench tools tab classifies every MES tool into 查 / 增 / 改 / 删
   (query / create / update / delete). MES server annotations only expose readOnly/destructive
@@ -76,17 +81,21 @@ bundled skills and never runs a chat of its own.
 
 ## Skills & coexistence
 
-The plugin ships the YouthClaw MES skill pack under `agent/skills/`: `mes-public` (purchase
-requisitions / approvals / messages / master data — the user-visible entry skill) plus domain
-playbooks `mes-production`, `mes-feedback`, `mes-process`, `mes-warehouse`, `mes-purchase`,
-`mes-sales`, `mes-quality` and `mes-equipment`. Skill names use the `mes-` prefix: Youth keeps
-skills in a global name table where a duplicate name is shadowed by the first loaded one, so any
-other plugin shipping skills with the same names would conflict. Tool descriptions and the MES
-Specialist prompt reference these skills so the model loads the right playbook.
-The workbench's skills tab renders the same catalog (`src/domain/skill-catalog.ts`): the MES
-Specialist card, the agent → playbooks → tools relationship, each skill's flow steps and the
-write tools it covers. `manifest.test.ts` keeps the catalog aligned with `agent/skills/` and
-`plugin.json#agent.skillPresentation`.
+The plugin ships the YouthClaw MES skill pack under `agent/skills/`: `mes-public` (general
+working method plus purchase requisitions / approvals / messages / master data — the
+user-visible entry skill) plus domain playbooks `mes-production`, `mes-feedback`,
+`mes-process`, `mes-warehouse`, `mes-purchase`, `mes-sales`, `mes-quality` and `mes-equipment`.
+Skill names use the `mes-` prefix: Youth keeps skills in a global name table where a duplicate
+name is shadowed by the first loaded one, so any other plugin shipping skills with the same
+names would conflict. Tool descriptions reference these skills so the model loads the right
+playbook, and `mes-public` keeps the working discipline that used to live in the retired
+specialist agent prompt.
+The workbench's skills tab renders the same catalog (`src/domain/skill-catalog.ts`) as a
+catalog + detail layout: the collaboration flow (ask → load playbook → call tools → restate
+and confirm writes), each playbook's flow steps, its write tools and the SKILL.md source.
+`manifest.test.ts` keeps the catalog aligned with `agent/skills/` and
+`plugin.json#agent.skillPresentation`, and locks the removal of the retired specialist
+manifest/files.
 
 ## Develop
 

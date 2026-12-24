@@ -50,17 +50,44 @@
 	);
 }
 
-/* 登录卡片阴影：比普通卡片略抬升。 */
+/* 登录卡片阴影：只做轻微抬升，保持与宿主一致的细边卡片观感。 */
 .mes-login-card {
-	box-shadow:
-		0 1px 2px rgba(16, 16, 28, 0.04),
-		0 10px 30px -18px rgba(16, 16, 28, 0.18);
+	box-shadow: 0 1px 2px rgba(16, 16, 28, 0.04);
 }
 
-/* 需要优先处理的指标卡：淡玫红底 + 描边。 */
-.mes-hot-card {
-	border-color: color-mix(in srgb, #f43f5e 28%, var(--border));
+/* 需要优先处理的指标格：淡玫红底，不改变整张卡片的分隔线。 */
+.mes-hot-tile {
 	background: color-mix(in srgb, #f43f5e 3%, var(--card));
+}
+
+/* KPI 带：细线分隔的四格（手机 2 列、桌面 4 列）。 */
+.mes-kpi-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mes-kpi {
+	padding: 14px 16px;
+	border-left: 1px solid var(--border);
+}
+.mes-kpi:nth-child(2n + 1) {
+	border-left: 0;
+}
+.mes-kpi:nth-child(n + 3) {
+	border-top: 1px solid var(--border);
+}
+@media (min-width: 1024px) {
+	.mes-kpi-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.mes-kpi:nth-child(2n + 1) {
+		border-left: 1px solid var(--border);
+	}
+	.mes-kpi:nth-child(4n + 1) {
+		border-left: 0;
+	}
+	.mes-kpi:nth-child(n + 3) {
+		border-top: 0;
+	}
 }
 
 /* 设备授权等待态的授权码框：虚线主色框，供用户与网页比对。 */

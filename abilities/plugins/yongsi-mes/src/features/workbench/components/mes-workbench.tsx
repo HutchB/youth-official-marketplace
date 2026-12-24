@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import type { PluginWorkspaceViewHeader } from "@vetta-org/plugin-sdk";
 import type { MesUiDeps } from "../../../shared/plugin-deps.js";
 import { ConnectionStatusPill } from "../../../shared/components/connection-status-pill.js";
+import { IconTile } from "../../../shared/components/icon-tile.js";
 import { useMesSnapshot } from "../../../shared/hooks/use-runtime-snapshot.js";
+import type { ToneName } from "../../../shared/styles/palette.js";
 import { ConnectionForm } from "../../connection/components/connection-form.js";
 import { SkillsPanel } from "../../skills/components/skills-panel.js";
 import { ToolInventory } from "../../tool-inventory/components/tool-inventory.js";
@@ -10,6 +12,12 @@ import { WorkbenchHeader, type WorkbenchTab } from "./workbench-header.js";
 import { WorkbenchOverview } from "./workbench-overview.js";
 
 export const WORKBENCH_VIEW_ID = "workbench";
+
+const LOGIN_FEATURES: readonly { icon: string; tone: ToneName; titleKey: string; descKey: string }[] = [
+	{ icon: "icon-[solar--server-square-linear]", tone: "sky", titleKey: "workbench.capTools", descKey: "workbench.capToolsDesc" },
+	{ icon: "icon-[solar--book-bookmark-linear]", tone: "violet", titleKey: "workbench.capDomains", descKey: "workbench.capDomainsDesc" },
+	{ icon: "icon-[solar--chart-square-linear]", tone: "emerald", titleKey: "workbench.capDashboard", descKey: "workbench.capDashboardDesc" },
+];
 
 /** 工作台：未连接时是品牌登录页；连接后按「概览 / 工具 / 技能」标签页展示。 */
 export function MesWorkbenchView({ deps }: { deps: MesUiDeps }) {
@@ -54,37 +62,49 @@ export function MesWorkbenchView({ deps }: { deps: MesUiDeps }) {
 	if (!connected) {
 		return (
 			<div className="mes-canvas mes-scroll h-full overflow-y-auto">
-				<div className="mes-login-glow flex min-h-full flex-col items-center justify-center px-6 py-9">
-					<div className="w-full max-w-[430px]">
-						<div className="mb-5 flex flex-col items-center gap-3 text-center">
-							{deps.iconUrl ? (
-								<img
-									src={deps.iconUrl}
-									alt=""
-									className="mes-login-card flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-background object-contain p-2"
-								/>
-							) : (
-								<span
-									className="mes-login-card flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-background text-primary"
-								>
-									<span className="icon-[solar--cpu-bolt-bold] text-2xl" />
-								</span>
-							)}
-							<h1 className="text-xl font-semibold tracking-tight text-foreground">{t("plugin.name")}</h1>
-							<p className="max-w-[380px] text-xs leading-5 text-muted-foreground">{t("workbench.loginSubtitle")}</p>
+				<div className="mes-login-glow flex min-h-full items-center justify-center px-6 py-10">
+					<div className="grid w-full max-w-[980px] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_430px]">
+						<div className="flex flex-col gap-5">
+							<div className="flex items-start gap-3.5">
+								{deps.iconUrl ? (
+									<img
+										src={deps.iconUrl}
+										alt=""
+										className="mes-login-card flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-background object-contain p-2"
+									/>
+								) : (
+									<span className="mes-login-card flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-background text-primary">
+										<span className="icon-[solar--cpu-bolt-bold] text-2xl" />
+									</span>
+								)}
+								<div className="min-w-0">
+									<h1 className="text-[22px] font-semibold leading-8 tracking-tight text-foreground">{t("plugin.name")}</h1>
+									<p className="mt-1 max-w-[440px] text-[13px] leading-6 text-muted-foreground">
+										{t("workbench.loginSubtitle")}
+									</p>
+								</div>
+							</div>
+							<ul className="flex flex-col gap-2.5">
+								{LOGIN_FEATURES.map((feature) => (
+									<li
+										key={feature.titleKey}
+										className="flex items-start gap-3 rounded-xl border border-border bg-card px-3.5 py-3"
+									>
+										<IconTile icon={feature.icon} tone={feature.tone} size="sm" />
+										<div className="min-w-0">
+											<div className="text-[13px] font-semibold text-foreground">{t(feature.titleKey)}</div>
+											<div className="mt-0.5 text-[12px] leading-5 text-muted-foreground">{t(feature.descKey)}</div>
+										</div>
+									</li>
+								))}
+							</ul>
 						</div>
 
-						<div className="mes-login-card rounded-[18px] border border-border bg-background p-5">
+						<div className="mes-login-card rounded-xl border border-border bg-background p-5">
 							<ConnectionForm deps={deps} />
-						</div>
-
-						<p className="mt-4 text-center text-[11px] text-muted-foreground">{t("workbench.sharedConfigNote")}</p>
-						<div className="mt-2.5 flex items-center justify-center gap-3 text-[11px] text-muted-foreground">
-							<span>{t("workbench.capTools")}</span>
-							<span className="h-[3px] w-[3px] rounded-full bg-muted-foreground opacity-50" />
-							<span>{t("workbench.capDomains")}</span>
-							<span className="h-[3px] w-[3px] rounded-full bg-muted-foreground opacity-50" />
-							<span>{t("workbench.capDashboard")}</span>
+							<p className="mt-4 text-center text-[11px] leading-4 text-muted-foreground">
+								{t("workbench.sharedConfigNote")}
+							</p>
 						</div>
 					</div>
 				</div>
@@ -94,7 +114,7 @@ export function MesWorkbenchView({ deps }: { deps: MesUiDeps }) {
 
 	return (
 		<div className="mes-canvas mes-scroll h-full overflow-y-auto">
-			<div className="mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-6 py-6">
+			<div className="mx-auto flex w-full max-w-[1160px] flex-col gap-4 px-5 py-5 lg:px-7">
 				<WorkbenchHeader deps={deps} activeTab={tab} onTabChange={setTab} />
 				{tab === "overview" ? <WorkbenchOverview deps={deps} /> : null}
 				{tab === "tools" ? <ToolInventory deps={deps} /> : null}

@@ -2,7 +2,7 @@
 	"id": "yongsi-mes",
 	"name": "%plugin.name%",
 	"icon": "assets/icon.svg",
-	"version": "0.1.12",
+	"version": "0.2.0",
 	"pluginApiVersion": "^2.0.0",
 	"entry": "dist/mf-manifest.json",
 	"moduleFederation": {
@@ -38,18 +38,7 @@
 					"displayDescription": "%plugin.description%"
 				}
 			}
-		},
-		"agents": [
-			{
-				"id": "mes-assistant",
-				"name": "%agent.assistant.name%",
-				"description": "%agent.assistant.description%",
-				"mentionHandle": "mes",
-				"avatar": "agent/avatars/mes-assistant.svg",
-				"systemPromptPath": "agent/agents/mes-assistant.md",
-				"abilities": "all"
-			}
-		]
+		}
 	},
 	"defaultLocale": "zh",
 	"description": "%plugin.description%",

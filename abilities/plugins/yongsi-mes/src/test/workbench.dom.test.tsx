@@ -32,6 +32,8 @@ function createDeps(
 		status?: "unconfigured" | "error";
 		error?: string | null;
 		mode?: "password" | "deviceAuth";
+		/** 已连接但看板首次加载尚未返回。 */
+		homeLoading?: boolean;
 	} = {},
 ) {
 	const connected = options.connected !== false;
@@ -186,6 +188,14 @@ function createDeps(
 			: [],
 		refreshedAt: connected ? 1770000000000 : null,
 	};
+	if (options.homeLoading) {
+		snapshot.home = null;
+		snapshot.homeLoading = true;
+		snapshot.workorders = [];
+		snapshot.workordersTotal = 0;
+		snapshot.messages = [];
+		snapshot.refreshedAt = null;
+	}
 
 	let currentSnapshot = snapshot;
 	const listeners = new Set<() => void>();
@@ -509,35 +519,45 @@ describe("MES workbench", () => {
 		expect(screen.queryByPlaceholderText("wb.askPlaceholder")).toBeNull();
 	});
 
-	it("shows the bundled skills and specialist agent, expanding flow steps and write tools", async () => {
+	it("shows a loading state while the dashboard is still fetching", () => {
+		const { deps } = createDeps({ homeLoading: true });
+		const { Workbench } = createMesWorkbench(deps);
+		render(<Workbench />);
+
+		expect(screen.getByText("dashboard.loading")).toBeTruthy();
+		expect(screen.queryByText("dashboard.openWorkorders")).toBeNull();
+	});
+
+	it("shows playbooks without a specialist, switching the detail pane and expanding flow and source", async () => {
 		const { deps } = createDeps();
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
 		fireEvent.click(await screen.findByText("wb.tab.skills"));
 		expect(screen.getByText("skills.title")).toBeTruthy();
-		expect(screen.getByText("agent.assistant.name")).toBeTruthy();
-		expect(screen.getByText("skills.visible")).toBeTruthy();
-		expect(screen.getAllByText("skills.autoLoaded")).toHaveLength(8);
-		expect(screen.getByText("mes-production")).toBeTruthy();
-		expect(screen.getByText("skills.production.name")).toBeTruthy();
+		expect(screen.getByText("skills.howTitle")).toBeTruthy();
+		expect(screen.queryByText("agent.assistant.name")).toBeNull();
+		expect(screen.getAllByText(/skills\.stepCountShort/)).toHaveLength(9);
 
-		const flowButtons = screen.getAllByText("skills.viewFlow");
-		expect(flowButtons).toHaveLength(9);
-		fireEvent.click(flowButtons[0] as HTMLElement);
+		// 默认选中公共事务说明书：详情展示流程步骤与写入工具。
+		expect(screen.getByText("skills.visible")).toBeTruthy();
 		expect(screen.getByText("skills.step.apply")).toBeTruthy();
 		expect(screen.getByText("skills.step.masterData")).toBeTruthy();
 		expect(screen.getByText("requisition_write")).toBeTruthy();
-		expect(screen.getByText("tools.collapse")).toBeTruthy();
 
-		// 可以查看技能原文（SKILL.md 原始内容），再次点击收起
-		const sourceButtons = screen.getAllByText("skills.viewSource");
-		expect(sourceButtons).toHaveLength(9);
-		fireEvent.click(sourceButtons[0] as HTMLElement);
+		// 切到生产域说明书：详情与流程、写入工具一起切换。
+		fireEvent.click(screen.getByRole("button", { name: /skills\.production\.name/ }));
+		expect(screen.getByText("skills.autoLoaded")).toBeTruthy();
+		expect(screen.getByText("skills.step.prodOrder")).toBeTruthy();
+		expect(screen.getByText("production_order_write")).toBeTruthy();
+		expect(screen.queryByText("requisition_write")).toBeNull();
+
+		// 查看所选说明书的 SKILL.md 原文，再次点击收起。
+		fireEvent.click(screen.getByText("skills.viewSource"));
 		expect(screen.getByText("skills.sourceLabel")).toBeTruthy();
-		expect(screen.getByText(/name: mes-public/)).toBeTruthy();
+		expect(screen.getByText(/name: mes-production/)).toBeTruthy();
 		fireEvent.click(screen.getByText("skills.hideSource"));
-		expect(screen.queryByText(/name: mes-public/)).toBeNull();
+		expect(screen.queryByText(/name: mes-production/)).toBeNull();
 	});
 
 	it("shows operation tags with risk marks and filters tools by operation", async () => {

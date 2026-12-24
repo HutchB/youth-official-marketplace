@@ -17,3 +17,14 @@ export const DOMAIN_STYLE: Record<MesDomain, { icon: string; tone: ToneName }> =
 	message: { icon: "icon-[solar--letter-linear]", tone: "slate" },
 	system: { icon: "icon-[solar--server-linear]", tone: "slate" },
 };
+
+/** 公共事务说明书（对话入口）不属于单个业务域，用文档图标与天蓝色。 */
+export const PUBLIC_SKILL_STYLE: { icon: string; tone: ToneName } = {
+	icon: "icon-[solar--document-text-linear]",
+	tone: "sky",
+};
+
+/** 说明书列表/详情共用的图标与色调。 */
+export function skillStyle(skill: { domain: MesDomain | null }): { icon: string; tone: ToneName } {
+	return skill.domain ? DOMAIN_STYLE[skill.domain] : PUBLIC_SKILL_STYLE;
+}

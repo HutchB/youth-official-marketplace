@@ -113,13 +113,17 @@ describe("yongsi-mes manifest", () => {
 		expect(presented?.displayDescription).toBe("%plugin.description%");
 	});
 
-	it("ships the MES Specialist agent with its prompt and avatar", () => {
-		const agent = manifest.agent?.agents?.[0];
-		expect(agent?.id).toBe("mes-assistant");
-		expect(agent?.abilities).toBe("all");
-		expect(agent?.systemPromptPath && existsSync(join(ROOT, agent.systemPromptPath))).toBe(true);
-		expect(agent?.avatar && existsSync(join(ROOT, agent.avatar))).toBe(true);
-		expect(readFileSync(join(ROOT, agent?.systemPromptPath ?? ""), "utf8")).toContain("confirm=true");
+	it("no longer declares the retired specialist agent; its working rules live in the visible skill", () => {
+		// 智能体档案已从宿主下线（ADR-0186）：清单不再声明 agent.agents，人设与纪律写进可见技能。
+		expect(manifest.agent?.agents).toBeUndefined();
+		expect(existsSync(join(ROOT, "agent/agents"))).toBe(false);
+		expect(existsSync(join(ROOT, "agent/avatars"))).toBe(false);
+		expect(zh["agent.assistant.name"]).toBeUndefined();
+		expect(en["agent.assistant.name"]).toBeUndefined();
+		const skill = readFileSync(join(ROOT, "agent/skills/mes-public/SKILL.md"), "utf8");
+		expect(skill).toContain("先查后写");
+		expect(skill).toContain("复述再确认");
+		expect(skill).toContain("confirm=true");
 	});
 
 	it("resolves every %key% placeholder in plugin.json from both locales", () => {
