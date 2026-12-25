@@ -2,9 +2,9 @@
 
 Marketplace plugin that connects the KTG-MES manufacturing execution system to Youth:
 sign in once, and the agent gets every MES endpoint as an agent-visible tool, plus per-domain
-flow playbooks (agent skills), an operations dashboard, a read-only tool catalog, and a
+flow playbooks (agent skills), a workbench overview, a read-only tool catalog, and a
 playbooks overview. Questions are asked in normal Youth conversations with the plugin's
-visible skill selected; the plugin's workbench shows the dashboard, tool catalog and bundled
+visible skill selected; the plugin's workbench shows the overview, tool catalog and bundled
 playbooks and never runs a chat of its own.
 
 The host retired agent profiles in ADR-0186 (the `agent.agents` manifest field is ignored).
@@ -19,7 +19,7 @@ the visible `mes-public` skill so every conversation that loads it keeps the sam
 | Assembly entry (registration only) | `src/index.tsx` |
 | MES protocol, connection state, tool classification | `src/domain/` |
 | Agent tool registration (`mes_*` tools + entry tools) | `src/tools/register-tools.ts` |
-| Workbench UI (connection / dashboard / tool catalog / skills) | `src/features/` |
+| Workbench UI (connection / overview / tool catalog / playbooks) | `src/features/` |
 | Shared UI primitives and hooks | `src/shared/` |
 | Flow playbooks packaged as skills | `agent/skills/` |
 | Runtime i18n catalogs | `locales/` |
@@ -57,7 +57,7 @@ the visible `mes-public` skill so every conversation that loads it keeps the sam
   error toast. Only actions you trigger yourself (save/test/authorize) surface a toast on
   failure. The login card also has a **Refresh** action (top-right, and inside the red error
   box) for any unconnected state: it cancels an in-flight device authorization, clears the
-  stale error/authorization result plus the cached dashboard, workorder and message data and
+  stale error/authorization result plus the cached overview, workorder and message data and
   the tool-result cache, reloads the saved settings, and retries the connection with the
   saved credentials — or falls back to a clean login card when nothing is saved.
 - **Tool surface**: on connect the plugin fetches `tools/list` from the MES MCP endpoint
@@ -67,7 +67,7 @@ the visible `mes-public` skill so every conversation that loads it keeps the sam
 - **Write discipline**: write tools require `confirm=true`; the server rejects anything else.
   The playbooks (the visible `mes-public` skill carries the general working method) require the
   agent to restate every change and wait for explicit user approval before sending `confirm=true`.
-- **No in-plugin chat**: the workbench shows the operations dashboard, the tool catalog and the
+- **No in-plugin chat**: the workbench shows the workbench overview, the tool catalog and the
   playbooks page, but never runs a chat of its own.
   Questions go through normal Youth conversations where the user selects the Yongsi & Chengzi
   MES skill (the visible `mes-public` skill, presented under the plugin name) or just asks;
@@ -79,11 +79,28 @@ the visible `mes-public` skill so every conversation that loads it keeps the sam
   `src/domain/tool-catalog.ts`) with a safe fallback; update and delete are marked as high-risk.
   No MES server change is needed.
 
+## MCP 1.8.0 sync
+
+The plugin targets the mes-mcp 1.8.0 tool surface (69 tools):
+
+- `home_summary` and the board/report tools (`sales_board_query`, `purchase_board_query`,
+  `stock_daily_query`, `transaction_statistics`) were retired by MCP 1.7.0, along with
+  `list_sn` and `stocktaking_query`. The workbench overview no longer calls `home_summary`:
+  it composes `workorder_query(scope=schedule_summary)`,
+  `workorder_query(scope=with_tasks, status=PRODUCING)`, `pending_query(scope=counts)`,
+  `list_stock_alarm`, `approval_write(action=pending_counts)` and
+  `message_query(my_list / unread_count)`. Full reports stay on the MES web page.
+- New hubs `system_query` (organization domain), `intent_order_write`, `vendor_cert_write`
+  and `outsource_write` are mapped in `src/domain/tool-catalog.ts`; `task_write(batch_schedule)`
+  and `task_query(scope=gantt)` `locked` are covered by the updated `mes-production` skill.
+- The 9 SKILL.md files under `agent/skills/` are synced from mes-mcp `skill/` (1.7.0/1.8.0
+  content). `mes-public` additionally keeps the plugin entry "通用工作方式" section.
+
 ## Skills & coexistence
 
-The plugin ships the YouthClaw MES skill pack under `agent/skills/`: `mes-public` (general
-working method plus purchase requisitions / approvals / messages / master data — the
-user-visible entry skill) plus domain playbooks `mes-production`, `mes-feedback`,
+The plugin ships the MES skill pack synced from mes-mcp under `agent/skills/`: `mes-public`
+(general working method plus purchase requisitions / approvals / messages / master data —
+the user-visible entry skill) plus domain playbooks `mes-production`, `mes-feedback`,
 `mes-process`, `mes-warehouse`, `mes-purchase`, `mes-sales`, `mes-quality` and `mes-equipment`.
 Skill names use the `mes-` prefix: Youth keeps skills in a global name table where a duplicate
 name is shadowed by the first loaded one, so any other plugin shipping skills with the same

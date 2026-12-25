@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { MesResultCache, parseHomeSummary, parseLoginInfo, shapeToolResult, type ToolResultText } from "../domain/tool-results.js";
+import {
+	MesResultCache,
+	parseApprovalCounts,
+	parseLoginInfo,
+	parseQcPendingCounts,
+	parseStockAlarms,
+	parseUnreadCount,
+	parseWorkorderSummary,
+	shapeToolResult,
+	type ToolResultText,
+} from "../domain/tool-results.js";
 import type { MesTool, MesToolResult } from "../domain/mes-types.js";
 
 const text: ToolResultText = {
@@ -107,9 +117,50 @@ describe("response parsers", () => {
 		expect(parseLoginInfo(result("plain text"))).toBeNull();
 	});
 
-	it("parses the home summary payload", () => {
-		const summary = parseHomeSummary(result({ kpi: { workorderOpen: 7 }, todos: [], trend: [] }));
-		expect(summary?.kpi?.workorderOpen).toBe(7);
-		expect(parseHomeSummary(result([1, 2]))).toBeNull();
+	it("parses the overview query payloads (schedule summary, qc counts, approvals, stock alarms, unread)", () => {
+		expect(parseWorkorderSummary(result({ confirmed: 2, scheduled: 1, producing: 4, finished: 10, overdue: 2 }))).toEqual({
+			confirmed: 2,
+			scheduled: 1,
+			producing: 4,
+			finished: 10,
+			overdue: 2,
+		});
+		expect(parseWorkorderSummary(result([1, 2]))).toBeNull();
+		expect(
+			parseQcPendingCounts(
+				result({
+					rows: [
+						{ qcType: "IQC", cnt: 1 },
+						{ qcType: "PQC", cnt: 2 },
+						{ qcType: "OQC", cnt: 1 },
+						{ qcType: "RQC", cnt: 0 },
+					],
+				}),
+			),
+		).toEqual({ total: 4, iqc: 1, pqc: 2, oqc: 1, rqc: 0 });
+		expect(parseQcPendingCounts(result({ IQC: 3, PQC: 1 }))).toEqual({ total: 4, iqc: 3, pqc: 1, oqc: 0, rqc: 0 });
+		expect(parseQcPendingCounts(result("plain text"))).toBeNull();
+		expect(
+			parseApprovalCounts(
+				result({
+					itemrecpt: { pending: 2, exec: 1 },
+					issue: { pending: 1, exec: 0 },
+				}),
+			),
+		).toEqual({
+			itemrecpt: { pending: 2, exec: 1 },
+			issue: { pending: 1, exec: 0 },
+		});
+		expect(parseApprovalCounts(result([1, 2]))).toBeNull();
+		const alarms = parseStockAlarms(
+			result({
+				total: 5,
+				rows: [{ itemCode: "M1", itemName: "冷轧卷板", currentStock: 3.5, minStock: 8 }],
+			}),
+		);
+		expect(alarms.total).toBe(5);
+		expect(alarms.rows[0]).toMatchObject({ itemCode: "M1", itemName: "冷轧卷板", currentStock: 3.5, minStock: 8 });
+		expect(parseUnreadCount(result({ unreadCount: 3 }))).toBe(3);
+		expect(parseUnreadCount(result({ unreadCount: "2" }))).toBe(2);
 	});
 });

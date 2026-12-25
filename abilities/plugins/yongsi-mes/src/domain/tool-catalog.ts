@@ -11,6 +11,7 @@ export type MesDomain =
 	| "equipment"
 	| "masterData"
 	| "scheduling"
+	| "organization"
 	| "approval"
 	| "message"
 	| "system";
@@ -26,6 +27,7 @@ export const MES_DOMAIN_ORDER: readonly MesDomain[] = [
 	"equipment",
 	"masterData",
 	"scheduling",
+	"organization",
 	"approval",
 	"message",
 	"system",
@@ -46,6 +48,7 @@ export const DOMAIN_SKILL: Record<MesDomain, string> = {
 	equipment: "mes-equipment",
 	masterData: PUBLIC_SKILL,
 	scheduling: PUBLIC_SKILL,
+	organization: PUBLIC_SKILL,
 	approval: PUBLIC_SKILL,
 	message: PUBLIC_SKILL,
 	system: PUBLIC_SKILL,
@@ -53,10 +56,11 @@ export const DOMAIN_SKILL: Record<MesDomain, string> = {
 
 /** 按服务端 tools/list 的实际工具名划分业务域。 */
 const TOOL_DOMAIN: Record<string, MesDomain> = {
-	// 系统 / 首页 / 打印
+	// 系统 / 打印
 	check_login: "system",
 	get_server_info: "system",
-	home_summary: "system",
+	// 组织架构（只读：选审核人）
+	system_query: "organization",
 	get_barcode_url: "warehouse",
 	get_item_recpt_print_data: "warehouse",
 	// 生产
@@ -84,19 +88,16 @@ const TOOL_DOMAIN: Record<string, MesDomain> = {
 	// 仓储
 	query_stock: "warehouse",
 	list_transaction: "warehouse",
-	transaction_statistics: "warehouse",
-	stock_daily_query: "warehouse",
 	list_storage: "warehouse",
 	storage_write: "warehouse",
 	list_batch: "warehouse",
 	list_roll: "warehouse",
-	list_sn: "warehouse",
 	wm_doc_query: "warehouse",
-	stocktaking_query: "warehouse",
 	list_stock_alarm: "warehouse",
 	prep_notice_query: "warehouse",
 	prep_notice_write: "warehouse",
 	misc_doc_write: "warehouse",
+	outsource_write: "warehouse",
 	// 质量
 	pending_query: "quality",
 	qc_doc_query: "quality",
@@ -112,7 +113,6 @@ const TOOL_DOMAIN: Record<string, MesDomain> = {
 	partner_write: "masterData",
 	// 采购
 	purchase_query: "purchase",
-	purchase_board_query: "purchase",
 	requisition_write: "purchase",
 	purchase_order_write: "purchase",
 	demand_write: "purchase",
@@ -121,12 +121,13 @@ const TOOL_DOMAIN: Record<string, MesDomain> = {
 	item_recpt_write: "purchase",
 	rt_vendor_query: "purchase",
 	rt_vendor_write: "purchase",
+	vendor_cert_write: "purchase",
 	// 销售
 	sales_order_query: "sales",
 	sales_order_write: "sales",
 	sales_refund_query: "sales",
-	sales_board_query: "sales",
 	refund_write: "sales",
+	intent_order_write: "sales",
 	// 设备
 	dv_query: "equipment",
 	dv_write: "equipment",
@@ -193,6 +194,9 @@ const WRITE_OPERATIONS: Record<string, readonly ToolOperation[]> = {
 	bom_write: ["create", "update", "delete"],
 	refund_write: ["create", "update", "delete"],
 	rt_vendor_write: ["create", "update", "delete"],
+	intent_order_write: ["create", "update", "delete"],
+	vendor_cert_write: ["create", "update", "delete"],
+	outsource_write: ["create", "update", "delete"],
 };
 
 /** 推断工具支持的操作集合：查 / 增 / 改 / 删。 */
@@ -255,6 +259,7 @@ export const DOMAIN_LABEL: Record<MesDomain, string> = {
 	equipment: "设备",
 	masterData: "主数据",
 	scheduling: "排班",
+	organization: "组织架构",
 	approval: "审批",
 	message: "消息",
 	system: "系统",

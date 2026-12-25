@@ -34,6 +34,8 @@ permissions:
 
 # 报工管理操作规范
 
+> 对应 mes-mcp 1.7.0（工具名与参数以服务端 tools/list 为准；核对命令 `python skill/check_skill.py`）。
+
 ## 一、通用写入安全规范（必须遵守）
 
 1. **先查后写**：taskId 必来自 `task_query`；报工数量禁止编造，以用户口述为准。

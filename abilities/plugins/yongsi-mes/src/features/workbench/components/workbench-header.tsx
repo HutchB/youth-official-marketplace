@@ -25,14 +25,14 @@ export function WorkbenchHeader({
 }) {
 	const { runtime, t, notify } = deps;
 	const snapshot = useMesSnapshot(runtime);
-	const { state, homeLoading } = snapshot;
+	const { state, overviewLoading } = snapshot;
 	const webUrl = state.config.authUrl.trim() || suggestWebUrl(state.config.baseUrl);
 	const activeTitleKey = TABS.find((tab) => tab.id === activeTab)?.titleKey ?? "dashboard.title";
 	const toolCount = state.tools.length;
 
 	const refresh = async () => {
 		try {
-			await runtime.refreshHome();
+			await runtime.refreshOverview();
 		} catch (error) {
 			notify({ message: t("notify.dashboardFailed"), error });
 		}
@@ -92,8 +92,8 @@ export function WorkbenchHeader({
 						{t("connection.openWeb")}
 					</ActionButton>
 				) : null}
-				<ActionButton size="sm" variant="ghost" onClick={() => void refresh()} disabled={homeLoading}>
-					{homeLoading ? <LoadingSpinner /> : <span className="icon-[solar--refresh-square-linear]" />}
+				<ActionButton size="sm" variant="ghost" onClick={() => void refresh()} disabled={overviewLoading}>
+					{overviewLoading ? <LoadingSpinner /> : <span className="icon-[solar--refresh-square-linear]" />}
 					{t("common.refresh")}
 				</ActionButton>
 				<ActionButton size="sm" variant="ghost" onClick={() => void runtime.disconnect()}>

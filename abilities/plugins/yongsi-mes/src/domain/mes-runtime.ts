@@ -6,10 +6,14 @@ import { MesDeviceAuthFlow } from "./mes-device-auth.js";
 import type { ToolResultText } from "./tool-results.js";
 import {
 	MesResultCache,
-	parseHomeSummary,
+	parseApprovalCounts,
 	parseLoginInfo,
 	parseMessageList,
+	parseQcPendingCounts,
+	parseStockAlarms,
+	parseUnreadCount,
 	parseWorkorderProgress,
+	parseWorkorderSummary,
 	shapeToolResult,
 	type MesToolOutcome,
 } from "./tool-results.js";
@@ -17,10 +21,10 @@ import type {
 	MesConnectionConfig,
 	MesConnectionState,
 	MesConnectionStatus,
-	MesHomeSummary,
 	MesLoginInfo,
 	MesMessageItem,
 	MesDeviceAuthPhase,
+	MesOverviewData,
 	MesTool,
 	MesWorkorderProgress,
 } from "./mes-types.js";
@@ -43,14 +47,16 @@ export interface MesRuntimePorts {
 
 export interface MesRuntimeSnapshot {
 	state: MesConnectionState;
-	home: MesHomeSummary | null;
-	homeLoading: boolean;
-	/** 生产中工单进度（看板「生产中工单」面板）。 */
+	overview: MesOverviewData | null;
+	overviewLoading: boolean;
+	/** 生产中工单进度（工作台概览「生产中工单」面板）。 */
 	workorders: readonly MesWorkorderProgress[];
 	workordersTotal: number;
-	/** 我的消息最近几条（看板「我的消息」面板）。 */
+	/** 我的消息最近几条（工作台概览「我的消息」面板）。 */
 	messages: readonly MesMessageItem[];
-	/** 最近一次看板刷新成功的时间戳。 */
+	/** 当前账号未读消息数。 */
+	unreadCount: number;
+	/** 最近一次概览刷新成功的时间戳。 */
 	refreshedAt: number | null;
 }
 
@@ -71,18 +77,19 @@ export class MesRuntime {
 	private status: MesConnectionState["status"] = "unconfigured";
 	private login: MesLoginInfo | null = null;
 	private error: string | null = null;
-	private home: MesHomeSummary | null = null;
-	private homeLoading = false;
+	private overview: MesOverviewData | null = null;
+	private overviewLoading = false;
 	private workorders: MesWorkorderProgress[] = [];
 	private workordersTotal = 0;
 	private messages: MesMessageItem[] = [];
+	private unreadCount = 0;
 	private refreshedAt: number | null = null;
 	private cached: MesRuntimeSnapshot | null = null;
 	private readonly listeners = new Set<Listener>();
 	private readonly toolListeners = new Set<ToolListener>();
 	private connectSeq = 0;
-	/** 看板刷新的代次：刷新连接/断开时递增，进行中的旧 refreshHome 结果作废。 */
-	private homeSeq = 0;
+	/** 概览刷新代次：刷新连接/断开时递增，进行中的旧 refreshOverview 结果作废。 */
+	private overviewSeq = 0;
 	private deviceAuthPhase: MesDeviceAuthPhase = "idle";
 	private deviceAuthMessage: string | undefined;
 	private deviceAuthUserCode: string | undefined;
@@ -145,11 +152,12 @@ export class MesRuntime {
 				tools: this.tools,
 				error: this.error,
 			},
-			home: this.home,
-			homeLoading: this.homeLoading,
+			overview: this.overview,
+			overviewLoading: this.overviewLoading,
 			workorders: this.workorders,
 			workordersTotal: this.workordersTotal,
 			messages: this.messages,
+			unreadCount: this.unreadCount,
 			refreshedAt: this.refreshedAt,
 		};
 	}
@@ -222,7 +230,8 @@ export class MesRuntime {
 			this.applyTools(tools);
 			await writeCachedTools(this.ports.storage, tools);
 			this.emit();
-			void this.refreshHome();
+			// 连接后的自动概览刷新失败不弹 Toast（与启动自动重连口径一致）；手动刷新才向用户报错。
+			void this.refreshOverview().catch(() => undefined);
 		} catch (error) {
 			if (seq !== this.connectSeq) return;
 			this.status = "error";
@@ -303,15 +312,16 @@ export class MesRuntime {
 
 	async disconnect(): Promise<void> {
 		this.connectSeq += 1;
-		this.homeSeq += 1;
-		this.homeLoading = false;
+		this.overviewSeq += 1;
+		this.overviewLoading = false;
 		this.deviceAuthFlow.cancel();
 		this.client = null;
 		this.login = null;
-		this.home = null;
+		this.overview = null;
 		this.workorders = [];
 		this.workordersTotal = 0;
 		this.messages = [];
+		this.unreadCount = 0;
 		this.refreshedAt = null;
 		this.error = null;
 		this.applyTools([]);
@@ -328,7 +338,7 @@ export class MesRuntime {
 	 */
 	async refreshConnection(): Promise<void> {
 		this.connectSeq += 1;
-		this.homeSeq += 1;
+		this.overviewSeq += 1;
 		this.deviceAuthFlow.cancel();
 		this.deviceAuthPhase = "idle";
 		this.deviceAuthMessage = undefined;
@@ -336,11 +346,12 @@ export class MesRuntime {
 		this.client = null;
 		this.login = null;
 		this.error = null;
-		this.home = null;
-		this.homeLoading = false;
+		this.overview = null;
+		this.overviewLoading = false;
 		this.workorders = [];
 		this.workordersTotal = 0;
 		this.messages = [];
+		this.unreadCount = 0;
 		this.refreshedAt = null;
 		this.results.clear();
 		this.applyTools([]);
@@ -352,25 +363,58 @@ export class MesRuntime {
 		await this.connect();
 	}
 
-	/** 刷新看板数据：首页汇总、生产中工单进度、我的消息三个 MCP 调用并发执行；附加面板失败不影响主看板。 */
-	async refreshHome(): Promise<void> {
-		if (!this.client || this.homeLoading) return;
-		const seq = ++this.homeSeq;
+	/**
+	 * 刷新工作台概览：MCP 1.7.0 起 `home_summary` 已随报表类工具下线，
+	 * 改为并行查询排产总览、生产中工单、我的消息、未读数、待检计数、库存预警与审批待办。
+	 * 排产总览失败视为整轮失败；其余查询互不影响，失败时保留上一次结果。
+	 */
+	async refreshOverview(): Promise<void> {
+		if (!this.client || this.overviewLoading) return;
+		const seq = ++this.overviewSeq;
 		const client = this.client;
-		this.homeLoading = true;
+		const previous = this.overview;
+		this.overviewLoading = true;
 		this.emit();
 		try {
-			const [homeResult, workordersResult, messagesResult] = await Promise.allSettled([
-				client.callTool("home_summary", {}),
+			const [
+				summaryResult,
+				workordersResult,
+				messagesResult,
+				unreadResult,
+				pendingResult,
+				alarmResult,
+				approvalResult,
+			] = await Promise.allSettled([
+				client.callTool("workorder_query", { scope: "schedule_summary" }),
 				client.callTool("workorder_query", { scope: "with_tasks", status: "PRODUCING", page_num: 1, page_size: 4 }),
 				client.callTool("message_query", { scope: "my_list", page_num: 1, page_size: 4 }),
+				client.callTool("message_query", { scope: "unread_count" }),
+				client.callTool("pending_query", { scope: "counts" }),
+				client.callTool("list_stock_alarm", { page_num: 1, page_size: 4 }),
+				client.callTool("approval_write", { action: "pending_counts" }),
 			]);
 			// 刷新连接/断开会使本轮结果作废，不能把旧会话的数据写回新状态。
-			if (seq !== this.homeSeq) return;
-			if (homeResult.status === "fulfilled") {
-				const summary = parseHomeSummary(homeResult.value);
-				if (summary) this.home = summary;
-			}
+			if (seq !== this.overviewSeq) return;
+			const stockAlarms =
+				alarmResult.status === "fulfilled"
+					? parseStockAlarms(alarmResult.value)
+					: { total: previous?.stockAlarmTotal ?? 0, rows: previous?.stockAlarms ?? [] };
+			this.overview = {
+				workorderSummary:
+					summaryResult.status === "fulfilled"
+						? parseWorkorderSummary(summaryResult.value)
+						: (previous?.workorderSummary ?? null),
+				qcPending:
+					pendingResult.status === "fulfilled"
+						? parseQcPendingCounts(pendingResult.value)
+						: (previous?.qcPending ?? null),
+				approvalCounts:
+					approvalResult.status === "fulfilled"
+						? parseApprovalCounts(approvalResult.value)
+						: (previous?.approvalCounts ?? null),
+				stockAlarmTotal: stockAlarms.total,
+				stockAlarms: stockAlarms.rows,
+			};
 			if (workordersResult.status === "fulfilled") {
 				const workorders = parseWorkorderProgress(workordersResult.value);
 				this.workorders = workorders.rows;
@@ -379,11 +423,14 @@ export class MesRuntime {
 			if (messagesResult.status === "fulfilled") {
 				this.messages = parseMessageList(messagesResult.value);
 			}
-			if (homeResult.status === "fulfilled") this.refreshedAt = Date.now();
-			if (homeResult.status === "rejected") throw homeResult.reason;
+			if (unreadResult.status === "fulfilled") {
+				this.unreadCount = parseUnreadCount(unreadResult.value);
+			}
+			if (summaryResult.status === "fulfilled") this.refreshedAt = Date.now();
+			if (summaryResult.status === "rejected") throw summaryResult.reason;
 		} finally {
-			if (seq === this.homeSeq) {
-				this.homeLoading = false;
+			if (seq === this.overviewSeq) {
+				this.overviewLoading = false;
 				this.emit();
 			}
 		}

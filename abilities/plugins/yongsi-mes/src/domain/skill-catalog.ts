@@ -4,7 +4,7 @@ import type { MesDomain } from "./tool-catalog.js";
  * 内置技能清单：与 `agent/skills/<id>/SKILL.md` 及 `plugin.json#agent.skillPresentation` 保持一致。
  * 工作台「技能」页用目录 + 详情展示 9 份流程说明书及其与 MES 工具的配套关系；
  * 新增 / 改名 SKILL.md 时同步这里与 locales 的 `skills.*` 文案。
- * 技能包来源：YouthClaw MES 技能包（`mes-*`，按业务域拆分，`mes-public` 为跨环节公共入口）。
+ * 技能包来源：mes-mcp 1.8.0 的 `skill/`（`mes-*`，按业务域拆分，`mes-public` 为跨环节公共入口并额外保留插件入口工作方式）。
  */
 export type SkillKey =
 	| "public"
@@ -45,8 +45,15 @@ export const MES_SKILLS: readonly MesSkillSpec[] = [
 		key: "production",
 		domain: "production",
 		visible: false,
-		steps: ["prodOrder", "workorder", "schedule", "task", "change"],
-		writeTools: ["production_order_write", "workorder_write", "task_write", "bom_write"],
+		steps: ["fulfill", "prodOrder", "workorder", "schedule", "adjust", "task", "change"],
+		writeTools: [
+			"production_order_write",
+			"workorder_write",
+			"task_write",
+			"bom_write",
+			"outsource_write",
+			"shortage_to_requisition",
+		],
 	},
 	{
 		id: "mes-feedback",
@@ -69,7 +76,7 @@ export const MES_SKILLS: readonly MesSkillSpec[] = [
 		key: "warehouse",
 		domain: "warehouse",
 		visible: false,
-		steps: ["checkStock", "prep", "issue", "rtIssue", "productReceipt", "itemReceipt", "miscDocs", "stocktake"],
+		steps: ["checkStock", "aging", "prep", "issue", "rtIssue", "productReceipt", "itemReceipt", "outsource", "miscDocs"],
 		writeTools: [
 			"issue_write",
 			"rt_issue_write",
@@ -78,6 +85,7 @@ export const MES_SKILLS: readonly MesSkillSpec[] = [
 			"misc_doc_write",
 			"prep_notice_write",
 			"storage_write",
+			"outsource_write",
 		],
 	},
 	{
@@ -85,23 +93,30 @@ export const MES_SKILLS: readonly MesSkillSpec[] = [
 		key: "purchase",
 		domain: "purchase",
 		visible: false,
-		steps: ["demandPool", "order", "arrival", "itemReceipt", "returnInvoice"],
-		writeTools: ["purchase_order_write", "demand_write", "arrival_write", "rt_vendor_write", "item_recpt_write"],
+		steps: ["demandPool", "order", "arrival", "itemReceipt", "returnInvoice", "vendorCert"],
+		writeTools: [
+			"purchase_order_write",
+			"demand_write",
+			"arrival_write",
+			"rt_vendor_write",
+			"item_recpt_write",
+			"vendor_cert_write",
+		],
 	},
 	{
 		id: "mes-sales",
 		key: "sales",
 		domain: "sales",
 		visible: false,
-		steps: ["createOrder", "confirmOrder", "productionOrder", "ship", "refund", "payment"],
-		writeTools: ["sales_order_write", "refund_write", "partner_write"],
+		steps: ["intent", "createOrder", "confirmOrder", "productionOrder", "ship", "refund", "payment"],
+		writeTools: ["intent_order_write", "sales_order_write", "refund_write", "partner_write"],
 	},
 	{
 		id: "mes-quality",
 		key: "quality",
 		domain: "quality",
 		visible: false,
-		steps: ["pendingInspect", "createSubmit", "startInspect", "completeInspect"],
+		steps: ["pendingInspect", "createSubmit", "startInspect", "completeInspect", "recptApply"],
 		writeTools: ["qc_doc_write", "qc_base_write"],
 	},
 	{

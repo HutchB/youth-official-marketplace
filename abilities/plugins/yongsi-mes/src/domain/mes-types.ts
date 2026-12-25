@@ -68,54 +68,54 @@ export interface MesMessageItem {
 	jumpUrl?: string;
 }
 
-/** `home_summary` 工具里插件会用到的子集；其余字段原样保留给模型。 */
-export interface MesHomeKpi {
-	workorderOpen?: number;
-	workorderOverdue?: number;
-	todayOutput?: number;
-	qualityRate?: number;
-	pendingInspect?: number;
-	qcIqc?: number;
-	qcPqc?: number;
-	qcOqc?: number;
-	qcRqc?: number;
-	approvalPending?: number;
-	pendingIssue?: number;
-	pendingProductRecpt?: number;
-	pendingItemRecpt?: number;
-	pendingSales?: number;
-	stockAlarm?: number;
-	machineryTotal?: number;
-	machineryWorking?: number;
-	machineryRepair?: number;
-	machineryStop?: number;
-	[key: string]: unknown;
+/** `workorder_query(scope=schedule_summary)` 的排产总览计数。 */
+export interface MesWorkorderSummary {
+	confirmed: number;
+	scheduled: number;
+	producing: number;
+	finished: number;
+	overdue: number;
 }
 
-export interface MesHomeAlert {
-	module?: string;
-	level?: string;
-	type?: string;
-	text?: string;
-	sub?: string;
-	path?: string;
+/** `pending_query(scope=counts)` 按检验类型聚合后的待检计数。 */
+export interface MesQcPendingCounts {
+	total: number;
+	iqc: number;
+	pqc: number;
+	oqc: number;
+	rqc: number;
 }
 
-export interface MesHomeTodo {
-	type?: string;
-	title?: string;
-	extra?: string;
-	path?: string;
-	count?: number;
-	level?: string;
+/** `approval_write(action=pending_counts)` 的单类单据待办数量。 */
+export interface MesApprovalCount {
+	/** 待审批数量。 */
+	pending: number;
+	/** 待执行数量。 */
+	exec: number;
 }
 
-export interface MesHomeSummary {
-	kpi?: MesHomeKpi;
-	todos?: MesHomeTodo[];
-	alerts?: MesHomeAlert[];
-	trend?: Array<Record<string, unknown>>;
-	[key: string]: unknown;
+/** `list_stock_alarm` 返回的库存预警行子集。 */
+export interface MesStockAlarmItem {
+	alarmType?: string;
+	itemCode?: string;
+	itemName?: string;
+	specification?: string;
+	currentStock?: number;
+	minStock?: number;
+	maxStock?: number;
+	alarmTime?: string;
+}
+
+/**
+ * 工作台概览数据：全部来自 MCP 1.8.0 仍保留的查询工具。
+ * 原 `home_summary` 已随报表类工具下线，概览不再依赖它。
+ */
+export interface MesOverviewData {
+	workorderSummary: MesWorkorderSummary | null;
+	qcPending: MesQcPendingCounts | null;
+	approvalCounts: Record<string, MesApprovalCount> | null;
+	stockAlarmTotal: number;
+	stockAlarms: readonly MesStockAlarmItem[];
 }
 
 /** 插件与 MES 的鉴权方式：账号密码（MCP 代登录）或设备授权 token（Bearer 直传）。 */

@@ -13,6 +13,7 @@ export const DOMAIN_STYLE: Record<MesDomain, { icon: string; tone: ToneName }> =
 	equipment: { icon: "icon-[solar--settings-linear]", tone: "slate" },
 	masterData: { icon: "icon-[solar--database-linear]", tone: "sky" },
 	scheduling: { icon: "icon-[solar--calendar-linear]", tone: "violet" },
+	organization: { icon: "icon-[solar--users-group-rounded-linear]", tone: "sky" },
 	approval: { icon: "icon-[solar--checklist-linear]", tone: "amber" },
 	message: { icon: "icon-[solar--letter-linear]", tone: "slate" },
 	system: { icon: "icon-[solar--server-linear]", tone: "slate" },

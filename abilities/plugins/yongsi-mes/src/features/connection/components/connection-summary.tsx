@@ -8,7 +8,7 @@ import type { MesUiDeps } from "../../../shared/plugin-deps.js";
 export function ConnectionSummary({ deps }: { deps: MesUiDeps }) {
 	const { runtime, t, notify } = deps;
 	const snapshot = useMesSnapshot(runtime);
-	const { state, home, homeLoading } = snapshot;
+	const { state, overviewLoading } = snapshot;
 	const webUrl = state.config.authUrl.trim() || suggestWebUrl(state.config.baseUrl);
 
 	const openWeb = async () => {
@@ -21,7 +21,7 @@ export function ConnectionSummary({ deps }: { deps: MesUiDeps }) {
 
 	const refresh = async () => {
 		try {
-			await runtime.refreshHome();
+			await runtime.refreshOverview();
 		} catch (error) {
 			notify({ message: t("notify.dashboardFailed"), error });
 		}
@@ -38,7 +38,6 @@ export function ConnectionSummary({ deps }: { deps: MesUiDeps }) {
 				{state.login?.roles?.length ? <span>{t("connection.roles", { roles: state.login.roles.join(" / ") })}</span> : null}
 				{state.login?.server_version ? <span>{t("connection.serverVersion", { version: state.login.server_version })}</span> : null}
 				<span>{t("connection.toolsReady", { count: state.tools.length })}</span>
-				{home?.todos?.length ? <span>{t("connection.todoCount", { count: home.todos.length })}</span> : null}
 			</div>
 			<div className="ml-auto flex shrink-0 items-center gap-2">
 				{webUrl ? (
@@ -47,8 +46,8 @@ export function ConnectionSummary({ deps }: { deps: MesUiDeps }) {
 						{t("connection.openWeb")}
 					</ActionButton>
 				) : null}
-				<ActionButton size="sm" variant="ghost" onClick={() => void refresh()} disabled={homeLoading}>
-					{homeLoading ? <LoadingSpinner /> : <span className="icon-[solar--refresh-square-linear]" />}
+				<ActionButton size="sm" variant="ghost" onClick={() => void refresh()} disabled={overviewLoading}>
+					{overviewLoading ? <LoadingSpinner /> : <span className="icon-[solar--refresh-square-linear]" />}
 					{t("common.refresh")}
 				</ActionButton>
 				<ActionButton size="sm" onClick={() => void disconnect()}>

@@ -42,6 +42,10 @@ describe("tool catalog", () => {
 		expect(domainOfTool("dv_query")).toBe("equipment");
 		expect(domainOfTool("md_write")).toBe("masterData");
 		expect(domainOfTool("cal_write")).toBe("scheduling");
+		expect(domainOfTool("system_query")).toBe("organization");
+		expect(domainOfTool("intent_order_write")).toBe("sales");
+		expect(domainOfTool("vendor_cert_write")).toBe("purchase");
+		expect(domainOfTool("outsource_write")).toBe("warehouse");
 		expect(domainOfTool("approval_write")).toBe("approval");
 		expect(domainOfTool("message_query")).toBe("message");
 		expect(domainOfTool("unknown_tool")).toBe("system");
@@ -59,6 +63,7 @@ describe("tool catalog", () => {
 		// 没有专册的域回落到公共入口技能
 		expect(DOMAIN_SKILL.masterData).toBe("mes-public");
 		expect(DOMAIN_SKILL.scheduling).toBe("mes-public");
+		expect(DOMAIN_SKILL.organization).toBe("mes-public");
 		expect(DOMAIN_SKILL.approval).toBe("mes-public");
 		expect(DOMAIN_SKILL.message).toBe("mes-public");
 		expect(DOMAIN_SKILL.system).toBe("mes-public");
@@ -92,6 +97,13 @@ describe("tool catalog", () => {
 			"query",
 			"update",
 		]);
+		for (const name of ["intent_order_write", "vendor_cert_write", "outsource_write"]) {
+			expect(toolOperations({ name, description: "MCP 1.7 新增写枢纽", inputSchema: {} })).toEqual([
+				"create",
+				"update",
+				"delete",
+			]);
+		}
 		expect(
 			toolOperations({
 				name: "unknown_write",

@@ -32,8 +32,8 @@ function createDeps(
 		status?: "unconfigured" | "error";
 		error?: string | null;
 		mode?: "password" | "deviceAuth";
-		/** 已连接但看板首次加载尚未返回。 */
-		homeLoading?: boolean;
+		/** 已连接但概览首次加载尚未返回。 */
+		overviewLoading?: boolean;
 	} = {},
 ) {
 	const connected = options.connected !== false;
@@ -121,44 +121,27 @@ function createDeps(
 				: [],
 			error: connectionError,
 		},
-		home: connected
+		overview: connected
 			? {
-					kpi: {
-						workorderOpen: 7,
-						workorderOverdue: 2,
-						pendingInspect: 4,
-						qcIqc: 1,
-						qcPqc: 2,
-						qcOqc: 1,
-						qcRqc: 0,
-						approvalPending: 1,
-						pendingIssue: 3,
-						pendingProductRecpt: 2,
-						pendingItemRecpt: 1,
-						pendingSales: 5,
-						stockAlarm: 3,
-						machineryTotal: 10,
-						machineryWorking: 8,
-						machineryRepair: 1,
-						machineryStop: 1,
+					workorderSummary: { confirmed: 2, scheduled: 1, producing: 4, finished: 10, overdue: 2 },
+					qcPending: { total: 4, iqc: 1, pqc: 2, oqc: 1, rqc: 0 },
+					approvalCounts: {
+						itemrecpt: { pending: 2, exec: 1 },
+						issue: { pending: 1, exec: 0 },
 					},
-					todos: [
-						{ type: "PURCHASE_AUDIT", title: "采购审核", extra: "采购申请待审核", path: "/cggl/requisition-audit", count: 6 },
-						{ type: "MY_MESSAGE", title: "我的消息", extra: "未读消息", path: "/my-message", count: 3 },
-					],
-					alerts: [
+					stockAlarmTotal: 3,
+					stockAlarms: [
 						{
-							level: "HIGH",
-							module: "PRO",
-							text: "MO202611200001 逾期 27 天",
-							sub: "需求日期已过",
-							path: "/mes/pro/workorder",
+							alarmType: "SHORTAGE",
+							itemCode: "M1",
+							itemName: "冷轧卷板 1.2×1250",
+							currentStock: 3.5,
+							minStock: 8,
 						},
 					],
-					trend: [],
 				}
 			: null,
-		homeLoading: false,
+		overviewLoading: false,
 		workorders: connected
 			? [
 					{
@@ -186,14 +169,16 @@ function createDeps(
 					},
 				]
 			: [],
+		unreadCount: connected ? 3 : 0,
 		refreshedAt: connected ? 1770000000000 : null,
 	};
-	if (options.homeLoading) {
-		snapshot.home = null;
-		snapshot.homeLoading = true;
+	if (options.overviewLoading) {
+		snapshot.overview = null;
+		snapshot.overviewLoading = true;
 		snapshot.workorders = [];
 		snapshot.workordersTotal = 0;
 		snapshot.messages = [];
+		snapshot.unreadCount = 0;
 		snapshot.refreshedAt = null;
 	}
 
@@ -226,11 +211,12 @@ function createDeps(
 			log.refreshCount += 1;
 			currentSnapshot = {
 				...currentSnapshot,
-				home: null,
-				homeLoading: false,
+				overview: null,
+				overviewLoading: false,
 				workorders: [],
 				workordersTotal: 0,
 				messages: [],
+				unreadCount: 0,
 				refreshedAt: null,
 				state: {
 					...currentSnapshot.state,
@@ -245,7 +231,7 @@ function createDeps(
 		},
 		testConnection: async () => ({ authenticated: true, username: "admin", roles: ["admin"], server_version: "1.6.0" }),
 		disconnect: async () => undefined,
-		refreshHome: async () => undefined,
+		refreshOverview: async () => undefined,
 		callTool: async (name: string, args: Record<string, unknown>) =>
 			({
 				ok: true,
@@ -473,7 +459,7 @@ describe("MES workbench", () => {
 		expect(screen.getByText("connection.methodDeviceAuth")).toBeTruthy();
 	});
 
-	it("shows the dashboard KPIs, workorder progress, todos, alerts and messages once connected", async () => {
+	it("shows the overview KPIs, workorder progress, approvals, alerts and messages once connected", async () => {
 		const { deps } = createDeps();
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
@@ -487,23 +473,28 @@ describe("MES workbench", () => {
 		expect(screen.getByText("WO202612160001")).toBeTruthy();
 		expect(screen.getByText("62%")).toBeTruthy();
 		expect(screen.getByText(/overview\.receivedQty/)).toBeTruthy();
-		// 今日待办 / 告警 / 我的消息
-		expect(screen.getByText("采购审核")).toBeTruthy();
-		expect(screen.getByText("MO202611200001 逾期 27 天")).toBeTruthy();
+		// 告警 / 审批待办 / 我的消息
+		expect(screen.getByText('dashboard.overdueAlert{"count":2}')).toBeTruthy();
+		expect(screen.getByText('dashboard.stockAlarmAlert{"name":"冷轧卷板 1.2×1250"}')).toBeTruthy();
+		expect(screen.getByText("dashboard.approvals")).toBeTruthy();
+		expect(screen.getByText("approvalTypes.itemrecpt")).toBeTruthy();
+		expect(screen.getAllByText(/dashboard\.approvalPendingCount/).length).toBeGreaterThan(0);
 		expect(screen.getByText("dashboard.messages")).toBeTruthy();
 		expect(screen.getByText("采购申请审核结果通知")).toBeTruthy();
 		expect(screen.getByText(/dashboard\.unreadCount/)).toBeTruthy();
 	});
 
-	it("opens MES web deep links from alerts, todos and messages", async () => {
+	it("opens MES web deep links from alerts, approvals and messages", async () => {
 		const { deps, log } = createDeps({ authUrl: "http://mes.local" });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
-		fireEvent.click(await screen.findByText("MO202611200001 逾期 27 天"));
+		fireEvent.click(await screen.findByText('dashboard.overdueAlert{"count":2}'));
+		fireEvent.click(screen.getByText("approvalTypes.itemrecpt"));
 		fireEvent.click(screen.getByText("采购申请审核结果通知"));
 		await waitFor(() => expect(log.openedUrls).toContain("http://mes.local/my-message"));
 		expect(log.openedUrls).toContain("http://mes.local/mes/pro/workorder");
+		expect(log.openedUrls).toContain("http://mes.local/mes/wm/docaudit");
 	});
 
 	it("keeps the workbench to overview, tools and skills, without console, ask bar or flow tabs", async () => {
@@ -519,8 +510,8 @@ describe("MES workbench", () => {
 		expect(screen.queryByPlaceholderText("wb.askPlaceholder")).toBeNull();
 	});
 
-	it("shows a loading state while the dashboard is still fetching", () => {
-		const { deps } = createDeps({ homeLoading: true });
+	it("shows a loading state while the overview is still fetching", () => {
+		const { deps } = createDeps({ overviewLoading: true });
 		const { Workbench } = createMesWorkbench(deps);
 		render(<Workbench />);
 
@@ -549,6 +540,7 @@ describe("MES workbench", () => {
 		fireEvent.click(screen.getByRole("button", { name: /skills\.production\.name/ }));
 		expect(screen.getByText("skills.autoLoaded")).toBeTruthy();
 		expect(screen.getByText("skills.step.prodOrder")).toBeTruthy();
+		expect(screen.getByText("skills.step.adjust")).toBeTruthy();
 		expect(screen.getByText("production_order_write")).toBeTruthy();
 		expect(screen.queryByText("requisition_write")).toBeNull();
 

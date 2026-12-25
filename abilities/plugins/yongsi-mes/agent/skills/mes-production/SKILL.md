@@ -1,7 +1,7 @@
 ---
 name: mes-production
-description: 生产订单与工单全流程操作规范：查询、排产、任务执行、工单/BOM维护、缺料分析与销售差异变更承接（工艺维护见mes-process）
-version: 3.7.0
+description: 生产订单与工单全流程操作规范：统一接单（履约方式/采购履约申请/生产模式）、查询、排产、任务执行、外协任务标记、工单/BOM维护、缺料分析与销售差异变更承接（工艺维护见mes-process）
+version: 3.8.0
 author: YouthClaw
 tags: [生产, 工单, 排产, 任务, BOM, 变更]
 agent: 通用
@@ -15,29 +15,42 @@ triggers:
   - "销售差异"
   - "订单变更"
   - "拆分工单"
+  - "接单"
+  - "履约方式"
+  - "履约单"
+  - "外协"
 status: ACTIVE
 permissions:
   mcp:
     server: ktg-mes
     tools:
-      - production_order_query   # 订单/差异对比/可调规格任务/仅看差异筛选
-      - production_order_write   # 轻量调整/订单变更/规格调整/转计划/撤回下发/生成工单
+      - production_order_query   # 订单/待接单池/差异对比/采购申请预填/可调规格任务
+      - production_order_write   # 接单下发/采购履约申请/轻量调整/订单变更/规格调整/转计划/撤回下发/生成工单
       - workorder_query          # 工单全景/物料需求/缺料汇总/BOM预览
       - workorder_write          # 工单确认/完工/取消/删除
       - task_query               # 任务列表/工序级进度
-      - task_write               # 开工/完工/辅助完工撤回/自动排产/排产确认
+      - task_write               # 开工/完工/辅助完工撤回/自动排产/排产确认/调排产时间(update·batch_schedule)
       - route_query              # 工序与工艺路线
       - bom_query                # BOM 版本/树
       - bom_write                # BOM 版本/默认版本/行维护
       - item_query               # 产品与规格
       - trace_workorder          # 工单全链路追踪
       - get_production_order_full
+      - get_task_feedback      # 任务报工汇总（进度对账）
+      - prep_notice_query / prep_notice_write   # 备料预告查询/标记（仓储备料）
+      - shortage_to_requisition # 缺料转采购申请
+      - sales_order_write       # 销售侧接单下发（generate_production）
+      - route_write            # 工艺路线维护（见 mes-process）
+      - outsource_write        # 外协发出/回货单据（见 mes-warehouse 七·五）
+      - sales_order_query      # 销售订单详情（订单已不在待接单池时取行）
     access: [read, write]
   need_approval: false
   approval_note: 每次写入前必须向用户复述操作内容并确认（confirm=true 硬约束）
 ---
 
 # 生产管理操作规范
+
+> 对应 mes-mcp 1.7.0（工具名与参数以服务端 tools/list 为准；核对命令 `python skill/check_skill.py`）。
 
 ## 一、通用写入安全规范（必须遵守）
 
@@ -50,10 +63,11 @@ permissions:
 
 | 需求 | 工具与参数 |
 |---|---|
-| 生产订单列表/详情 | `production_order_query(scope=list/detail, ...)`（编号均模糊匹配；归档单默认隐藏；`has_sales_diff=true` 仅看有销售差异未处理的订单，与差异红点同口径） |
+| 生产订单列表/详情 | `production_order_query(scope=list/detail, ...)`（编号均模糊匹配；归档单默认隐藏；`has_sales_diff=true` 仅看有销售差异未处理的订单，与差异红点同口径；列表行带 `fulfillMode` 履约方式 / `fulfillStage` 履约阶段——采购履约单、库存直发单的进度看它） |
 | 历史归档（版本链回溯） | `production_order_query(scope=archive_history, production_order_id=…)`（含更改终止归档单，BG-序号；行明细含规格编号-名称，按 specId 联查补齐） |
-| 可关联销售订单（新建带出用） | `production_order_query(scope=sales_options, keyword=…)`（已生效未下发） |
-| 按销售订单带出订单行 | `production_order_query(scope=sales_lines, sales_id=…)`（产品/规格/数量/平方/单位预填） |
+| 待接单池（统一接单：已生效未接单的销售订单） | `production_order_query(scope=fulfill_pending, keyword…)`（不分页、按交期升序；行自带 lines 订单行、`availableStock` 可用库存、`defaultMode` 默认履约方式；`scope=sales_options` 是它的旧名别名，原接口已随统一接单改造下线） |
+| 按销售订单带出订单行 | `production_order_query(scope=sales_lines, sales_id=…)`（从待接单池取该单的 lines/defaultMode；订单已不在待接单池时改用 `sales_order_query(scope=detail)`） |
+| 采购履约单的申请预填 | `production_order_query(scope=purchase_req_prefill, production_order_id=…)` | 仅采购履约单：订购量/缺口量/建议申请量 + `existingReqs` 已提交申请 + `allCovered` 是否已购足 |
 | 订单全景（详情+BOM+工单执行） | `get_production_order_full(production_order_code)` |
 | 工单列表/带任务进度 | `workorder_query(scope=list/with_tasks, ...)`（工单头带 quantityReceipted 累计已入） |
 | 工单全景（头+订单+任务+报工） | `workorder_query(scope=full, workorder_id=…)` |
@@ -73,6 +87,39 @@ permissions:
 - 报工累计 quantityProduced 仍保留，用于报工统计/成材率/开工判断，**不再当进度口径**。
 - 订单列表 productCode/productName 按头表或订单行表命中即出（结构组行上的产品也能搜到）。
 
+## 二·五、统一接单（销售订单 → 履约单）
+
+已生效的销售订单先进"待接单池"，接单时确认履约方式；生成的履约单（即生产订单，编号=工作令号）
+直接为已计划 PLANNED 并沿用销售订单名称，生产侧无需再转计划。
+
+```
+① production_order_query(scope=fulfill_pending) 看待接单订单（行带 availableStock、defaultMode）
+② production_order_write(fulfill_route, sales_id + payload{fulfillMode?, techRequirement?}, confirm=true)
+   fulfillMode：MAKE 自制 / OUTSOURCE_PROCESS 外协 / PURCHASE 采购(仅对外订单) /
+   DIRECT_SHIP 库存直发(仅对外，可用库存须≥接单量)；不传=按订单类型取默认
+   （外采→PURCHASE、直发→DIRECT_SHIP、外协→OUTSOURCE_PROCESS、其余→MAKE）；
+   对内订单（备货/样品/实验）只能 MAKE；items 不传=全部有效行全量接单（不允许部分下发）。
+   销售侧的 sales_order_write(generate_production) 等价于"按订单类型取默认履约方式接单"。
+③ 按履约方式分流：
+   · MAKE 自制 → generate_workorder 生成工单 → 排产 → 执行（见三）；
+     set_mode 可在完整 FULL / 简易 SIMPLE 间切换（已有工单须先整体撤回下发；任务已开工/已报工拒绝）
+   · PURCHASE 采购履约单 → scope=purchase_req_prefill 看缺口 → fulfill_purchase_req 提交采购申请
+     （reqName 必填 ≤100 字，expectedDate 缺省取交货日期；销售订单转"采购中"；之后走 mes-purchase）。
+     后端回 duplicate=true（已有未取消申请）时返回体带 hint，用户确认追加才带 confirmDuplicate=true 重调；
+     删草稿申请用 fulfill_purchase_req_delete（payload{reqId} 取自 existingReqs；
+     删后该工作令下无未取消申请时销售订单由"采购中"退回"已生效"）
+   · DIRECT_SHIP 库存直发 → 不进生产，由仓库在 仓储管理→「销售发货」直接出库（见 mes-sales 五）
+   · OUTSOURCE_PROCESS 外协 → 任务标记外协后走外协发出/回货（见下"外协任务"与 mes-warehouse 七·五）
+```
+
+### 外协任务
+
+工艺路线预标外协的工序，生成的任务自动是外协任务；手工把某道任务转外协：
+`task_write(outsource, task_id)`（任务须未开工、无领料/退料/报工/产品入库单据；标记后状态 OUTSOURCING，
+禁止开工与手工完工）→ 发料、回货走 `outsource_write`（见 mes-warehouse 七·五）→ 回货齐套后
+`task_write(outsource_close, task_id, payload{reason})` 才完工（外协任务不会自动完工；
+未回齐时同一动作即"差异关闭"，之后不能再登记回货）。
+
 ## 三、主链路（订单→工单→任务→执行）
 
 ```
@@ -85,14 +132,17 @@ permissions:
 工单(PREPARE 待确认 → workorder_write(confirm) → CONFIRMED 已确认；销售/订单下发生成的直接已确认)
   → task_write(auto_schedule, workorder_id) 自动排产（按工艺路线逐工序生成任务）
   → task_write(confirm_schedule, workorder_id) 排产确认 → SCHEDULED
+  ⇄ task_write(update / batch_schedule) 调排产时间：同工作站时段重叠、开始时间早于当前 → 报错不保存
+    （报错带占用明细，不自动顺延其他任务；先把占用时段的未开工任务挪开、或改时间/换站后再排）；
+    已开工/已完成任务不可改，PRODUCING 工单只挪未开工任务
 任务(NORMAL 待生产)
   → task_write(start, task_id) 开工（记实际开工时间）
   → 报工（见mes-feedback）
   → task_write(finish, task_id, yield_rate?) 完工
      （辅助工序任务 isAuxProcess=Y 同样可人工完工——辅助无产出/无领料/无线边库）
   → 领料/入库（见mes-warehouse）
-说明：销售下发生产（sales_order_write(generate_production)）生成后直接为已计划 PLANNED
-并沿用销售订单名称；订单变更归档时完工任务保留，未开工任务/已排产工单置 CHANGE_CLOSED，
+说明：销售下发生产（sales_order_write(generate_production)）即统一接单、履约方式按订单类型取默认
+（见二·五），生成后直接为已计划 PLANNED 并沿用销售订单名称；订单变更归档时完工任务保留，未开工任务/已排产工单置 CHANGE_CLOSED，
 未排产工单物理删除，老单显式置 CHANGE_CLOSED（归档单 BG-序号、列表默认隐藏）。
 结构组父工单的分化拆分入口已下线（前端不再提供，MCP 同步移除），需要拆分请走页面操作。
 ```
@@ -149,7 +199,10 @@ production_order_query(scope=sales_diff, production_order_id)
 | 自动排产 | `task_write(auto_schedule)` | 工单已确认，生产订单非终态 |
 | 任务开工/完工 | `task_write(start/finish)` | 开工后才允许报工；yield_rate 0-100 |
 | 辅助完工撤回 | `task_write(finish_withdraw, task_id)` | 仅辅助任务 FINISHED 可撤回（→IN_PRODUCTION 清完工痕迹） |
-| 新增/改任务 | `task_write(add/update, payload)` | workorderId/processId 先查 |
+| 新增/改任务 | `task_write(add/update, payload)` | workorderId/processId 先查；同站时段重叠/过去时间报错不保存（不自动顺延）；update 仅未开工任务 |
+| 批量调排产时间（甘特） | `task_write(batch_schedule, tasks=[{taskId, startTime, duration}])` | 整批单事务，冲突按整批最终状态校验，任一失败整批回滚 |
+| 任务标记外协 | `task_write(outsource, task_id)` | 未开工且无领料/退料/报工/产品入库单据 |
+| 外协完工·差异关闭 | `task_write(outsource_close, task_id, payload{reason 原因必填})` | 回货齐套后完工；未回齐即差异关闭 |
 | 工单确认 | `workorder_write(confirm, workorder_id)` | 待确认 PREPARE → 已确认 CONFIRMED |
 | 工单完成/取消/删除 | `workorder_write(finish/cancel/delete)` | 删除仅未开工草稿 |
 | 工单分化拆分 | 页面操作（`workorder_write(split)` 已下线） | 父工单已确认、自制类型、订单非终态 |
@@ -160,6 +213,9 @@ production_order_query(scope=sales_diff, production_order_id)
 | 轻量调整 | `production_order_write(adjust)` | 下游无在制（blockedWorkorders 为空） |
 | 订单变更 | `production_order_write(change)` | 已领料未报工工单会拦截（先处置） |
 | 规格调整 | `production_order_write(spec_adjust)` | 已开工任务拦截；数量/平方不动 |
+
+> 订单BOM 的单行动作 `orderbom_update_line` / `orderbom_update_process` / `orderbom_remove_line` 页面已不再单独调用
+> （页面保存走 `orderbom_batch_update`），MCP 保留但优先用批量。
 
 ### 生成工单契约细节（2026-11 与后端对齐，勿凭旧经验传参）
 
@@ -206,7 +262,7 @@ production_order_query(scope=sales_diff, production_order_id)
 - BOM 线性缩放：数量变化按 factor=新数量÷基线数量 缩放，结果 6 位小数防浮点误差；
   物料需求＝产品型子件多级 BOM 递归展开+普通物料合并求和。
 - 工单进度%＝min(100, round(已入 quantityReceipted÷quantity×100))；订单父行数量只汇总根工单。
-- 可操作状态＝CONFIRMED/SCHEDULED 且关联订单非终态；PRODUCING 禁调排产；终态只读。
+- 可操作状态＝CONFIRMED/SCHEDULED 且关联订单非终态；PRODUCING 禁重排/新增任务，仅可改未开工任务的计划时间（update/batch_schedule）；终态只读。
 
 **任务**：
 - 生产进度＝已完成入库（仅 FINISHED 过账）÷排产数量；订单进度＝非辅助/非取消子任务进度均值；
@@ -234,3 +290,5 @@ production_order_query(scope=sales_diff, production_order_id)
 | finish_withdraw 被拒"仅辅助任务" | 正常任务完工涉及线边库清线扣减，不可撤回；解释后维持完工 |
 | 任务进度与报工不符 | `get_task_feedback(task_code)` 对账报工记录；进度看"已入"（入库驱动） |
 | 订单编辑被拒 | 订单已下发/结构组 LOCKED，走变更链路（sales_diff → adjust/change） |
+| fulfill_route 被拒"库存不足" | DIRECT_SHIP 要求可用库存≥接单量，改 MAKE/PURCHASE 或先补库存 |
+| set_mode 被拒 | 采购/直发履约单不进生产执行不能切换；已有工单先 withdraw_release，任务已开工/已报工则不可切 |

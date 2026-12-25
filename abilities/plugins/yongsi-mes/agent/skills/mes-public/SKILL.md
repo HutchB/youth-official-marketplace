@@ -1,6 +1,6 @@
 ---
 name: mes-public
-description: 通用工作方式与跨环节公共能力操作规范：先查后写、复述确认；采购申请（创建/送审/审批）、我的消息与审批中心、主数据（物料/规格/分类/单位/车间/工作站）查询与维护
+description: 通用工作方式与跨环节公共能力操作规范：先查后写、复述确认；采购申请（创建/送审/审批）、我的消息与审批中心（9 类单据）、主数据（物料/规格/分类/单位/车间/工作站）查询与维护
 version: 2.5.0
 author: YouthClaw
 tags: [公共, 采购申请, 审批, 消息, 主数据, 物料]
@@ -41,13 +41,18 @@ permissions:
       # 消息
       - message_query            # 收件箱/未读数/发件箱/详情
       - message_write            # 已读/删除/撤回/发送
-      - home_summary             # 首页待办清单
       # 主数据
       - item_query               # 物料/规格/分类/编码建议/批次配置
       - list_unit_measure        # 计量单位
       - org_query                # 车间/工作站
       - md_write                 # 主数据增删改/物料启停
       - get_barcode_url          # 物料条码
+      - system_query             # 用户/角色/部门/岗位只读（选审核人用）
+      # 正文引用的单据工具（审批前调单、各域专用审核）
+      - wm_doc_query             # 调出待审单据（如 doctype=itemrecpt）
+      - issue_write / rt_issue_write / product_recpt_write / feedback_write   # 领料/退料/产品入库/报工的专用审核
+      - purchase_order_write     # 采购订单（审批流程已下线，仅作说明引用）
+      - outsource_write         # 外协单据取消 / 审批通过后执行
     access: [read, write]
   need_approval: false
   approval_note: 审批/主数据/消息删除等写入前必须向用户复述内容并确认（confirm 硬约束）
@@ -55,8 +60,11 @@ permissions:
 
 # 公共事务操作规范
 
+> 对应 mes-mcp 1.7.0（工具名与参数以服务端 tools/list 为准；核对命令 `python skill/check_skill.py`）。
+
 > 三块跨环节公共能力：**一、采购申请**（任何角色可发起）、**二、我的消息与审批中心**、
 > **三、主数据**。供应商档案见mes-purchase，客户档案见mes-sales，BOM 见mes-production。
+
 >
 > 本说明书同时是涌思&城资MES 技能的对话入口：任何 MES 任务都先按下面的通用工作方式执行。
 
@@ -95,6 +103,7 @@ permissions:
 | 备注查重（缺料防重复申请） | `purchase_query(kind=requisition, remark=工单号)` |
 | 按销售工作令查申请 | `purchase_query(kind=requisition, so_code=工作令)`——精确匹配；外采/销售补货申请查重、销售改单同步用 |
 | 申请全链路流转 | `purchase_query(kind=requisition, scope=detail, doc_id=申请ID, full_flow=True)`——flowRecords 合并需求行+关联采购订单流转记录（口径见 mes-purchase 二） |
+| 选审核人（核实账号） | `system_query(scope=user, nick_name=姓名)` → 取 userName 作 approve_users；角色 `scope=role`、部门 `scope=dept`、岗位 `scope=post` | 只读、不含联系方式字段；账号无 system:*:list 权限时后端拒绝 |
 | 审批时间线 | `approval_write(action=record_list, biz_type=PURCHASE_REQUISITION, doc_id)` |
 | 当前待审人 | `approval_write(action=task_list, biz_type=PURCHASE_REQUISITION, doc_id)` |
 
@@ -147,7 +156,7 @@ workorder_query(scope=shortage, workorder_ids/production_order_ids)
 
 | 异常 | 处理 |
 |---|---|
-| submit 缺审核人 | 补 approve_users；不确定审批人时问用户，不猜 |
+| submit 缺审核人 | 用 system_query(scope=user, nick_name=姓名) 核实账号后补 approve_users；仍不确定再问用户，不猜 |
 | 被驳回 | record_list 查原因，update 修改后重新 submit |
 | 缺料行含半成品 | 不可转采购，提示走工单自制 |
 
@@ -163,7 +172,7 @@ workorder_query(scope=shortage, workorder_ids/production_order_ids)
 | 未读数 | `message_query(scope=unread_count)` |
 | 我发送的 | `message_query(scope=sent_list)` |
 | 消息详情 | `message_query(scope=detail, message_id=…)` |
-| 首页待办清单 | `home_summary()` 的 todos（按 level 降序处理） |
+| 待办总览 | `approval_write(action=pending_counts)`（9 类单据待审批/待执行计数，按 level 降序处理） |
 
 消息由业务动作自动推送（审批提醒/催办/撤回通知等带按单据类型的 jumpUrl 直达处理页，
 报工送报工审核页），弹窗"去处理"按钮按 jumpUrl 跳转。
@@ -183,7 +192,7 @@ workorder_query(scope=shortage, workorder_ids/production_order_ids)
 ## 2.3 审批中心
 
 ```
-待办总览：approval_write(action=pending_counts)  ← 7 类单据待审批/待执行计数
+待办总览：approval_write(action=pending_counts)  ← 9 类单据待审批/待执行计数
 单据审批：approval_write(action=act, doc_type=…, doc_id=…,
           approve_action=APPROVE/REJECT/CANCEL, action_opinion=…, confirm=true)
 审批时间线：approval_write(action=record_list, biz_type=…, doc_id=…)
@@ -192,14 +201,16 @@ workorder_query(scope=shortage, workorder_ids/production_order_ids)
 ```
 
 **doc_type（可审批单据）**：miscrecpt 其他入库 / miscissue 其他出库 / itemrecpt 采购入库 /
-productsales 销售出库 / rtvendor 供应商退货 / rtsales 销售退货 / requisition 采购申请。
+productsales 销售出库 / rtvendor 供应商退货 / rtsales 销售退货 / requisition 采购申请 /
+outsourceissue 外协发出单 / outsourcerecpt 外协入库单（后两类仅 APPROVE/REJECT、驳回必须填意见；
+取消单据用 outsource_write(action=cancel)，通过后用 outsource_write(action=execute) 执行）。
 **通过即执行**：其他入库（miscrecpt）APPROVE 通过时同一事务内直接执行入库——失败连同通过一起
 回滚、任务保持待处理并反馈原因，通过后无需再 execute。
 **领料明细口径**：生产领料(ISSUE)审批物料明细展示"申请领料数"（用户提交审核时快照
 quantity_applied，审核/执行调整不覆盖、重提刷新；历史单无快照回退应领量 quantityRequired）。
 **biz_type 字典（记录/任务/催办）**：MISC_RECPT / MISC_ISSUE / ITEM_RECPT / PRODUCT_SALES /
 ISSUE 生产领料 / RT_ISSUE 生产退料 / PRODUCT_RECPT 产品入库 / PURCHASE_REQUISITION /
-PURCHASE_ORDER / RT_VENDOR / FEEDBACK 报工 / RT_SALES。
+PURCHASE_ORDER / RT_VENDOR / FEEDBACK 报工 / RT_SALES / OUTSOURCE_ISSUE 外协发出 / OUTSOURCE_RECPT 外协入库。
 
 注意：领料/退料/产品入库/报工有各自专用审核工具
 （issue_write / rt_issue_write / product_recpt_write / feedback_write 的 approve/reject），
@@ -240,6 +251,7 @@ PURCHASE_ORDER / RT_VENDOR / FEEDBACK 报工 / RT_SALES。
 | 物料分类树 | `item_query(scope=type, tree=true)` | |
 | 新物料编码建议 | `item_query(scope=next_code, item_type_id=…)` | 前缀.3位流水，含空缺回填 |
 | 批次属性配置 | `item_query(scope=batch_config, item_id=…)` | 入库加行前必查 |
+| 物料开关（认证/来料检/卷号） | `item_query(scope=check_flags, item_ids=逗号分隔)` | 下单/登记到货前判断认证闸门、来料检验、卷号录入约束 |
 | 计量单位/换算 | `list_unit_measure(primary_id=…)` | 主单位下查子单位换算率 |
 | 车间/工作站 | `org_query(org=workshop/workstation, ...)` | 工作站带线边库三件套 |
 | 物料条码 | `get_barcode_url(barcode_type=ITEM, ...)` | |
@@ -255,6 +267,7 @@ PURCHASE_ORDER / RT_VENDOR / FEEDBACK 报工 / RT_SALES。
 ④ md_write(kind=item, action=create, payload={
      itemCode(≤64), itemName, itemTypeId, itemOrProduct: ITEM物料/PRODUCT产品/SPARE备件,
      unitOfMeasure, specification 默认规格, batchFlag 批次管理 Y/N, rollFlag 卷号管理,
+     iqcCheck 来料检验 Y/N、certFlag 供应商认证 Y/N(开启后只能向持有该物料合格认证的准入供应商下单),
      safeStockFlag+minStock+maxStock 安全库存(2位小数), specs: [规格集合], remark(≤250)
    }, confirm=true)
 ⑤ 单独补规格：md_write(kind=item_spec, action=create,

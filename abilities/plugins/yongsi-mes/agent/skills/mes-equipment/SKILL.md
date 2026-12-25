@@ -30,6 +30,8 @@ permissions:
 
 # 设备管理操作规范
 
+> 对应 mes-mcp 1.7.0（工具名与参数以服务端 tools/list 为准；核对命令 `python skill/check_skill.py`）。
+
 > 查询统一走 `dv_query`，写入统一走 `dv_write`。
 > 写工具在调用前会按当前账号 `/getInfo` 权限做按钮级门禁，无权限账号直接拒绝（后端 `@PreAuthorize` 仍是最终防线）。
 > 所有写操作：先查后写 → 向用户复述单据内容 → 用户明确同意后 `confirm=true`。

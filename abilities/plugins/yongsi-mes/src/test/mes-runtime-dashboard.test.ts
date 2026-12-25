@@ -22,7 +22,22 @@ function jsonRpcResponse<T>(result: unknown, id: number): PluginNetworkResponse<
 	} as unknown as PluginNetworkResponse<T>;
 }
 
-function createNetwork(options: { failWorkorders?: boolean; calls: string[] }) {
+function toolResult<T>(payload: unknown, id: number): PluginNetworkResponse<T> {
+	return jsonRpcResponse(
+		{
+			content: [{ type: "text", text: JSON.stringify(payload) }],
+			isError: false,
+		},
+		id,
+	);
+}
+
+function createNetwork(options: {
+	calls: string[];
+	failAlarms?: boolean;
+	failApprovals?: boolean;
+	failSchedule?: boolean;
+}) {
 	const network = {
 		request: async <T = unknown>(request: PluginNetworkRequest): Promise<PluginNetworkResponse<T>> => {
 			const payload = (
@@ -46,6 +61,7 @@ function createNetwork(options: { failWorkorders?: boolean; calls: string[] }) {
 				);
 			}
 			const tool = payload.params.name ?? "";
+			const args = payload.params.arguments ?? {};
 			options.calls.push(tool);
 			if (tool === "check_login") {
 				return jsonRpcResponse(
@@ -55,85 +71,96 @@ function createNetwork(options: { failWorkorders?: boolean; calls: string[] }) {
 							authenticated: true,
 							username: "admin",
 							roles: ["admin"],
-							server_version: "1.6.0",
+							server_version: "1.8.0",
 						},
 						isError: false,
 					},
 					payload.id,
 				);
 			}
-			if (tool === "home_summary") {
-				return jsonRpcResponse(
-					{
-						content: [
-							{
-								type: "text",
-								text: JSON.stringify({
-									kpi: { workorderOpen: 4, workorderOverdue: 1, machineryTotal: 10, machineryWorking: 8 },
-									todos: [
-										{ type: "PURCHASE_AUDIT", title: "采购审核", count: 2 },
-										{ type: "MY_MESSAGE", title: "我的消息", count: 3 },
-									],
-									alerts: [{ level: "HIGH", module: "PRO", text: "WO-1 逾期 2 天", path: "/mes/pro/workorder" }],
-								}),
-							},
-						],
-						isError: false,
-					},
-					payload.id,
-				);
-			}
 			if (tool === "workorder_query") {
-				if (options.failWorkorders) throw new Error("network down");
-				return jsonRpcResponse(
+				if (args.scope === "schedule_summary") {
+					if (options.failSchedule) throw new Error("schedule down");
+					return toolResult({ confirmed: 2, scheduled: 1, producing: 4, finished: 10, overdue: 2 }, payload.id);
+				}
+				return toolResult(
 					{
-						content: [
+						total: 6,
+						rows: [
 							{
-								type: "text",
-								text: JSON.stringify({
-									total: 6,
-									rows: [
-										{
-											workorderId: 11,
-											workorderCode: "WO202612160001",
-											productName: "冷轧卷板 1.2mm",
-											quantity: "500",
-											quantityReceipted: "310",
-											status: "PRODUCING",
-											requestDate: "2099-01-01",
-										},
-									],
-								}),
+								workorderId: 11,
+								workorderCode: "WO202612160001",
+								productName: "冷轧卷板 1.2mm",
+								quantity: "500",
+								quantityReceipted: "310",
+								status: "PRODUCING",
+								requestDate: "2099-01-01",
 							},
 						],
-						isError: false,
 					},
 					payload.id,
 				);
 			}
 			if (tool === "message_query") {
-				return jsonRpcResponse(
+				if (args.scope === "unread_count") return toolResult({ unreadCount: 3 }, payload.id);
+				return toolResult(
 					{
-						content: [
+						total: 2,
+						rows: [
 							{
-								type: "text",
-								text: JSON.stringify({
-									total: 2,
-									rows: [
-										{
-											messageId: 101,
-											messageTitle: "采购申请审核结果通知",
-											messageContent: "<p>你的采购申请已通过审核。</p>",
-											senderNick: "流程审批",
-											processTime: "12-16 10:20",
-											status: "UNREAD",
-											jumpUrl: "/my-message",
-										},
-									],
-								}),
+								messageId: 101,
+								messageTitle: "采购申请审核结果通知",
+								messageContent: "<p>你的采购申请已通过审核。</p>",
+								senderNick: "流程审批",
+								processTime: "12-16 10:20",
+								status: "UNREAD",
+								jumpUrl: "/my-message",
 							},
 						],
-						isError: false,
+					},
+					payload.id,
+				);
+			}
+			if (tool === "pending_query") {
+				return toolResult(
+					{
+						rows: [
+							{ qcType: "IQC", cnt: 1 },
+							{ qcType: "PQC", cnt: 2 },
+							{ qcType: "OQC", cnt: 1 },
+							{ qcType: "RQC", cnt: 0 },
+						],
+					},
+					payload.id,
+				);
+			}
+			if (tool === "list_stock_alarm") {
+				if (options.failAlarms) throw new Error("alarm down");
+				return toolResult(
+					{
+						total: 5,
+						rows: [
+							{
+								alarmType: "SHORTAGE",
+								itemCode: "M1",
+								itemName: "冷轧卷板 1.2×1250",
+								specification: "1.2×1250",
+								currentStock: 3.5,
+								minStock: 8,
+								alarmTime: "2026-12-24 08:00",
+							},
+						],
+					},
+					payload.id,
+				);
+			}
+			if (tool === "approval_write") {
+				if (options.failApprovals) throw new Error("permission denied");
+				return toolResult(
+					{
+						itemrecpt: { pending: 2, exec: 1 },
+						miscrecpt: { pending: 0, exec: 0 },
+						issue: { pending: 1, exec: 0 },
 					},
 					payload.id,
 				);
@@ -144,7 +171,7 @@ function createNetwork(options: { failWorkorders?: boolean; calls: string[] }) {
 	return network;
 }
 
-function createRuntime(options: { failWorkorders?: boolean }) {
+function createRuntime(options: { failAlarms?: boolean; failApprovals?: boolean; failSchedule?: boolean }) {
 	const calls: string[] = [];
 	const files = new Map<string, string>();
 	const secrets = new Map<string, string>();
@@ -172,23 +199,61 @@ function createRuntime(options: { failWorkorders?: boolean }) {
 		openExternal: () => undefined,
 		resultText: RESULT_TEXT,
 	};
-	const network = createNetwork({ calls, failWorkorders: options.failWorkorders });
+	const network = createNetwork({ ...options, calls });
 	return { runtime: new MesRuntime({ ...ports, network }), calls };
 }
 
-describe("MesRuntime dashboard refresh", () => {
-	it("loads home summary, in-production workorder progress and recent messages in one refresh", async () => {
-		const { runtime, calls } = createRuntime({ failWorkorders: false });
-		await runtime.initialize();
-		await runtime.saveConnection(
-			{ baseUrl: "http://mes.local:8765", username: "admin", authUrl: "", mode: "password", rememberPassword: true },
-			"pw",
-		);
+async function connect(runtime: MesRuntime) {
+	await runtime.initialize();
+	await runtime.saveConnection(
+		{ baseUrl: "http://mes.local:8765", username: "admin", authUrl: "", mode: "password", rememberPassword: true },
+		"pw",
+	);
+}
+
+describe("MesRuntime overview refresh", () => {
+	it("loads overview data from the MCP 1.8 query tools without home_summary", async () => {
+		const { runtime, calls } = createRuntime({});
+		await connect(runtime);
 		await vi.waitFor(() => expect(runtime.getSnapshot().refreshedAt).not.toBeNull());
 
 		const snapshot = runtime.getSnapshot();
-		expect(calls).toEqual(expect.arrayContaining(["home_summary", "workorder_query", "message_query"]));
-		expect(snapshot.home?.kpi?.workorderOpen).toBe(4);
+		expect(calls).not.toContain("home_summary");
+		expect(calls).toEqual(
+			expect.arrayContaining([
+				"workorder_query",
+				"message_query",
+				"pending_query",
+				"list_stock_alarm",
+				"approval_write",
+			]),
+		);
+		expect(snapshot.overview?.workorderSummary).toEqual({
+			confirmed: 2,
+			scheduled: 1,
+			producing: 4,
+			finished: 10,
+			overdue: 2,
+		});
+		expect(snapshot.overview?.qcPending).toEqual({ total: 4, iqc: 1, pqc: 2, oqc: 1, rqc: 0 });
+		expect(snapshot.overview?.approvalCounts).toEqual({
+			itemrecpt: { pending: 2, exec: 1 },
+			miscrecpt: { pending: 0, exec: 0 },
+			issue: { pending: 1, exec: 0 },
+		});
+		expect(snapshot.overview?.stockAlarmTotal).toBe(5);
+		expect(snapshot.overview?.stockAlarms).toEqual([
+			{
+				alarmType: "SHORTAGE",
+				itemCode: "M1",
+				itemName: "冷轧卷板 1.2×1250",
+				specification: "1.2×1250",
+				currentStock: 3.5,
+				minStock: 8,
+				alarmTime: "2026-12-24 08:00",
+			},
+		]);
+		expect(snapshot.unreadCount).toBe(3);
 		expect(snapshot.workordersTotal).toBe(6);
 		expect(snapshot.workorders).toEqual([
 			{
@@ -214,18 +279,29 @@ describe("MesRuntime dashboard refresh", () => {
 		]);
 	});
 
-	it("keeps the main dashboard when an attached panel call fails", async () => {
-		const { runtime } = createRuntime({ failWorkorders: true });
-		await runtime.initialize();
-		await runtime.saveConnection(
-			{ baseUrl: "http://mes.local:8765", username: "admin", authUrl: "", mode: "password", rememberPassword: true },
-			"pw",
-		);
+	it("keeps the main overview when attached queries fail (stock alarms / approval counts)", async () => {
+		const { runtime } = createRuntime({ failAlarms: true, failApprovals: true });
+		await connect(runtime);
 		await vi.waitFor(() => expect(runtime.getSnapshot().refreshedAt).not.toBeNull());
 
 		const snapshot = runtime.getSnapshot();
-		expect(snapshot.home?.kpi?.workorderOpen).toBe(4);
-		expect(snapshot.workorders).toEqual([]);
+		expect(snapshot.overview?.workorderSummary?.overdue).toBe(2);
+		expect(snapshot.overview?.qcPending?.total).toBe(4);
+		expect(snapshot.overview?.stockAlarms).toEqual([]);
+		expect(snapshot.overview?.stockAlarmTotal).toBe(0);
+		expect(snapshot.overview?.approvalCounts).toBeNull();
+		expect(snapshot.workorders).toHaveLength(1);
 		expect(snapshot.messages).toHaveLength(1);
+	});
+
+	it("rejects a manual refresh when the schedule summary query fails", async () => {
+		const { runtime, calls } = createRuntime({ failSchedule: true });
+		await connect(runtime);
+		await vi.waitFor(() => expect(calls).toContain("workorder_query"));
+		await vi.waitFor(() => expect(runtime.getSnapshot().overviewLoading).toBe(false));
+
+		await expect(runtime.refreshOverview()).rejects.toThrow("schedule down");
+		expect(runtime.getSnapshot().refreshedAt).toBeNull();
+		expect(runtime.getSnapshot().overviewLoading).toBe(false);
 	});
 });

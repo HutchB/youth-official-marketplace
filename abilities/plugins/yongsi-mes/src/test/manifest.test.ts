@@ -105,6 +105,113 @@ describe("yongsi-mes manifest", () => {
 		}
 	});
 
+	it("has bilingual names, descriptions and step labels for every playbook in the catalog", () => {
+		for (const skill of MES_SKILLS) {
+			for (const suffix of ["name", "desc"]) {
+				const key = `skills.${skill.key}.${suffix}`;
+				expect(zh[key], `zh missing ${key}`).toBeTruthy();
+				expect(en[key], `en missing ${key}`).toBeTruthy();
+			}
+			for (const step of skill.steps) {
+				const key = `skills.step.${step}`;
+				expect(zh[key], `zh missing ${key}`).toBeTruthy();
+				expect(en[key], `en missing ${key}`).toBeTruthy();
+			}
+		}
+	});
+
+	it("ships every tool named in the MCP 1.8.0 skill frontmatters or maps it through the plugin's own entry tools", () => {
+		const mcpTools = new Set([
+			"approval_write",
+			"arrival_notice_query",
+			"arrival_write",
+			"bom_query",
+			"bom_write",
+			"cal_query",
+			"cal_write",
+			"check_login",
+			"demand_write",
+			"dv_query",
+			"dv_write",
+			"feedback_query",
+			"feedback_write",
+			"get_barcode_url",
+			"get_item_recpt_print_data",
+			"get_production_order_full",
+			"get_server_info",
+			"get_task_feedback",
+			"intent_order_write",
+			"issue_write",
+			"item_query",
+			"item_recpt_write",
+			"list_batch",
+			"list_roll",
+			"list_stock_alarm",
+			"list_storage",
+			"list_transaction",
+			"list_unit_measure",
+			"md_write",
+			"message_query",
+			"message_write",
+			"misc_doc_write",
+			"org_query",
+			"outsource_write",
+			"partner_query",
+			"partner_write",
+			"pending_query",
+			"prep_notice_query",
+			"prep_notice_write",
+			"product_recpt_write",
+			"production_order_query",
+			"production_order_write",
+			"purchase_order_write",
+			"purchase_query",
+			"qc_base_query",
+			"qc_base_write",
+			"qc_doc_query",
+			"qc_doc_write",
+			"query_stock",
+			"refund_write",
+			"requisition_write",
+			"route_query",
+			"route_write",
+			"rt_issue_write",
+			"rt_vendor_query",
+			"rt_vendor_write",
+			"sales_order_query",
+			"sales_order_write",
+			"sales_refund_query",
+			"shortage_to_requisition",
+			"storage_write",
+			"system_query",
+			"task_query",
+			"task_write",
+			"trace_workorder",
+			"vendor_cert_write",
+			"wm_doc_query",
+			"workorder_query",
+			"workorder_write",
+		]);
+		expect(mcpTools.size).toBe(69);
+		for (const skill of MES_SKILLS) {
+			for (const tool of skill.writeTools) {
+				expect(mcpTools.has(tool), `${skill.id} lists unknown write tool ${tool}`).toBe(true);
+			}
+		}
+		// 已下线的报表/看板工具不再出现在技能目录或工具映射里
+		for (const retired of [
+			"home_summary",
+			"sales_board_query",
+			"purchase_board_query",
+			"stock_daily_query",
+			"transaction_statistics",
+			"list_sn",
+			"stocktaking_query",
+		]) {
+			expect(mcpTools).not.toContain(retired);
+		}
+	});
+
 	it("presents the visible skill in the host command palette under the plugin identity", () => {
 		// 斜杠命令面板等宿主入口按 skillPresentation 的展示名显示；对外入口必须用插件名，
 		// 不能露出技能包标题（如「公共事务（…）」）。

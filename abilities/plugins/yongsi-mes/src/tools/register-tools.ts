@@ -78,7 +78,7 @@ function registerOpenWorkbenchTool(agent: Pick<PluginAgentApi, "registerTool">, 
 		name: OPEN_TOOL_ID,
 		label: "涌思&城资MES · 打开工作台",
 		description:
-			"打开涌思&城资MES 工作台（整页视图：登录、经营看板、流程说明书、工具清单）。用户要看涌思&城资MES 看板、问今天概况时可直接打开；未连接时也用它把用户带去登录。",
+			"打开涌思&城资MES 工作台（整页视图：登录、工作台概览、流程说明书、工具清单）。用户要看涌思&城资MES 工作台概览、问今天概况时可直接打开；未连接时也用它把用户带去登录。",
 		parameters: { type: "object", additionalProperties: false, properties: {} },
 		scope_use: SCOPE,
 		handler: () => {

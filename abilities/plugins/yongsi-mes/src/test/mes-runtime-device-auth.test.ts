@@ -367,7 +367,7 @@ describe("MesRuntime refresh", () => {
 		expect(snapshot.state.error).toContain("token 已失效");
 		expect(snapshot.state.login).toBeNull();
 		expect(snapshot.state.tools).toEqual([]);
-		expect(snapshot.home).toBeNull();
+		expect(snapshot.overview).toBeNull();
 		expect(snapshot.refreshedAt).toBeNull();
 		expect(runtime.results.get(cacheId)).toBeUndefined();
 	});

@@ -1,7 +1,15 @@
-import type { MesHomeAlert } from "../../../domain/mes-types.js";
-import { TONES, type Tone } from "../../../shared/styles/palette.js";
 import type { Translate } from "../../../shared/plugin-deps.js";
+import { TONES, type Tone } from "../../../shared/styles/palette.js";
 import { OverviewPanel } from "./overview-panel.js";
+
+export interface OverviewAlertItem {
+	key: string;
+	level: string;
+	module?: string;
+	title: string;
+	sub?: string;
+	path?: string;
+}
 
 const ALERT_MODULE_DOMAIN: Record<string, string> = {
 	PRO: "production",
@@ -12,13 +20,15 @@ const ALERT_MODULE_DOMAIN: Record<string, string> = {
 
 const LEVEL_TONE: Record<string, Tone> = { HIGH: TONES.rose, MID: TONES.amber, LOW: TONES.sky };
 
-/** 告警提示：按等级着色，点击跳转涌思&城资MES 对应页面。 */
+/** 告警提示：逾期工单汇总与库存预警明细，点击跳转涌思&城资MES 对应页面。 */
 export function AlertsPanel({
 	alerts,
+	moreCount,
 	t,
 	onOpen,
 }: {
-	alerts: readonly MesHomeAlert[];
+	alerts: readonly OverviewAlertItem[];
+	moreCount: number;
 	t: Translate;
 	onOpen: (path?: string) => Promise<void>;
 }) {
@@ -45,13 +55,12 @@ export function AlertsPanel({
 			) : (
 				<div className="flex flex-1 flex-col px-2 pb-2 pt-1">
 					{shown.map((alert, index) => {
-						const level = (alert.level ?? "LOW").toUpperCase();
-						const tone = LEVEL_TONE[level] ?? TONES.slate;
+						const tone = LEVEL_TONE[alert.level.toUpperCase()] ?? TONES.slate;
 						const domain = alert.module ? ALERT_MODULE_DOMAIN[alert.module] : undefined;
 						const moduleLabel = domain ? t(`domains.${domain}`) : alert.module;
 						return (
 							<button
-								key={`${alert.type ?? "alert"}-${index}`}
+								key={alert.key}
 								type="button"
 								onClick={() => void onOpen(alert.path)}
 								className={`flex w-full items-start gap-2.5 px-2.5 py-2.5 text-left transition-colors hover:bg-muted ${
@@ -60,9 +69,7 @@ export function AlertsPanel({
 							>
 								<span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: tone.color }} />
 								<div className="min-w-0 flex-1">
-									<div className="truncate text-[12px] leading-[18px] font-semibold text-foreground">
-										{alert.text ?? alert.type ?? "—"}
-									</div>
+									<div className="truncate text-[12px] leading-[18px] font-semibold text-foreground">{alert.title}</div>
 									{alert.sub ? (
 										<div className="mt-0.5 truncate text-[11px] leading-4 text-muted-foreground">{alert.sub}</div>
 									) : null}
@@ -78,9 +85,9 @@ export function AlertsPanel({
 							</button>
 						);
 					})}
-					{alerts.length > shown.length ? (
+					{moreCount > 0 ? (
 						<div className="border-t border-border px-2.5 py-2 text-[11px] text-muted-foreground">
-							{t("dashboard.alertsMore", { count: alerts.length - shown.length })}
+							{t("dashboard.alertsMore", { count: moreCount })}
 						</div>
 					) : null}
 				</div>
