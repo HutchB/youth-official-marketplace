@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "视频下载器",
+      "title": "正在看的视频，按你选的清晰度保存下来",
+      "description": "粘贴受支持站点的链接，对照每个清晰度的格式与体积，取回文件并放进你指定的文件夹。",
+      "badges": [
+        "45 个已核验平台",
+        "本地引擎",
+        "无需账号"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "把这条视频按 1080p 存下来：b23.tv/Kq7dYh",
+        "assistant_reply": "已解析：4 个清晰度，1080p 为 42.6 MB，音画分开，保存前用 ffmpeg 合并。已入队。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "先看清再下载",
+          "description": "每个清晰度都带上封装格式与体积，不必凭标签猜测。",
+          "icon": "solar:slider-vertical-linear"
+        },
+        {
+          "title": "可干预的队列",
+          "description": "逐条显示进度、速度与剩余时间，支持取消、重试与在文件夹中显示。",
+          "icon": "solar:list-check-linear"
+        },
+        {
+          "title": "纯音频也支持",
+          "description": "站点提供音频流时可直接保存为声音文件，适合音乐与访谈。",
+          "icon": "solar:music-note-2-linear"
+        },
+        {
+          "title": "文件只在本机",
+          "description": "引擎在本机运行，直接写入下载文件夹，不上传任何内容。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "先播再存",
+          "description": "解析出来的链接可以直接在面板里播放并全屏，请求经本地代理带上平台所需的请求头。"
+        },
+        {
+          "title": "把事实交给对话",
+          "description": "一键把标题、站点、清晰度与地址送进当前对话，面板做不到的事可以直接让 Agent 接着做。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "插件自带三个适配器并默认可用：通用页面嗅探、爱奇艺播放器、微信视频号。它们只读、只在你按下按钮时运行，适配器本身从不下载，只把一个可播地址交给同一个本地引擎。你仍然可以导入自己的适配器 JSON。"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "从输入框下方或标签栏打开",
+          "description": "点输入框下方的「下载」、切到「视频下载器」标签页，或用侧边栏入口。首次使用会准备好固定版本的本地引擎。"
+        },
+        {
+          "title": "粘贴链接并解析",
+          "description": "粘贴链接或整段分享文案：会先从中提取链接并回填，再把页面解析成标题与清晰度列表。"
+        },
+        {
+          "title": "先播放确认",
+          "description": "在写盘之前，用播放器确认是这支视频、这个清晰度。"
+        },
+        {
+          "title": "选择清晰度并下载",
+          "description": "进度出现在队列里，完成后文件会移动到下载文件夹。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "很多站点的高清清晰度把画面与声音分开存放，保存前会用 ffmpeg 合并。插件会自行下载该组件，不需要手动安装。需要登录会话的站点可以在设置里填写站点 Cookie；而自行校验请求签名的站点会拒绝外部客户端，面板会如实说明是哪种情况。如果站点拒绝了内置引擎，面板可以直接用第二个引擎（yt-dlp）重试，它也接受浏览器导出的 cookies.txt。少数站点（例如抖音）会校验真实浏览器会话，两个引擎都无法在匿名状态下解析。"
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "预览会先把真实情况告诉你，再决定要不要下载。开始播放前，插件会向平台取第一个分片的前两个字节；如果平台拒绝，面板会直接写出状态码，而不是留一帧黑屏；流被加密（SAMPLE-AES / skd）时也会明说，不会假装能出画面。会员清晰度是否放行由平台服务端决定，试看片段、付费内容解析出来的地址可能本来就播不了——面板会如实报告，不会绕过去。"
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "支持的站点",
+          "href": "https://github.com/iawia002/lux/blob/master/README.md"
+        },
+        {
+          "label": "ffmpeg 许可",
+          "href": "https://ffmpeg.org/legal.html"
+        }
+      ]
+    }
+  ]
+}

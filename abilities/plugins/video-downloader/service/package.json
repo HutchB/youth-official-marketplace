@@ -1,0 +1,16 @@
+{
+  "name": "@vetta-marketplace/video-downloader-service",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.6"
+  },
+  "version": "2.7.0"
+}

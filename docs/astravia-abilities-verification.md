@@ -25,7 +25,7 @@
 | 3 | free-model-gateway | plugin | 0.0.14 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev |
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
-| 6 | video-downloader | plugin | 2.7.6 | 待验证 |
+| 6 | video-downloader | plugin | 2.7.6 | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
 | 7 | hanshuang-pojia | plugin | 2.17.45 | 待验证 |
 | 8 | mahua-writing-team | plugin | 0.6.4 | 待验证 |
 | 9 | photocraft | plugin | 0.0.37 | 待验证 |
@@ -261,3 +261,31 @@
   - 本机 Docker daemon 未运行（`docker=false`），只验证了 host 降级模式；容器沙箱、真实沙箱镜像拉取与授权目标渗透扫描未执行（需要 Docker 与明确授权的测试目标）。
   - 当前 dev 宿主创建/打开会话时报 `Sandbox is unavailable on win32 (probe_timeout)`（宿主 Windows 沙箱探测超时，与本插件无关），因此输入栏 Strix 胶囊在 conversation/project 场景的激活与“在面板里发消息 → 宿主对话执行”链路尚未在真实会话中复测；宿主在新会话场景（scenario=null）按 fail-closed 隐藏插件输入动作，符合宿主既有规则。
 - 用户确认：待用户实测 strix 1.7.5 后更新；当前累计已验证 4/36 项（web-element-picker、dbx-pro、free-model-gateway、open-ai-canvas），第 5 项待确认。
+
+### 6. video-downloader 2.7.6
+
+- 结论：**已从 Astravia 源码导入并完成 Youth 品牌/协议/宿主适配；186 项单测、市场测试、canonical 打包与 dev 实测（含真实 Bilibili 1080P 下载）通过。**
+- 路径：`abilities/plugins/video-downloader`
+- 能力说明：面板式视频下载器。一个链接输入框 + 逐清晰度列表（封装格式、体积、是否需要 ffmpeg 合并）+ 可取消/重试的队列，引擎为随包分发的 `yt-dlp`（pinned `2026.08.19`），运行时按需取 `ffmpeg`；服务是 `host-node` 托管服务，Agent 侧通过 6 个 `video_*` MCP 工具驱动同一引擎。
+- 导入与 Youth 品牌/协议转换：
+  - 包名 `@astravia-marketplace/video-downloader(-service)` → `@vetta-marketplace/*`；`@astravia-org/*` → `@vetta-org/*`（plugin-sdk / plugin-vite / plugin-cli）；删除上游锁文件后重建 Youth 依赖锁（root 220 + service 54 包）。
+  - 协议/环境：`ASTRAVIA_SERVICE_*` → `VETTA_SERVICE_*`；`ASTRAVIA_DOWNLOADS_DIR` → `VETTA_DOWNLOADS_DIR`（默认目录 `Downloads/Youth Video`）；`ASTRAVIA_YTDLP` / `ASTRAVIA_PYTHON` → `VETTA_YTDLP` / `VETTA_PYTHON`；注入页面的全局前缀 `__astravia*` → `__vetta*`；`.astraviapkg` → `.vettapkg`；数据目录回退 `.astravia` → `.youth`；`plugin.json` author 与目录条目 author 设为 `Youth`；`LICENSE` 版权行改为 Youth 并把 attribution 段落从上游误写的 `lux` 修正为实际的 `yt-dlp`（engine 本体不入包、保留其 MIT 归属）；`README.md` 中已不存在的 sidebar 工作台入口描述同步删除（代码只注册活动标签 + 输入动作）。
+  - 目录：新增 `.vetta/marketplace.source.json` 条目 `video-downloader` 2.7.6、分类 Media、`minAppVersion 0.5.59`、双语详情与标签。
+- 工程修复（Windows/宿主适配）：
+  - `service/src/test/ytdlp.test.ts` 三处 POSIX/平台假设：cookie 文件 0600 / 目录 0700 / 引擎二进制 0755 的 mode 断言在 `win32` 跳过；`ytdlpReleasePath` 期望改为跟随 `ytdlpBinaryName()`（Windows 下是 `yt-dlp.exe`）。
+  - `scripts/package-service.mjs` 打包压缩原本硬编码 `python3`，Windows 下 `spawnSync python3 ENOENT` 直接让 `npm run build` 失败；新增 `pythonExecutable()` 解析：优先 `VETTA_PYTHON`，再按平台尝试 `python` / `python3` / `py`，全部不可用时报可操作错误。
+- 工程验证与打包：
+  - `npm run check` 通过（root `tsc` + service `tsc`）；`npm test` **186/186 通过**（root 90 + service 96，修复后全绿）；`npm run build` 通过（Vite 构建内嵌 service zip payload，21 个运行期文件）。
+  - 市场 `node scripts/marketplace.mjs check` 通过；`node --test tests/*.test.mjs` **89/89 通过**（含 video-downloader 身份/资源核对）。
+  - canonical artifact `.marketplace-build/artifacts/video-downloader-2.7.6.vettapkg`：346,427 bytes，sha256 `9fd6cef77faea01755b763689cd0aca0ff2e5cba58c04465f0c59f6d9af72026`。
+- dev 安装与实测（`~/.youth-dev`）：
+  - artifact 解包到 `plugins/video-downloader/versions/2.7.6`，写入 `plugins-manifest.json`（11 项权限全部授予、en/zh locales、agent.mcpServers 指向服务 `/mcp`）与 `abilities.json`；重启 dev Electron 后激活日志 `runtime loaded 2.7.6`。
+  - 服务自装自启：宿主按声明把内嵌 zip 解包到 `plugin-services/video-downloader/video-downloader/runtime/versions/2.7.0/service/`，进程监听 127.0.0.1；`/health` 返回 `{status:ok, ytdlp:{available:true, version:2026.08.19, source:bundled}, ffmpeg:{available:true, source:path}}`，下载目录 `C:\Users\22874\Downloads\Youth Video`；`/mcp` `initialize` + `tools/list` 返回 6 个工具（`video_probe/video_download/video_tasks/video_cancel/video_reveal/video_engine_status`）。
+  - 能力中心：个人页出现「视频下载器」卡片，详情页显示 已启用 / 作者 Youth / 版本 2.7.6 / 权限配置，以及插件自绘的 ability-detail 状态槽——`下载引擎 yt-dlp 2026.08.19`、`ffmpeg N-120061-gcfd1f81e7d` 与“画面与声音分开的清晰度可以在保存前合并”，数据来自健康检查。
+  - 会话流程（真实下载）：打开既有会话 → 活动面板「+」添加「视频下载器」标签 → 面板显示 就绪 + 下载/适配器/设置页签；先粘贴直链 MP4，适配器正确报“该链接暂不支持解析”并给出 Page Sniffer 兜底（iframe 被 target 拒绝属预期边界）；再粘贴 `b23.tv` Bilibili MV 链接，**解析出 15 个清晰度（1080P 66.6MB 需 ffmpeg 合并 / 三档音频 m4a）**；点「一键复刻」把解析结果发进宿主对话，Agent 经 MCP `video_resolve → video_download → video_tasks` 完成任务，队列显示「已保存 · BiliBili · 1080P · MP4 · 66.6 MB」，`Downloads/Youth Video/【官方 MV】Never Gonna Give You Up - Rick Astley.mp4`（75,234,071 bytes，音视频已合并）落盘，Agent 侧随后用 ffprobe 复核并整理了可复用步骤。
+  - 截图存证（ignored）：`docs/assets-local/video-downloader-detail.png`、`docs/assets-local/video-downloader-panel-download.png`。
+- 环境限制与待人工验证：
+  - 直链 MP4 的 Page Sniffer 兜底依赖宿主 offscreen iframe 加载目标页，测试站点拒绝嵌帧时显示 `ERR_FAILED`，属宿主 capture 边界而非插件缺陷；受签名 API 保护的站点（如抖音）按设计报 `site_blocked`/`auth_required`，需要用户用 `cookieBrowser` 设置提供真实会话后才能下载，本次未验证登录态。
+  - 输入栏胶囊（`open-downloads`）在本次使用的「项目工作区会话」里未出现在胶囊行（同屏的 计划/目标 模式胶囊也未出现，宿主在该形态下只保留 + 菜单入口）；活动标签与 Agent 工具链路已实测可用，胶囊点击行为留待用户在普通会话里复核。
+  - 顺带发现（与本插件无关）：open-ai-canvas 的顶栏 header-action 以动态 `useAction` 注册，宿主把原始 `%name%` 写进了 `aria-label`（可见内容正常），属 canvas 侧 a11y 小问题，待 canvas 后续一并修。
+- 用户确认：待用户实测 video-downloader 2.7.6 后更新；当前我方自验累计 6/36 项。

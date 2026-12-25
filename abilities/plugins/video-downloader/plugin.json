@@ -1,0 +1,138 @@
+{
+  "id": "video-downloader",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.svg",
+  "version": "2.7.6",
+  "pluginApiVersion": "^2.0.0",
+  "entry": "dist/mf-manifest.json",
+  "styles": [
+    "dist/style.css"
+  ],
+  "moduleFederation": {
+    "remoteName": "video-downloader",
+    "expose": "./plugin"
+  },
+  "permissions": [
+    "agent.mcp.control",
+    "ui.slot.ability-detail",
+    "ui.slot.activity-tab",
+    "ui.slot.input-action",
+    "network.fetch",
+    "capture.offscreen",
+    "storage.read",
+    "storage.write",
+    "agent.session.write",
+    "agent.tools.register",
+    "agent.toolHandler.execute"
+  ],
+  "network": {
+    "allowedHosts": [
+      "github.com",
+      "release-assets.githubusercontent.com",
+      "registry.npmmirror.com",
+      "ghfast.top",
+      "gh-proxy.com"
+    ]
+  },
+  "providers": {
+    "services": [
+      {
+        "id": "video-downloader",
+        "runtime": {
+          "kind": "host-node",
+          "version": "2.7.0",
+          "entry": "service/dist/main.js",
+          "platforms": {
+            "win32-x64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            },
+            "win32-arm64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            },
+            "darwin-x64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            },
+            "darwin-arm64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            },
+            "linux-x64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            },
+            "linux-arm64": {
+              "executable": "service/dist/main.js",
+              "artifacts": [
+                {
+                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "archive": "zip",
+                  "destination": "service"
+                }
+              ]
+            }
+          }
+        },
+        "process": {
+          "args": [],
+          "env": {
+            "VETTA_SERVICE_PORT": "${VETTA_SERVICE_PORT}",
+            "VETTA_SERVICE_DATA_DIR": "${VETTA_SERVICE_DATA_DIR}",
+            "VETTA_SERVICE_RUNTIME_DIR": "${VETTA_SERVICE_RUNTIME_DIR}",
+            "VETTA_SERVICE_CACHE_DIR": "${VETTA_SERVICE_CACHE_DIR}"
+          }
+        },
+        "health": {
+          "path": "/health",
+          "timeoutMs": 60000
+        }
+      }
+    ]
+  },
+  "agent": {
+    "mcpServers": {
+      "video-downloader": {
+        "type": "service",
+        "serviceId": "video-downloader",
+        "path": "/mcp",
+        "displayName": "Video Downloader",
+        "description": "Probe and download video or audio from a supported site URL; can list tasks and reveal finished files."
+      }
+    }
+  },
+  "author": "Youth",
+  "defaultLocale": "en"
+}

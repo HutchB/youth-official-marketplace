@@ -1486,6 +1486,47 @@
         "path": "abilities/plugins/strix"
       },
       "minAppVersion": "0.5.60"
+    },
+    {
+      "type": "plugin",
+      "slug": "video-downloader",
+      "name": "Video Downloader",
+      "description": "Paste a video link and download the highest quality locally — 1000+ sites supported, with progress, a queue and a shortcut to the finished file. The engine sets itself up, so there is nothing to install.",
+      "version": "2.7.6",
+      "configVersion": 2,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "video",
+        "download",
+        "media",
+        "youtube",
+        "bilibili"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "视频下载器",
+            "description": "粘贴视频链接即可在本地下载最高画质，覆盖 1000+ 站点，支持进度、队列与直达文件夹；解析与合并组件会自动准备好，无需手动安装。",
+            "tags": [
+              "视频",
+              "下载",
+              "媒体",
+              "YouTube",
+              "Bilibili"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/video-downloader"
+      },
+      "minAppVersion": "0.5.59"
     }
   ]
 }
