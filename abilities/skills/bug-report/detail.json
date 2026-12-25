@@ -56,7 +56,7 @@
         },
         {
           "title": "Approve and submit",
-          "description": "Youth submits the issue to github.com/openvetta/open-vetta with your GitHub login. If GitHub CLI is missing, Youth offers to install it and gives you a link and code to sign in."
+          "description": "Youth submits the issue to github.com/yongsiaigc-source/Youth with your GitHub login. If GitHub CLI is missing, Youth offers to install it and gives you a link and code to sign in."
         }
       ]
     },
@@ -72,15 +72,15 @@
       "items": [
         {
           "label": "Existing issues",
-          "href": "https://github.com/openvetta/open-vetta/issues"
+          "href": "https://github.com/yongsiaigc-source/Youth/issues"
         },
         {
           "label": "Discussions",
-          "href": "https://github.com/openvetta/open-vetta/discussions"
+          "href": "https://github.com/yongsiaigc-source/Youth/discussions"
         },
         {
           "label": "Report a security vulnerability",
-          "href": "https://github.com/openvetta/open-vetta/security/advisories/new"
+          "href": "https://github.com/yongsiaigc-source/Youth/security/advisories/new"
         }
       ]
     }

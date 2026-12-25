@@ -250,7 +250,7 @@
       "slug": "shimo",
       "name": "Shimo",
       "description": "An immersive bilingual reading workspace for books, poetry and study notes in Youth, with Shimo reading Skills shipped inside the reader plugin.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -335,7 +335,7 @@
       "slug": "cloudflare-developer-platform",
       "name": "Cloudflare Developer Platform",
       "description": "Build, review, deploy and operate Cloudflare projects with official guidance, live documentation and optional account access.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Cloudflare / Youth",
@@ -414,7 +414,7 @@
       "slug": "xlsx",
       "name": "Spreadsheet Toolkit",
       "description": "Create, read, analyze, edit, repair and validate spreadsheets (.xlsx/.xlsm/.csv/.tsv) without format loss, with first-class Chinese/CJK support.",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -445,7 +445,7 @@
       "slug": "docx",
       "name": "Word Document Toolkit",
       "description": "Create, edit, fill, reformat and convert Word documents with zero format loss via an OpenXML-level Python toolchain.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -476,7 +476,7 @@
       "slug": "pdf",
       "name": "PDF Toolkit",
       "description": "Read, create and review PDFs where layout matters, verifying output by rendering pages instead of trusting the text layer.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "license": "Apache-2.0",
       "category": "Documents",
@@ -506,7 +506,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "category": "Development",
       "categoryI18n": {
@@ -663,7 +663,7 @@
       "slug": "zhihu-research",
       "name": "Zhihu Research",
       "description": "Ask Youth to research Zhihu experiences and current discussions, compare viewpoints and return source links.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "author": "Youth / Klarkxy",
       "category": "Social",
@@ -773,7 +773,7 @@
       "slug": "build-apple-apps",
       "name": "Build Apple Apps",
       "description": "Bring a live iOS Simulator into the activity panel so the AI can build, install and launch your app while you watch and use it, with a built-in SwiftUI development guide.",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -853,6 +853,29 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-build-apple-apps/build-apple-apps-0.3.3.vettapkg",
             "sha256": "ddb693cb8713dc8355b126013b22a6054e84247c605aacc3195cdf38ecb6f861"
           }
+        },
+        {
+          "version": "0.3.4",
+          "minAppVersion": "0.5.60",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.workspace-view",
+            "agent.command.spawn",
+            "agent.skills.control",
+            "agent.session.read",
+            "fs.read",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "npx"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-build-apple-apps/build-apple-apps-0.3.4.vettapkg",
+            "sha256": "27fed26b95fed9ff695bf53e2b479d904600d699c9868f5cf4d4bf29e465b244"
+          }
         }
       ]
     },
@@ -861,7 +884,7 @@
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
       "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, diagnose, draft a reply or resolve an issue.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -948,6 +971,32 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.0.vettapkg",
             "sha256": "6b3b7376402464819dc5ea90ef8b4e9e65fe7ef3fc9d1bcc219c2864977400ab"
+          }
+        },
+        {
+          "version": "0.3.1",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gh",
+            "git",
+            "find"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.1.vettapkg",
+            "sha256": "ab2027b3b325c5ccf6f82f276dbcb40e2fb509554103bd45effd24cc16162f3a"
           }
         }
       ]
@@ -1260,7 +1309,7 @@
       "slug": "web-access",
       "name": "Web Access",
       "description": "Search the web and read pages or PDFs inside a conversation — free by default, or with your own search and reader keys.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1407,6 +1456,27 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.1.1.vettapkg",
             "sha256": "48d477a433c0a151e87ba915835f9dc540d01c55477be8ae4dc70012e0927179"
           }
+        },
+        {
+          "version": "1.1.2",
+          "minAppVersion": "0.6.13",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-access/web-access-1.1.2.vettapkg",
+            "sha256": "ee7d1de3d26e39e7a77b02f3615d7987c786995aaf1f6000667cd2af097db80f"
+          }
         }
       ]
     },
@@ -1415,7 +1485,7 @@
       "slug": "vetta-memory",
       "name": "Youth Memory",
       "description": "Long-term memory for the AI: preferences, facts and decisions that persist across conversations, plus a daily log and a follow-up checklist, all managed on one page.",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1556,6 +1626,27 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-memory/vetta-memory-0.1.4.vettapkg",
             "sha256": "6f5b016ceac00fc48668a3b66ee4c89ba5ca10d4a73f0176f712382bf8939ea6"
           }
+        },
+        {
+          "version": "0.1.5",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "storage.read",
+            "storage.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.systemPrompt.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "ai.complete"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-memory/vetta-memory-0.1.5.vettapkg",
+            "sha256": "1f0ea3d7fd440019eac4df9bbbe88181a60c3a21b0fa0eda77a468d48a163bfa"
+          }
         }
       ]
     },
@@ -1564,7 +1655,7 @@
       "slug": "vetta-generative-ui",
       "name": "Youth Generative UI",
       "description": "Lets the AI answer with interactive views: forms, quick replies, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1638,6 +1729,27 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-generative-ui/vetta-generative-ui-0.2.0.vettapkg",
             "sha256": "5aa8d956131842d33288ea61a90115ad0df5fd6b2268865b309484685072f466"
           }
+        },
+        {
+          "version": "0.2.1",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.tool-call",
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.systemPrompt.write",
+            "agent.session.write",
+            "shell.openExternal",
+            "storage.read",
+            "storage.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-generative-ui/vetta-generative-ui-0.2.1.vettapkg",
+            "sha256": "af16bbd6c44015ffcdcd752270d6a536f60ddfaf69fc26e85ea1096683365e45"
+          }
         }
       ]
     },
@@ -1646,7 +1758,7 @@
       "slug": "generation-speed",
       "name": "Youth Reply HUD",
       "description": "A heads-up line under the latest reply: live generation speed (tok/s) and the sources used this turn, with first-token latency, a speed trend, token usage and a copyable source list one click away.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1698,6 +1810,22 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.2.0.vettapkg",
             "sha256": "6159eb6af83cb18be2a83990a0a48c064bd1470373883e2f6d3d28098f9f8700"
+          }
+        },
+        {
+          "version": "0.2.1",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.turn-card",
+            "agent.session.read",
+            "shell.openExternal",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.2.1.vettapkg",
+            "sha256": "d32e1b3f1085fef9721829c5ed990bb740fd03d5f1be1c9387cd5ff2485676bd"
           }
         }
       ]
@@ -1767,7 +1895,7 @@
       "slug": "vetta-theme-pack",
       "name": "Youth Theme Pack",
       "description": "Nine classic palettes for Youth — GitHub, Nord, Ayu, Tokyo Night, Dracula, One Dark Pro, Monokai, Gruvbox and High Contrast — each with a light and a dark side.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1826,6 +1954,17 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-theme-pack/vetta-theme-pack-1.1.0.vettapkg",
             "sha256": "e3974aca8c16ccfe1b57f070e363f307c11974f7936741692ba9909220c5d2cf"
           }
+        },
+        {
+          "version": "1.1.1",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.20.0",
+          "permissions": [],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-theme-pack/vetta-theme-pack-1.1.1.vettapkg",
+            "sha256": "6513f47e0ccdfa338cdaac06132209738b8bde738f465f3304baff9f361e98a1"
+          }
         }
       ]
     },
@@ -1834,7 +1973,7 @@
       "slug": "side-chat",
       "name": "Side Chat",
       "description": "Ask quick questions about the current conversation in a side panel while the agent keeps working — no interruptions, no tools, your own models.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1907,6 +2046,25 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.0.vettapkg",
             "sha256": "a985227a5e3986194bbe108e672f9a4f515f4f2d27a131d0fe157ca5b0a2cc49"
           }
+        },
+        {
+          "version": "0.2.1",
+          "minAppVersion": "0.6.33",
+          "pluginApiVersion": "^2.17.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.header-action",
+            "agent.session.read",
+            "agent.session.write",
+            "ai.complete",
+            "storage.read",
+            "storage.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.1.vettapkg",
+            "sha256": "755b1a57c86206ce2aa4c692a57ce8909ec2ca32834a6b4319c453c274ab719a"
+          }
         }
       ]
     },
@@ -1914,8 +2072,8 @@
       "type": "plugin",
       "slug": "yongsi-mes",
       "name": "Yongsi & Chengzi MES",
-      "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring MES business tools to the agent, with per-domain flow playbooks, an operations dashboard, and write confirmation before anything lands in the system.",
-      "version": "0.2.0",
+      "description": "A customized MES build for Yongsi & Chengzi: sign in once to bring MES business tools to the agent, with per-domain flow playbooks, a workbench overview, and write confirmation before anything lands in the system.",
+      "version": "0.3.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1936,7 +2094,7 @@
         "i18n": {
           "zh": {
             "name": "涌思&城资MES",
-            "description": "涌思&城资MES 是面向涌思&城资的定制化 MES 版本：登录一次即可把 MES 业务工具接入智能体，配套按业务域整理的流程说明书、经营看板与写入确认。",
+            "description": "涌思&城资MES 是面向涌思&城资的定制化 MES 版本：登录一次即可把 MES 业务工具接入智能体，配套按业务域整理的流程说明书、工作台概览与写入确认。",
             "tags": [
               "MES",
               "制造执行",
@@ -2190,6 +2348,30 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-yongsi-mes/yongsi-mes-0.2.0.vettapkg",
             "sha256": "ec81bd839c10b743bd781d07c6cbf4a2bc7ae915cc835d78ec3e7d2d58af15e0"
           }
+        },
+        {
+          "version": "0.3.0",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "ui.slot.message",
+            "shell.openExternal",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "network.fetch",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-yongsi-mes/yongsi-mes-0.3.0.vettapkg",
+            "sha256": "f6cfdaa9c1ef8abc959f461e9096fe0d33bbeed06ce5d9f9a81275162d4642e6"
+          }
         }
       ]
     },
@@ -2198,7 +2380,7 @@
       "slug": "bug-report",
       "name": "Bug Report",
       "description": "Describe a problem in chat and have Youth draft, check and submit a clear bug report to the official issue tracker.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2237,7 +2419,7 @@
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
       "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering).",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "rggameffl1",
@@ -2290,9 +2472,22 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.2.0.vettapkg",
             "sha256": "ac3284fb69a1ec253eeb70655e2707006cc03e78394b42ef308ae817d9b98edd"
           }
+        },
+        {
+          "version": "0.2.1",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.skills.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.2.1.vettapkg",
+            "sha256": "f31788c857ef35d4ccfe4b30ecd75f3fa6355215fd78b6f16a7ab21166d049c7"
+          }
         }
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.24-1"
+  "marketplaceVersion": "2026.12.25-1"
 }

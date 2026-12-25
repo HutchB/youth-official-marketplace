@@ -52,8 +52,8 @@
           "icon": "solar:shield-check-linear"
         },
         {
-          "title": "Operations dashboard & tool catalog",
-          "description": "The workbench provides an operations dashboard, tool catalog and playbooks page; dashboard metrics align with the Yongsi & Chengzi MES home page, and catalog and playbook content update with your connection and plugin version.",
+          "title": "Workbench overview & tool catalog",
+          "description": "The workbench provides a workbench overview, tool catalog and playbooks page; overview figures come from live MES tool queries (schedule summary, pending inspection counts, stock alarms, approval to-dos and messages), and catalog and playbook content update with your connection and plugin version.",
           "icon": "solar:chart-square-linear"
         }
       ]
@@ -84,7 +84,7 @@
     },
     {
       "type": "markdown",
-      "content": "## Scope\n\n- Tools, business domains and flow playbooks currently cover the main chains and will be expanded and improved per domain; field-level details follow each tool's actual description.\n- Questions are asked in normal Youth conversations by selecting the Yongsi & Chengzi MES skill; the workbench shows the dashboard, tool catalog and playbooks and never runs a chat of its own.\n- Write actions are guarded twice: the server rejects unconfirmed writes, and the MES playbooks require the AI to restate the change and only submit after you explicitly agree; writes are also subject to your button-level permissions in the Yongsi & Chengzi MES.\n"
+      "content": "## Scope\n\n- Tools, business domains and flow playbooks currently cover the main chains and will be expanded and improved per domain; field-level details follow each tool's actual description.\n- Questions are asked in normal Youth conversations by selecting the Yongsi & Chengzi MES skill; the workbench shows the dashboard, tool catalog and playbooks and never runs a chat of its own.\n- Write actions are guarded twice: the server rejects unconfirmed writes, and the MES playbooks require the AI to restate the change and only submit after you explicitly agree; writes are also subject to your button-level permissions in the Yongsi & Chengzi MES.\n- Report/dashboard-style MCP tools (home summary, sales/purchase boards, stock daily, transaction statistics) are not exposed since MCP 1.7.0; the workbench overview is assembled from live queries (schedule summary, pending inspection counts, stock alarms, approval to-dos and messages), and full reports stay on the Yongsi & Chengzi MES web page.\n"
     }
   ]
 }

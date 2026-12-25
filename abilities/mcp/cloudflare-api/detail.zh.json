@@ -53,7 +53,7 @@
       "items": [
         { "label": "Cloudflare API 连接指南", "href": "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/" },
         { "label": "Cloudflare API 服务源码", "href": "https://github.com/cloudflare/mcp" },
-        { "label": "技术接入与安全说明", "href": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/mcp/cloudflare-api/README.md" }
+        { "label": "技术接入与安全说明", "href": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/mcp/cloudflare-api/README.md" }
       ]
     }
   ]

@@ -6,24 +6,24 @@ description: >-
   "提交 bug", "反馈问题", "报个 issue", "report a bug" or "file an issue". Drafts a clear issue with
   the user, checks for duplicates, then submits it through the GitHub CLI after explicit approval.
   Not for usage questions, feature ideas, or security vulnerabilities.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Report a bug in Youth
 
 Help the user turn a problem they hit in Youth into a clear issue on
-[openvetta/open-vetta](https://github.com/openvetta/open-vetta/issues). The user describes the
+[yongsiaigc-source/Youth](https://github.com/yongsiaigc-source/Youth/issues). The user describes the
 problem; you write the issue and submit it with `gh` only after they approve the final draft.
 
 ## 1. Route the request first
 
 - **Bug** (crash, error, broken behavior, regression): continue below.
 - **Usage question or "how do I…"**: point the user to GitHub Discussions Q&A
-  (https://github.com/openvetta/open-vetta/discussions/new?category=q-a). Do not open an issue.
+  (https://github.com/yongsiaigc-source/Youth/discussions/new?category=q-a). Do not open an issue.
 - **Feature idea**: point the user to Discussions Ideas
-  (https://github.com/openvetta/open-vetta/discussions/new?category=ideas). Do not open a bug issue.
+  (https://github.com/yongsiaigc-source/Youth/discussions/new?category=ideas). Do not open a bug issue.
 - **Security vulnerability**: never open a public issue. Send the user to the private advisory page
-  (https://github.com/openvetta/open-vetta/security/advisories/new).
+  (https://github.com/yongsiaigc-source/Youth/security/advisories/new).
 
 ## 2. Gather the facts
 
@@ -32,7 +32,7 @@ Use what the conversation already contains and ask only for what is missing, in 
 - What happened, and what did the user expect instead?
 - Minimal steps to reproduce.
 - Youth version (Settings → General). Never guess it; ask the user if it is not known.
-- How Youth was installed: Official installer (openvetta.com) / Built from source (lite) /
+- How Youth was installed: Official installer / Built from source (lite) /
   Built from source / Other.
 - Platform: Windows / macOS (Apple Silicon) / macOS (Intel) / Linux / Other. Infer it from the
   environment when reliable, otherwise ask.
@@ -79,7 +79,7 @@ stored token (`--show-token`).
 After `gh` works, search the tracker:
 
 ```bash
-gh issue list --repo openvetta/open-vetta --state open --search "<key terms>" --limit 10 --json number,title,url
+gh issue list --repo yongsiaigc-source/Youth --state open --search "<key terms>" --limit 10 --json number,title,url
 ```
 
 Show any similar open issues with their links. If one already describes the problem, ask the user
@@ -137,10 +137,10 @@ Show the complete title and body to the user and get explicit confirmation befor
 Write the body to a temporary file outside the user's project, then submit:
 
 ```bash
-gh issue create --repo openvetta/open-vetta --title "[Bug]: <summary>" --body-file <temp-file> --label bug
+gh issue create --repo yongsiaigc-source/Youth --title "[Bug]: <summary>" --body-file <temp-file> --label bug
 ```
 
-- Always pass `--repo openvetta/open-vetta`. Never omit it: if the working directory is a git
+- Always pass `--repo yongsiaigc-source/Youth`. Never omit it: if the working directory is a git
   repository, `gh` would otherwise create the issue in that repository.
 - If `--label bug` is rejected because the user's account cannot set labels on the repository,
   retry once without `--label`.
@@ -150,6 +150,6 @@ gh issue create --repo openvetta/open-vetta --title "[Bug]: <summary>" --body-fi
 
 If `gh` cannot be installed or authenticated, or submission fails, explain the real error briefly
 and give the user the complete draft plus the prefilled form link:
-https://github.com/openvetta/open-vetta/issues/new?template=bug-report.yml
+https://github.com/yongsiaigc-source/Youth/issues/new?template=bug-report.yml
 Ask them to paste the draft there. Never invent an issue URL or claim the issue was submitted
 without one returned by `gh`.

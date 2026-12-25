@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "vetta-memory",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -18,7 +18,7 @@
           },
           {
             "label": "文档",
-            "value": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/plugins/vetta-memory/README.md"
+            "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/plugins/vetta-memory/README.md"
           }
         ]
       }
@@ -30,7 +30,7 @@
       },
       {
         "label": "Docs",
-        "value": "https://github.com/openvetta/vetta-official-marketplace/blob/main/abilities/plugins/vetta-memory/README.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/plugins/vetta-memory/README.md"
       }
     ]
   }
