@@ -1,0 +1,13 @@
+{
+  "plugin.name": "GridCraft",
+  "tab.label": "GridCraft",
+  "plugin.description": "在 Youth 里处理表格——上游 GridCraft 编辑器，带公式、数字格式、图表、透视表与 .xlsx 往返。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.recipe": "执行成套动作",
+  "tool.document": "打开文件"
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2350"/>
+      <stop offset="1" stop-color="#0d0f13"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <circle cx="540" cy="60" r="140" fill="#1638ff" opacity="0.18"/>
+  <circle cx="90" cy="320" r="110" fill="#4fd1c5" opacity="0.12"/>
+  <text x="40" y="180" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700">视频封面加载中 / 暂无封面</text>
+  <text x="40" y="220" fill="#9aa6c4" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="16">点击打开原帖查看</text>
+</svg>

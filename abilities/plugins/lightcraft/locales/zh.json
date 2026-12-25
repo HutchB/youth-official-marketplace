@@ -1,0 +1,13 @@
+{
+  "plugin.name": "LightCraft",
+  "tab.label": "LightCraft",
+  "plugin.description": "在 Youth 里管理照片库、显影 RAW：上游原版 LightCraft 的目录与暗房，支持相机 RAW 与 DNG。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.recipe": "执行成套动作",
+  "tool.document": "打开文件"
+}

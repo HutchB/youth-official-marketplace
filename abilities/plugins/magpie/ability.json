@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "magpie",
+  "version": "0.4.4",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "homepage",
+        "value": "https://usemagpie.ai"
+      },
+      {
+        "key": "repository",
+        "value": "https://github.com/yetone/magpie"
+      },
+      {
+        "key": "license",
+        "value": "MIT"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    }
+  }
+}

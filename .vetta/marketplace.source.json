@@ -1568,6 +1568,1174 @@
         "path": "abilities/plugins/mahua-writing-team"
       },
       "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "photocraft",
+      "name": "Photocraft",
+      "description": "Edit images with layers, masks, type and real PSD files inside Youth — the upstream Photocraft editor with a Chinese interface by default, driven from the conversation.",
+      "version": "0.0.37",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "image-editing",
+        "photoshop",
+        "psd",
+        "layers",
+        "design"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Photocraft",
+            "description": "在 Youth 里编辑图片：图层、蒙版、文字与真实的 PSD 文件，用的是上游原版 Photocraft 编辑器；界面默认中文，也可以在对话里让它替你动手。",
+            "tags": [
+              "图片编辑",
+              "PSD",
+              "图层",
+              "设计"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/photocraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "designcraft",
+      "name": "DesignCraft",
+      "description": "Lay out pages, spreads and threaded text inside Youth — the upstream DesignCraft publishing editor, with IDML import and PDF, PNG and EPUB export.",
+      "version": "0.0.32",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "page-layout",
+        "desktop-publishing",
+        "indesign",
+        "idml",
+        "pdf"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DesignCraft",
+            "description": "在 Youth 里做版面：页面、对页、串接文本框，用的是上游原版 DesignCraft 出版编辑器，可导入 IDML，导出 PDF、PNG 与 EPUB。",
+            "tags": [
+              "排版",
+              "出版",
+              "IDML",
+              "PDF"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/designcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "effectcraft",
+      "name": "EffectCraft",
+      "description": "Build motion-graphics compositions inside Youth — the upstream EffectCraft compositor with keyframes, 3D camera and lights, 308 effects and a render queue.",
+      "version": "0.0.33",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "motion-graphics",
+        "vfx",
+        "compositing",
+        "animation",
+        "after-effects"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "EffectCraft",
+            "description": "在 Youth 里做动态图形：关键帧、3D 相机与灯光、308 个效果、渲染队列，用的是上游原版 EffectCraft 合成器。",
+            "tags": [
+              "动态图形",
+              "视觉特效",
+              "合成",
+              "动画"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/effectcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "filmcraft",
+      "name": "FilmCraft",
+      "description": "Cut video on a real timeline inside Youth — the upstream FilmCraft non-linear editor with colour, sound and a WebGL fallback for machines without WebGPU.",
+      "version": "0.0.32",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "video-editing",
+        "nle",
+        "timeline",
+        "color",
+        "audio"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "FilmCraft",
+            "description": "在 Youth 里剪片子：真实时间线、调色与声音，用的是上游原版 FilmCraft 剪辑器，没有 WebGPU 的机器会自动退回 WebGL。",
+            "tags": [
+              "视频剪辑",
+              "时间线",
+              "调色",
+              "声音"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/filmcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "lightcraft",
+      "name": "LightCraft",
+      "description": "Browse a photo library and develop raw files inside Youth — the upstream LightCraft catalog and darkroom, with camera raw and DNG support.",
+      "version": "0.0.32",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "photo-library",
+        "raw",
+        "lightroom",
+        "develop",
+        "photography"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "LightCraft",
+            "description": "在 Youth 里管理照片库、显影 RAW：上游原版 LightCraft 的目录与暗房，支持相机 RAW 与 DNG。",
+            "tags": [
+              "照片库",
+              "RAW",
+              "显影",
+              "摄影"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/lightcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "pdfcraft",
+      "name": "PDFCraft",
+      "description": "Read and rearrange PDFs inside Youth — the upstream PDFCraft workbench for merging, splitting, rotating and securing documents, with no account and no telemetry.",
+      "version": "0.0.33",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "pdf",
+        "reader",
+        "merge",
+        "split",
+        "encryption"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "PDFCraft",
+            "description": "在 Youth 里读 PDF、重排页面：上游原版 PDFCraft 工作台，可合并、拆分、旋转与加密，不需要账号，也不上报数据。",
+            "tags": [
+              "PDF",
+              "阅读器",
+              "合并",
+              "拆分",
+              "加密"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/pdfcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "vectorcraft",
+      "name": "VectorCraft",
+      "description": "Draw and edit vectors inside Youth — the upstream VectorCraft illustration app with bezier paths, fills and SVG output.",
+      "version": "0.0.34",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "vector",
+        "illustration",
+        "svg",
+        "bezier",
+        "design"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "VectorCraft",
+            "description": "在 Youth 里画矢量、改路径：上游原版 VectorCraft 插画应用，贝塞尔曲线、填充与 SVG 输出。",
+            "tags": [
+              "矢量",
+              "插画",
+              "SVG",
+              "贝塞尔"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vectorcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "cadcraft",
+      "name": "CADCraft",
+      "description": "Draft and edit drawings inside Youth — the upstream CADCraft editor, with a real command line, object snaps, layers, dimensions, hatches, blocks, and DXF and DWG files.",
+      "version": "0.0.27",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "cad",
+        "drawing",
+        "dxf",
+        "dwg",
+        "drafting"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "CADCraft",
+            "description": "在 Youth 里画图、改图——上游 CADCraft 编辑器，带真正的命令行、对象捕捉、图层、标注、填充、块，以及 DXF 与 DWG 文件。",
+            "tags": [
+              "制图",
+              "DXF",
+              "DWG",
+              "标注",
+              "图层"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/cadcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "deckcraft",
+      "name": "DeckCraft",
+      "description": "Build slide decks inside Youth — the upstream DeckCraft editor, with themes, layouts, shapes, charts, transitions and PowerPoint export.",
+      "version": "0.0.27",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "slides",
+        "presentation",
+        "pptx",
+        "deck",
+        "charts"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DeckCraft",
+            "description": "在 Youth 里做演示文稿——上游 DeckCraft 编辑器，带主题、版式、形状、图表、转场动画与 PowerPoint 导出。",
+            "tags": [
+              "演示文稿",
+              "幻灯片",
+              "PPTX",
+              "图表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/deckcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "figcraft",
+      "name": "FigCraft",
+      "description": "Design interfaces and prototypes inside Youth — the upstream FigCraft editor, with frames, auto layout, components and variants, variables and click-through prototypes.",
+      "version": "0.0.28",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "ui-design",
+        "prototype",
+        "components",
+        "design-system",
+        "figma"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "FigCraft",
+            "description": "在 Youth 里做界面设计与原型——上游 FigCraft 编辑器，带画框、自动布局、组件与变体、变量与可点击原型。",
+            "tags": [
+              "界面设计",
+              "原型",
+              "组件",
+              "设计系统"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/figcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "gridcraft",
+      "name": "GridCraft",
+      "description": "Work through spreadsheets inside Youth — the upstream GridCraft editor, with formulas, number formats, charts, pivot tables and .xlsx round-tripping.",
+      "version": "0.0.29",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "spreadsheet",
+        "xlsx",
+        "formula",
+        "pivot-table",
+        "charts"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "GridCraft",
+            "description": "在 Youth 里处理表格——上游 GridCraft 编辑器，带公式、数字格式、图表、透视表与 .xlsx 往返。",
+            "tags": [
+              "电子表格",
+              "XLSX",
+              "公式",
+              "透视表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/gridcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "wordcraft",
+      "name": "WordCraft",
+      "description": "Write and revise documents inside Youth — the upstream WordCraft editor, with a ribbon, styles, tables, tracked changes and .docx round-tripping.",
+      "version": "0.0.29",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "word-processor",
+        "docx",
+        "documents",
+        "track-changes",
+        "styles"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "WordCraft",
+            "description": "在 Youth 里写文档、改文档——上游 WordCraft 编辑器，带功能区、样式、表格、修订与 .docx 往返。",
+            "tags": [
+              "文字处理",
+              "DOCX",
+              "文档",
+              "修订"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/wordcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "texturecraft",
+      "name": "TextureCraft",
+      "description": "Paint 3D textures inside Youth — the upstream TextureCraft editor, with layered PBR painting, bakes and smart materials.",
+      "version": "0.0.28",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "texture",
+        "pbr",
+        "3d",
+        "painting",
+        "bake"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "TextureCraft",
+            "description": "在 Youth 里画 3D 贴图——上游 TextureCraft 编辑器，带分层 PBR 绘制、烘焙与智能材质。",
+            "tags": [
+              "贴图",
+              "PBR",
+              "3D 绘制",
+              "烘焙"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/texturecraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "materialcraft",
+      "name": "MaterialCraft",
+      "description": "Build procedural materials node by node inside Youth — the upstream MaterialCraft editor, from a first graph to a reusable material.",
+      "version": "0.0.28",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "material",
+        "procedural",
+        "node-graph",
+        "shader",
+        "3d"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "MaterialCraft",
+            "description": "在 Youth 里用节点搭程序化材质——上游 MaterialCraft 编辑器，从第一张节点图到可复用材质。",
+            "tags": [
+              "材质",
+              "程序化",
+              "节点图",
+              "着色"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/materialcraft"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "craft-anything",
+      "name": "Craft Anything",
+      "description": "Take apart any website, app or game and rebuild it — Craft Anything studies the original and drives an AI agent through the reconstruction.",
+      "version": "0.0.30",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "reverse-engineering",
+        "rebuild",
+        "study",
+        "agent",
+        "ui"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Craft Anything",
+            "description": "拆解任意网站、应用或游戏并重建——Craft Anything 先研究原物，再驱动 AI 智能体按步骤复刻。",
+            "tags": [
+              "拆解复刻",
+              "研究原物",
+              "智能体",
+              "界面"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/craft-anything"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "excalidraw",
+      "name": "Excalidraw",
+      "description": "Sketch diagrams, wireframes and flowcharts on an infinite hand-drawn canvas inside Youth — the upstream Excalidraw editor, driven from the conversation.",
+      "version": "0.2.6",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Diagrams",
+      "categoryI18n": {
+        "zh": "图表",
+        "en": "Diagrams"
+      },
+      "tags": [
+        "diagram",
+        "flowchart",
+        "wireframe",
+        "whiteboard",
+        "sketch"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Excalidraw",
+            "description": "在 Youth 里画手绘图：流程图、线框图、架构草图，用的是上游原版 Excalidraw 画布，也可以直接在对话里让它替你画。",
+            "tags": [
+              "图表",
+              "流程图",
+              "线框图",
+              "白板",
+              "手绘"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/excalidraw"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "boardmix",
+      "name": "Boardmix Whiteboard",
+      "description": "Boardmix's own whiteboard inside a side panel: sign in once and work on your boards without leaving the conversation, while the agent can open the panel and take you to the workspace, a new board or an AI entry.",
+      "version": "0.1.1",
+      "configVersion": 1,
+      "license": "Proprietary",
+      "author": "Youth",
+      "category": "Diagrams",
+      "categoryI18n": {
+        "zh": "图表",
+        "en": "Diagrams"
+      },
+      "tags": [
+        "whiteboard",
+        "boardmix",
+        "brainstorm",
+        "mindmap",
+        "flowchart"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Boardmix 白板",
+            "description": "把 boardmix 自己的白板放进侧边面板：登录一次，就能在对话里直接画，Agent 还能帮你打开面板并切到工作台、新建白板或 AI 入口。",
+            "tags": [
+              "白板",
+              "boardmix",
+              "脑暴",
+              "思维导图",
+              "流程图"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/boardmix"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "magpie",
+      "name": "Magpie",
+      "description": "Connect the magpie gateway on this computer to Youth, browse its real model catalog and publish those models into the model picker when you choose to. If magpie is not installed yet, the panel installs and starts it.",
+      "version": "0.4.4",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "models",
+        "gateway",
+        "local",
+        "openai-compatible",
+        "llm"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Magpie 网关",
+            "description": "把本机的 magpie 网关接进 Youth：查看真实模型目录，并在你愿意时把这些模型发布到模型选择器。本机还没装 magpie 时，面板可以代你装上并拉起。",
+            "tags": [
+              "模型",
+              "网关",
+              "本地",
+              "OpenAI 兼容",
+              "大模型"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/magpie"
+      },
+      "minAppVersion": "0.5.73"
+    },
+    {
+      "type": "plugin",
+      "slug": "todesk",
+      "name": "ToDesk Remote",
+      "description": "Connect this computer to another one by its ToDesk device code, from the panel or from the conversation. The agent reads the code, opens sessions and can keep this machine reachable — no ToDesk setting to find first.",
+      "version": "0.4.20",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "remote",
+        "todesk",
+        "remote-desktop",
+        "device-code",
+        "unattended"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "ToDesk 远程控制",
+            "description": "用 ToDesk 设备码把本机连到另一台电脑，面板或对话里都能发起。Agent 能读设备码、发起会话、让这台机器保持可连——不需要先去 ToDesk 里找任何设置。",
+            "tags": [
+              "远程",
+              "ToDesk",
+              "远程桌面",
+              "设备码",
+              "无人值守",
+              "MCP"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/todesk"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "logocreator",
+      "name": "LogoCreator",
+      "description": "A logo canvas in Youth with two production lines: a local vector engine for print-ready marks, and the host's own image providers for anything the engine cannot draw. Raster results appear inline in the conversation with open-in-canvas, copy and edit-this-image.",
+      "version": "0.18.1",
+      "configVersion": 1,
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "logo",
+        "branding",
+        "svg",
+        "vector",
+        "design",
+        "brand-kit"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "logo设计",
+            "description": "Youth 里的标志画布，两条产线：本地矢量引擎出可印刷的图形，宿主自带的图像服务出引擎画不了的形象。图像结果直接出现在对话里，可就地打开画布、复制，或作为『改这张』的目标。",
+            "tags": [
+              "标志",
+              "品牌",
+              "SVG",
+              "矢量",
+              "设计",
+              "品牌套件"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/logocreator"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "gitlab-workbench",
+      "name": "GitLab Workbench",
+      "description": "See the merge requests waiting on you across your GitLab instances, then hand one to the AI in its own clone with the pipeline, review and branch context already filled in.",
+      "version": "0.28.2",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Developer Tools",
+      "categoryI18n": {
+        "zh": "开发工具",
+        "en": "Developer Tools"
+      },
+      "tags": [
+        "gitlab",
+        "merge request",
+        "pipeline",
+        "code review",
+        "ci"
+      ],
+      "source": {
+        "path": "abilities/plugins/gitlab-workbench"
+      },
+      "minAppVersion": "0.6.38",
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "GitLab 工作台",
+            "description": "一个收件箱看清所有 GitLab 实例里等你处理的合并请求与流水线，点一条就在它自己的克隆里交给 AI。",
+            "tags": [
+              "GitLab",
+              "合并请求",
+              "流水线",
+              "代码审查",
+              "CI"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "plugin",
+      "slug": "viral-topic-distill",
+      "name": "爆款选题",
+      "description": "搜集 YouTube、TikTok、Reddit、X、小红书、抖音的爆款，生成带数据依据的选题、AI 洞察与封面；粘贴任意爆款链接即可生成可编辑图文与视频复刻方案，并复用宿主已配置的国内外模型，无需插件 Key。",
+      "version": "0.2.84",
+      "configVersion": 1,
+      "license": "MIT AND LicenseRef-Popost",
+      "author": "Youth",
+      "category": "Content Creation",
+      "categoryI18n": {
+        "zh": "内容创作",
+        "en": "Content Creation"
+      },
+      "tags": [
+        "爆款",
+        "选题",
+        "复刻",
+        "短视频",
+        "图文",
+        "YouTube",
+        "TikTok",
+        "小红书",
+        "抖音",
+        "viral",
+        "topics",
+        "remake"
+      ],
+      "source": {
+        "path": "abilities/plugins/viral-topic-distill"
+      },
+      "minAppVersion": "0.6.38",
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "爆款选题",
+            "description": "搜集各平台爆款，一键出带数据依据的选题、AI 洞察与封面；粘贴任意爆款链接即可拆解并生成可编辑图文和视频复刻方案。全部 AI 生成复用宿主已配置的国内外模型，不需要额外 Key。",
+            "tags": [
+              "爆款",
+              "选题",
+              "复刻",
+              "图文",
+              "视频",
+              "YouTube",
+              "TikTok",
+              "小红书",
+              "抖音"
+            ]
+          },
+          "en": {
+            "name": "Viral Topic Workbench",
+            "description": "Collect viral posts across YouTube, TikTok, Reddit, X, Xiaohongshu and Douyin, generate evidence-based topics, AI insights and covers, and turn any viral link into an editable image post or video remake plan using host-configured models with no plugin API key.",
+            "tags": [
+              "viral",
+              "topics",
+              "remake",
+              "image-post",
+              "video",
+              "YouTube",
+              "TikTok",
+              "Xiaohongshu",
+              "Douyin"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "mcp",
+      "slug": "zread",
+      "name": "Zread",
+      "description": "Ask about any public GitHub repository and get answers grounded in its own docs, structure and source files.",
+      "version": "1.0.2",
+      "configVersion": 1,
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "zread",
+        "github",
+        "code-search",
+        "repository-docs",
+        "remote-mcp"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Zread 仓库阅读",
+            "description": "就任意公开 GitHub 仓库提问，答案取自该仓库自己的文档、目录结构与源码文件。",
+            "tags": [
+              "Zread",
+              "GitHub",
+              "代码检索",
+              "仓库文档",
+              "远端 MCP"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/mcp/zread"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "tailored-resume-generator",
+      "name": "Resume Tailoring",
+      "description": "Rewrite a resume against one specific job posting: reorder real experience, mirror the posting's keywords for ATS parsing, quantify what can be quantified, and name the gaps worth closing.",
+      "version": "1.0.3",
+      "configVersion": 1,
+      "license": "Unspecified",
+      "author": "Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "resume",
+        "job",
+        "career",
+        "ats",
+        "writing"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "简历定制",
+            "description": "针对一个具体岗位改写简历：重排真实经历、对齐招聘方关键词以通过筛选系统、把能量化的成果量化，并说明还差什么。",
+            "tags": [
+              "简历",
+              "求职",
+              "转行",
+              "ATS",
+              "面试"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/tailored-resume-generator"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "codebase-migration-refactor",
+      "name": "Codebase Migration and Refactoring",
+      "description": "Run a large migration or multi-file refactor through a tracked pipeline — measure the blast radius, apply AST codemods, ship one reviewable batch at a time, and audit the dead config and leftover shims afterwards.",
+      "version": "1.0.7",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "refactor",
+        "migration",
+        "codemod",
+        "upgrade",
+        "monorepo"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "代码库迁移与重构",
+            "description": "把动辄上百个文件的框架升级或重构，按批次推进：一条精确变换规则、AST 改造、逐批交付并在验证通过后才继续，最后清掉迁移留下的死配置与临时兼容层。",
+            "tags": [
+              "重构",
+              "迁移",
+              "代码改造",
+              "框架升级",
+              "单体仓库"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/codebase-migration-refactor"
+      },
+      "alias": "代码库迁移重构"
+    },
+    {
+      "type": "skill",
+      "slug": "kali-linux",
+      "name": "Kali Linux",
+      "description": "Run Kali Linux tooling on this machine without a VM: the skill provisions a per-OS Kali runtime (WSL2 on Windows, the official rolling container on macOS and Linux), drives every command through one audited CLI, and ships 16 scenario playbooks with 270 per-tool references covering recon, web and API testing, Active Directory, passwords, wireless, cloud-native, forensics and reporting. The driver does not classify targets or filter commands; scope and destructive operations are decided in conversation, and every command is logged.",
+      "version": "0.1.5",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "kali",
+        "linux",
+        "security",
+        "pentest",
+        "nmap",
+        "wsl",
+        "docker",
+        "playbook",
+        "methodology"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Kali Linux",
+            "description": "不用虚拟机就能在本机跑 Kali 工具：技能按系统自动部署 Kali（Windows 用 WSL2，macOS 与 Linux 用官方滚动容器），每条命令都走同一个带审计的命令行，并自带 16 份场景 playbook 与 270 份单工具参考，覆盖信息收集、Web 与 API 测试、活动目录、口令、无线、云原生、取证与报告。驱动不分类目标、也不过滤命令：范围与破坏性操作在对话中定，每条命令都留痕。",
+            "tags": [
+              "Kali",
+              "Linux",
+              "安全",
+              "渗透测试",
+              "nmap",
+              "WSL",
+              "Docker",
+              "场景手册",
+              "方法论"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/kali-linux"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "qiushi-skill",
+      "name": "Qiushi Methodology",
+      "description": "Ten playbooks for framing, focus, iteration and review, shipped as one skill that picks the one that fits and works offline.",
+      "version": "2.5.4",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "HughYau / Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "methodology",
+        "reasoning",
+        "planning",
+        "review",
+        "workflow"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "求是方法论",
+            "description": "十份方法论规程：先弄清事实，再判断矛盾、选择主攻、检验方案，让长任务推进有据可依；装一次、用到哪件读哪件。",
+            "tags": [
+              "方法论",
+              "判断",
+              "规划",
+              "复盘",
+              "工作流"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/qiushi-skill"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "mattpocock-skills",
+      "name": "Matt Pocock Engineering Workflows",
+      "description": "Run real-engineering loops with Matt Pocock's composable skill modules: TDD, code review, bug diagnosis, specs and tickets, triage, PRs, prototyping, research, grilling interviews, handoffs and more — 39 modules in one package.",
+      "version": "1.0.9",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Matt Pocock",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "engineering",
+        "tdd",
+        "code-review",
+        "debugging",
+        "planning",
+        "writing"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Pocock 工程流",
+            "description": "用 Matt Pocock 的可组合工程技能模块跑真实的工程流程：TDD、代码评审、缺陷诊断、规格与工单、问题分诊、PR 撰写、原型验证、调研、拷问式评审、会话交接等——一个包内含 39 个功能模块。",
+            "tags": [
+              "工程实践",
+              "TDD",
+              "代码评审",
+              "调试",
+              "规划",
+              "写作"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/mattpocock-skills"
+      },
+      "alias": "Pocock 工程流"
     }
   ]
 }

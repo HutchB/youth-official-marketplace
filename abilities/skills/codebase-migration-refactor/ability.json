@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "type": "skill",
+  "slug": "codebase-migration-refactor",
+  "name": "codebase-migration-refactor",
+  "description": "Run a large migration or multi-file refactor through a tracked pipeline — measure the blast radius, apply AST codemods, ship one reviewable batch at a time, and audit the dead config and leftover shims afterwards.",
+  "version": "1.0.7",
+  "license": "MIT",
+  "author": "Youth",
+  "category": "Development",
+  "categoryI18n": {
+    "zh": "开发",
+    "en": "Development"
+  },
+  "tags": [
+    "refactor",
+    "migration",
+    "codemod",
+    "upgrade",
+    "monorepo"
+  ],
+  "icon": "assets/icon.svg",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+      },
+      {
+        "label": "Provenance",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/skills/codebase-migration-refactor/NOTICE.md"
+      },
+      {
+        "key": "license",
+        "value": "MIT"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json",
+        "name": "代码库迁移与重构",
+        "description": "把动辄上百个文件的框架升级或重构，按批次推进：一条精确变换规则、AST 改造、逐批交付并在验证通过后才继续，最后清掉迁移留下的死配置与临时兼容层。",
+        "tags": [
+          "重构",
+          "迁移",
+          "代码改造",
+          "框架升级",
+          "单体仓库"
+        ]
+      }
+    }
+  }
+}

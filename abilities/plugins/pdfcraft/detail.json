@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Page surgery without an account",
+      "eyebrow": "PDF workbench",
+      "description": "Read, reorder, merge, split and secure — the upstream PDFCraft workbench running inside Youth, on your own machine, with the document you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "No account"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "docs",
+        "user_prompt": "Drop blank pages, split by heading.",
+        "assistant_reply": "4 blank pages gone; six PDFs beside it. Source untouched."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real workbench",
+          "description": "The tab runs the official PDFCraft web build byte for byte. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:document-text-linear"
+        },
+        {
+          "title": "Open and save inside your project",
+          "description": "Opening uses the file selected in the Explorer, and results are written back through Youth instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Nothing leaves the machine",
+          "description": "The document is parsed locally in the tab. There is no account, no upload and no telemetry — there is no network traffic at all.",
+          "icon": "solar:shield-check-linear"
+        },
+        {
+          "title": "The file is written only when you save",
+          "description": "Pages are picked in the thumbnail rail, reordered or deleted, and the result is captured — the document on disk changes at the moment you save, not before.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 17 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick PDFCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a PDF, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than a system dialog."
+        },
+        {
+          "title": "Save the result back",
+          "description": "The output goes through Youth, so it can replace the source or become a new file."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Encryption and page operations happen in the browser sandbox, on your machine. A password you type is handled by upstream's code, never sent anywhere else."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It selects pages in the thumbnail rail, drags them and clicks delete. An operation is reported after the result is captured, and the file on disk changes only when you save."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "PDFCraft on GitHub",
+          "href": "https://github.com/storytold/pdfcraft"
+        },
+        {
+          "label": "PDFCraft releases",
+          "href": "https://github.com/storytold/pdfcraft/releases"
+        }
+      ]
+    }
+  ]
+}

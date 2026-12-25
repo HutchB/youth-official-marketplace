@@ -1,0 +1,13 @@
+{
+  "plugin.name": "Craft Anything",
+  "tab.label": "Craft Anything",
+  "plugin.description": "Take apart any website, app or game and rebuild it — Craft Anything studies the original and drives an AI agent through the reconstruction.",
+  "tool.open": "Open the editor",
+  "tool.status": "Editor status",
+  "tool.act": "Drive the editor",
+  "tool.probe": "Look at the canvas",
+  "tool.wait": "Wait for it to settle",
+  "tool.menu": "Run a command by name",
+  "tool.recipe": "Run a named chore",
+  "tool.document": "Open a document"
+}

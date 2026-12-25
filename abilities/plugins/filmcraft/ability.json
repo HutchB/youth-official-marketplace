@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "filmcraft",
+  "version": "0.0.32",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/storytold/filmcraft"
+      },
+      {
+        "key": "license",
+        "value": "MIT OR Apache-2.0"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    }
+  }
+}

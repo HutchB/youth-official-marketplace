@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "侧边栏里的图层修图台",
+      "eyebrow": "图像编辑",
+      "description": "图层、蒙版、文字与真实的 PSD 文件——上游原版 Photocraft 编辑器跑在 Youth 里，在你自己的机器上，打开的就是工作区里选中的那个文件。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "PSD"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "压高光，另存一版 1600 px。",
+        "assistant_reply": "曲线层加好，高光压下来，1600 px 的 JPEG 存在旁边。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版编辑器，一个字节都不改",
+          "description": "面板把 Photocraft 官方 web 构建逐字节地送进标签页里的 iframe；上游的 wasm 与 JavaScript 不做任何补丁，我们自己只在其外围加了两个很薄的文件。",
+          "icon": "solar:gallery-wide-linear"
+        },
+        {
+          "title": "在工作区里打开与保存",
+          "description": "打开用的是你在资源管理器选中的文件，保存经 Youth 写回原路径——字节落在项目里，而不是下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "在对话里直接指挥它",
+          "description": "开编辑器、读画布、把一批指针与键盘动作一次做完、再读一次画布核对——五个 Agent 工具，每一个的结果都由运行中的页面回答。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "改完先看见，再落盘",
+          "description": "选图层、开调整面板、用画笔，每一步之间都截一次画布，所以调得对不对是看画面判断的，不是听描述判断的。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "从市场添加即可。编辑器随插件一起安装，装好就能用，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 Photocraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "在资源管理器选中一张图，再打开",
+          "description": "在编辑器里按「文件 → 打开」，它会用你选中的那个文件，而不是弹系统对话框。"
+        },
+        {
+          "title": "用「文件 → 保存」写回",
+          "description": "写回同一路径；「导出…」才是问你保存到哪里。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "Photocraft 无法告诉面板文档有没有未保存的修改，所以重新载入标签页不会拦你。唯一的未保存提示在编辑器自己的标题栏上。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "agent 不在编辑器里跑脚本：它移动指针、按下工具、敲进手会敲的数字，一次一步。修完之后它把画布读回来——文字地图与平均色——才说背景真的变了。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "Photocraft 源码",
+          "href": "https://github.com/storytold/photocraft"
+        },
+        {
+          "label": "Photocraft 版本发布",
+          "href": "https://github.com/storytold/photocraft/releases"
+        }
+      ]
+    }
+  ]
+}

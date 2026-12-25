@@ -1,0 +1,48 @@
+{
+  "id": "gitlab-workbench",
+  "name": "%name%",
+  "version": "0.28.2",
+  "pluginApiVersion": "^2.11.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "gitlab_workbench",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.workspace-view",
+    "ui.slot.activity-tab",
+    "ui.slot.global",
+    "ui.slot.header-action",
+    "ui.slot.tool-call",
+    "ui.slot.turn-card",
+    "agent.command.run",
+    "agent.session.write",
+    "agent.session.read",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "storage.read",
+    "storage.write",
+    "fs.read",
+    "shell.openExternal"
+  ],
+  "commands": [
+    "glab",
+    "git",
+    "where",
+    "which",
+    "cmd",
+    "sh"
+  ],
+  "guidingWords": [
+    "%guidingWords.inbox%",
+    "%guidingWords.review%",
+    "%guidingWords.pipeline%"
+  ],
+  "description": "%description%",
+  "author": "Youth",
+  "icon": "assets/icon.png",
+  "defaultLocale": "en"
+}

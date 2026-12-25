@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 4,
+  "slug": "photocraft",
+  "site": "web",
+  "upstream": "https://github.com/storytold/photocraft",
+  "release": "0.22.0",
+  "commit": "5000240c6e5dc30a024d20f97a620c78eca10d1e",
+  "asset": "photocraft-web-0.22.0.zip",
+  "sha256": "597c4ffc54eca20d944a292b54ef7b6a3a1fd20725c42396eee00adebef3ebd9",
+  "builtBy": "scripts/build-craft-web.mjs"
+}

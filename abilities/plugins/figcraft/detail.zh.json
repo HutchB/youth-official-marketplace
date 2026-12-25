@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "画板、组件与变量",
+      "eyebrow": "界面设计",
+      "description": "画框、自动布局、组件与变量——上游 FigCraft 编辑器跑在 Youth 里，直接对着工作区里打开的文件工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        "Prototypes"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "定价卡片改成自动布局。",
+        "assistant_reply": "卡片已自动布局，另外三个实例一起跟着变了。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "画框与自动布局",
+          "description": "布局是画框的属性，文字变了列表还是列表——用的是文件本身的模型，而不是绝对像素。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "组件与变量",
+          "description": "组件、变体与变量让一次修改覆盖所有实例，设计文件不会退化成十几个近似副本。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "能指给人看的原型",
+          "description": "截图工具显示画布当前画面，状态工具报告编辑器是否启动，原型是被核对过的，不是被描述出来的。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "间距看渲染结果，不看数字",
+          "description": "新建画板、切自动布局，然后截图——两个元素之间到底多宽是看渲染出来的界面，不是看面板里的数字。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 FigCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中设计文件再打开",
+          "description": "编辑器里的「文件 → 打开」取 Youth 里选中的文件。"
+        },
+        {
+          "title": "经工作区导出",
+          "description": "导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "FigCraft 尚未到 1.0：文件格式与部分编辑行为仍在变。插件跑 pinned 版本，不自己加设计功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它选画板、切自动布局、就地改文字。每次改完截一张界面，所以间距是从渲染结果说的，不是从面板里的数字说的。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/figcraft"
+        }
+      ]
+    }
+  ]
+}

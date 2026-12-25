@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "ONE TRANSFORM, MANY BATCHES",
+      "title": "Change 200 files without one 8,000-line diff",
+      "description": "Give Youth the upgrade or the rename. It writes the transform down precisely, measures how far it reaches, then ships it one reviewable batch at a time — each batch verified before the next starts, with the trail recorded on one issue whenever you have a tracker.",
+      "badges": ["Blast-radius check", "AST codemods", "Batch-sized reviews", "Verified per batch"]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "brand_name": "Youth",
+        "user_prompt": "Move this repo from jest to vitest.",
+        "assistant_reply": "8 batches, tests green, one issue tracking it."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What keeps a 200-file change reviewable",
+      "items": [
+        {
+          "title": "The transform, written down",
+          "description": "“Modernize the tests” becomes an exact rule — which call becomes which, which config is renamed, which variants stay untouched — so every batch applies the same decision.",
+          "icon": "solar:document-add-bold"
+        },
+        {
+          "title": "Scope measured first",
+          "description": "It counts the files before editing and splits them into variants, so the calls hiding outside the test directory are found by search, not by a failing production build.",
+          "icon": "solar:magnifer-zoom-in-bold"
+        },
+        {
+          "title": "A batch you can actually review",
+          "description": "Roughly 25 files per batch on its own branch — a pull request when a tracker or the GitHub CLI is available, with the codemod path and the hand-patched files named in the body. Review a small diff and say go.",
+          "icon": "solar:code-square-bold"
+        },
+        {
+          "title": "Every batch verified first",
+          "description": "The old pattern's count has to trend to zero and the tests have to pass before the next batch starts; the last batch runs the full suite, starts the app, then sweeps for dead config and leftover shims.",
+          "icon": "solar:shield-check-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "From request to merged batches",
+      "items": [
+        {
+          "title": "Choose how the trail is kept",
+          "description": "With the GitHub CLI it opens a pull request per batch and waits on the checks; with Composio linked to Linear or Jira, the same batches record themselves on one tracking issue. With neither, it still runs the migration branch by branch and shows the test output it verified. Nothing is pushed before you approve the first batch."
+        },
+        {
+          "title": "State the change",
+          "description": "Point at the repo and name what changes — framework version, old API, config format, or the boundary being moved. A failing test or a sample file pins the target."
+        },
+        {
+          "title": "Review the plan, not 200 files",
+          "description": "You get the written transform, the file count, the tool choice and the batch order. Correct the rule here, where a fix costs one sentence."
+        },
+        {
+          "title": "Merge batch by batch",
+          "description": "Each batch is its own branch — a pull request when a tracker or the GitHub CLI is available — with the checks it passed written down beside it. Approve, and the next batch rebases on top."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "What you need before the first batch",
+      "content": "A GitHub account with push access to the target repo. A tracker — Linear, Jira, or the GitHub CLI's own issues — is what turns each batch into a reviewable pull request with a CI verdict; with none of them the migration still runs branch by branch, reports the verification output it got, and leaves the review trail for you to assemble. Nothing is claimed that was not run."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "It stops instead of guessing",
+      "content": "If the search reaches thousands of files, if two transforms get tangled in one diff, or if a file resists every codemod, it reports that and asks — rather than inventing a rule that silently changes code you never pointed at. Rollback is per batch, so a branch that goes wrong is reverted alone."
+    },
+    {
+      "type": "markdown",
+      "content": "## What it produces\n\n- A written transform you can re-run or hand to a teammate.\n- One branch per batch of roughly 25 files, and a pull request for each when a tracker or the GitHub CLI is available — with its codemod, the checks that ran, and anything hand-patched.\n- A closing report: what changed, what deliberately did not, how to verify it, and the residue list — dead config keys, disabled checks, compatibility shims, stale docs.\n\n## Where it helps most\n\nFramework upgrades that touch every import; API renames across a monorepo; test runner or bundler swaps; CommonJS to ESM; splitting a growing module into packages; and any long-postponed cleanup where the work is known but nobody wants the 8,000-line diff.\n\n## What it will not do\n\nMerge without you. Force-push a reviewed batch. Reformat files it did not otherwise touch — that only buries the real change. And when the scope is unclear it asks one question instead of choosing a cheap interpretation of “clean it up”."
+    }
+  ]
+}

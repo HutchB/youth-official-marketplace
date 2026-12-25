@@ -1,0 +1,13 @@
+{
+  "plugin.name": "LightCraft",
+  "tab.label": "LightCraft",
+  "plugin.description": "Browse a photo library and develop raw files inside Youth — the upstream LightCraft catalog and darkroom, with camera raw and DNG support.",
+  "tool.open": "Open the editor",
+  "tool.status": "Editor status",
+  "tool.act": "Drive the editor",
+  "tool.probe": "Look at the canvas",
+  "tool.wait": "Wait for it to settle",
+  "tool.menu": "Run a command by name",
+  "tool.recipe": "Run a named chore",
+  "tool.document": "Open a document"
+}

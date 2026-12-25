@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "A timeline in the side panel",
+      "eyebrow": "Video editing",
+      "description": "A timeline, clips, colour and sound — the upstream FilmCraft editor running inside Youth, on your own machine, with the project you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "WebGL fallback"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Trim to 20 s, warm the opening.",
+        "assistant_reply": "Trimmed to 20 s, first shot warmed. Saved, not rendered."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real editor",
+          "description": "The tab runs the official FilmCraft web build byte for byte. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:clapperboard-edit-linear"
+        },
+        {
+          "title": "Open and render through the workspace",
+          "description": "Opening uses the file selected in the Explorer, and whatever the editor hands back is written through Youth instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "It retries rendering instead of giving up",
+          "description": "If WebGPU is unavailable the tab reloads the page with upstream's own WebGL flag, then software, before it reports a failure.",
+          "icon": "solar:refresh-square-linear"
+        },
+        {
+          "title": "A cut, reviewed before rendering",
+          "description": "Clips are trimmed on the timeline, the playhead is moved and the frame is captured, so a cut is judged on a real frame instead of being discovered after a render.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 15 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick FilmCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a project, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than a system dialog."
+        },
+        {
+          "title": "Render back through the workspace",
+          "description": "Output travels the same bridge as a save, so it lands where you chose."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Upstream reloads itself with a flag when it has to drop from WebGPU to WebGL; the tab survives that reload and reports which backend is active in the status line."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It trims on the timeline and moves the playhead the way you would. A cut is reported only after the frame at the new in-point has been captured — nothing is rendered to find out whether the cut is right."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "FilmCraft on GitHub",
+          "href": "https://github.com/storytold/filmcraft"
+        },
+        {
+          "label": "FilmCraft releases",
+          "href": "https://github.com/storytold/filmcraft/releases"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "pdfcraft",
+  "name": "%plugin.name%",
+  "icon": "assets/icon.png",
+  "version": "0.0.33",
+  "defaultLocale": "en",
+  "pluginApiVersion": "^2.4.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "pdfcraft",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.activity-tab",
+    "fs.read",
+    "fs.write",
+    "storage.read",
+    "storage.write",
+    "workspace.read",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "agent.skills.control",
+    "ui.shortcuts.register",
+    "ui.slot.input-action",
+    "ui.slot.tool-call",
+    "agent.session.read",
+    "agent.session.write"
+  ],
+  "agent": {
+    "skillPaths": [
+      "agent/skills/pdfcraft"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "visible",
+      "surfaces": {
+        "commandPalette": "visible",
+        "skillPicker": "visible"
+      }
+    }
+  },
+  "description": "%plugin.description%",
+  "author": "Youth"
+}

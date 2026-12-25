@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Bezier paths that leave as SVG",
+      "eyebrow": "Vector illustration",
+      "description": "Paths, handles and fills — the upstream VectorCraft illustration app running inside Youth, on your own machine, with the drawing you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "SVG"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "Outline the wordmark.",
+        "assistant_reply": "logo-outlined.svg written from the live text; original kept."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real illustration app",
+          "description": "The tab runs the official VectorCraft web build byte for byte. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:pen-new-square-linear"
+        },
+        {
+          "title": "Open and save inside your project",
+          "description": "Opening uses the file selected in the Explorer, and output is written back through Youth instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Ask for the current canvas",
+          "description": "A capture tool saves a PNG of what the canvas shows right now, so a drawing can be reviewed from the conversation.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "A curve judged at real size",
+          "description": "Paths are drawn, handles moved and fills set, then the canvas is captured — a curve is judged at the size it will be printed or shipped at.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 31 MB of editor files arrive on first open — including the layout fonts — and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick VectorCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a drawing, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than a system dialog."
+        },
+        {
+          "title": "Save the result back",
+          "description": "The output goes through Youth, so it can replace the source or become a new file."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Upstream ships an MCP server for scripted work; this plugin does not start it. In the tab, use the Agent tools that are listed in the skill — they talk to the running page."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It draws a path, moves a handle and sets a fill, one step at a time. A change is reported after the canvas has been captured at the size the drawing will ship at."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "VectorCraft on GitHub",
+          "href": "https://github.com/storytold/vectorcraft"
+        },
+        {
+          "label": "VectorCraft releases",
+          "href": "https://github.com/storytold/vectorcraft/releases"
+        }
+      ]
+    }
+  ]
+}

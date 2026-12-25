@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "在模型上刷，烘出贴图",
+      "eyebrow": "3D 贴图",
+      "description": "分层 PBR 绘制、烘焙与智能材质——上游 TextureCraft 编辑器跑在 Youth 里，直接对着工作区里打开的模型工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        "PBR"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "边缘刷磨损，烘粗糙度。",
+        "assistant_reply": "磨损刷过 UV 接缝，粗糙度烘成 2K 贴图，底色没动。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "画在模型上，不是画在平面图上",
+          "description": "笔触落在笔刷真正碰到的曲面位置、跨过 UV 接缝，贴图是长在它所属的物体上的。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "通道与烘焙",
+          "description": "底色、粗糙度、金属度等各自成通道，能烘焙成图片交给渲染器。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "可复用的智能材质",
+          "description": "智能材质自带通道与遮罩，一套观感可以复用而不是从头再画。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "磨损刷在看着对的地方",
+          "description": "直接在模型上刷，切通道，再截视口——磨损是按表面看着对不对摆的，不是在一张平面贴图上瞎猜。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 TextureCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中模型再打开",
+          "description": "编辑器里的「文件 → 打开」取 Youth 里选中的文件。"
+        },
+        {
+          "title": "烘焙后导出",
+          "description": "烘焙与导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "TextureCraft 是早期版本：笔刷与烘焙覆盖面仍在扩展。插件跑 pinned 版本，不自己加绘制功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在模型上刷、切通道，跟手做的一样。每一遍刷完截一次视口，所以磨损是照表面看起来的样子汇报的，不是照笔刷预设。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/texturecraft"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "boardmix",
+  "name": "%name%",
+  "description": "%description%",
+  "icon": "assets/icon.png",
+  "version": "0.1.1",
+  "pluginApiVersion": "^2.0.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "boardmix",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.activity-tab",
+    "ui.slot.tool-call",
+    "ui.slot.input-action",
+    "storage.read",
+    "storage.write",
+    "shell.openExternal",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "agent.hooks.register",
+    "agent.hookHandler.execute",
+    "agent.skills.control",
+    "fs.read",
+    "fs.write"
+  ],
+  "agent": {
+    "skillPaths": [
+      "agent/skills/boardmix",
+      "agent/skills/boardmix-canvas",
+      "agent/skills/boardmix-collaboration",
+      "agent/skills/boardmix-ai",
+      "agent/skills/boardmix-io"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "visible",
+      "surfaces": {
+        "commandPalette": "hidden",
+        "skillPicker": "hidden",
+        "pluginDetail": "visible"
+      },
+      "skills": {
+        "boardmix": {
+          "surfaces": {
+            "commandPalette": "visible",
+            "skillPicker": "visible"
+          },
+          "displayName": "%skill.boardmix.name%",
+          "displayDescription": "%skill.boardmix.description%"
+        },
+        "boardmix-canvas": {
+          "displayName": "%skill.boardmix-canvas.name%",
+          "displayDescription": "%skill.boardmix-canvas.description%"
+        },
+        "boardmix-collaboration": {
+          "displayName": "%skill.boardmix-collaboration.name%",
+          "displayDescription": "%skill.boardmix-collaboration.description%"
+        },
+        "boardmix-ai": {
+          "displayName": "%skill.boardmix-ai.name%",
+          "displayDescription": "%skill.boardmix-ai.description%"
+        },
+        "boardmix-io": {
+          "displayName": "%skill.boardmix-io.name%",
+          "displayDescription": "%skill.boardmix-io.description%"
+        }
+      }
+    }
+  }
+}

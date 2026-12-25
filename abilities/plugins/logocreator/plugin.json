@@ -1,0 +1,64 @@
+{
+  "id": "logocreator",
+  "name": "LogoCreator",
+  "version": "0.18.1",
+  "icon": "assets/icon.svg",
+  "defaultLocale": "zh",
+  "pluginApiVersion": "^2.4.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "logocreator",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.activity-tab",
+    "ui.slot.input-action",
+    "ui.slot.message",
+    "agent.systemPrompt.write",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "agent.skills.control",
+    "agent.session.read",
+    "agent.session.write",
+    "storage.read",
+    "storage.write",
+    "fs.read",
+    "fs.write",
+    "media.generate",
+    "ui.file-explorer.context-menu",
+    "ui.file-explorer.decorations"
+  ],
+  "agent": {
+    "skillPaths": [
+      "agent/skills/logocreator"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "hidden",
+      "skills": {
+        "logocreator": {
+          "defaultVisibility": "visible",
+          "displayName": "LogoCreator"
+        }
+      }
+    },
+    "agents": [
+      {
+        "id": "logo-master",
+        "name": "%agent.logoMaster.name%",
+        "description": "%agent.logoMaster.description%",
+        "mentionHandle": "logo-master",
+        "avatar": "agent/agents/logo-master.webp",
+        "systemPromptPath": "agent/agents/logo-master.md",
+        "roles": [
+          "designer"
+        ],
+        "abilities": "own"
+      }
+    ]
+  },
+  "description": "%description%",
+  "author": "Youth"
+}

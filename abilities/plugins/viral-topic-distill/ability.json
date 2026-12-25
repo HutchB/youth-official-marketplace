@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "viral-topic-distill",
+  "version": "0.2.84",
+  "icon": "agent/skills/viral-topic-distill/assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "label": "viral-topic-distill 仓库",
+        "value": "https://github.com/lonely-dance-lab/viral-topic-distill"
+      },
+      {
+        "label": "Popost 仓库",
+        "value": "https://github.com/PopostAI/popost"
+      },
+      {
+        "label": "Popost 官网",
+        "value": "https://popost.ai"
+      },
+      {
+        "key": "license",
+        "value": "MIT AND LicenseRef-Popost"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    }
+  },
+  "license": "MIT AND LicenseRef-Popost"
+}

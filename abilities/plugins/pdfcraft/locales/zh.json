@@ -1,0 +1,13 @@
+{
+  "plugin.name": "PDFCraft",
+  "tab.label": "PDFCraft",
+  "plugin.description": "在 Youth 里读 PDF、重排页面：上游原版 PDFCraft 工作台，可合并、拆分、旋转与加密，不需要账号，也不上报数据。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.recipe": "执行成套动作",
+  "tool.document": "打开文件"
+}

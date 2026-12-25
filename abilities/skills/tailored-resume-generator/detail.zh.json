@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "一岗一版",
+      "title": "别再拿同一份简历投所有岗位",
+      "description": "把岗位描述和你的简历交给 Youth：先拆出这家公司在筛什么，再用对得上的经历重排简历，最后告诉你哪些要求目前还没有证据支撑。",
+      "badges": ["岗位拆解", "关键词对齐", "差距清单", "面试要点"]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "brand_name": "Youth",
+        "user_prompt": "按这个岗位改一版简历，关键词对齐。",
+        "assistant_reply": "已重排经历、量化成果，并标出缺口。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "定制之后变的是什么",
+      "items": [
+        {
+          "title": "先看岗位，再看简历",
+          "description": "把要求拆成筛选门槛、核心技能与加分项，简历按这个顺序作答，而不是把所有经历平铺一遍。",
+          "icon": "solar:target-bold"
+        },
+        {
+          "title": "用事实说话",
+          "description": "每条要求都对应到具体的岗位、项目或数字，并标明是直接匹配、可迁移，还是确实没有。",
+          "icon": "solar:checklist-minimalistic-bold"
+        },
+        {
+          "title": "同时写给筛选系统看",
+          "description": "标准小节标题、与 JD 一致的专业术语、缩写与全称并列，版式能在简历筛选系统里被正确解析。",
+          "icon": "solar:document-text-bold"
+        },
+        {
+          "title": "差距不藏着",
+          "description": "岗位要求但简历支撑不了的部分会明确写出来，并给出面试前还能补上的具体做法。",
+          "icon": "solar:pen-new-square-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "三样输入，得到一版定制简历",
+      "items": [
+        {
+          "title": "提供岗位描述",
+          "description": "粘贴完整 JD 或直接附上文件。公司名和岗位名能帮摘要定调。"
+        },
+        {
+          "title": "提供你的背景",
+          "description": "附上现有简历，或直接说明任职公司、时间、技能与成果。你给得出的数字会变成量化表述。"
+        },
+        {
+          "title": "核对后再迭代",
+          "description": "逐条确认与本人经历一致，然后调整侧重、长度或格式——Markdown、纯文本、Word、PDF 都可以。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "只重排，不编造",
+      "content": "公司、职位、时间、学历与数字都按你提供的原样保留；缺数字就不写数字，材料支撑不了的内容进差距清单，不会写进简历。"
+    },
+    {
+      "type": "markdown",
+      "content": "## 会产出什么\n\n- 默认用 Markdown 输出的定制简历，需要时可给纯文本、Word 或 PDF。\n- 一段简短说明：哪条要求对应哪几句改动。\n- 可直接用在求职信里的优势、仍然存在的差距，以及从你自己经历里提炼的面试要点。\n\n## 地区习惯\n\n北美简历通常一页，不放照片和个人信息；英国与欧洲的 CV 一般两页；中文简历常见照片，教育和工作时间要求精确到月。说明目标市场后，它会按当地习惯处理，而不是默认套用一种模板。\n\n## 隐私\n\n简历属于个人信息。这个能力只把它用在你要求的这次改写上，投递之前请逐行核对。"
+    }
+  ]
+}

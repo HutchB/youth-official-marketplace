@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Viral topic + remake",
+      "title": "Find the next topic from real viral data, then remake the winner",
+      "description": "Collect public viral posts across YouTube, TikTok, Reddit, X, Xiaohongshu, Douyin, Bilibili and WeChat Channels; distill benchmark channels; generate 10 evidence-based topics with covers; paste any viral link to get a structured remake plan, storyboard and media. All AI generation uses the text and image/video models already configured in Youth — no plugin API key.",
+      "badges": [
+        "No plugin API key",
+        "Domestic and overseas host models",
+        "Topic workbench + post remake",
+        "Activity tab panel"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "Collect AI video niche data and give me 10 topics, then remake this TikTok link.",
+        "assistant_reply": "Collected 60+ posts, wrote 10 topics with evidence, and built the remake shot list."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "Viral Topics",
+          "description": "The left column takes keywords, a benchmark YouTube channel, Reddit communities and extra platforms; the right side shows platform cards, benchmark channel insights, comments, topics and covers.",
+          "icon": "solar:chart-2-linear"
+        },
+        {
+          "title": "Evidence-based topics",
+          "description": "Topics are generated from the collected data, each with its platform and numbers; clicking 看依据 jumps back to the matching material.",
+          "icon": "solar:lightbulb-bolt-linear"
+        },
+        {
+          "title": "Remake any viral link",
+          "description": "Paste a Douyin, WeChat Channels, Xiaohongshu, X, TikTok, YouTube or Bilibili link. Parse the cover/copy/stats, choose a Popost template, generate a keep/swap list, shot list and editable remake instruction.",
+          "icon": "solar:scissors-linear"
+        },
+        {
+          "title": "Popost template library",
+          "description": "Bundled catalog of 199 community visual templates and 5 generic structures from Popost, with search, platform filters and one-click apply to a remake.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "Covers, storyboard frames and video",
+          "description": "Generate covers for topics, storyboard frames for individual shots, and a short clip with the image/video providers already configured in Youth.",
+          "icon": "solar:gallery-wide-linear"
+        },
+        {
+          "title": "History, favorites and backup",
+          "description": "Runs, favorites, remake records and settings stay in plugin storage with JSON export/import, so the workbench survives restarts.",
+          "icon": "solar:history-linear"
+        },
+        {
+          "title": "Editable image-post canvas",
+          "description": "Multi-page editor with draggable/resizable text and image blocks, inline text editing, typography/colour/alignment, layers, page add/duplicate/reorder, original Popost HTML template preview, and PNG/JPG/HTML/PDF/ZIP + project JSON export.",
+          "icon": "solar:pen-new-square-linear"
+        },
+        {
+          "title": "Video studio and delivery",
+          "description": "Edit per-shot prompt, camera, dialogue, subtitle, sound and duration; generate shot images/videos individually or in a batch; export SRT, storyboard Markdown, timeline JSON, asset ZIP and render a WebM preview in the browser.",
+          "icon": "solar:clapperboard-linear"
+        },
+        {
+          "title": "Channel distillation and AI insights",
+          "description": "Computes short/long-video view medians, title keywords and opening samples, groups comments into questions/complaints/recommendations/more, and uses the host text model for evidence-based niche insights and topics.",
+          "icon": "solar:chart-square-linear"
+        },
+        {
+          "title": "Full Popost template guidance",
+          "description": "All 204 templates carry full guidance and previews; the 5 generic templates include official HTML layout previews and one-click editable image-post generation.",
+          "icon": "solar:documents-minimalistic-linear"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Open the workbench",
+          "description": "Open the Viral Topics tab from an activity panel."
+        },
+        {
+          "title": "Collect and distill",
+          "description": "Fill keywords, a benchmark channel or a Reddit community and press 开始搜集, then 出选题."
+        },
+        {
+          "title": "Remake a viral post",
+          "description": "Paste a link in the 复刻 tab, parse it, pick a target platform and template, generate the plan and media, or hand the instruction to the agent."
+        },
+        {
+          "title": "Refine in the canvas and export",
+          "description": "Turn a topic, template or remake plan into an editable carousel, adjust text/images or generate images with host models, then export PNG/JPG/HTML/PDF/ZIP; generate shot media and export subtitles, storyboard and timeline."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "No Monid or Popost API key is requested. Text reasoning uses the host text model and media generation uses the host image/video providers. Public page collection may be skipped when a platform requires login or blocks automated access; the call log shows every failed source instead of inventing data."
+    }
+  ]
+}

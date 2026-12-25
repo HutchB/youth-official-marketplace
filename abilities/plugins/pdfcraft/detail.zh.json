@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "不用账号的页面手术",
+      "eyebrow": "PDF 工作台",
+      "description": "读、重排、合并、拆分、加密——上游原版 PDFCraft 工作台跑在 Youth 里，打开的就是工作区里的那份文档。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "免账号"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "docs",
+        "user_prompt": "删空白页，再按章节标题拆开。",
+        "assistant_reply": "删掉 4 张空白页，按 5 个标题拆成 6 份，原文件没动。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版工作台",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:document-text-linear"
+        },
+        {
+          "title": "在项目里打开与保存",
+          "description": "打开用资源管理器选中的文件，结果经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "文件不出本机",
+          "description": "文档在标签页里本地解析，没有账号、没有上传、没有遥测；唯一一次联网是取编辑器文件。",
+          "icon": "solar:shield-check-linear"
+        },
+        {
+          "title": "不点保存，磁盘上的文件不动",
+          "description": "在缩略图里选页、排序、删除，然后把结果截下来——磁盘上那份是在你点保存那一刻才变的。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 PDFCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中 PDF 再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "把结果存回去",
+          "description": "输出经 Youth 写回，可以覆盖原文件，也可以另存为新文件。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在缩略图栏里选页、拖动、点删除。每次操作都是先把结果截下来再汇报，磁盘上的文件只在你说保存时才变。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "PDFCraft 源码",
+          "href": "https://github.com/storytold/pdfcraft"
+        },
+        {
+          "label": "PDFCraft 版本发布",
+          "href": "https://github.com/storytold/pdfcraft/releases"
+        }
+      ]
+    }
+  ]
+}

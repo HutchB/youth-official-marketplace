@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "type": "skill",
+  "slug": "kali-linux",
+  "version": "0.1.5",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "fallback": "README.md",
+    "meta": [
+      {
+        "key": "homepage",
+        "value": "https://www.kali.org/"
+      },
+      {
+        "key": "docs",
+        "value": "https://www.kali.org/docs/"
+      },
+      {
+        "key": "repository",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+      },
+      {
+        "key": "license",
+        "value": "MIT"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    }
+  },
+  "name": "kali-linux"
+}

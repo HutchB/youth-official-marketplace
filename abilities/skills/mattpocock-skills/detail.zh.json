@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "MATT POCOCK · 39 个可组合模块",
+      "title": "真实工程流程，一个可组合的包",
+      "description": "自 mattpocock/skills 汇聚的 39 个技能模块——Matt Pocock 每天用来做真实工程（而不是凭感觉编码）的工作流。模块名称、文件布局与内容与上游仓库逐字对齐。",
+      "badges": ["TDD", "代码评审", "缺陷诊断", "规格与工单", "规划", "写作"]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "brand_name": "Youth",
+        "user_prompt": "评审刚合入的那个分支（对比 main），再把剩下的活拆成工单。",
+        "assistant_reply": "我会沿 Standards 和 Spec 两条线评审，再把发现的活拆成 tracer-bullet 工单。"
+      }
+    },
+    {
+      "type": "steps",
+      "title": "使用流程（从这里开始）",
+      "items": [
+        {
+          "title": "1. 装好先做一次性配置",
+          "description": "在项目里运行 `/setup-matt-pocock-skills`。它摸清仓库现状，配好 issue tracker、五个分诊角色标签，以及 GLOSSARY.md 与 docs/adr/ 的位置。只做一次；跳过这步，to-spec、to-tickets、triage、wayfinder 会找不到落点。"
+        },
+        {
+          "title": "2. 两种方式调起模块",
+          "description": "对话框输入斜杠命令（如 `/tdd`、`/code-review`），或点对话框第一个技能图标，在面板里按名字选。两种方式等价；模块名就是命令名。全部 39 个模块都已注册为命令——engineering、productivity、in-progress、misc 一视同仁——目录里没有哪个模块需要你手动去翻文件。"
+        },
+        {
+          "title": "3. 先把想法拷问清楚",
+          "description": "有仓库时用 `/grill-with-docs`——访谈式追问，边聊边把 ADR 和术语表写下来。没有仓库时用 `/grill-me`。想先跑个原型验证，用 `/handoff` 带到独立会话里跑 `/prototype`，再把结论 `/handoff` 回来。"
+        },
+        {
+          "title": "4. 落成规格与工单",
+          "description": "多会话才能做完的工程：`/to-spec` 把对话综合成规格并发到 tracker，`/to-tickets` 拆成带阻塞关系的 tracer-bullet 工单。单会话能做完的，直接跳到下一步用 `/implement`。"
+        },
+        {
+          "title": "5. 实现、评审、收尾",
+          "description": "编码由 `/tdd` 驱动，一次一个红-绿切片。逐单实现用 `/implement`（每单之间 `/clear`）；想并行编排整份规格用 `/implement-spec`。最后 `/code-review` 以合并基点为固定点做双轴评审，`/pr` 写 PR 描述。"
+        },
+        {
+          "title": "6. 跨越会话与长任务",
+          "description": "上下文装不下时用 `/handoff` 压缩成交接文档；工程规模超过一个会话时用 `/wayfinder` 把它铺成决策工单地图，逐个击破；长跑目标用 `/chief-of-staff` 协调子代理。"
+        }
+      ]
+    },
+    {
+      "type": "markdown",
+      "content": "## 按场景找入口\n\n不确定从哪开始，就照这张表对号入座：\n\n| 你的情况 | 从这里开始 |\n| --- | --- |\n| 刚装好，先做什么 | `/setup-matt-pocock-skills`（一次性） |\n| 有个想法，想先想清楚 | `/grill-with-docs` |\n| 这个 bug 很难查／性能变慢 | `/diagnosing-bugs` |\n| 要写 ADR、统一术语 | `/domain-modeling` |\n| 讨论完了，要拆成工单 | `/to-spec` → `/to-tickets` → `/implement` |\n| 只想给某个行为补测试 | `/tdd` |\n| 要评审分支或 PR | `/code-review` |\n| 工程大过一个会话 | `/wayfinder` |\n| 想重新设计模块接口 | `/codebase-design` 或 `/improve-codebase-architecture` |\n| 要交接给下一个会话／代理 | `/handoff` |\n| 不知道该用哪个 | `/ask-matt`（全技能路由） |\n\n> 标了 `disable-model-invocation` 的模块（`ask-matt`、`setup-matt-pocock-skills`、`grill-with-docs`、`wizard` 等）属「你主动点名」型，不会自己抢话。"
+    },
+    {
+      "type": "feature-grid",
+      "title": "小而可组合，随手可改",
+      "items": [
+        {
+          "title": "工程核心循环",
+          "description": "TDD、代码评审、缺陷诊断、原型验证、调研、复盘、PR 撰写、问题分诊与超大规模规划（wayfinder）——日常核心循环，各自独立成模块。",
+          "icon": "solar:branching-paths-up-bold"
+        },
+        {
+          "title": "能扛住交接的规格与工单",
+          "description": "to-spec、to-tickets 把对话沉淀为规格或带阻塞关系的工单并发布到你的 issue tracker；implement-spec 再把它们落成代码。一次性 setup 配置好 tracker。",
+          "icon": "solar:checklist-minimalistic-bold"
+        },
+        {
+          "title": "内置拷问环节",
+          "description": "grilling、grill-me、grill-with-docs 通过毫不留情的追问给方案压力测试——过程中顺手沉淀 ADR 与术语表，而不是让含糊的假设流进代码。",
+          "icon": "solar:question-circle-bold"
+        },
+        {
+          "title": "跨会话的连续性",
+          "description": "handoff、claude-handoff 把当前会话压缩成交接文档，下一个代理立即接手；chief-of-staff 通过协调子代理推进长期目标。",
+          "icon": "solar:refresh-circle-bold"
+        },
+        {
+          "title": "护栏与工程卫生",
+          "description": "git-guardrails 用 hooks 拦截危险的 git 命令；setup-pre-commit 配置 Husky + lint-staged、类型检查与测试；setup-ts-deep-modules 接入 dependency-cruiser。",
+          "icon": "solar:shield-check-bold"
+        },
+        {
+          "title": "为人也为代理写作",
+          "description": "writing-for-agents 打磨 AGENTS.md 与技能文档；writing-fragments / writing-shape / writing-beats 三部曲把素材一路推进成成文的文章。",
+          "icon": "solar:pen-new-square-bold"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "忠实还原上游",
+      "content": "全部 39 个模块与 mattpocock/skills（MIT，revision 4ae2317）逐字节一致——包括附属文档、脚本与 agent 定义。上游标记为用户手动调用（user-invoked）的模块（grill-me、to-spec、retro 等）会在你点名时触发。署名信息见 NOTICE.md。"
+    },
+    {
+      "type": "markdown",
+      "content": "## 模块地图\n\n- **Engineering（20）**：ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement-spec、implement、improve-codebase-architecture、pr、prototype、research、retro、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard\n- **Productivity（7）**：grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents\n- **Misc（4）**：git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises、setup-pre-commit\n- **In progress（8）**：chief-of-staff、claude-handoff、loop-me、setup-ts-deep-modules、software-factory、writing-beats、writing-fragments、writing-shape\n\n这些技能刻意做得小而可改。如果某个模块与你的仓库约定冲突，直接改它——它们本来就是为被改造而设计的。"
+    }
+  ]
+}

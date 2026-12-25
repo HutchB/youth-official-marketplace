@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Long documents with tracked changes",
+      "eyebrow": "Word processing",
+      "description": "A ribbon, styles, tables and tracked changes — the upstream WordCraft editor running inside Youth, on the document you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        ".docx"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Accept only the date edits.",
+        "assistant_reply": "Tracking on. Date edits accepted; the rest wait for you."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "Styles carry the formatting",
+          "description": "Headings, body text and captions come from named styles, so a document holds its shape when it is edited by someone else.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": ".docx in and out",
+          "description": "Documents open from the workspace and export back to it as .docx, which is the format the rest of the world edits in.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Tracked changes, not silent edits",
+          "description": "Revisions can be recorded instead of applied quietly, so a review is a conversation about visible marks.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "Tracked changes, then a capture",
+          "description": "Text is typed into the document, named styles are applied and tracking is toggled, then the page is captured — an edit is reviewed as visible marks, not as a claim.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 20 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick WordCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a document, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth."
+        },
+        {
+          "title": "Export back through the workspace",
+          "description": "Exports travel the same bridge as saves."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "WordCraft covers the document model it models — long-form features such as mail merge or citation managers are not there yet. The plugin runs the pinned release."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It types at the cursor, applies styles from the ribbon and toggles tracking. An edit is reported after the page has been captured, so you are given the marks rather than a summary of them."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/storytold/wordcraft"
+        }
+      ]
+    }
+  ]
+}

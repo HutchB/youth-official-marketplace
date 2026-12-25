@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "我的测试机 10.20.0.14，看下开了哪些端口",
+        "assistant_reply": "Kali 已在本地容器起好：22、80、8080 开着，8080 是 Jenkins。需要继续深挖吗？",
+        "canvas": "generic",
+        "brand_name": "Kali Linux",
+        "brand_icon_url": "assets/composer-icon.png"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "一个 Agent 真能开动的 Kali",
+      "items": [
+        {
+          "title": "没装就自己装",
+          "description": "桌面里找不到 Kali 时，按系统自行部署：Windows 用 kali-linux WSL2 发行版，macOS 与 Linux 用官方 kalilinux/kali-rolling 容器。重复执行不会重复安装。",
+          "icon": "solar:download-minimalistic-bold"
+        },
+        {
+          "title": "一条命令，而不是一台要伺候的虚拟机",
+          "description": "status、doctor、run、ensure、stop 等动作。工具用 apt 按需安装，环境跟着任务长，而不是一上来就拉 4 GB 的元包。",
+          "icon": "solar:terminal-square-bold"
+        },
+        {
+          "title": "护栏不靠猜",
+          "description": "指向公网地址的命令，以及能抹掉系统的命令模式，默认拦下，必须显式放行。每次执行都写进可读的审计日志。",
+          "icon": "solar:shield-warning-bold"
+        },
+        {
+          "title": "把证据交给文档类技能收尾",
+          "description": "原始输出仍然保持原样。报告交给 docx、pdf、xlsx，页面侧行为用 ego-browser 复现，中文公开信息用 zhihu-search 核对，Kali 不重造其中任何一件。",
+          "icon": "solar:document-add-bold"
+        },
+        {
+          "title": "16 份 playbook，而不是一张工具清单",
+          "description": "内网、外部攻击面、Web、API、活动目录、口令、无线、云原生、移动应用、RFID/NFC、VoIP/ICS、后利用、取证、源码审计、内网协议、报告——每个场景一份分阶段工作流，写明停止点与风险门，其下是 270 份单工具参考。",
+          "icon": "solar:map-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "先说一句要 Kali",
+          "description": "技能会先找现成的 Kali（容器、WSL 发行版或本机安装），都没有时才跑对应系统的安装流程。"
+        },
+        {
+          "title": "确认它真的就绪",
+          "description": "status 会打印后端、镜像和 Kali 版本。第一次扫描之前，这一行值得看一眼。"
+        },
+        {
+          "title": "给它目标和目的",
+          "description": "地址必须是你自己的，再说清要搞清楚什么，例如：扫这台机器，告诉我哪些服务版本偏旧。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "只能指向你有权测试的系统",
+      "content": "Kali 的工具会向真实主机发真实流量。这个驱动不分类目标、也不拦破坏性命令——它只负责把环境装好、把命令跑掉，并把每一条命令写进审计日志。范围和破坏性操作在执行之前就该和助手谈定。未经书面许可做渗透测试在多数司法辖区都是违法的，而工具本身不会替你拦住。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "默认关在盒子里",
+      "content": "容器后端只挂载当前工作目录（映射为 /work）和一份私有 apt 缓存，读不到你主目录的其它内容；Kali 环境本身留在本机，不上传任何数据。"
+    },
+    {
+      "type": "markdown",
+      "content": "## 可以交给它做什么\n\n信息收集、Web 与 API 测试、活动目录、自有靶场里的口令审计、无线、云原生与 Kubernetes 评估、移动应用、RFID/NFC、VoIP/ICS、逆向、取证、后利用、源码与依赖审计——16 份场景 playbook 覆盖全部，下面还有 14 份分类指南与 270 份工具参考。\n\nplaybook 决定阶段，分类指南挑工具，工具文档给参数。按这个顺序读，而且只读当前这一层。\n\nmsfconsole、sqlmap 这类交互式工具按批处理方式驱动（`-x` 资源脚本、`--batch`），因为 Agent 不占用交互式终端。需要物理硬件的场景——无线网卡、USB 设备——容器后端做不到：请改用虚拟机或本机安装，再让技能指向它。"
+    }
+  ]
+}

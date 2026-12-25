@@ -1,0 +1,13 @@
+{
+  "plugin.name": "DesignCraft",
+  "tab.label": "DesignCraft",
+  "plugin.description": "在 Youth 里做版面：页面、对页、串接文本框，用的是上游原版 DesignCraft 出版编辑器，可导入 IDML，导出 PDF、PNG 与 EPUB。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.recipe": "执行成套动作",
+  "tool.document": "打开文件"
+}

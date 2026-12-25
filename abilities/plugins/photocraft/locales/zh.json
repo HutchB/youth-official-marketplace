@@ -1,0 +1,12 @@
+{
+  "plugin.name": "Photocraft",
+  "tab.label": "Photocraft",
+  "plugin.description": "在 Youth 里编辑图片：图层、蒙版、文字与真实的 PSD 文件，用的是上游原版 Photocraft 编辑器；界面默认中文，也可以在对话里让它替你动手。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.document": "打开文件"
+}

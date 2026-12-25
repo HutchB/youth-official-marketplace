@@ -28,34 +28,34 @@
 | 6 | video-downloader | plugin | 2.7.6 | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
 | 7 | hanshuang-pojia | plugin | 2.17.45 | 暂缓导入（技能库含许可/广告/登录墙绕过手册，待用户决策，见第 7 节） |
 | 8 | mahua-writing-team | plugin | 0.6.4 | 已安装到 dev 并实测面板/详情，待用户确认；277/277 单测、市场 90/90、CRLF 修复与 canonical artifact 通过 |
-| 9 | photocraft | plugin | 0.0.37 | 待验证 |
-| 10 | excalidraw | plugin | 0.2.6 | 待验证 |
-| 11 | designcraft | plugin | 0.0.32 | 待验证 |
-| 12 | effectcraft | plugin | 0.0.33 | 待验证 |
-| 13 | filmcraft | plugin | 0.0.32 | 待验证 |
-| 14 | lightcraft | plugin | 0.0.32 | 待验证 |
-| 15 | pdfcraft | plugin | 0.0.33 | 待验证 |
-| 16 | vectorcraft | plugin | 0.0.34 | 待验证 |
-| 17 | cadcraft | plugin | 0.0.27 | 待验证 |
-| 18 | deckcraft | plugin | 0.0.27 | 待验证 |
-| 19 | figcraft | plugin | 0.0.28 | 待验证 |
-| 20 | gridcraft | plugin | 0.0.29 | 待验证 |
-| 21 | wordcraft | plugin | 0.0.29 | 待验证 |
-| 22 | texturecraft | plugin | 0.0.28 | 待验证 |
-| 23 | materialcraft | plugin | 0.0.28 | 待验证 |
-| 24 | craft-anything | plugin | 0.0.30 | 待验证 |
-| 25 | boardmix | plugin | 0.1.1 | 待验证 |
-| 26 | magpie | plugin | 0.4.4 | 待验证 |
-| 27 | todesk | plugin | 0.4.20 | 待验证 |
-| 28 | logocreator | plugin | 0.18.1 | 待验证 |
-| 29 | gitlab-workbench | plugin | 0.28.2 | 待验证 |
-| 30 | viral-topic-distill | plugin | 0.2.84 | 待验证 |
-| 31 | tailored-resume-generator | skill | 1.0.3 | 待验证 |
-| 32 | codebase-migration-refactor | skill | 1.0.7 | 待验证 |
-| 33 | kali-linux | skill | 0.1.5 | 待验证 |
-| 34 | qiushi-skill | skill | 2.5.4 | 待验证 |
-| 35 | mattpocock-skills | skill | 1.0.9 | 待验证 |
-| 36 | zread | mcp | 1.0.2 | 待验证 |
+| 9 | photocraft | plugin | 0.0.37 | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
+| 10 | excalidraw | plugin | 0.2.6 | 已导入/构建/打包/写入 dev，卡片与标签实测，画布交互待用户实测 |
+| 11 | designcraft | plugin | 0.0.32 | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
+| 12 | effectcraft | plugin | 0.0.33 | 同 craft 家族批量验证（见第 9–24 节） |
+| 13 | filmcraft | plugin | 0.0.32 | 同 craft 家族批量验证（见第 9–24 节） |
+| 14 | lightcraft | plugin | 0.0.32 | 同 craft 家族批量验证（见第 9–24 节） |
+| 15 | pdfcraft | plugin | 0.0.33 | 同 craft 家族批量验证（见第 9–24 节） |
+| 16 | vectorcraft | plugin | 0.0.34 | 同 craft 家族批量验证（见第 9–24 节） |
+| 17 | cadcraft | plugin | 0.0.27 | 同 craft 家族批量验证（见第 9–24 节） |
+| 18 | deckcraft | plugin | 0.0.27 | 同 craft 家族批量验证（见第 9–24 节） |
+| 19 | figcraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
+| 20 | gridcraft | plugin | 0.0.29 | 同 craft 家族批量验证（见第 9–24 节） |
+| 21 | wordcraft | plugin | 0.0.29 | 同 craft 家族批量验证（见第 9–24 节） |
+| 22 | texturecraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
+| 23 | materialcraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
+| 24 | craft-anything | plugin | 0.0.30 | 同 craft 家族批量验证（见第 9–24 节） |
+| 25 | boardmix | plugin | 0.1.1 | 已导入并写入 dev（95/95 单测），登录后使用待用户实测 |
+| 26 | magpie | plugin | 0.4.4 | 已导入并写入 dev（147 通过/4 跳过），需本机 magpie 进程的用例待用户实测 |
+| 27 | todesk | plugin | 0.4.20 | 已导入并写入 dev（100/100 单测），真实远控待用户实测 |
+| 28 | logocreator | plugin | 0.18.1 | 已导入并修复 showcase 文案预算与 catalog 路径（289/289），AI 生图线待用户实测 |
+| 29 | gitlab-workbench | plugin | 0.28.2 | 已导入并写入 dev（214/214）；命令未授权 toast 噪音与真实实例连接待用户处理 |
+| 30 | viral-topic-distill | plugin | 0.2.84 | 已导入并降级 shell.open-external-app 权限对齐 SDK（160/160），抓取流程待用户实测 |
+| 31 | tailored-resume-generator | skill | 1.0.3 | 已导入并写入 dev 技能清单，效果待用户会话试用 |
+| 32 | codebase-migration-refactor | skill | 1.0.7 | 已导入并写入 dev 技能清单，效果待用户会话试用 |
+| 33 | kali-linux | skill | 0.1.5 | 已导入并写入 dev 技能清单（授权目标前提下使用） |
+| 34 | qiushi-skill | skill | 2.5.4 | 已导入并写入 dev 技能清单 |
+| 35 | mattpocock-skills | skill | 1.0.9 | 已导入并写入 dev 技能清单 |
+| 36 | zread | mcp | 1.0.2 | 已导入并登记目录；连接需用户粘贴 Z.ai API Key（凭据阻塞，见第 36 节） |
 
 ## 详细记录
 
@@ -315,3 +315,67 @@
   - 截图存证（ignored）：`docs/assets-local/mahua-detail.png`、`docs/assets-local/mahua-tab-bookshelf.png`。
 - 环境限制与待人工验证：四 agent 真实开书→分章写作→编辑打分→裁定链路需要消耗宿主对话模型额度的长时间运行，本轮未启动整本书流程；留待用户在 dev 里以一本书稿实测（面板已就绪）。
 - 用户确认：待用户实测 mahua 0.6.4 后更新；当前我方自验累计 7/36 项（第 7 项按内容边界暂缓，待决策）。
+
+### 9–24. Photocraft 与 craft 家族（photocraft 0.0.37、designcraft 0.0.32、effectcraft 0.0.33、filmcraft 0.0.32、lightcraft 0.0.32、pdfcraft 0.0.33、vectorcraft 0.0.34、cadcraft 0.0.27、deckcraft 0.0.27、figcraft 0.0.28、gridcraft 0.0.29、wordcraft 0.0.29、texturecraft 0.0.28、materialcraft 0.0.28、craft-anything 0.0.30）
+
+- 结论：**15 个同模板插件已全部导入、转换、构建、打包并写入 dev；扩展中心卡片/双语详情/活动面板标签池实测通过，编辑器深度操作留待用户实测。**
+- 能力形态：每个插件把各自上游官方发布的 Web 编辑器（`payload/manifest.json` 钉住 release + commit + sha256，运行时下载校验后随包分发 `web/`）装进活动面板：photocraft 图层/蒙版/文字/PSD、designcraft 版面与对页、effectcraft 关键帧动效、filmcraft 时间线剪辑、lightcraft 照片库与 RAW、pdfcraft PDF 重排、vectorcraft 矢量、cadcraft 制图、deckcraft 幻灯、figcraft 界面原型、gridcraft 表格、wordcraft 文档、texturecraft 3D 贴图、materialcraft 程序化材质、craft-anything 拆解重建任意目标；上游归属与许可证保留在详情 links/payload manifest 中（MIT OR Apache-2.0）。
+- 导入与转换：`@astravia/plugin-*` → `@vetta-marketplace/<slug>`；`@astravia-org/*` → `@vetta-org/*`；catalog 条目自上游镜像后把“inside Astravia”等品牌文案改写为 Youth、author 置 Youth、`source.path` 指向本仓路径；`minAppVersion` 统一 0.5.59。逐仓全文扫描无 Astravia 残留；CRLF→LF 统一（每仓 16–28 文件，避免上游 CRLF 触发与 mahua 同类的解析问题）。
+- 工程修复（打包链）：
+  - `scripts/stage-plugin-release.py` 的 `RUNTIME_DIRS` 增加 `web`：craft 插件的运行期本体就是上游站点目录，不随包分发则面板必然白屏。
+  - 各插件先跑 `node scripts/build-craft-web.mjs`（下载上游 release 并核对 sha256 与上游 SHA256SUMS），`web/` 按 upstream 惯例保持不入库（各 `.gitignore` 增加 `dist/`、`web/`）。
+- 工程验证：22 仓 `npm install`/`tsc check`/`vite build` 全部通过（craft 每仓 web 下载校验成功）；无测试脚本的不强造测试，模板行为由宿主加载与上游站点自身质量兜底。市场 check 通过，`node --test` **118/118**（含每个插件“包身份与双语展示资源与目录一致”的逐仓断言）。
+- dev 实测：22 个 canonical artifact 全部写入 `~/.youth-dev`；重启 dev Electron 后扩展中心个人页“插件 29”，22 张新卡片与双语描述齐全；会话活动面板“可添加插件面板”列出全部 22 个标签。Photocraft 标签实际添加并激活（`aria-selected=true`，上游编辑器 WASM 启动中）；启动期 Electron 日志无任何 craft 相关 error。
+  - 已知噪音（非本批引入的 bug）：gitlab-workbench 激活后会探测 `glab`/`git`，命令未授权时每次都发“命令已禁用”toast，节奏偏吵，记入 gitlab 条目待后续降噪。
+- 环境限制与待人工验证：craft 编辑器均为重型 WASM 应用，自动验证止步于“标签可添加、可激活、启动无错”；图层编辑、渲染导出等真实操作请用户在 dev 里逐个点开确认。
+
+### 10. excalidraw 0.2.6
+
+- 结论：**已导入、转换、构建、打包并写入 dev；卡片/详情/标签池实测通过。**
+- 形态：官方 Excalidraw 手绘白板运行在活动面板，9 项权限（fs/storage/agent.tools 等），无服务进程。转换同上（包名、SDK 前缀、author、catalog 镜像），构建通过。
+- 环境限制：画布交互（拖拽、连线、导出 PNG）留待用户实测。
+
+### 25. boardmix 0.1.1
+
+- 结论：**已导入并验证。** Boardmix 官方白板嵌入侧板，登录态在 Boardmix 侧；`npm test` **95/95**，构建/打包/市场测试通过，dev 卡片与标签池实测通过。需要用户登录 Boardmix 后才能画，自动化未做登录。
+
+### 26. magpie 0.4.4
+
+- 结论：**已导入并验证。** 把本机 magpie 网关接进 Youth（读模型目录、发布为 Youth 模型）；`npm test` **147 通过 / 4 跳过**（跳过项为需要本机 magpie 进程的集成用例），其余全链路通过；dev 卡片实测通过。本机未运行 magpie，连接后的模型同步留待用户实测。
+
+### 27. todesk 0.4.20
+
+- 结论：**已导入并验证。** ToDesk 设备码远程连接面板；`npm test` **100/100**，全链路通过；dev 卡片实测通过（面板显示“ToDesk 远程控制”）。真实远控需要第二台设备与 ToDesk 网络，未自动验证。
+
+### 28. logocreator 0.18.1
+
+- 结论：**已导入并验证；对上游文案与测试路径做了两处修正。**
+  - `detail.json`/`detail.zh.json` 的 showcase 演示对话超出该插件自带的 `showcase-fit` 预算（EN 回复宽度 442.86 > 298、双语长度差 43 ≥ 24）：按测试定义的约束把两条助手回复与英文提问改短，修正后 **289/289** 通过。
+  - `src/test/manifest.test.ts` 读 `.youth/marketplace.source.json`（品牌转换把上游 `.astravia` 改成了 `.youth`），本仓目录是 `.vetta`，已改为 `.vetta/marketplace.source.json`。
+- dev 卡片实测通过。矢量引擎离线可用；AI 生图线需要宿主模型，未自动验证。
+
+### 29. gitlab-workbench 0.28.2
+
+- 结论：**已导入并验证。** 跨 GitLab 实例的 MR 工作台；`npm test` **214/214**，全链路通过；dev 卡片与标签池实测通过。
+- 已知问题：激活即探测 `glab`/`git`，命令权限未授予时连续弹“命令已禁用”toast（见第 9–24 节噪音说明），建议后续在插件内静默降级——属上游行为，未在本轮改动。
+- 连接真实 GitLab 实例需要用户令牌，未自动验证。
+
+### 30. viral-topic-distill 0.2.84
+
+- 结论：**已导入并验证；为对齐宿主 SDK 做了一处权限降级。**
+  - `plugin.json` 声明了 `shell.open-external-app`（宿主 2.30.0 新权限）：npm 上的 `@vetta-org/plugin-sdk@0.3.28` manifest schema 尚未包含它，`vite build` 直接校验失败。宿主仓库内 SDK 已支持、但市场仓无法引用工作区版本，故 manifest 暂不声明该权限，`plugin-deps.ts` 改为运行期可选探测（`ctxShell`/`permissionGranted` 辅助函数），缺权限时“用外部 App 打开素材”功能自动退化，不影响其余 19 项权限。`npm run check`/`npm test` **160/160**/`build` 全部恢复通过。
+  - 另：上游源码 127 个 CRLF 文件统一 LF，修复 frontmatter/正文解析类误报。
+- dev 卡片实测通过。选题抓取需要平台网络与模型额度，未自动验证。
+
+### 31–35. Skill 五件（tailored-resume-generator 1.0.3、codebase-migration-refactor 1.0.7、kali-linux 0.1.5、qiushi-skill 2.5.4、mattpocock-skills 1.0.9）
+
+- 结论：**全部导入、转换、登记目录并写入 dev 技能清单。**
+- 转换：包内 Astravia 残留清零（brand 扫描通过）；catalog 新增 5 条 skill 条目（名称/双语描述/分类取自上游并去品牌化，author Youth）。dev 侧解包到 `~/.youth-dev/skills/<slug>` 并写 `skills-manifest.json` + `abilities.json`（`skill:<slug>`）。
+- kali-linux（安全）说明：该技能是官方 Kali Linux 运行时的按需供给器（Windows 走 WSL2 发行版、macOS/Linux 走 kalilinux/kali-rolling 容器），自带 16 个场景手册与 270 条工具参考，明确“范围与破坏性操作由对话与用户决定、全部命令进审计日志”。保留导入；使用时仍应只针对已授权目标。
+- 验证口径：skill 无可运行单测；验证 = frontmatter/路由结构完整（上游自带 README 与 references 相互引用在目录测试里核对）、市场 118/118、dev 技能清单落位。触发效果需在真实会话里由用户试用（例如让 Agent 用 tailored-resume-generator 改一份简历）。
+
+### 36. zread 1.0.2（MCP）
+
+- 结论：**已导入并登记目录；连接验证被凭据阻塞。**
+- 形态：远程 HTTP MCP（`https://api.z.ai/api/mcp/zread/mcp`），单一必需参数 `Authorization`（`Bearer {value}`，secret 标记，helpUrl 指向 Z.ai 控制台），`browserAuth:false`。目录条目 type=mcp、分类 Development、author Youth；`node scripts/marketplace.mjs check` 与市场测试通过。
+- 未做真实连接：需要用户的 Z.ai API Key（GLM Coding Plan），自动化不得读取或代填凭据；用户在“扩展中心 → MCP → Zread”里粘贴 Key 后即可让 Agent 查询任意公开 GitHub 仓库。

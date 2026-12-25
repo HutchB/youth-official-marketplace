@@ -1,0 +1,27 @@
+{
+  "name": "@vetta-marketplace/cadcraft",
+  "version": "0.0.27",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "react": "19.1.1",
+    "react-dom": "19.1.1"
+  },
+  "devDependencies": {
+    "@vetta-org/plugin-sdk": "^0.3.13",
+    "@vetta-org/plugin-vite": "^0.2.4",
+    "@tailwindcss/vite": "^4.1.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "@vetta-org/plugin-cli": "^0.1.7"
+  },
+  "_orig": {}
+}

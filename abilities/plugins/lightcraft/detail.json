@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "A raw catalog and a darkroom",
+      "eyebrow": "Photo library",
+      "description": "A catalog and a darkroom — the upstream LightCraft raw developer running inside Youth, on your own machine, with the images you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "RAW"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Flag the 12 sharpest as picks.",
+        "assistant_reply": "12 flagged, one white balance. Nothing was deleted."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real darkroom",
+          "description": "The tab runs the official LightCraft web build byte for byte. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:camera-linear"
+        },
+        {
+          "title": "Open and export through the workspace",
+          "description": "Opening uses the file selected in the Explorer, and exports are written back through Youth instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "The largest site in the family",
+          "description": "The site is about 70 MB — the editor, its raw pipeline and a CJK interface font — and ships inside the plugin, so there is nothing to fetch.",
+          "icon": "solar:database-linear"
+        },
+        {
+          "title": "The develop setting, applied to a selection",
+          "description": "A setting is dialled in on one frame, applied to the flagged selection and captured — what the darkroom shows is what gets exported.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "Nothing else to install: no desktop app, no camera codec pack, no account."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick LightCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select an image, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than a system dialog."
+        },
+        {
+          "title": "Export back through the workspace",
+          "description": "Developed output travels the same bridge as a save, so it lands where you chose."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "This is the largest build in the family (about 70 MB of wasm and fonts). It ships inside the plugin, so the tab opens straight into the editor; the first paint of such a large wasm module is the only thing you may notice."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It flags frames in the grid, opens the darkroom and drags sliders. Each develop change ends with a capture of the frame, so “warmer” is something you can look at."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "LightCraft on GitHub",
+          "href": "https://github.com/storytold/lightcraft"
+        },
+        {
+          "label": "LightCraft releases",
+          "href": "https://github.com/storytold/lightcraft/releases"
+        }
+      ]
+    }
+  ]
+}

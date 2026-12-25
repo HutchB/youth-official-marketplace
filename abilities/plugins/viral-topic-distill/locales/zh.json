@@ -1,0 +1,13 @@
+{
+  "name": "爆款选题",
+  "description": "搜集 YouTube、TikTok、Reddit 等平台的爆款，一键出带数据依据的选题与封面；粘贴任意爆款链接即可拆解并复刻同款。全部 AI 生成复用 Youth 已配置的国内与国外模型，不需要额外填写 Key。",
+  "view.label": "爆款选题",
+  "view.description": "爆款选题蒸馏 + 爆款链接复刻同款",
+  "tab.label": "爆款选题",
+  "skill.name": "爆款选题蒸馏",
+  "skill.description": "搜集各平台爆款、蒸馏对标频道、生成带数据依据的选题与封面，并把爆款链接拆成可复刻方案；在宿主对话引用本插件即可一句话自动完成搜集→选题→封面图文→复刻→交付全流程并渲染到面板；使用宿主已配置模型，不依赖任何插件 Key。",
+  "guidingWords.topics": "帮我搜集 AI 视频赛道的爆款，出一份带数据依据的 10 个选题。",
+  "guidingWords.remake": "把这个爆款链接拆解成复刻方案，并改成我自己的主题。",
+  "guidingWords.cover": "用工作台给选题生成封面图。",
+  "permissions.missing": "插件缺少必要权限：{{list}}。请到 设置 → 能力 → 插件 里重新授权。"
+}

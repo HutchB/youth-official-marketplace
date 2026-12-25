@@ -1,0 +1,13 @@
+{
+  "plugin.name": "CADCraft",
+  "tab.label": "CADCraft",
+  "plugin.description": "在 Youth 里画图、改图——上游 CADCraft 编辑器，带真正的命令行、对象捕捉、图层、标注、填充、块，以及 DXF 与 DWG 文件。",
+  "tool.open": "打开编辑器",
+  "tool.status": "编辑器状态",
+  "tool.act": "操作编辑器",
+  "tool.probe": "看画布",
+  "tool.wait": "等画面稳定",
+  "tool.menu": "按名字执行功能",
+  "tool.recipe": "执行成套动作",
+  "tool.document": "打开文件"
+}

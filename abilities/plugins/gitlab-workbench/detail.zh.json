@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "GITLAB 工作台",
+      "title": "合并请求与流水线，离 AI 只有一次点击",
+      "description": "把所有 GitLab 实例里等你处理的评审请求与失败的流水线收进一个收件箱。点一条，它就在该项目自己的克隆里打开，合并请求、失败的 job 与分支都已经在上下文里。",
+      "badges": [
+        "支持自建与 gitlab.com",
+        "用你自己的 glab 登录",
+        "看得懂流水线",
+        "不存 token"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "评审 group/web!128——离线模式。作者 @lin，6 个文件，流水线 #9042 红了。",
+        "assistant_reply": "已切到该 MR。job e2e 失败：service worker 缓存了 /login。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "在对话里就能用，不只在面板里",
+      "items": [
+        {
+          "icon": "solar:chat-square-code-linear",
+          "title": "给的是清单，不是 JSON",
+          "description": "问「有什么等我处理」，回答里直接是可读的列表：group/project!编号、标题、为什么找你。"
+        },
+        {
+          "icon": "solar:layers-minimalistic-linear",
+          "title": "回复下方的项目摘要",
+          "description": "在克隆的项目里，一行说清打开中的合并请求、其中多少是给你的，以及最新流水线状态。"
+        },
+        {
+          "icon": "solar:document-add-linear",
+          "title": "全屏预览",
+          "description": "合并请求以真实 diff、流水线与评论打开——评审需要的宽度。"
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "能做什么",
+      "items": [
+        {
+          "value": "∞",
+          "label": "个实例",
+          "description": "gitlab.com 与任意自建主机，各自一套登录"
+        },
+        {
+          "value": "6",
+          "label": "个流水线动作",
+          "description": "看阶段与 job、读失败日志尾部、重试或取消"
+        },
+        {
+          "value": "0",
+          "label": "个 token 被保存",
+          "description": "凭据只留在你机器上的 glab CLI 里"
+        }
+      ]
+    },
+    {
+      "type": "feature-grid",
+      "title": "按 GitLab 的思路做的收件箱",
+      "items": [
+        {
+          "icon": "solar:inbox-linear",
+          "title": "就是 GitLab 的待办",
+          "description": "评审请求、指派、提及、构建失败来自 GitLab 自己的待办列表，不是另拼一套搜索。每个实例一次请求，合并成同一个收件箱。"
+        },
+        {
+          "icon": "solar:layers-minimalistic-linear",
+          "title": "一个 MR 只占一行",
+          "description": "同一个合并请求上的三条提醒收成一行并标出条数，列表回答的是「下一步做什么」，而不是把同一件事重复三遍。"
+        },
+        {
+          "icon": "solar:globe-linear",
+          "title": "组与实例都不串台",
+          "description": "group/subgroup/project 这样的多段路径按完整路径识别；两个实例上同名的项目仍然是两个项目。"
+        }
+      ]
+    },
+    {
+      "type": "feature-grid",
+      "title": "流水线，不只是一个红点",
+      "items": [
+        {
+          "icon": "solar:play-circle-linear",
+          "title": "阶段时间线",
+          "description": "看清是哪一段卡住了、每个 job 用了多久，而不是从一个状态词去猜。"
+        },
+        {
+          "icon": "solar:document-text-linear",
+          "title": "失败 job 的日志尾部",
+          "description": "就地读失败 job 日志的结尾，真正的报错通常就在那里。"
+        },
+        {
+          "icon": "solar:refresh-circle-linear",
+          "title": "重试与取消",
+          "description": "重试单个 job 或整条流水线、取消卡住的那条——执行前先看到将要跑的那条命令。"
+        },
+        {
+          "icon": "solar:chart-2-linear",
+          "title": "不撒谎的状态",
+          "description": "manual 与 skipped 不会被画成绿色：没人跑过的流水线什么都没验证，面板会直说。"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "开始使用",
+      "items": [
+        {
+          "title": "装好 GitLab CLI",
+          "description": "安装 glab，然后对每个实例执行一次 glab auth login --hostname <主机名>。插件全程看不到 token。"
+        },
+        {
+          "title": "填上你的实例",
+          "description": "在插件设置里列出 gitlab.com 或你的自建主机；每个实例会自动检查一次登录是否可用。"
+        },
+        {
+          "title": "直接问，或直接点",
+          "description": "在 GitLab 页面看收件箱，或在克隆好的项目里打开活动面板看它的合并请求与流水线。交给 AI 的条目会从那个克隆里开始。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "审批规则是 GitLab 的 Premium 功能。在 Free 或没有 Premium 的自建实例上，面板只显示「已批准 / 未批准」，不会编出一个「还需几人批准」。全局搜索同样取决于实例配置，所以列表都按你正在看的组或项目取。"
+    },
+    {
+      "type": "links",
+      "title": "了解更多",
+      "items": [
+        {
+          "label": "GitLab REST API 参考",
+          "href": "https://docs.gitlab.com/api/rest/"
+        },
+        {
+          "label": "GitLab CLI（glab）安装指南",
+          "href": "https://gitlab.com/gitlab-org/cli#installation"
+        },
+        {
+          "label": "创建个人访问令牌",
+          "href": "https://docs.gitlab.com/user/profile/personal_access_tokens/"
+        },
+        {
+          "label": "合并请求审批 API",
+          "href": "https://docs.gitlab.com/api/merge_request_approvals/"
+        },
+        {
+          "label": "流水线与作业 API",
+          "href": "https://docs.gitlab.com/api/pipelines/"
+        },
+        {
+          "label": "自建实例的 OAuth / OIDC 配置",
+          "href": "https://docs.gitlab.com/administration/auth/oidc/"
+        },
+        {
+          "label": "插件如何找到你的克隆与实例",
+          "href": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+        }
+      ]
+    }
+  ]
+}

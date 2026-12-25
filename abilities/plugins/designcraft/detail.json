@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Spreads, parent pages, threaded text",
+      "eyebrow": "Page layout",
+      "description": "Spreads, parent pages and threaded text frames — the upstream DesignCraft publishing editor running inside Youth, with the document you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "IDML"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "Thread page 3 overflow to page 4.",
+        "assistant_reply": "Page 4 opened, frames threaded, overflow pulled in."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real layout engine",
+          "description": "The tab runs the official DesignCraft web build byte for byte; upstream's wasm and JavaScript are not patched, and only two thin files of ours are added around them.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "Open and export inside your project",
+          "description": "Opening uses the file selected in the Explorer, and exports are written back through Youth instead of landing in a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Ask for the current page",
+          "description": "A capture tool saves a PNG of what the canvas is showing, and a status tool reports whether the editor actually finished starting.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "Overflow you can see",
+          "description": "Text is threaded from frame to frame and the spread is captured afterwards, so the place where the story breaks is visible instead of hidden behind a red plus.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "The editor ships inside the plugin, so the first open is immediate and later opens need no network. after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick DesignCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a document, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than showing a system dialog."
+        },
+        {
+          "title": "Export back through the workspace",
+          "description": "Exports travel the same bridge as saves, so the result lands where you chose."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "DesignCraft describes itself as pre-alpha: expect missing features and changing files. The plugin runs whatever the pinned release does — it does not add layout features of its own."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Frames are placed and text is clicked into the way a hand clicks into it. After threading, the spread is read back and the overflow checked, so “it fits now” is a reading rather than a hope."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "DesignCraft on GitHub",
+          "href": "https://github.com/storytold/designcraft"
+        },
+        {
+          "label": "DesignCraft releases",
+          "href": "https://github.com/storytold/designcraft/releases"
+        }
+      ]
+    }
+  ]
+}

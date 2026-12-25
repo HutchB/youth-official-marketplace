@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "用真正的命令行画图",
+      "eyebrow": "技术制图",
+      "description": "命令行、对象捕捉、图层、标注与填充——上游 CADCraft 制图编辑器跑在 Youth 里，直接对着工作区里打开的图纸工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        "DXF / DWG"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "内墙线整体内偏 100 mm。",
+        "assistant_reply": "内墙那组线跑了 OFFSET 100，拐角修剪完，还没保存。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "沿用手上已有的制图习惯",
+          "description": "敲 L、点两个点、输 @5<45——LINE、PLINE、ARC、RECTANG、SPLINE、TRIM、OFFSET、FILLET 等命令都在命令行里应答，带提示、别名与直接距离输入。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "图纸留在工程里",
+          "description": "DXF 读写（R12–2018，ASCII 与二进制），DWG 经开源 acadrust 打开；结果写回工作区，而不是下载目录。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "问它图纸上有什么",
+          "description": "截图工具把画布当前画面存成 PNG，状态工具报告编辑器是否启动完成，智能体因此能核对结果而不是靠猜。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "命令是敲进去的，不是猜的",
+          "description": "替你敲命令行：L、两点、半径，吸附到已有几何上，而不是照着算出来的坐标乱点。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 CADCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中图纸再打开",
+          "description": "编辑器里的「文件 → 打开」取的是 Youth 里选中的文件，不会弹系统对话框。"
+        },
+        {
+          "title": "打印或导出回到工作区",
+          "description": "SVG、PNG 与 PDF 打印走与保存相同的通道，结果落在你指定的位置。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "CADCraft 自称早期快速迭代版本：它尚未建模的实体在保存时不会被保留。插件跑的就是 pinned 版本的行为，不自己加制图功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "命令是敲进命令行的，点是像你那样点出来的，一次一步。在说图纸变了之前，它会把画布读回来，所以“好了”意味着图面真的动了。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/cadcraft"
+        }
+      ]
+    }
+  ]
+}

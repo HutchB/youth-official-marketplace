@@ -1,0 +1,282 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "@iconify/tailwind4";
+
+/* The host's colour tokens are values; the *relationships* between them (a
+   hairline on a card that stays visible in both themes) have to be derived. So
+   rules are mixed from foreground into the card surface rather than stacked
+   alpha, which disappears on light backgrounds. */
+.td-root {
+	--td-rule: color-mix(in srgb, var(--foreground) 12%, var(--card));
+	--td-rule-strong: color-mix(in srgb, var(--foreground) 20%, var(--card));
+	--td-text: var(--card-foreground);
+	--td-dim: var(--muted-foreground);
+	--td-ok: rgb(5, 150, 105);
+	--td-warn: rgb(180, 83, 9);
+	--td-bad: var(--destructive);
+	--td-mono: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
+
+	font-family: var(--font-sans);
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--td-text);
+	-webkit-font-smoothing: antialiased;
+}
+
+html[data-mode="dark"] .td-root {
+	--td-ok: rgb(52, 211, 153);
+	--td-warn: rgb(251, 191, 36);
+}
+
+.td-root .td-title {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: -0.005em;
+}
+
+.td-root .td-label {
+	font-size: 10.5px;
+	font-weight: 500;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+	color: var(--td-dim);
+}
+
+.td-root .td-meta {
+	font-size: 11px;
+	color: var(--td-dim);
+}
+
+.td-root .td-mono {
+	font-family: var(--td-mono);
+	font-size: 11.5px;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+}
+
+.td-root .td-panel {
+	background: var(--card);
+	color: var(--card-foreground);
+	border: 1px solid var(--td-rule);
+	border-radius: 12px;
+}
+
+.td-root .td-code {
+	font-family: var(--td-mono);
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	font-variant-numeric: tabular-nums;
+}
+
+.td-root .td-field {
+	width: 100%;
+	height: 30px;
+	padding-inline: 9px;
+	font-family: var(--td-mono);
+	font-size: 11.5px;
+	color: var(--td-text);
+	background: var(--background);
+	border: 1px solid var(--td-rule-strong);
+	/* Chromium squares native inputs off on focus and on password fields; these three
+	   lines are what actually keeps the corners round on every engine. */
+	appearance: none;
+	-webkit-appearance: none;
+	border-radius: 10px;
+	box-sizing: border-box;
+	outline: none;
+	transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.td-root .td-field::placeholder {
+	color: color-mix(in srgb, var(--muted-foreground) 80%, var(--card));
+	font-family: var(--font-sans);
+}
+
+.td-root .td-field:focus-visible {
+	border-color: var(--ring);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+.td-root .td-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 28px;
+	padding-inline: 10px;
+	font-size: 11.5px;
+	font-weight: 500;
+	border-radius: 7px;
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.td-root .td-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.td-root .td-btn[data-tone="primary"] {
+	background: var(--primary);
+	color: var(--primary-foreground);
+}
+
+.td-root .td-btn[data-tone="outline"] {
+	background: transparent;
+	border-color: var(--td-rule-strong);
+	color: var(--td-text);
+}
+
+.td-root .td-btn[data-tone="outline"]:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--foreground) 7%, transparent);
+}
+
+.td-root .td-btn[data-tone="ghost"] {
+	background: transparent;
+	color: var(--td-dim);
+}
+
+.td-root .td-btn[data-tone="ghost"]:hover:not(:disabled) {
+	color: var(--td-text);
+	background: color-mix(in srgb, var(--foreground) 6%, transparent);
+}
+
+.td-root .td-dot {
+	width: 7px;
+	height: 7px;
+	border-radius: 999px;
+	flex: none;
+}
+
+.td-root .td-dot[data-tone="ok"] {
+	background: var(--td-ok);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--td-ok) 18%, transparent);
+}
+
+.td-root .td-dot[data-tone="warn"] {
+	background: var(--td-warn);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--td-warn) 18%, transparent);
+}
+
+.td-root .td-dot[data-tone="bad"] {
+	background: var(--td-bad);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--td-bad) 18%, transparent);
+}
+
+.td-root .td-dot[data-tone="idle"] {
+	background: color-mix(in srgb, var(--muted-foreground) 70%, var(--card));
+}
+
+/* Buttons and links get an offset outline; an input must NOT — outline follows the
+   box, so it draws a square frame around a rounded field. Inputs use the ring only. */
+.td-root button:focus-visible,
+.td-root a:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.td-root input:focus,
+.td-root input:focus-visible,
+.td-root input:active {
+	outline: none;
+	border-radius: 10px;
+	border-color: var(--ring);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.td-root * {
+		transition-duration: 0ms !important;
+	}
+}
+
+/* Plain text and the consent switch: two shapes utilities cannot express cleanly. */
+.td-root .td-text {
+	color: var(--td-text);
+}
+
+/* A switch drawn entirely by us. It is a button on purpose: the host styles native
+   checkboxes globally, and those rules produced a dark disc with a check glyph on top of
+   our 14 px knob. Geometry is border-box with the knob inset 2 px, so the travel is
+   width - 2*border - 2*inset - knob = 36 - 2 - 4 - 14 = 16 px and nothing can overflow. */
+.td-root .td-switch {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: 36px;
+	height: 20px;
+	padding: 0;
+	border: 1px solid var(--td-rule-strong);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--foreground) 18%, var(--card));
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: background-color 130ms ease, border-color 130ms ease;
+}
+
+.td-root .td-switch:hover:not(:disabled) {
+	border-color: color-mix(in srgb, var(--foreground) 34%, var(--card));
+}
+
+.td-root .td-switch .td-switch-knob {
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 14px;
+	height: 14px;
+	border-radius: 999px;
+	background: var(--card);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 0.28);
+	transition: transform 130ms ease;
+}
+
+.td-root .td-switch[data-on="on"] {
+	background: var(--primary);
+	border-color: var(--primary);
+}
+
+.td-root .td-switch[data-on="on"] .td-switch-knob {
+	background: var(--primary-foreground, #fff);
+	transform: translateX(16px);
+}
+
+.td-root .td-switch:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+}
+
+.td-root .td-switch:disabled {
+	cursor: default;
+	opacity: 0.45;
+}
+
+/* A quiet inline marker ("pinned", "credential saved"). Same rule token as the panel
+   border so a row of them never competes with the primary button. */
+.td-root .td-tag {
+	flex: none;
+	border: 1px solid var(--td-rule);
+	border-radius: 999px;
+	padding: 0 6px;
+	font-size: 10px;
+	line-height: 16px;
+	color: var(--td-dim);
+	white-space: nowrap;
+}
+
+/* Readiness list: the dot is the only colour, the sentence stays at body size. */
+.td-root .td-dot {
+	flex: none;
+}
+
+/* One row: code | password | connect. On narrow panels the row wraps only at the
+   button, never between the two inputs. */
+@media (max-width: 520px) {
+	.td-root form {
+		flex-wrap: wrap;
+	}
+}

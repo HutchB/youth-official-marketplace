@@ -1,0 +1,84 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "hero",
+			"eyebrow": "ToDesk 远程控制",
+			"title": "你的电脑，彼此都能到",
+			"description": "一块面板管两个方向：这台机器随时能被手机或另一台电脑连进来，你的其它电脑也能从这里连过去。",
+			"badges": ["双向", "设备码 + 临时密码", "5 个 Agent 工具"]
+		},
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-thread",
+				"user_prompt": "连一下家里台式机：123 456 789，密码回头我自己填。",
+				"assistant_reply": "已交给 ToDesk，请在它弹出的窗口里确认连接，密码不会经过我。"
+			}
+		},
+		{
+			"type": "feature-grid",
+			"items": [
+				{
+					"title": "设备码和密码同一行",
+					"description": "输入对方的 9 位设备码和那边的临时密码，点连接；会话在 ToDesk 自己的窗口里打开。",
+					"icon": "solar:login-3-linear"
+				},
+				{
+					"title": "本机设备码明文",
+					"description": "要念给对方听的那串数字直接显示、可复制、可重新读取；只有密码才是掩码。",
+					"icon": "solar:hashtag-square-linear"
+				},
+				{
+					"title": "保持可连",
+					"description": "开机自启是一个开关，面板同时说明无人值守还需要在 ToDesk 里配什么。",
+					"icon": "solar:power-linear"
+				},
+				{
+					"title": "断开是真的断开",
+					"description": "断开走 ToDesk 自己的 -exit，之后面板会报客户端已退出，而不是一直显示「已连接」。",
+					"icon": "solar:phone-off-linear"
+				},
+				{
+					"title": "逐个能力的许可",
+					"description": "5 个 Agent 工具在诊断区各有开关，底层还有宿主的命令授权。",
+					"icon": "solar:shield-keyhole-linear"
+				},
+				{
+					"title": "画面在哪说清楚",
+					"description": "远程画面在 ToDesk 自己的窗口里；面板只负责发起，不假装镜像。",
+					"icon": "solar:monitor-linear"
+				}
+			]
+		},
+		{
+			"type": "steps",
+			"items": [
+				{
+					"title": "装好 ToDesk 并登录",
+					"description": "插件驱动你已经在用的那份客户端，不打包也不代装。"
+				},
+				{
+					"title": "授权一次 ToDesk.exe",
+					"description": "宿主按命令逐条授权：在「设置 → 插件 → ToDesk → 命令」里允许，或安装时勾选。"
+				},
+				{
+					"title": "用设备码 + 临时密码连接",
+					"description": "两个值都从对方机器上读；密码是它 ToDesk 窗口里显示的临时密码。"
+				}
+			]
+		},
+		{
+			"type": "callout",
+			"tone": "warning",
+			"content": "画面和鼠标都在 ToDesk 自己的窗口里。本插件能发起和结束会话，不画那一块。"
+		},
+		{
+			"type": "links",
+			"items": [
+				{ "label": "下载 ToDesk", "href": "https://www.todesk.com/download.html" },
+				{ "label": "命令行参数说明", "href": "https://www.todesk.com/helpcenter/solo-213.html" }
+			]
+		}
+	]
+}
