@@ -1,0 +1,133 @@
+{
+  "w": 480,
+  "h": 300,
+  "dataType": 1,
+  "url": """",
+  "timeOut": 0,
+  "turnConfig": {
+    "url": "",
+    "type": "_blank"
+  },
+  "linkType": "url",
+  "linkageConfig": [],
+  "dataMapping": [
+    {
+      "filed": "维度",
+      "mapping": ""
+    },
+    {
+      "filed": "数值",
+      "mapping": ""
+    }
+  ],
+  "chartData": [
+    {
+      "value": 1048,
+      "name": "oppo"
+    },
+    {
+      "value": 735,
+      "name": "vivo"
+    },
+    {
+      "value": 580,
+      "name": "苹果"
+    },
+    {
+      "value": 484,
+      "name": "小米"
+    },
+    {
+      "value": 300,
+      "name": "三星"
+    }
+  ],
+  "option": {
+    "grid": {
+      "show": false,
+      "top": 50,
+      "left": 50
+    },
+    "title": {
+      "text": "",
+      "textAlign": "left",
+      "textStyle": {
+        "fontWeight": "normal"
+      },
+      "show": true
+    },
+    "card": {
+      "title": "",
+      "extra": "",
+      "rightHref": "",
+      "size": "default"
+    },
+    "tooltip": {
+      "trigger": "item"
+    },
+    "series": [
+      {
+        "name": "Access From",
+        "type": "pie",
+        "radius": [
+          "40%",
+          "70%"
+        ],
+        "avoidLabelOverlap": false,
+        "label": {
+          "show": false,
+          "position": "center"
+        },
+        "emphasis": {
+          "label": {
+            "show": true,
+            "fontWeight": "bold",
+            "fontSize": 14
+          }
+        },
+        "labelLine": {
+          "show": false
+        },
+        "data": []
+      }
+    ],
+    "customColor": [
+      {
+        "color1": "#1e90ff",
+        "color": "#1e90ff"
+      },
+      {
+        "color1": "#90ee90",
+        "color": "#90ee90"
+      },
+      {
+        "color1": "#00ced1",
+        "color": "#00ced1"
+      },
+      {
+        "color1": "#e2bd84",
+        "color": "#e2bd84"
+      },
+      {
+        "color1": "#7a90e0",
+        "color": "#7a90e0"
+      },
+      {
+        "color1": "#3ba272",
+        "color": "#3ba272"
+      },
+      {
+        "color1": "#2be7ff",
+        "color": "#2be7ff"
+      },
+      {
+        "color1": "#0a8ada",
+        "color": "#0a8ada"
+      },
+      {
+        "color1": "#ffd700",
+        "color": "#ffd700"
+      }
+    ]
+  }
+}

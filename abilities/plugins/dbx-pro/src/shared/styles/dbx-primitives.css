@@ -1,0 +1,772 @@
+/* ============================================================
+ * dbx-pro 通用 UI 原子类 —— 对齐 dbx-pro.vetta-design
+ *
+ * 语义色板与明暗切换定义在 src/style.css（--dbx-* 令牌）；
+ * 本文件只负责尺寸、圆角、边框与交互态，值取自设计稿原语：
+ *   Btn / IconButton / Field / PaneHeader / Switch / StatusDot / Sheet
+ * 类名保持不变，供既有各 feature 复用。
+ * ============================================================ */
+
+/* 面板不再用卡片（gutter + 发丝边框）包裹，改为三栏齐平 + 发丝分隔线，
+ * 见 dbx-layout.css 与 split-layout.tsx。 */
+
+/* 横向工具条：抬升底色 + 下分隔线 */
+.dbx-chrome {
+	background: var(--dbx-surface);
+	border-bottom: 1px solid var(--dbx-border);
+}
+
+
+/* ------------------------------------------------------------------
+ * 按钮：Btn variant=default / sm 尺寸（h-7 28px）
+ * ------------------------------------------------------------------ */
+.dbx-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	appearance: none;
+	user-select: none;
+	gap: 6px;
+	min-height: 28px;
+	padding: 5px 10px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.2;
+	font-family: var(--dbx-font-sans);
+	white-space: nowrap;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-surface);
+	color: var(--dbx-surface-foreground);
+	cursor: pointer;
+	transition: background 0.12s, border-color 0.12s, color 0.12s, opacity 0.12s;
+}
+.dbx-btn:hover:not(:disabled) {
+	border-color: var(--dbx-border-strong);
+	background: var(--dbx-panel-sunken);
+}
+.dbx-btn:disabled {
+	opacity: 0.45;
+	color: var(--dbx-faint);
+	cursor: not-allowed;
+}
+.dbx-btn.primary {
+	background: var(--dbx-primary);
+	border-color: var(--dbx-primary);
+	color: var(--dbx-primary-fg);
+}
+.dbx-btn.primary:hover:not(:disabled) {
+	background: var(--dbx-primary);
+	border-color: var(--dbx-primary);
+	opacity: 0.9;
+}
+.dbx-btn.ghost {
+	background: transparent;
+	border-color: transparent;
+	color: var(--dbx-muted);
+}
+.dbx-btn.ghost:hover:not(:disabled) {
+	background: var(--dbx-surface);
+	border-color: transparent;
+	color: var(--dbx-surface-foreground);
+}
+.dbx-btn.quiet {
+	background: transparent;
+	border-color: transparent;
+	color: var(--dbx-muted);
+}
+.dbx-btn.quiet:hover:not(:disabled) {
+	background: transparent;
+	border-color: transparent;
+	color: var(--dbx-surface-foreground);
+}
+.dbx-btn.ai {
+	background: var(--dbx-ai-soft);
+	border-color: color-mix(in srgb, var(--dbx-ai) 40%, transparent);
+	color: var(--dbx-ai);
+}
+.dbx-btn.ai:hover:not(:disabled) { opacity: 0.9; }
+.dbx-btn.dbx-btn--square {
+	width: 28px;
+	height: 28px;
+	min-height: 28px;
+	padding: 0;
+	flex-shrink: 0;
+}
+.dbx-btn.danger {
+	background: var(--dbx-danger-soft);
+	border-color: color-mix(in srgb, var(--dbx-danger) 40%, transparent);
+	color: var(--dbx-danger);
+}
+.dbx-btn.danger:hover:not(:disabled) { opacity: 0.9; }
+/* 危险主操作（删除确认等）：实心红底，和主按钮同尺寸同权重 */
+.dbx-btn.dbx-btn--danger-solid {
+	background: var(--dbx-danger);
+	border-color: var(--dbx-danger);
+	color: var(--dbx-primary-fg);
+}
+.dbx-btn.dbx-btn--danger-solid:hover:not(:disabled) {
+	background: var(--dbx-danger);
+	border-color: var(--dbx-danger);
+	opacity: 0.9;
+}
+
+/* 尺寸档位：Btn size=xs / md（默认档即上面的 sm）
+ * xs: h-6 px-2 gap-1 text-12，图标 size-3
+ * md: h-8 px-3 gap-1.5 text-14，图标 size-4 */
+.dbx-btn.xs {
+	min-height: 24px;
+	height: 24px;
+	padding: 0 8px;
+	gap: 4px;
+}
+.dbx-btn.md {
+	min-height: 32px;
+	height: 32px;
+	padding: 0 12px;
+	font-size: 14px;
+}
+/* 主操作按钮（历史遗留别名，语义同 primary） */
+.dbx-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	appearance: none;
+	gap: 6px;
+	min-height: 28px;
+	padding: 5px 10px;
+	border: 1px solid var(--dbx-primary);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-primary);
+	color: var(--dbx-primary-fg);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: opacity 0.12s;
+}
+.dbx-cta:hover:not(:disabled) { opacity: 0.9; }
+.dbx-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ------------------------------------------------------------------
+ * 带文字的图标按钮（顶栏等）：IconButton 尺寸 + 12px 标签
+ * ------------------------------------------------------------------ */
+.dbx-iconbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	appearance: none;
+	gap: 6px;
+	height: 24px;
+	min-width: 24px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	color: var(--dbx-muted);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.dbx-iconbtn:hover:not(:disabled) {
+	background: var(--dbx-surface);
+	color: var(--dbx-surface-foreground);
+}
+.dbx-iconbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.dbx-iconbtn.is-active {
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+}
+
+/* ------------------------------------------------------------------
+ * 顶栏导航项：对齐设计稿 NavLink（h-6，选中=抬升底 + 半粗）
+ * ------------------------------------------------------------------ */
+.dbx-nav-item {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	appearance: none;
+	flex-shrink: 0;
+	gap: 6px;
+	height: 24px;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	color: var(--dbx-muted);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 0.12s, color 0.12s;
+}
+.dbx-nav-item:hover:not(:disabled) {
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+}
+/* 选中 = 设计稿 NavLink 的 bg-surface（比顶栏的 surface-raised 更暗一档），不是同一个底。 */
+.dbx-nav-item.is-active {
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	font-weight: 600;
+}
+.dbx-nav-item:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* 计数角标：导航项/按钮右侧的小胶囊 */
+.dbx-count-badge {
+	margin-left: 4px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	line-height: 16px;
+}
+
+/* ------------------------------------------------------------------
+ * SQL 标签：对齐设计稿 TabBar
+ * 宽 var(--tabw)，选中 = 画布底 + 2px accent 下划线；关闭按钮仅悬停/选中可见
+ * ------------------------------------------------------------------ */
+.dbx-tab {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+	height: 36px;
+	width: var(--tabw, 170px);
+	padding: 0 6px 0 12px;
+	color: var(--dbx-muted);
+	font-size: 12px;
+	cursor: pointer;
+	transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.dbx-tab:hover {
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+}
+.dbx-tab[data-active="true"] {
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	font-weight: 600;
+}
+/* 选中标签唯一的标记：2px accent 下划线（设计稿 TabBar.tsx 的绝对定位小条）。 */
+.dbx-tab[data-active="true"]::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 2px;
+	background: var(--dbx-accent);
+}
+.dbx-tab__close {
+	display: inline-grid;
+	place-items: center;
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: none;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	color: var(--dbx-muted);
+	opacity: 0;
+	cursor: pointer;
+	transition: opacity 0.12s, background 0.12s, color 0.12s;
+}
+.dbx-tab:hover .dbx-tab__close,
+.dbx-tab[data-active="true"] .dbx-tab__close { opacity: 1; }
+.dbx-tab__close:hover {
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+}
+
+/* ------------------------------------------------------------------
+ * 紧凑图标按钮：IconButton（24px 方形，纯图标）
+ * tone: 默认中性 / danger / ai；active = accent-soft + accent
+ * ------------------------------------------------------------------ */
+.dbx-icon-btn {
+	display: inline-grid;
+	place-items: center;
+	appearance: none;
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	color: var(--dbx-muted);
+	cursor: pointer;
+	transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.06s;
+}
+.dbx-icon-btn.dbx-icon-btn--lg {
+	width: 28px;
+	height: 28px;
+}
+.dbx-icon-btn:hover:not(:disabled) {
+	background: var(--dbx-neutral-muted);
+	color: var(--dbx-surface-foreground);
+}
+.dbx-icon-btn:active:not(:disabled) {
+	transform: scale(0.94);
+}
+.dbx-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.dbx-icon-btn.dbx-icon-btn--primary {
+	background: var(--dbx-primary);
+	border-color: var(--dbx-primary);
+	color: var(--dbx-primary-fg);
+}
+.dbx-icon-btn.dbx-icon-btn--primary:hover:not(:disabled) {
+	opacity: 0.9;
+	color: var(--dbx-primary-fg);
+}
+.dbx-icon-btn.dbx-icon-btn--active {
+	background: var(--dbx-accent-soft);
+	border-color: transparent;
+	color: var(--dbx-accent);
+}
+.dbx-icon-btn.dbx-icon-btn--active:hover:not(:disabled) {
+	background: var(--dbx-accent-soft);
+	color: var(--dbx-accent);
+}
+.dbx-icon-btn.dbx-icon-btn--danger:hover:not(:disabled) {
+	background: var(--dbx-danger-soft);
+	color: var(--dbx-danger);
+}
+
+/* ------------------------------------------------------------------
+ * 表单：Field 标签 12px 常规体、输入 h-8、聚焦描边用 accent
+ * ------------------------------------------------------------------ */
+.dbx-form-input {
+	width: 100%;
+	min-height: 32px;
+	padding: 5px 10px;
+	font-size: 13px;
+	line-height: 1.35;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	font-family: var(--dbx-font-sans);
+	outline: none;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+.dbx-form-input::placeholder { color: var(--dbx-faint); }
+.dbx-form-input:focus {
+	border-color: var(--dbx-accent);
+	box-shadow: 0 0 0 2px var(--dbx-accent-soft);
+}
+.dbx-form-input:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+select.dbx-form-input { cursor: pointer; padding-right: 8px; }
+
+/* 自绘下拉：替代原生 <select>，给长列表固定最大高度并内部滚动 */
+.dbx-select {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+}
+.dbx-select__trigger {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	text-align: left;
+	cursor: pointer;
+}
+/* 紧凑下拉：用于 BI 属性面板 / 问数面板等表格化字段，尺寸与同区 28px 控件一致 */
+.dbx-select__trigger--sm {
+	min-height: 28px;
+	height: 28px;
+	padding: 0 6px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	font-family: var(--dbx-font-sans);
+	font-size: 11px;
+	line-height: 1.2;
+	outline: none;
+}
+.dbx-select__trigger--sm:focus-visible {
+	border-color: var(--dbx-accent);
+}
+.dbx-select__trigger--xs {
+	min-height: 24px;
+	height: 24px;
+	padding: 0 6px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	font-family: var(--dbx-font-sans);
+	font-size: 11px;
+	line-height: 1.2;
+	outline: none;
+}
+.dbx-select__trigger:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+.dbx-select__value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dbx-select__chevron {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	color: var(--dbx-muted);
+}
+.dbx-select__menu {
+	position: fixed;
+	z-index: 1200;
+	max-height: min(320px, calc(100vh - 16px));
+	padding: 4px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	box-shadow: var(--dbx-shadow-popover);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	box-sizing: border-box;
+}
+.dbx-select__group + .dbx-select__group {
+	margin-top: 4px;
+}
+.dbx-select__group-label {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	padding: 5px 8px 3px;
+	background: var(--dbx-panel);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	color: var(--dbx-muted);
+}
+.dbx-select__option {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 30px;
+	padding: 5px 8px;
+	border: 0;
+	border-radius: var(--dbx-radius-chip);
+	background: transparent;
+	color: var(--dbx-surface-foreground);
+	font-family: var(--dbx-font-sans);
+	font-size: 13px;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+}
+.dbx-select__option:hover,
+.dbx-select__option.is-active {
+	background: var(--dbx-neutral-muted);
+}
+.dbx-select__option.is-selected {
+	color: var(--dbx-accent);
+	font-weight: 600;
+}
+.dbx-select__option:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+.dbx-select__option-label {
+	min-width: 0;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dbx-select__option-check {
+	flex-shrink: 0;
+	width: 13px;
+	height: 13px;
+}
+textarea.dbx-form-input {
+	resize: vertical;
+	min-height: 64px;
+	padding: 8px 10px;
+	font-family: var(--dbx-font-mono);
+	font-size: 13px;
+}
+
+/* 紧凑控件：属性面板 / 筛选器 / 弹窗里的 28px 行高输入框与 12px 文本 */
+.dbx-form-input.dbx-form-input--sm {
+	min-height: 28px;
+	height: 28px;
+	padding: 0 8px;
+	font-size: 12px;
+	line-height: 1.3;
+}
+textarea.dbx-form-input.dbx-form-input--sm {
+	height: auto;
+	min-height: 52px;
+	padding: 6px 8px;
+	font-family: var(--dbx-font-sans);
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+/* 统一搜索框：左侧图标 + 透明输入 + 快捷键/清空尾件 */
+.dbx-search-field {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 32px;
+	min-width: 0;
+	padding: 0 10px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+.dbx-search-field:focus-within {
+	border-color: var(--dbx-accent);
+	box-shadow: 0 0 0 2px var(--dbx-accent-soft);
+}
+.dbx-search-field input {
+	flex: 1;
+	min-width: 0;
+	appearance: none;
+	border: 0;
+	background: transparent;
+	font-family: var(--dbx-font-sans);
+	font-size: 12px;
+	color: var(--dbx-surface-foreground);
+	outline: none;
+}
+.dbx-search-field input::placeholder { color: var(--dbx-faint); }
+.dbx-search-field input::-webkit-search-cancel-button { display: none; }
+
+.dbx-form-label {
+	display: block;
+	margin-bottom: 6px;
+	font-size: 12px;
+	font-weight: 400;
+	color: var(--dbx-muted);
+}
+.dbx-form-row { margin-bottom: 12px; }
+
+/* ------------------------------------------------------------------
+ * 状态点与徽标
+ * ------------------------------------------------------------------ */
+.dbx-status-dot {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--dbx-muted);
+}
+.dbx-status-dot--ok { background: var(--dbx-success); }
+.dbx-status-dot--warn { background: var(--dbx-warning); }
+.dbx-status-dot--danger { background: var(--dbx-danger); }
+
+/* 徽标/胶囊（设计稿 rounded-full + px-2 py-px text-[12px]） */
+.dbx-chip {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 4px;
+	padding: 1px 8px;
+	border: 1px solid var(--dbx-border);
+	border-radius: 999px;
+	font-size: 12px;
+	line-height: 1.5;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+	background: transparent;
+}
+.dbx-chip--ok {
+	border-color: color-mix(in srgb, var(--dbx-success) 40%, transparent);
+	background: var(--dbx-success-soft);
+	color: var(--dbx-success);
+}
+.dbx-chip--danger {
+	border-color: color-mix(in srgb, var(--dbx-danger) 40%, transparent);
+	background: var(--dbx-danger-soft);
+	color: var(--dbx-danger);
+}
+.dbx-chip--warn {
+	border-color: color-mix(in srgb, var(--dbx-warning) 40%, transparent);
+	background: var(--dbx-warning-soft);
+	color: var(--dbx-warning);
+}
+.dbx-chip--accent {
+	border-color: color-mix(in srgb, var(--dbx-accent) 40%, transparent);
+	background: var(--dbx-accent-soft);
+	color: var(--dbx-accent);
+}
+
+/* ------------------------------------------------------------------
+ * 浮层：通用菜单（设计稿 shadow-popover）
+ * ------------------------------------------------------------------ */
+.dbx-menu {
+	min-width: 176px;
+	max-height: min(320px, calc(100vh - 16px));
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 4px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-surface);
+	box-shadow: var(--dbx-shadow-popover);
+}
+.dbx-menu-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: 24px;
+	padding: 0 8px;
+	border: none;
+	border-radius: var(--dbx-radius-chip);
+	background: transparent;
+	color: var(--dbx-surface-foreground);
+	font-size: 13px;
+	line-height: 16px;
+	text-align: left;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.dbx-menu-item:hover { background: var(--dbx-accent-soft); color: var(--dbx-accent); }
+.dbx-menu-item:disabled { color: var(--dbx-faint); cursor: not-allowed; }
+.dbx-menu-item:disabled:hover { background: transparent; color: var(--dbx-faint); }
+.dbx-menu-item--open { background: var(--dbx-accent-soft); color: var(--dbx-accent); }
+.dbx-menu-item--danger { color: var(--dbx-danger); }
+.dbx-menu-item--danger:hover { background: var(--dbx-danger-soft); color: var(--dbx-danger); }
+.dbx-menu-sep {
+	height: 1px;
+	margin: 4px 0;
+	background: color-mix(in srgb, var(--dbx-border) 70%, transparent);
+}
+
+/* ------------------------------------------------------------------
+ * 空状态 / 分隔 / 滚动条
+ * ------------------------------------------------------------------ */
+.dbx-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--dbx-muted);
+	font-size: 12px;
+	padding: 16px;
+}
+
+/* 滚动条规格（设计稿 frames/scrollbars.tsx）：轨道 10px · 4px 圆角 · 底色；
+ * 滑块 6px · 3px 圆角 · 最短 24px；静止 neutral-muted / 悬停 border-strong。 */
+.dbx-scroll { scrollbar-width: thin; scrollbar-color: var(--dbx-neutral-muted) transparent; }
+.dbx-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.dbx-scroll::-webkit-scrollbar-track {
+	background: var(--dbx-canvas);
+	border-radius: 4px;
+}
+.dbx-scroll::-webkit-scrollbar-thumb {
+	background: var(--dbx-neutral-muted);
+	border: 2px solid transparent;
+	border-radius: 3px;
+	background-clip: content-box;
+}
+.dbx-scroll::-webkit-scrollbar-thumb:hover {
+	background: var(--dbx-border-strong);
+	background-clip: content-box;
+}
+.dbx-scroll::-webkit-scrollbar-corner { background: transparent; }
+
+/* 标签栏单行横向滚动：滚动条完全不占布局高度（overlay） */
+.dbx-tab-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.dbx-tab-scroll::-webkit-scrollbar { height: 0; width: 0; }
+
+/* 标签栏多行换行模式 */
+.dbx-tab-wrap { scrollbar-width: none; -ms-overflow-style: none; }
+.dbx-tab-wrap::-webkit-scrollbar { height: 0; width: 0; }
+
+/* ============================================================
+ * 连接树底部多选操作条
+ * - 纯图标按钮
+ * - 看板/大屏 合并为一个 sparkles 下拉
+ * - 响应式：树窄时隐藏文字，只留数字
+ * ============================================================ */
+.dbx-tree-bottom-bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	background: var(--dbx-panel);
+	border-top: 1px solid var(--dbx-border);
+	min-height: 36px;
+}
+.dbx-tree-bottom-bar__count {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--dbx-muted);
+	font-size: 12px;
+	flex-shrink: 0;
+}
+.dbx-tree-bottom-bar__actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	flex-shrink: 0;
+}
+
+/* 下拉菜单：sparkles → 看板 / 大屏 */
+.dbx-tree-bottom-bar__viz-menu {
+	position: absolute;
+	bottom: calc(100% + 4px);
+	right: 0;
+	z-index: 50;
+	min-width: 132px;
+	padding: 4px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	box-shadow: var(--dbx-shadow-popover);
+}
+.dbx-tree-bottom-bar__viz-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 8px;
+	border: none;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	color: var(--dbx-surface-foreground);
+	font-size: 12px;
+	cursor: pointer;
+	text-align: left;
+	white-space: nowrap;
+}
+.dbx-tree-bottom-bar__viz-item:hover {
+	background: var(--dbx-neutral-muted);
+}
+
+/* ============================================================
+ * 响应式：树窄时隐藏 "已选 N 项" 的文字
+ * ============================================================ */
+@media (max-width: 220px) {
+	.dbx-tree-bottom-bar__count-text { display: none; }
+	.dbx-tree-bottom-bar__count { gap: 0; }
+}
+@media (max-width: 180px) {
+	.dbx-tree-bottom-bar__viz-menu { min-width: 120px; }
+	.dbx-tree-bottom-bar__viz-item { font-size: 12px; padding: 5px 6px; }
+}

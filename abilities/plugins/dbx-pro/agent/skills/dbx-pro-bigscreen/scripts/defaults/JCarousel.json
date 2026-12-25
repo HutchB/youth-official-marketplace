@@ -1,0 +1,30 @@
+{
+  "w": 600,
+  "h": 300,
+  "dataType": 1,
+  "url": """",
+  "timeOut": 0,
+  "linkageConfig": [],
+  "dataMapping": [
+    {
+      "filed": "路径",
+      "mapping": ""
+    }
+  ],
+  "option": {
+    "autoplay": true,
+    "dots": true,
+    "dotPosition": "bottom"
+  },
+  "chartData": [
+    {
+      "src": """"
+    },
+    {
+      "src": """"
+    },
+    {
+      "src": """"
+    }
+  ]
+}

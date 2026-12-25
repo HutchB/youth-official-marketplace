@@ -1272,6 +1272,96 @@
         "path": "abilities/plugins/ppt-toolbox"
       },
       "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "web-element-picker",
+      "name": "Web Element Picker",
+      "description": "Open any webpage inside Youth, click to pick elements, and generate structured context — CSS selectors, XPath, semantic paths, React component chains. Copy instantly or send straight to the AI for code changes.",
+      "version": "0.3.16",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "web",
+        "css",
+        "selector",
+        "browser",
+        "ui",
+        "element"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "网页元素选择器",
+            "description": "在 Youth 内置浏览器中打开任意网页，点选元素并生成结构化上下文——选择器、XPath、语义路径、React 组件链。一键复制或发送给 AI 直接改代码。",
+            "tags": [
+              "网页",
+              "CSS",
+              "选择器",
+              "浏览器",
+              "UI",
+              "元素"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/web-element-picker"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "dbx-pro",
+      "name": "dbx Database",
+      "description": "Connect to PostgreSQL, MySQL, SQLite, ClickHouse and 100+ databases. Encrypted connection manager, multi-tab SQL editor, sortable result grid, write safety confirmation and query history. Turn any query result into filterable dashboards — 11 chart types, offline single-file export — and let AI read your database through MCP.",
+      "version": "0.4.103",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "database",
+        "sql",
+        "query",
+        "dbx",
+        "postgres",
+        "mysql",
+        "dashboard",
+        "chart"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "dbx 数据库",
+            "description": "直连 PostgreSQL、MySQL、SQLite、ClickHouse 等 100+ 种数据库。连接管理（密码加密）、多标签 SQL 编辑器、可排序结果表格、写操作安全确认与查询历史；把查询结果做成可筛选的看板与大屏，11 种图表、导出为断网可用的单文件 HTML，并让 AI 通过 MCP 直接读取数据库。",
+            "tags": [
+              "数据库",
+              "SQL",
+              "查询",
+              "dbx",
+              "Postgres",
+              "MySQL",
+              "看板",
+              "图表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/dbx-pro"
+      },
+      "minAppVersion": "0.5.59"
     }
   ]
 }

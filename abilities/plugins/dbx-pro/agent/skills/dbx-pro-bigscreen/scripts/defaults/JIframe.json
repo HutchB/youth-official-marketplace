@@ -1,0 +1,20 @@
+{
+  "w": 450,
+  "h": 300,
+  "dataType": 1,
+  "url": """",
+  "timeOut": 0,
+  "linkageConfig": [],
+  "chartData": """",
+  "option": {
+    "card": {
+      "title": "",
+      "extra": "",
+      "rightHref": "",
+      "size": "default"
+    },
+    "body": {
+      "url": """"
+    }
+  }
+}

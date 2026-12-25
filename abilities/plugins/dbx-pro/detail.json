@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Database workbench",
+      "title": "dbx — a database workbench and BI workspace inside Youth",
+      "description": "Manage connections, browse schemas, write and run SQL, read sortable result grids — then turn any query result into a filterable dashboard. Reads go through dbx-mcp for PostgreSQL, MySQL, SQLite, ClickHouse and 100+ databases; writes and DDL run through the bundled drivers.",
+      "badges": ["100+ databases", "Dashboards", "11 chart types", "Filters & refetch", "DDL writes", "Bidirectional AI"]
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "Connection manager",
+          "description": "Keep host, port, database and environment labels with read-only and production flags; passwords live in the host's encrypted credential vault, never as plaintext."
+        },
+        {
+          "title": "SQL editor and result grid",
+          "description": "Multi-tab editor with per-dialect highlighting and completion: run the whole statement with ⌘/Ctrl+Enter, or execute just the selected part. Results sort, paginate, copy as TSV and export as CSV."
+        },
+        {
+          "title": "Dashboards and 11 chart types",
+          "description": "Ask AI to chart a query result and the artifact lands under \"BI\": a filterable dashboard you can preview. Line, bar, pie, doughnut, polar area, radar, scatter and bubble from Chart.js, plus funnel, boxplot and metric cards."
+        },
+        {
+          "title": "Dataset filters, refetch and lineage",
+          "description": "Filter by column values and the charts recompute instantly, with no database round trip; press refetch to re-run the stored SQL against fresh data. Every artifact also shows the tables it reads, its SQL and row counts, and which other artifacts read the same table."
+        },
+        {
+          "title": "Writes, DDL and query history",
+          "description": "Create and alter tables through the bundled drivers, behind a full-statement confirmation; read-only connections are rejected outright. Each query records its SQL, status, row count and duration, ready to reload into the editor."
+        },
+        {
+          "title": "Bidirectional AI",
+          "description": "The plugin registers an MCP tool so AI can list your connections and run queries, and you can send a table tree or a result set to AI in one click."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        { "title": "Open the database workbench", "description": "After installing dbx, click \"Database Workbench\" in the left sidebar to open the full standalone workbench (connections, SQL, results and history together). In a conversation you can also click the \"Database\" button in the input bar, or choose \"dbx\" from the activity panel tab menu to open the right-side workbench. The engine starts on demand with the plugin, so there is no separate CLI to install." },
+        { "title": "Add or manage a connection", "description": "In the left workbench click \"New data source\" in the top bar to create one, or click \"Manage data sources\" in the top bar / connection tree toolbar to edit, test, remove or diagnose existing connections. Pick a database type and fill in the fields; for SQLite just choose a file." },
+        { "title": "Run a query", "description": "Type SQL and press ⌘/Ctrl+Enter. If the statement writes or changes schema, confirm it in the dialog that appears." },
+        { "title": "Turn it into a dashboard", "description": "Ask AI to chart the result. The artifact appears under the BI tab, where you can filter it, refetch it, check its lineage, or export one offline HTML file." }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Reads use dbx-mcp while writes and DDL use the plugin's bundled drivers; the two paths are isolated. Every service listens on loopback only and is never exposed to the network. BI artifacts are stored by the plugin itself, and an exported HTML file is fully offline — Chart.js is inlined, nothing is fetched from a CDN."
+    }
+  ]
+}

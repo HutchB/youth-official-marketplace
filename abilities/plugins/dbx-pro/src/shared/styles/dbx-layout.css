@@ -1,0 +1,94 @@
+/* ============================================================
+ * dbx-pro 布局组件样式 —— 对齐 dbx-pro.vetta-design
+ *
+ * 设计稿里没有「缝隙」：三栏齐平，边界就是 1px 发丝线（border-border）。
+ * 竖向分隔条自己就是那条线；横向是中栏内的 3px 接缝（上下发丝线 + 最深一档底色）。
+ * 两者都外延隐形热区，悬浮 / 拖拽时提亮到 border-strong。
+ * ============================================================ */
+
+.dbx-splitbar {
+	position: relative;
+	flex-shrink: 0;
+	background: transparent;
+	transition: background-color 0.12s;
+}
+
+/* 固定分页栅上分割线（设计稿页脚无底色，跟着面板走） */
+.dbx-pagination {
+	border-top: 1px solid var(--dbx-border);
+	background: var(--dbx-panel);
+}
+
+.dbx-splitbar-h {
+	height: 3px;
+	border-top: 1px solid var(--dbx-border);
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-canvas);
+	cursor: row-resize;
+}
+
+.dbx-splitbar-v {
+	width: 1px;
+	background: var(--dbx-border);
+	cursor: col-resize;
+}
+
+.dbx-split-hit { position: absolute; inset: 0; }
+.dbx-splitbar-h .dbx-split-hit { inset: -3px 0; }
+.dbx-splitbar-v .dbx-split-hit { inset: 0 -4px; }
+
+.dbx-splitbar-v:hover,
+.dbx-splitbar-v.is-dragging {
+	background: var(--dbx-border-strong);
+}
+
+.dbx-splitbar-h:hover,
+.dbx-splitbar-h.is-dragging {
+	background: color-mix(in srgb, var(--dbx-canvas) 55%, var(--dbx-border-strong));
+}
+
+/* 统一面板内分组卡片 */
+.dbx-panel-group {
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-card);
+	background: var(--dbx-panel);
+	overflow: hidden;
+}
+.dbx-panel-group-header {
+	padding: 8px 12px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--dbx-muted);
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+.dbx-panel-group-body {
+	padding: 12px;
+}
+
+/* 导出进度：未知总行数时的滑动进度条 */
+.dbx-export-indeterminate {
+	width: 42%;
+	animation: dbx-export-slide 1.15s ease-in-out infinite;
+}
+
+/*
+ * 顶栏后台任务按钮的进度环。
+ * 按钮只有一个下载图标 + 角标，取数在跑时看不出进展；用 conic-gradient 画一圈
+ * 已完成的弧（底部轨道用同色低透明度），不需要额外 SVG / 元素。
+ * 变量 --dbx-export-progress 由组件按百分比注入。
+ */
+.dbx-export-ring {
+	background: conic-gradient(
+		var(--dbx-success) 0 var(--dbx-export-progress, 0%),
+		var(--dbx-success-soft) var(--dbx-export-progress, 0%) 100%
+	);
+	-webkit-mask: radial-gradient(circle, transparent 62%, #000 66%);
+	mask: radial-gradient(circle, transparent 62%, #000 66%);
+}
+
+@keyframes dbx-export-slide {
+	0% { transform: translateX(-110%); }
+	50% { transform: translateX(70%); }
+	100% { transform: translateX(250%); }
+}

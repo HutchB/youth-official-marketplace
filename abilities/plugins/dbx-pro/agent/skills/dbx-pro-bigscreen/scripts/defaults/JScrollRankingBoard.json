@@ -1,0 +1,74 @@
+{
+  "w": 450,
+  "h": 300,
+  "dataType": 1,
+  "url": """",
+  "timeOut": 0,
+  "turnConfig": {
+    "url": "",
+    "type": "_blank"
+  },
+  "linkType": "url",
+  "linkageConfig": [],
+  "dataMapping": [
+    {
+      "filed": "维度",
+      "mapping": ""
+    },
+    {
+      "filed": "数值",
+      "mapping": ""
+    }
+  ],
+  "chartData": [
+    {
+      "name": "苹果",
+      "value": 1000879,
+      "type": "手机品牌"
+    },
+    {
+      "name": "三星",
+      "value": 3400879,
+      "type": "手机品牌"
+    },
+    {
+      "name": "小米",
+      "value": 2300879,
+      "type": "手机品牌"
+    },
+    {
+      "name": "oppo",
+      "value": 5400879,
+      "type": "手机品牌"
+    },
+    {
+      "name": "vivo",
+      "value": 3400879,
+      "type": "手机品牌"
+    }
+  ],
+  "option": {
+    "waitTime": 2000,
+    "rowNum": 5,
+    "carousel": "single",
+    "sort": true,
+    "fontSize": 13,
+    "color": "#1370fb",
+    "textColor": "#fff",
+    "card": {
+      "title": "",
+      "extra": "",
+      "rightHref": "",
+      "size": "default"
+    },
+    "title": {
+      "text": "",
+      "textAlign": "left",
+      "show": true,
+      "textStyle": {
+        "color": "#464646",
+        "fontWeight": "normal"
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+/* ============================================================
+ * 结果网格工具栏样式
+ * 对齐设计稿：操作排是 24px 纯图标按钮（.dbx-icon-btn），过滤排是 WHERE / ORDER BY / 应用，
+ * 两排各 32px 高、各自带一根下边线，工具条本身不再画边框
+ * ============================================================ */
+
+/* 工具栏容器：两排（操作排 + 过滤排），每排自带下边线 */
+.dbx-result-toolbar {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	/* 设计稿工具条无底色，直接坐在面板（bg-surface）上 */
+	background: var(--dbx-panel);
+}
+
+/* 操作排：操作按钮区（设计稿 h-8 工具条，图标按钮 24px，靠 title 提示语义） */
+.dbx-toolbar-row-actions {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	gap: 4px;
+	padding: 0 8px;
+	border-bottom: 1px solid var(--dbx-border);
+}
+
+/* 过滤排：常驻（设计稿 h-8，WHERE / ORDER BY / 应用） */
+.dbx-toolbar-row-filters {
+	display: flex;
+	align-items: center;
+	height: 32px;
+	gap: 8px;
+	padding: 0 8px;
+	background: var(--dbx-panel);
+	border-bottom: 1px solid var(--dbx-border);
+}
+
+/* WHERE / ORDER BY 标签：mono 12px、字距 0.04em、次要色（设计稿原文） */
+.dbx-toolbar-filter-label {
+	flex-shrink: 0;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	letter-spacing: 0.04em;
+	color: var(--dbx-muted);
+	white-space: nowrap;
+}
+
+/* 按钮组 */
+.dbx-result-toolbar > div { flex-shrink: 0; min-width: 0; }
+
+/* 过滤输入框 */
+.dbx-toolbar-filter-input {
+	flex: 1;
+	min-width: 0;
+	height: 24px;
+	padding: 0 8px;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	outline: none;
+	transition: border-color 0.12s, box-shadow 0.12s;
+}
+
+/* ORDER BY 输入框：设计稿是固定 176px（w-44），WHERE 才占满剩余宽度 */
+.dbx-toolbar-filter-input--order {
+	flex: 0 0 176px;
+}
+
+/* 右侧元信息：行数 · 耗时（设计稿 1,284 行 · 42 ms） */
+.dbx-toolbar-meta {
+	margin-left: auto;
+	display: flex;
+	shrink: 0;
+	align-items: center;
+	gap: 8px;
+	font-family: var(--dbx-font-sans);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}
+
+.dbx-toolbar-filter-input:focus {
+	border-color: var(--dbx-accent);
+	box-shadow: 0 0 0 2px var(--dbx-accent-soft);
+}
+
+.dbx-toolbar-filter-input::placeholder {
+	color: var(--dbx-faint);
+}
+
+/* rows-3 行高密度：双排模式加高行并加大单元格内边距（.dbx-dense-double 加在 tr 上） */
+.dbx-dense-double td {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}

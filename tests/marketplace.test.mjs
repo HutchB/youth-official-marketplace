@@ -10,7 +10,9 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const catalog = readJson(resolve(root, ".vetta/marketplace.source.json"));
 const bySlug = new Map(catalog.abilities.map((ability) => [ability.slug, ability]));
-const trackedFiles = new Set(execFileSync("git", ["ls-files", "-z"], { cwd: root }).toString("utf8").split("\0"));
+const trackedFiles = new Set(
+  execFileSync("git", ["ls-files", "-z"], { cwd: root, maxBuffer: 64 * 1024 * 1024 }).toString("utf8").split("\0"),
+);
 
 function assertTrackedPresentationResource(path) {
   const repositoryPath = relative(root, path).split(sep).join("/");

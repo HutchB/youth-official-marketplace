@@ -1,0 +1,240 @@
+/* ============================================================
+ * 居中模态（写确认 / 单元格详情 / 通用）与右侧滑层
+ * 对齐设计稿：卡片 = panel 底 + 一根 border + sheet 阴影；遮罩统一用 scrim
+ * ============================================================ */
+.dbx-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: var(--dbx-scrim);
+}
+
+/* ============================================================
+ * 居中模态侧层（连接表单 / 设置）
+ * 对齐设计稿 Sheet：居中卡片 + 标题条 + 底部操作条
+ * ============================================================ */
+.dbx-sheet-backdrop {
+	position: absolute;
+	inset: 0;
+	background: var(--dbx-scrim);
+	z-index: 100;
+}
+.dbx-sheet {
+	position: absolute;
+	inset: 0;
+	z-index: 101;
+	margin: auto;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	height: min(640px, calc(100% - 2rem));
+	max-height: calc(100% - 2rem);
+	max-width: calc(100% - 2rem);
+	background: var(--dbx-panel);
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-sheet);
+	box-shadow: var(--dbx-shadow-sheet);
+	animation: dbx-sheet-in 0.16s ease-out;
+}
+@keyframes dbx-sheet-in {
+	from { transform: scale(0.98) translateY(4px); opacity: 0; }
+	to { transform: scale(1) translateY(0); opacity: 1; }
+}
+/* 居中模态卡片自带完整描边，无需额外的左侧边 */
+
+/* ============================================================
+ * 可视化模板对话框 — 预设卡片样式
+ * ============================================================ */
+.dbx-root .template-card {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 14px;
+	border-radius: var(--dbx-radius-card);
+	border: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+	cursor: pointer;
+	text-align: left;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.dbx-root .template-card:hover {
+	border-color: var(--dbx-border-strong);
+	box-shadow: var(--dbx-shadow-popover);
+}
+.dbx-root .template-card.selected {
+	border-color: var(--dbx-accent);
+	background: var(--dbx-accent-soft);
+	box-shadow: 0 0 0 1px var(--dbx-accent);
+}
+.dbx-root .template-card-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	font-size: 13px;
+	color: var(--dbx-surface-foreground);
+}
+.dbx-root .template-icon {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	color: var(--dbx-accent);
+}
+.dbx-root .template-label {
+	flex: 1;
+	line-height: 1.2;
+}
+.dbx-root .template-desc {
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--dbx-muted);
+}
+.dbx-root .custom-template-btn {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 14px;
+	border-radius: var(--dbx-radius-card);
+	border: 1px dashed var(--dbx-border-strong);
+	background: transparent;
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--dbx-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+.dbx-root .custom-template-btn:hover {
+	border-color: var(--dbx-accent);
+	color: var(--dbx-accent);
+	background: var(--dbx-accent-soft);
+}
+
+/* 设置面板内的开关：原生 checkbox 按设计稿 Switch 呈现（28×16 轨道 + 12px 旋钮） */
+.dbx-settings-body input[type="checkbox"] {
+	appearance: none;
+	-webkit-appearance: none;
+	position: relative;
+	flex-shrink: 0;
+	width: 28px;
+	height: 16px;
+	margin: 0;
+	border: none;
+	border-radius: 999px;
+	background: var(--dbx-border-strong);
+	cursor: pointer;
+	transition: background 0.15s ease;
+}
+.dbx-settings-body input[type="checkbox"]::after {
+	content: "";
+	position: absolute;
+	top: 2px;
+	left: 2px;
+	width: 12px;
+	height: 12px;
+	border-radius: 999px;
+	background: var(--dbx-surface-foreground);
+	transition: transform 0.15s ease;
+}
+.dbx-settings-body input[type="checkbox"]:checked {
+	background: var(--dbx-primary);
+}
+.dbx-settings-body input[type="checkbox"]:checked::after {
+	transform: translateX(12px);
+}
+.dbx-settings-body input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--dbx-accent);
+	outline-offset: 2px;
+}
+.dbx-settings-body input[type="checkbox"]:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* ------------------------------------------------------------------
+ * 居中对话框外壳（设计稿 frames/dialogs.tsx）
+ * 520px 宽 / rounded-sheet / 标题条 44px / 页脚 56px / 控件 32px
+ * 用于单元格详情、写确认、导出进度等短任务弹层
+ * ------------------------------------------------------------------ */
+.dbx-dialog {
+	display: flex;
+	flex-direction: column;
+	width: min(520px, calc(100% - 2rem));
+	max-height: calc(100% - 2rem);
+	overflow: hidden;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-sheet);
+	background: var(--dbx-panel);
+	box-shadow: var(--dbx-shadow-sheet);
+	animation: dbx-sheet-in 0.16s ease-out;
+}
+
+.dbx-dialog--wide {
+	width: min(640px, calc(100% - 2rem));
+}
+
+.dbx-dialog--sm {
+	width: min(400px, calc(100% - 2rem));
+}
+
+.dbx-dialog__head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	min-height: 44px;
+	flex-shrink: 0;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+
+.dbx-dialog__title {
+	min-width: 0;
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-dialog__body {
+	min-height: 0;
+	flex: 1;
+	overflow-y: auto;
+	padding: 16px;
+}
+
+.dbx-dialog__body--flush {
+	padding: 0;
+}
+
+.dbx-dialog__foot {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-height: 56px;
+	padding: 8px 12px;
+	flex-shrink: 0;
+	border-top: 1px solid var(--dbx-border);
+	background: var(--dbx-panel);
+}
+
+.dbx-dialog__foot--end {
+	justify-content: flex-end;
+}
+
+/* 页脚内按钮按设计稿统一 32px 高 */
+.dbx-dialog__foot .dbx-btn,
+.dbx-dialog__foot > button {
+	min-height: 32px;
+}

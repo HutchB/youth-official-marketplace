@@ -1,0 +1,26 @@
+{
+  "version": "0.4.106",
+  "platforms": {
+    "darwin-arm64": [
+      {
+        "destination": "server/bin/dbx-mcp-darwin-arm64",
+        "url": "https://github.com/maomaochong-ai/dbx/releases/download/dbx-mcp-astravia-v0.4.106/dbx-mcp-0.4.106-astravia-darwin-arm64",
+        "sha256": "69e69e6aa273a7de57618275baed87928c9b2668d813b06dc86465317b482fb3"
+      }
+    ],
+    "darwin-x64": [
+      {
+        "destination": "server/bin/dbx-mcp-darwin-x64",
+        "url": "https://github.com/maomaochong-ai/dbx/releases/download/dbx-mcp-astravia-v0.4.106/dbx-mcp-0.4.106-astravia-darwin-x64",
+        "sha256": "e3198fd8a5348edf569aed2abedf2f30b9c0f512ae45976300b897f07a7536ce"
+      }
+    ],
+    "win32-x64": [
+      {
+        "destination": "server/bin/dbx-mcp-win-x64.exe",
+        "url": "https://github.com/maomaochong-ai/dbx/releases/download/dbx-mcp-astravia-v0.4.106/dbx-mcp-0.4.106-astravia-win-x64.exe",
+        "sha256": "598980a9a357203e2f68f8b6401b385f9928bf9443b13cd83f9986cfd66034cd"
+      }
+    ]
+  }
+}

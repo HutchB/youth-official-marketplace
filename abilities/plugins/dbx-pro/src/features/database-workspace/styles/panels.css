@@ -1,0 +1,762 @@
+/* ============================================================
+ * 弹出面板 / 表单 / 设置 / 下载 专属样式
+ *
+ * 归属：设置 Sheet、连接编辑表单、导出下载面板（弹层形态）改造时
+ * 新增的规则。Sheet 外壳与勾选控件仍留在 sheet-modal.css，
+ * 连接弹窗外壳留在 connection-editor.css。
+ *
+ * 设计稿：frames/panels.tsx（弹层外壳）、frames/settings.tsx、
+ *        frames/downloads.tsx
+ * ============================================================ */
+
+/* ------------------------------------------------------------------
+ * 弹层外壳（设计稿 panels.tsx）：圆角 chip、一根 border、popover 阴影
+ * ------------------------------------------------------------------ */
+.dbx-popover {
+	position: absolute;
+	z-index: 400;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-chip);
+	background: var(--dbx-panel);
+	box-shadow: var(--dbx-shadow-popover);
+	animation: dbx-popover-in 0.12s ease-out;
+}
+
+@keyframes dbx-popover-in {
+	from {
+		opacity: 0;
+		transform: translateY(-2px) scale(0.99);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.dbx-popover-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 32px;
+	min-height: 32px;
+	flex-shrink: 0;
+	padding: 0 10px;
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-popover-head__meta {
+	margin-left: auto;
+	font-size: 11px;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}
+
+.dbx-popover-body {
+	min-height: 0;
+	flex: 1;
+	overflow-y: auto;
+}
+
+.dbx-popover-foot {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-shrink: 0;
+	padding: 8px 10px;
+	border-top: 1px solid var(--dbx-border);
+	font-size: 11px;
+	color: var(--dbx-muted);
+}
+
+.dbx-popover-foot .dbx-popover-row {
+	width: auto;
+	padding: 0 8px;
+	font-size: 11px;
+	color: var(--dbx-muted);
+}
+
+.dbx-popover-row {
+	display: flex;
+	width: 100%;
+	align-items: center;
+	gap: 8px;
+	height: 24px;
+	padding: 0 8px;
+	border: none;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	font-size: 12px;
+	text-align: left;
+	color: var(--dbx-surface-foreground);
+	cursor: pointer;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dbx-popover-row:hover {
+	background: var(--dbx-hover);
+}
+
+.dbx-popover-row.active {
+	background: var(--dbx-accent-soft);
+	font-weight: 500;
+	color: var(--dbx-accent);
+}
+
+.dbx-popover-row__check {
+	margin-left: auto;
+	flex-shrink: 0;
+	color: var(--dbx-accent);
+}
+
+.dbx-popover-sep {
+	height: 1px;
+	margin: 4px 0;
+	background: var(--dbx-border);
+}
+
+.dbx-popover-input {
+	width: 100%;
+	min-width: 0;
+	height: 24px;
+	padding: 0 8px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	color: var(--dbx-surface-foreground);
+	outline: none;
+}
+
+.dbx-popover-input:focus {
+	border-color: var(--dbx-accent);
+}
+
+/* ------------------------------------------------------------------
+ * 下载后台（设计稿 downloads.tsx）：可停靠货架 + 固定列宽
+ * 任务 / 进度 / 大小 / 时间 / 状态 / 操作
+ * ------------------------------------------------------------------ */
+.dbx-download-shelf {
+	display: flex;
+	flex-direction: column;
+	flex-shrink: 0;
+	border-top: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+
+.dbx-download-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	min-height: 40px;
+	flex-shrink: 0;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-panel);
+}
+
+.dbx-download-head__title {
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-download-head__meta {
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-head__actions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	margin-left: auto;
+}
+
+.dbx-download-cols {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 200px 150px 110px 140px 132px;
+	align-items: center;
+	gap: 12px;
+	height: 28px;
+	min-height: 28px;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-panel-sunken);
+	font-size: 12px;
+	white-space: nowrap;
+	color: var(--dbx-faint);
+}
+
+.dbx-download-cols .is-right {
+	text-align: right;
+}
+
+/* 货架行数不设上限会吃光工作台高度：滚动区封顶约 6 行（设计稿示例为 5 行） */
+.dbx-download-rows {
+	min-height: 0;
+	max-height: 264px;
+	overflow-y: auto;
+}
+
+.dbx-download-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 200px 150px 110px 140px 132px;
+	align-items: center;
+	gap: 12px;
+	height: 44px;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--dbx-border);
+}
+
+.dbx-download-row:hover {
+	background: var(--dbx-hover);
+}
+
+.dbx-download-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-family: var(--dbx-font-mono);
+	font-size: 13px;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-download-progress {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.dbx-download-bar {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--dbx-neutral-muted);
+}
+
+.dbx-download-bar__fill {
+	height: 100%;
+	border-radius: 999px;
+	background: var(--dbx-accent);
+	transition: width 0.2s ease;
+}
+
+.dbx-download-bar__fill.is-done {
+	background: var(--dbx-success);
+}
+
+.dbx-download-bar__fill.is-error {
+	background: var(--dbx-danger);
+}
+
+.dbx-download-bar__fill.is-warning {
+	background: var(--dbx-warning);
+}
+
+.dbx-download-pct {
+	width: 48px;
+	flex-shrink: 0;
+	text-align: right;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-cell {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-cell.is-right {
+	text-align: right;
+}
+
+.dbx-download-cell.is-faint {
+	color: var(--dbx-faint);
+}
+
+.dbx-download-state {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	font-size: 12px;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-state.is-accent {
+	color: var(--dbx-accent);
+}
+
+.dbx-download-state.is-success {
+	color: var(--dbx-success);
+}
+
+.dbx-download-state.is-warning {
+	color: var(--dbx-warning);
+}
+
+.dbx-download-state.is-danger {
+	color: var(--dbx-danger);
+}
+
+.dbx-download-state__text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 状态点：设计稿 StatusDot 的本地实现（共享 .dbx-status-dot 没有 accent 档位，且属宿主只读样式） */
+.dbx-download-dot {
+	width: 6px;
+	height: 6px;
+	flex-shrink: 0;
+	border-radius: 999px;
+	background: var(--dbx-border-strong);
+}
+
+.dbx-download-dot.is-accent {
+	background: var(--dbx-accent);
+}
+
+.dbx-download-dot.is-success {
+	background: var(--dbx-success);
+}
+
+.dbx-download-dot.is-warning {
+	background: var(--dbx-warning);
+}
+
+.dbx-download-dot.is-danger {
+	background: var(--dbx-danger);
+}
+
+.dbx-download-actions {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 2px;
+}
+
+.dbx-download-action--danger:hover {
+	color: var(--dbx-danger);
+}
+
+.dbx-download-foot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 24px;
+	min-height: 24px;
+	flex-shrink: 0;
+	padding: 0 12px;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-foot__note {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--dbx-faint);
+}
+
+.dbx-download-foot__summary {
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+.dbx-download-task {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.dbx-download-source {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 12px;
+	color: var(--dbx-faint);
+}
+
+.dbx-download-row:last-child {
+	border-bottom: none;
+}
+
+.dbx-download-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	padding: 22px 12px;
+	color: var(--dbx-faint);
+}
+
+.dbx-download-empty__title {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--dbx-muted);
+}
+
+.dbx-download-empty__hint {
+	font-size: 11px;
+}
+
+/* 顶栏下载入口的角标：只剩「等待保存 / 未保存」时转琥珀色（该修饰类此前没有定义） */
+.dbx-count-badge.dbx-export-count--attention {
+	background: var(--dbx-warning-soft);
+	color: var(--dbx-warning);
+}
+
+/* 弹层形态的下载列表：货架列宽按容器压缩，只保留任务/进度/状态/操作 */
+.dbx-popover .dbx-download-row,
+.dbx-popover .dbx-download-cols {
+	grid-template-columns: minmax(0, 1fr) 148px 76px;
+	gap: 8px;
+	padding: 0 10px;
+}
+
+.dbx-popover .dbx-download-row {
+	height: auto;
+	min-height: 44px;
+	padding: 6px 10px;
+	align-items: center;
+}
+
+/* ------------------------------------------------------------------
+ * 工作台设置（设计稿 settings.tsx）：搜索 / 44px 内容头 / 44px 行 / 48px 页脚
+ * ------------------------------------------------------------------ */
+.dbx-settings-search {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 224px;
+	height: 28px;
+	padding: 0 10px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+}
+
+.dbx-settings-search:focus-within {
+	border-color: var(--dbx-accent);
+}
+
+.dbx-settings-search input {
+	min-width: 0;
+	flex: 1;
+	appearance: none;
+	border: 0;
+	background: transparent;
+	font-family: var(--dbx-font-sans);
+	font-size: 12px;
+	color: var(--dbx-surface-foreground);
+	outline: none;
+}
+
+.dbx-settings-search input::placeholder {
+	color: var(--dbx-faint);
+}
+
+/* 选中 / 悬停底色是 28px 高的圆角块，条目间距小于 4px 时两块会贴在一起像一整块。 */
+.dbx-settings-nav {
+	display: flex;
+	width: 176px;
+	flex-shrink: 0;
+	flex-direction: column;
+	gap: 4px;
+	overflow-y: auto;
+	padding: 12px 8px;
+	border-right: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+
+/* 分组标题与条目左对齐（同为 8px 起始），字号与色阶按设计稿 px-2 pt-1 pb-1.5 / 12px muted。 */
+.dbx-settings-nav__group {
+	padding: 4px 8px 6px;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}
+
+/* 设计稿的导航条目撑满 nav 内容宽（px-2 之内），共用类在连接编辑器里另有 margin。 */
+.dbx-settings-nav .dbx-category-nav-item {
+	margin: 0;
+}
+
+/* 分组副标题（连接编辑器 nav 分组注释） */
+.dbx-settings-nav__subtitle {
+	padding: 8px 8px 4px;
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	white-space: nowrap;
+	color: var(--dbx-faint);
+}
+
+/* 标题 / 副标题 / 条目数的字号与色阶写在 JSX（title 14px semibold、subtitle 12px muted、count tabular-nums faint）。 */
+.dbx-settings-content-header {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: 44px;
+	min-height: 44px;
+	padding: 0 16px;
+	border-bottom: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+
+.dbx-setting-list {
+	display: flex;
+	flex-direction: column;
+}
+
+.dbx-setting-row {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	min-height: 44px;
+	padding: 4px 0;
+}
+
+.dbx-setting-list .dbx-setting-row + .dbx-setting-row {
+	border-top: 1px solid var(--dbx-border);
+}
+
+.dbx-setting-row__text {
+	min-width: 0;
+	flex: 1;
+}
+
+.dbx-setting-row__label {
+	font-size: 14px;
+	line-height: 18px;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-setting-row__hint {
+	margin-top: 2px;
+	font-size: 12px;
+	line-height: 16px;
+	color: var(--dbx-muted);
+}
+
+.dbx-setting-row__control {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.dbx-setting-row__control .dbx-select {
+	width: 200px;
+	max-width: 100%;
+}
+
+/* 窄面板：标签与控件上下排布，避免左侧说明被控件挤成一行一两个字 */
+.dbx-settings-body.is-compact .dbx-setting-row {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 8px;
+	padding: 10px 0;
+}
+
+.dbx-settings-body.is-compact .dbx-setting-row__control {
+	width: 100%;
+}
+
+.dbx-settings-body.is-compact .dbx-setting-row__control .dbx-select {
+	width: 100%;
+	max-width: none;
+}
+
+/* 数字控制：右侧对齐的数值 + 单位后缀（设计稿 NumberControl） */
+.dbx-number-control {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 10px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+}
+
+.dbx-number-control:focus-within {
+	border-color: var(--dbx-accent);
+}
+
+.dbx-number-control input {
+	width: 72px;
+	appearance: none;
+	border: 0;
+	background: transparent;
+	text-align: right;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	color: var(--dbx-surface-foreground);
+	outline: none;
+}
+
+.dbx-number-control__unit {
+	font-size: 11px;
+	white-space: nowrap;
+	color: var(--dbx-faint);
+}
+
+/* 分段控件（设计稿 segmented） */
+.dbx-segmented {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+}
+
+.dbx-segmented__item {
+	height: 24px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: var(--dbx-radius-control);
+	background: transparent;
+	font-size: 12px;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+	cursor: pointer;
+	transition: background 0.12s ease, color 0.12s ease;
+}
+
+.dbx-segmented__item:hover {
+	background: var(--dbx-hover);
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-segmented__item[aria-pressed="true"] {
+	background: var(--dbx-neutral-muted);
+	font-weight: 600;
+	color: var(--dbx-surface-foreground);
+}
+
+.dbx-segmented__item.dbx-segmented__item--icon {
+	display: inline-grid;
+	place-items: center;
+	width: 26px;
+	padding: 0;
+}
+
+/* 自绘单选卡片（分享有效期等）：不用浏览器默认 radio */
+.dbx-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.dbx-radio-option {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid var(--dbx-border);
+	border-radius: var(--dbx-radius-control);
+	background: var(--dbx-panel);
+	color: var(--dbx-surface-foreground);
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.12s, background 0.12s;
+}
+.dbx-radio-option:hover {
+	border-color: var(--dbx-border-strong);
+}
+.dbx-radio-option[aria-checked="true"] {
+	border-color: var(--dbx-accent);
+	background: var(--dbx-accent-soft);
+}
+.dbx-radio-option__dot {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 14px;
+	height: 14px;
+	margin-top: 2px;
+	flex-shrink: 0;
+	border: 1px solid var(--dbx-border-strong);
+	border-radius: 999px;
+	background: var(--dbx-panel);
+}
+.dbx-radio-option[aria-checked="true"] .dbx-radio-option__dot {
+	border-color: var(--dbx-accent);
+}
+.dbx-radio-option[aria-checked="true"] .dbx-radio-option__dot::after {
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-radius: 999px;
+	background: var(--dbx-accent);
+}
+.dbx-radio-option__title {
+	display: block;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.35;
+}
+.dbx-radio-option__desc {
+	display: block;
+	margin-top: 2px;
+	font-size: 11px;
+	line-height: 1.45;
+	color: var(--dbx-muted);
+}
+
+/* 设置页脚（设计稿 h-12 = 48px） */
+.dbx-settings-footer {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	height: 48px;
+	min-height: 48px;
+	flex-shrink: 0;
+	padding: 0 16px;
+	border-top: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+}
+
+.dbx-settings-footer__note {
+	margin-left: auto;
+	font-size: 12px;
+	white-space: nowrap;
+	color: var(--dbx-muted);
+}

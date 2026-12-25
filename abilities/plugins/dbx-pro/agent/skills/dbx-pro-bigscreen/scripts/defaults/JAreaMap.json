@@ -1,0 +1,260 @@
+{
+  "w": 450,
+  "h": 300,
+  "activeKey": 1,
+  "dataType": 1,
+  "background": "#FFFFFF00",
+  "url": """",
+  "timeOut": 0,
+  "dataMapping": [
+    {
+      "filed": "区域",
+      "mapping": ""
+    },
+    {
+      "filed": "数值",
+      "mapping": ""
+    }
+  ],
+  "turnConfig": {
+    "url": "",
+    "type": "_blank"
+  },
+  "linkType": "url",
+  "linkageConfig": [],
+  "jsConfig": "",
+  "chartData": [
+    {
+      "name": "北京",
+      "value": 199
+    },
+    {
+      "name": "天津",
+      "value": 42
+    },
+    {
+      "name": "河北",
+      "value": 102
+    },
+    {
+      "name": "山西",
+      "value": 81
+    },
+    {
+      "name": "内蒙古",
+      "value": 47
+    },
+    {
+      "name": "辽宁",
+      "value": 67
+    },
+    {
+      "name": "吉林",
+      "value": 82
+    },
+    {
+      "name": "黑龙江",
+      "value": 123
+    },
+    {
+      "name": "上海",
+      "value": 24
+    },
+    {
+      "name": "江苏",
+      "value": 92
+    },
+    {
+      "name": "浙江",
+      "value": 114
+    },
+    {
+      "name": "安徽",
+      "value": 109
+    },
+    {
+      "name": "福建",
+      "value": 116
+    },
+    {
+      "name": "江西",
+      "value": 91
+    },
+    {
+      "name": "山东",
+      "value": 119
+    },
+    {
+      "name": "河南",
+      "value": 137
+    },
+    {
+      "name": "湖北",
+      "value": 116
+    },
+    {
+      "name": "湖南",
+      "value": 114
+    },
+    {
+      "name": "重庆",
+      "value": 91
+    },
+    {
+      "name": "四川",
+      "value": 125
+    },
+    {
+      "name": "贵州",
+      "value": 62
+    },
+    {
+      "name": "云南",
+      "value": 83
+    },
+    {
+      "name": "西藏",
+      "value": 9
+    },
+    {
+      "name": "陕西",
+      "value": 80
+    },
+    {
+      "name": "甘肃",
+      "value": 56
+    },
+    {
+      "name": "青海",
+      "value": 10
+    },
+    {
+      "name": "宁夏",
+      "value": 18
+    },
+    {
+      "name": "新疆",
+      "value": 180
+    },
+    {
+      "name": "广东",
+      "value": 123
+    },
+    {
+      "name": "广西",
+      "value": 59
+    },
+    {
+      "name": "海南",
+      "value": 14
+    }
+  ],
+  "commonOption": {
+    "barSize": 10,
+    "barColor": "#fff176",
+    "barColor2": "#fcc02e",
+    "gradientColor": false,
+    "areaColor": {
+      "color1": "#132937",
+      "color2": "#fcc02e"
+    },
+    "inRange": {
+      "color": [
+        "#04387b",
+        "#467bc0"
+      ]
+    },
+    "breadcrumb": {
+      "drillDown": false,
+      "textColor": "#ffffff"
+    }
+  },
+  "option": {
+    "drillDown": false,
+    "tooltip": {
+      "fieldMapping": []
+    },
+    "area": {
+      "markerCount": 5,
+      "shadowBlur": 10,
+      "markerOpacity": 1,
+      "markerColor": "#DDE330",
+      "shadowColor": "#DDE330",
+      "scatterLabelShow": false,
+      "markerType": "effectScatter",
+      "value": [
+        "china"
+      ],
+      "name": [
+        "中国"
+      ]
+    },
+    "graphic": [],
+    "grid": {
+      "show": false,
+      "bottom": 115
+    },
+    "card": {
+      "title": "",
+      "extra": "",
+      "rightHref": "",
+      "size": "default"
+    },
+    "title": {
+      "text": "",
+      "textAlign": "left",
+      "left": 10,
+      "textStyle": {
+        "fontWeight": "normal"
+      },
+      "show": true
+    },
+    "legend": {
+      "data": []
+    },
+    "visualMap": {
+      "show": false,
+      "min": 0,
+      "type": "continuous",
+      "max": 200,
+      "left": "5%",
+      "top": "auto",
+      "bottom": "1%",
+      "calculable": true,
+      "seriesIndex": [
+        0
+      ],
+      "textStyle": {
+        "color": "#fff",
+        "fontWeight": "bold",
+        "fontSize": 12
+      }
+    },
+    "geo": {
+      "top": 30,
+      "label": {
+        "emphasis": {
+          "show": false,
+          "color": "#fff"
+        }
+      },
+      "roam": false,
+      "zoom": 1,
+      "itemStyle": {
+        "normal": {
+          "borderColor": "#0692A4",
+          "borderWidth": 1,
+          "areaColor": "",
+          "shadowColor": "#80d9f8",
+          "shadowOffsetX": 0,
+          "shadowOffsetY": 0,
+          "shadowBlur": 0
+        },
+        "emphasis": {
+          "areaColor": "#fff59c",
+          "borderWidth": 0
+        }
+      }
+    }
+  }
+}

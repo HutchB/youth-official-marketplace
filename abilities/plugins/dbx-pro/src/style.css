@@ -1,0 +1,251 @@
+/*
+ * Tailwind CSS — 限定在 .dbx-root 内。
+ *
+ * 故意只导 theme + utilities，**不导 preflight（reset）**。
+ * preflight 里有全局 box-sizing / margin / font-family 重置，如果漏到 .dbx-root
+ * 外面会污染宿主 UI（比如 chart-renderer 的 ChartCard 边框/布局）。
+ *
+ * 与宿主 chart-renderer/src/style.css 保持完全一致的导入策略。
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* 宿主 CSS variables → Tailwind theme token 映射，再补一套工作台语义令牌。
+   插件 CSS 被 plugin-vite 包进 @scope ([data-vetta-plugin-root="dbx-pro"])，
+   Tailwind 的 :root dark: 变体都穿不过这个边界——只有 host 的 CSS variables 能继承进来。
+   把它们映射成语义色 token（bg-background / text-foreground / border-border …），
+   让 Tailwind 工具类和 .dbx-root 自定义样式统一读同一组变量。
+   （与宿主内置插件 vetta-ui-design / browser / comfyui 保持一致） */
+@theme inline {
+	/* 宿主核心变量：插件内**不重映射**，工具类直接落在宿主值上 */
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-border: var(--border);
+	/* 设计稿词表（theme.css）：text-muted = 次级文字、text-accent = 品牌色。
+	   半透明洗色底一律走 bg-neutral-muted，不要再拿 --color-muted / --color-accent 当填充色。 */
+	--color-muted: var(--dbx-muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--dbx-accent);
+	--color-accent-soft: var(--dbx-accent-soft);
+	--color-accent-emphasis: var(--dbx-accent-emphasis);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary-fg: var(--dbx-primary-fg);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-warning: var(--dbx-warning);
+
+	/* 语义令牌（全部由宿主令牌派生，见下方 .dbx-root） */
+	--color-surface: var(--dbx-panel);
+	--color-canvas: var(--dbx-canvas);
+	--color-surface-raised: var(--dbx-surface);
+	--color-surface-sunken: var(--dbx-panel-sunken);
+	--color-surface-foreground: var(--dbx-surface-foreground);
+	--color-faint: var(--dbx-faint);
+	--color-border-strong: var(--dbx-border-strong);
+	--color-scrim: var(--dbx-scrim);
+	--color-hover: var(--dbx-hover);
+	--color-neutral-muted: var(--dbx-neutral-muted);
+	--color-link: var(--dbx-accent);
+	--color-link-soft: var(--dbx-accent-soft);
+	--color-link-emphasis: var(--dbx-accent-emphasis);
+	--color-success: var(--dbx-success);
+	--color-success-soft: var(--dbx-success-soft);
+	--color-warning-soft: var(--dbx-warning-soft);
+	--color-danger: var(--dbx-danger);
+	--color-danger-soft: var(--dbx-danger-soft);
+	--color-ai: var(--dbx-ai);
+	--color-ai-soft: var(--dbx-ai-soft);
+	--color-series-1: var(--dbx-series-1);
+	--color-series-2: var(--dbx-series-2);
+	--color-series-3: var(--dbx-series-3);
+	--color-series-4: var(--dbx-series-4);
+	--color-screen: var(--dbx-screen);
+	--color-screen-raised: var(--dbx-screen-raised);
+	--color-screen-foreground: var(--dbx-screen-foreground);
+	--color-screen-muted: var(--dbx-screen-muted);
+	--color-screen-line: var(--dbx-screen-line);
+
+	/* 形状 / 阴影 / 字体：圆角与字体跟随宿主体系，阴影只留给浮层 */
+	--radius-chip: var(--dbx-radius-chip);
+	--radius-control: var(--dbx-radius-control);
+	--radius-card: var(--dbx-radius-card);
+	--radius-sheet: var(--dbx-radius-sheet);
+	--shadow-popover: var(--dbx-shadow-popover);
+	--shadow-sheet: var(--dbx-shadow-sheet);
+	--font-sans: var(--dbx-font-sans);
+	--font-mono: var(--dbx-font-mono);
+	--font-display: var(--dbx-font-display);
+}
+
+/* lucide / solar 图标按需生成（icon-[lucide--*] / icon-[solar--*]）。 */
+@plugin "@iconify/tailwind4";
+
+/* ============================================================
+ * dbx-pro 工作台设计系统（不污染宿主全局）
+ *
+ * 宿主 @vetta-org/plugin-vite 会自动把所有 CSS 包进
+ *   @scope ([data-vetta-plugin-root="dbx-pro"]) { ... }
+ * 并将 :root 替换为 :scope。.dbx-root 与 data-vetta-plugin-root
+ * 同时渲染在 JSX 根元素与工作台根元素上，变量定义在 .dbx-root 下即可
+ * 被 scope 内所有后代（含 portal 到 .dbx-root 的菜单/浮层）继承。
+ *
+ * 令牌分三层，默认全部由宿主令牌派生：
+ *   1. 字体 / 圆角 —— 引用宿主 --font-* 与 --radius-*
+ *   2. 语义色 —— 引用宿主 --background / --card / --foreground / --border /
+ *      --primary / --destructive / --term-* / --context-segment-*；
+ *      宿主没有对应项的（faint、中性洗色、描边加强）用 color-mix 推导
+ *   3. 大屏与导出成品 —— 两种主题下都保持深色，写死字面量（导出 HTML 自带这套值）
+ *
+ * 这样宿主切明暗或换 mono / xianxia 等主题时，插件自动跟随，
+ * 不需要在插件里再同步一份色值；只有「阴影强度 / 遮罩」仍按明暗分档。
+ *
+ * ⚠️ 注释里不要出现「星号紧跟斜杠」的写法（例如 bg-* 后面直接跟 /）：
+ *    那会被 CSS 解析器当成注释结束符，把注释提前切断，
+ *    紧随其后的整条规则会被当成非法选择器丢弃（曾导致半径/色板整块失效）。
+ *
+ * 主题信号：宿主把明暗写在 <html data-mode="dark|light">，但 @scope 内的
+ * 祖先选择器无法匹配 scope 根之外的 html 元素（会被解读成 :scope html…）。
+ * 因此由 src/shared/theme/plugin-theme.ts 把 data-dbx-theme 写到
+ * 每个 [data-vetta-plugin-root="dbx-pro"] 元素上，CSS 用属性选择器读取。
+ * 语义色本身与明暗无关（宿主已经按模式算好），这里只用它切阴影与遮罩。
+ * ============================================================ */
+.dbx-root {
+	/* 插件自绘界面统一以 13px 为基准字号，避免宿主默认 16px 把未显式设字号的
+	   文本（弹层说明、卡片副标题、表格单元格）撑大，造成工作台比原型更拥挤。 */
+	font-family: var(--dbx-font-sans);
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--dbx-surface-foreground);
+	/* 字体与圆角只能写字面量：tailwindcss/theme.css 在 @scope 根上重新声明了
+	   --font-sans / --font-mono / --radius / --radius-*，插件内部读到的已是
+	   Tailwind 默认值而非宿主值，所以这里镜像宿主 styles.css 的定义
+	   （-apple-system / SF Mono 字族；--radius: 0.5rem 推出的 4/6/8/12px）。 */
+	--dbx-font-sans: -apple-system, "SF Pro Text", "SF Pro Display", "Helvetica Neue",
+		sans-serif;
+	--dbx-font-mono: "SF Mono", "Fira Code", monospace;
+	--dbx-font-display: var(--dbx-font-sans);
+
+	--dbx-radius-chip: 4px;
+	--dbx-radius-control: 6px;
+	--dbx-radius-card: 8px;
+	--dbx-radius-sheet: 12px;
+
+	/* ── 表面 ── */
+	--dbx-panel: var(--background);
+	--dbx-canvas: var(--background);
+	--dbx-panel-sunken: var(--card);
+	--dbx-surface: var(--card);
+	--dbx-surface-foreground: var(--foreground);
+	--dbx-muted: var(--muted-foreground);
+	--dbx-faint: color-mix(in srgb, var(--muted-foreground) 62%, var(--background));
+
+	/* ── 描边与中性洗色 ── */
+	--dbx-border: var(--border);
+	--dbx-border-strong: color-mix(in srgb, var(--foreground) 12%, var(--border));
+	--dbx-neutral-muted: color-mix(in srgb, var(--foreground) 7%, transparent);
+
+	/* ── 品牌色：宿主 --primary 是唯一的行动色（CTA / 链接 / 选中态） ── */
+	--dbx-primary: var(--primary);
+	--dbx-primary-fg: var(--primary-foreground);
+	--dbx-accent: var(--primary);
+	--dbx-accent-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+	--dbx-accent-emphasis: color-mix(in srgb, var(--primary) 82%, var(--foreground));
+	--dbx-ai: var(--primary);
+	--dbx-ai-soft: color-mix(in srgb, var(--primary) 12%, transparent);
+
+	/* ── 状态色：绿的/黄的不取 GitHub 值，改用宿主终端 ANSI 令牌（已按模式调过对比度） ── */
+	--dbx-success: var(--term-green);
+	--dbx-success-soft: color-mix(in srgb, var(--term-green) 14%, transparent);
+	--dbx-warning: var(--term-yellow);
+	--dbx-warning-soft: color-mix(in srgb, var(--term-yellow) 16%, transparent);
+	--dbx-danger: var(--destructive);
+	--dbx-danger-soft: color-mix(in srgb, var(--destructive) 14%, transparent);
+
+	/* ── 图表分类色：宿主 --context-segment-*（oklch 分类色板）。
+	   --chart-* 默认值含中性灰，做不了分类色，因此按 紫/蓝/青/红 取 1·2·3·5。 ── */
+	--dbx-series-1: var(--context-segment-1);
+	--dbx-series-2: var(--context-segment-2);
+	--dbx-series-3: var(--context-segment-3);
+	--dbx-series-4: var(--context-segment-5);
+
+	/* ── 浮层遮罩与阴影（唯一的明暗分档，见下方 data-dbx-theme 块） ── */
+	--dbx-scrim: rgb(0 0 0 / 0.45);
+	--dbx-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.08);
+	--dbx-shadow-sheet: 0 24px 64px rgb(0 0 0 / 0.12);
+
+	/* ── 大屏 / 导出的深色成品：两种主题下都保持深色（夜间运维屏） ── */
+	--dbx-screen: #0d1117;
+	--dbx-screen-raised: #161b22;
+	--dbx-screen-foreground: #e6edf3;
+	--dbx-screen-muted: #8b949e;
+	--dbx-screen-line: #30363d;
+
+	/* 旧派生令牌：语义不变，只是取值改为上面的语义层。
+	   --dbx-line*   = 1px 边框
+	   --dbx-surface-2 = 控件填充 / hover 洗色
+	   --dbx-gutter  = 三栏缝隙的凹陷底色 */
+	--dbx-line: var(--dbx-border);
+	--dbx-line-soft: color-mix(in srgb, var(--dbx-border) 58%, transparent);
+	--dbx-surface-2: var(--dbx-neutral-muted);
+	--dbx-hover: var(--dbx-neutral-muted);
+	--dbx-gutter: var(--dbx-panel-sunken);
+
+	/* CodeMirror 外壳配色（语法高亮字面量在 sql-editor.tsx，style-mod 注入时读不到 var）。
+	   --dbx-cm-gutter 是行号**文字**色，不是 gutter 背景。 */
+	--dbx-cm-text: var(--dbx-surface-foreground);
+	--dbx-cm-caret: var(--dbx-accent);
+	--dbx-cm-selection: color-mix(in srgb, var(--dbx-accent) 26%, transparent);
+	--dbx-cm-active-line: color-mix(in srgb, var(--dbx-accent) 8%, transparent);
+	--dbx-cm-gutter: var(--dbx-muted);
+	--dbx-cm-gutter-border: var(--dbx-border);
+	--dbx-cm-tooltip-bg: var(--dbx-surface);
+	--dbx-cm-tooltip-border: var(--dbx-border);
+	--dbx-cm-tooltip-selected: color-mix(in srgb, var(--dbx-accent) 18%, transparent);
+}
+
+/* 深色：只调阴影强度与遮罩深度，色相全部由宿主令牌给出 */
+:scope[data-dbx-theme="dark"],
+.dbx-root[data-dbx-theme="dark"] {
+	--dbx-scrim: rgb(0 0 0 / 0.72);
+	--dbx-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.4);
+	--dbx-shadow-sheet: 0 24px 64px rgb(0 0 0 / 0.6);
+}
+
+/* CodeMirror：编辑器容器定位 + 光标配色。
+ * 注意不要覆盖 .cm-scroller 的 overflow：CM 核心以 auto 自管滚动，
+ * 曾用 `overflow: hidden !important` 导致超出视区的 SQL 被裁切、无法滚动查看。
+ */
+.dbx-root .cm-editor { position: relative; }
+.dbx-root .cm-content { caret-color: var(--dbx-cm-caret); }
+
+/* ── 查询历史圆角卡片：抬升面 + 1px 边框，卡片不靠阴影悬空 ── */
+.dbx-history-card {
+	padding: 8px 10px;
+	margin-bottom: 6px;
+	border-radius: var(--dbx-radius-card);
+	border: 1px solid var(--dbx-border);
+	background: var(--dbx-surface);
+	transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.dbx-history-card:hover {
+	border-color: var(--dbx-border-strong);
+	background: color-mix(in srgb, var(--dbx-surface-foreground) 3%, var(--dbx-surface));
+}
+
+.dbx-history-sql {
+	margin: 0;
+	font-family: var(--dbx-font-mono);
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--dbx-muted);
+}
+
+.dbx-history-card:hover .dbx-history-sql { color: var(--dbx-surface-foreground); }
