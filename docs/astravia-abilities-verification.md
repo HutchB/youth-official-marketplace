@@ -24,7 +24,7 @@
 | 2 | dbx-pro | plugin | 0.4.103（本地修复+UI 对齐原型/自绘弹窗） | 已验证（用户确认）；模块页签/密度与字号/弹窗与下拉限高/窄面板响应式/原生 confirm 与原生控件清理已打包并写入 dev 注册表；斜杠技能修复主仓库提交 22c4f0730 |
 | 3 | free-model-gateway | plugin | 0.0.14 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev |
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
-| 5 | strix | plugin | 1.7.5 | 待验证 |
+| 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
 | 6 | video-downloader | plugin | 2.7.6 | 待验证 |
 | 7 | hanshuang-pojia | plugin | 2.17.45 | 待验证 |
 | 8 | mahua-writing-team | plugin | 0.6.4 | 待验证 |
@@ -232,3 +232,32 @@
   - Youth 市场仓库尚未上传五平台 1.9.2 载荷 + agent zip 与 `payload-manifest.json`；本地 dev 仅预置 win32-x64，正式发布前需触发 `.github/workflows/build-canvas-payloads.yml` 或手工上传 5 平台资产与清单到 Release；否则新装用户首次启动会报 `payload-unreachable`。
   - `plugin.json` 中 runtime version 0.2.69 对应的 shim 已同步五平台 sha；发布前需随 `open-ai-canvas-0.1.103.vettapkg` 一起上传。
 - 用户确认：2026-12-26 实测 open-ai-canvas 0.1.103 通过（含工作台入口、页面改版、停止/重新启动与模型桥恢复）；当前累计已验证 4/36 项（web-element-picker、dbx-pro、free-model-gateway、open-ai-canvas），其余 32 项待逐项验证。
+
+### 5. strix 1.7.5
+
+- 结论：**已从 Astravia 源码导入并完成 Youth 品牌/协议/宿主适配；构建、496 项单测、服务冒烟、市场测试与 dev 实测通过，待用户实测确认。**
+- 路径：`abilities/plugins/strix`
+- 能力说明：上游 `usestrix/strix` 的 Youth 插件版。插件界面复刻 Strix TUI（活动面板标签页 + 输入栏胶囊）；本地 `strix-bridge` 服务提供 40 个 `strix_*` MCP 工具、沙箱（Docker 优先，未就绪时降级本机执行）、75 篇 / 11 类随包技能库、发现问题/计划/覆盖/笔记/威胁模型台账与 SARIF/Markdown 报告；模型由宿主会话承担，不需要第二份 API Key。
+- 导入与 Youth 品牌/协议转换：
+  - 包名 `@astravia-marketplace/strix` → `@vetta-marketplace/strix`；`@astravia-org/*` → `@vetta-org/*`（plugin-sdk / plugin-vite / plugin-cli）；Vite 使用 `vettaPluginFederation`；移除旧锁文件并重新生成 Youth 依赖锁。
+  - 协议/环境：`ASTRAVIA_SERVICE_*` → `VETTA_SERVICE_*`（plugin.json 与 service/runtime/scripts）；`astravia-plugin://` → `vetta-plugin://`；数据目录回退 `~/.astravia` → `~/.youth`；容器名前缀 `astravia-strix-` → `youth-strix-`；CSS/测试类名前缀 `astra-strix-*` → `youth-strix-*`；浏览器验证根属性 `data-astravia-plugin-root` → `data-vetta-plugin-root`；技能 frontmatter `astravia.presentation` → `vetta.presentation`。
+  - 展示与目录：`README.md` / `AGENTS.md` / `detail.json` / `detail.zh.json` / 双语 locales 中的 Astravia 改为 Youth；详情与技能简介的“26 个工具”更正为实际的 40 个，详情模型说明改为“跟随宿主对话模型”；`plugin.json` author 与市场目录 author 设为 `Youth`（保留 Apache-2.0 与上游仓库/文档归属）；新增 `.vetta/marketplace.source.json` 条目：`strix` 1.7.5、`minAppVersion 0.5.60`、分类 Security、双语详情。
+  - 测试适配：`test/tool-presentation.test.ts` 不再硬依赖本机 `D:/open-source-projects/strix/...`，仅在存在上游源码或设置 `STRIX_UPSTREAM_REGISTRY` 时执行上游渲染器数量对照，其余家族映射/展开规则断言保留；其余 493 项原有测试与 3 项新增 CORS 测试全部通过。
+- 本轮修复（宿主适配）：
+  - **CORS 缺失导致面板显示“桥接服务没有起来 — Failed to fetch”**：strix 服务原先不返回 `Access-Control-Allow-Origin` 与 OPTIONS 应答，渲染进程跨源访问 `/api/state`、`/api/tool` 和 `/api/events`（EventSource）全部被浏览器拦截。新增 `src/service/cors-headers.ts`：只放行 `null`、`file/app/vetta/vetta-plugin://` 与 loopback `http(s)://127.0.0.1|localhost|[::1][:port]`，返回 ACAO / Allow-Methods / Allow-Headers（Content-Type, Authorization）/ Max-Age / Vary；`main.ts` 在所有路由前写入 CORS 头并对 OPTIONS 返回 204；外部 Origin 不获许可。新增 `test/service-cors.test.ts` 3 项，`scripts/check-service.mjs` 增加真实服务预检、带 Origin 的 `/api/state` 与外部 Origin 拒绝断言。
+  - **宿主服务运行时只安装声明的产物文件，随包技能库/locales/plugin.json 未进入服务 runtime 目录**：原先只声明 `dist/service/main.mjs` 单文件，导致服务侧 `skills=0`、团队花名册/新鲜度读不到随包资源。改为构建确定性 `dist/service-runtime.zip`（100 entries，424.7 kB，包含 `dist/service/main.mjs`、`plugin.json` 运行期快照、`agent/`、`locales/`），`plugin.json` 服务声明改为 `archive: zip`、`destination: service-root`、入口 `service-root/dist/service/main.mjs`；`src/runtime.ts` 将 zip 产物映射到包内 `dist/service-runtime.zip` 并发送到宿主安装；服务 `readVersion` 按安装目录第三层读取 `.runtime.json`，健康检查版本从 0.0.0 修正为 0.5.0；`scripts/build-service.mjs` / `stamp-service.mjs` 同步生成与校验 zip 及五平台摘要（zip sha256 `7f97abbb05ee3c1982c10b05c8ac7a1830bd83e9fe315600ba3cd4621e64f0ff`）。
+- 工程验证与打包：
+  - `npm run typecheck` 通过；`npm test` **496/496 通过**（77 个测试文件）；`npm run check:service` 通过（`service ok: tools=40 docker=false skills=true`）；`npm run check` 通过；`npm run build` 通过。
+  - 市场 `node scripts/marketplace.mjs check` 通过；`node --test tests/*.test.mjs` **88/88 通过**（新增 strix 身份/双语展示/资源核对）。
+  - canonical artifact `.marketplace-build/artifacts/strix-1.7.5.vettapkg`：121 entries，946,375 bytes，sha256 `f5dff921f260b9ba44bd794367ecf20c2b08ef923075b58b74484fc5748dbb77`。
+- dev 安装与实测：
+  - canonical artifact 解包到 `~/.youth-dev/plugins/strix/versions/1.7.5`，同步 `plugins-manifest.json`（`activeVersion=1.7.5`、8 个声明权限全部授予、en/zh locales、moduleFederation `strix`、agent 配置与 serviceProviders）与 `abilities.json`；重启 dev Electron 后服务自动安装到 `~/.youth-dev/plugin-services/strix/strix-bridge/runtime/versions/0.5.0/service-root/dist/service/main.mjs`。
+  - 服务实测：`/api/health/ready` 返回 `{ready:true,version:"0.5.0"}`；`/api/state` 返回 `capabilities: {tools:40, skills:75, skillCategories:11, skillSource:"bundled"}`，环境 `mode:"host"`、`docker.ready:false`，`origin` 保持本机回环；MCP `initialize` / `tools/list` 返回 40 个工具（`strix_environment` … `strix_scope`）。
+  - 团队与新鲜度：`strix_team_roster` 解析为“Strix 团队”及中文成员名（罗盘/探针/楔子/天平）；`strix_update_check` 显示服务产物与盖章一致、技能库来源 `2026-11-15`、本地镜像尚未拉取。
+  - CORS 实测：`OPTIONS /api/tool`（Origin `http://127.0.0.1:3020`）返回 204 + ACAO + Allow-Headers `Content-Type, Authorization`；带 Origin 的 `/api/state` 返回 ACAO；外部 Origin `https://evil.example` 不返回 ACAO。
+  - UI 实测：扩展中心 → 个人显示 Strix 卡片（版本 1.7.5、作者 Youth、Apache-2.0、上游仓库/文档链接与权限列表）；活动面板“标签页菜单 → Strix”打开 Strix 标签，启动页显示词标、模型 `glm-5.3-flash`、执行环境“自动 · 没有容器，跑在本机”、`工具面 40 个 · 已接到本会话`、`桥接就绪 · 工具在本机执行 · v1.7.5`、团队四名成员与免责声明；刷新环境后控制台 0 错误、无 `Failed to fetch`。
+  - 截图存证（ignored）：`docs/assets-local/strix-tab-launch.png`。
+- 环境限制与待人工验证：
+  - 本机 Docker daemon 未运行（`docker=false`），只验证了 host 降级模式；容器沙箱、真实沙箱镜像拉取与授权目标渗透扫描未执行（需要 Docker 与明确授权的测试目标）。
+  - 当前 dev 宿主创建/打开会话时报 `Sandbox is unavailable on win32 (probe_timeout)`（宿主 Windows 沙箱探测超时，与本插件无关），因此输入栏 Strix 胶囊在 conversation/project 场景的激活与“在面板里发消息 → 宿主对话执行”链路尚未在真实会话中复测；宿主在新会话场景（scenario=null）按 fail-closed 隐藏插件输入动作，符合宿主既有规则。
+- 用户确认：待用户实测 strix 1.7.5 后更新；当前累计已验证 4/36 项（web-element-picker、dbx-pro、free-model-gateway、open-ai-canvas），第 5 项待确认。

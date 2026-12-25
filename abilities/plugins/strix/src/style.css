@@ -1,0 +1,2841 @@
+/**
+ * The Strix panel: a workbench, themed by the host.
+ *
+ * ADR strix-0004: this is a tab inside Youth, not a terminal window. The surface,
+ * the text colours and the rules therefore come from the host theme, and the terminal
+ * palette is kept only for what it means — green ok, red failed, amber warning, blue
+ * the host's turn. The earlier full-black surface is why selected text read as a blank
+ * patch under the light theme.
+ *
+ * Only `youth-strix-*` classes are defined here; nothing outside the plugin root is
+ * touched.
+ */
+
+@import "tailwindcss";
+
+/*
+ * Surface and text come from the host theme; the terminal palette is only used for
+ * tool semantics (green = ok, red = failed, amber = warning, blue = the host's turn).
+ * A tab is not a terminal window, so it does not paint its own black (ADR strix-0004):
+ * in the light theme that black was the reason selected text read as a blank patch.
+ */
+.youth-strix-term {
+	--sx-green: #15803d;
+	--sx-green-bright: #16a34a;
+	--sx-blue: #1d4ed8;
+	--sx-red: #b91c1c;
+	--sx-amber: #b45309;
+	--sx-white: var(--foreground, #171717);
+	--sx-text: var(--foreground, #171717);
+	--sx-dim: var(--muted-foreground, #6b7280);
+	--sx-placeholder: color-mix(in srgb, var(--muted-foreground, #6b7280) 72%, transparent);
+	--sx-dark: var(--border, #e5e5e5);
+	--sx-rule: var(--border, #e5e5e5);
+	--sx-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+	background: var(--background, #ffffff);
+	color: var(--sx-text);
+	font-family: var(--sx-mono);
+	font-size: 13px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	/* 雨与磷光扫描线都是绝对定位的背景层：需要定位祖先，并裁掉溢出，
+	   否则雨会铺到标签页外面。 */
+	position: relative;
+	overflow: hidden;
+	/* The panel is the surface: fill what the tab gives, never shrink to content. */
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	height: 100%;
+	min-height: 0;
+}
+
+/* Accents step up in the dark theme, where the readable-on-white shades go muddy. */
+.dark .youth-strix-term {
+	--sx-green: #4ade80;
+	--sx-green-bright: #86efac;
+	--sx-blue: #60a5fa;
+	--sx-red: #f87171;
+	--sx-amber: #fbbf24;
+}
+
+/* Selecting text must stay legible on both themes: without this rule the host's
+   default selection background lands under this text and the words vanish. */
+.youth-strix-term ::selection {
+	background: color-mix(in srgb, var(--sx-green) 28%, transparent);
+	color: var(--sx-text);
+}
+
+/* ---- launch column (setup.go:setupBody) ------------------------------ */
+
+.youth-strix-term.youth-strix-launch-surface {
+	display: flex;
+	/* Fill the tab, not the content: with `height: 100%` on a parent that sizes to its
+	   children, the launch column sat at the top of a short block and left the rest of
+	   the panel empty (ADR strix-0004: the surface is the panel, not a band in it). */
+	flex: 1 1 auto;
+	height: 100%;
+	min-height: 0;
+	/* **不**在滚动容器上居中（上一版是 align-items/justify-content: center）。
+	   居中 + overflow:auto 会把溢出的起始边裁到不可达：面板一矮或一窄，上半部分
+	   就“消失”且滚不回来，读起来就是“宽度/高度变了界面不自适应”。居中改到子元素
+	   的 `margin: auto` 上——有余量时居中，溢出时自动变成 0 并贴顶，那边永远可达。 */
+	align-items: stretch;
+	justify-content: flex-start;
+	padding: clamp(12px, 3.5vh, 28px) clamp(10px, 3vw, 24px);
+	overflow: auto;
+}
+
+.youth-strix-launch {
+	display: flex;
+	flex-direction: column;
+	gap: clamp(12px, 2.4vh, 18px);
+	/* 宽度给 px 上限，不要用 ch：CJK 等宽字体下 1ch ≈ 13px，72ch ≈ 940px，
+	   一整列几乎占满面板，两侧只剩几十像素——看起来就是"没居中"（1.0.5）。
+	   行为 72ch 的可读性上限留在正文行上（.youth-strix-rows），整块只给 px。 */
+	width: min(680px, 100%);
+	/* 垂直/水平居中靠 auto 外边距，**不能**再给 min-height: 100%。
+	   子项一旦被抬到和容器一样高，自由空间就是 0，auto 外边距无处可分配，
+	   于是内容贴在顶部、下面留一大片空——0.6.2 截图里就是这个样子。
+	   高度交给内容：有余量 → auto 把两侧吃掉居中；溢出 → 归 0，从顶部开始滚。 */
+	margin: auto;
+}
+
+/* The column never shrinks its children to fit: the surface scrolls instead. */
+.youth-strix-launch > * {
+	flex: 0 0 auto;
+}
+
+.youth-strix-launch-head {
+	min-width: 0; /* flex/grid 子项默认 min-width:auto，宽度一窄就会顶出横向滚动 */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+}
+
+.youth-strix-wordmark {
+	margin: 0;
+	color: var(--sx-green);
+	font-family: var(--sx-mono);
+	/* 38ch 的 ASCII 块：字号必须跟视口宽走，否则 320–400px 宽的面板里它就溢出。
+	   2.35vw × 38ch ≈ 宽度的 54%，永远装得下；宽屏下 min() 退回今日的字号。 */
+	font-size: clamp(7px, min(1.05em, 2.35vw), 16px);
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: pre;
+	user-select: text;
+}
+
+.youth-strix-tagline {
+	margin: 0;
+	color: var(--sx-dim);
+	font-size: 12px;
+	text-align: center;
+}
+
+/* The in-run composer: same box as the launch one, plus a hint row that stays visible.
+   高度由两个屏共用的 composer-height.ts 控制；这里只决定“哪一部分长高”。
+   手柄在顶边（见 .youth-strix-resize-handle），向上拖 = 变高。 */
+.youth-strix-composer {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	position: relative;
+	/* 窄屏不再白白吃 20px：两侧按视口收缩。 */
+	margin: 0 clamp(8px, 2.2vw, 20px) 14px;
+	padding: 10px 12px;
+	border: 1px solid var(--sx-rule);
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--foreground) 3%, transparent);
+	transition: border-color 120ms ease;
+}
+
+/* 拖拽手柄：8px 命中区、顶部跨界 4px，视觉上是一条 32×3 的圆角短横。
+   命中区比视觉大是故意的——3px 的条没人能一次抓住。 */
+.youth-strix-resize-handle {
+	position: absolute;
+	inset: -4px 0 auto 0;
+	height: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: ns-resize;
+	touch-action: none;
+	z-index: 1;
+}
+
+.youth-strix-resize-handle::before {
+	content: "";
+	width: 32px;
+	height: 3px;
+	border-radius: 999px;
+	background: var(--sx-rule);
+	transition: background 120ms ease;
+}
+
+.youth-strix-resize-handle:hover::before,
+.youth-strix-resize-handle:focus-visible::before {
+	background: var(--sx-green);
+}
+
+.youth-strix-resize-handle:focus-visible {
+	outline: none;
+}
+
+.youth-strix-composer:focus-within {
+	border-color: var(--sx-green);
+}
+
+.youth-strix-composer[data-busy="yes"] {
+	border-color: color-mix(in srgb, var(--sx-green) 45%, var(--sx-rule));
+}
+
+.youth-strix-prompt-hint {
+	margin: 0;
+	font-size: 11px;
+	color: var(--sx-placeholder);
+}
+
+/* A live caret at the end of the transcript. Without it a quiet minute looks like death;
+   with it the run is visibly still working. */
+.youth-strix-running {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 12px;
+}
+
+.youth-strix-caret {
+	display: inline-block;
+	width: 7px;
+	height: 14px;
+	background: var(--sx-green);
+	animation: youth-strix-blink 1.05s steps(2, start) infinite;
+}
+
+@keyframes youth-strix-blink {
+	to {
+		visibility: hidden;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-caret {
+		animation: none;
+	}
+}
+/* 1.6.0：整块填色太抢眼，与背景不协调。现在只留一条柔和光带 + 极淡的底色，
+   视觉上像“这里有入口”，而不是“这里有一块彩色面板”。 */
+.youth-strix-prompt {
+	position: relative;
+	background: color-mix(in srgb, var(--sx-green) 3%, transparent); /* 手柄的定位基准 */
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	border: 1px solid var(--sx-dark);
+	border-radius: 10px;
+	padding: 10px 12px;
+	background: color-mix(in srgb, var(--foreground) 3%, transparent);
+	transition: border-color 120ms ease;
+}
+
+/* 对话框外壳：说明在上、框在下。说明是“这句话会被谁执行”，不是装饰。 */
+.youth-strix-composer-panel {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.youth-strix-composer-hint {
+	margin: 0;
+	font-size: 11px;
+	line-height: 1.5;
+	color: var(--sx-dim);
+}
+
+/* 团队会话：输入框在，但不可写；内边距与可写态一致，不让布局跳。 */
+.youth-strix-prompt[data-readonly="yes"] {
+	border-style: dashed;
+}
+
+.youth-strix-prompt[data-readonly="yes"] .youth-strix-prompt-input {
+	cursor: not-allowed;
+}
+
+/* 摘要是双向的：左边一条竖线区分“你说的”与“它总结的”。 */
+.youth-strix-say-row {
+	display: flex;
+	flex-direction: column;
+	border-left: 2px solid var(--sx-rule);
+	padding-left: 8px;
+}
+
+.youth-strix-say-row[data-from="you"] {
+	/* 用户的话是这一轮的起点：亮一档，但不用红色（红只给失败）。 */
+	border-left-color: color-mix(in srgb, var(--sx-green) 55%, transparent);
+}
+
+.youth-strix-say-row[data-from="you"] .youth-strix-say {
+	color: var(--sx-text);
+}
+
+/* 输入框内部：上方是文本行，下方是底条（左键位、右发送）。
+   按钮不再与文本同行——输入长高时它会被挤到文字中间（1.0.8 用户反馈）。 */
+.youth-strix-composer-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 11px;
+}
+
+.youth-strix-composer-bar > .youth-strix-dim {
+	/* 键位提示占住左侧，发送键永远贴在右下角。 */
+	margin-right: auto;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* 「工作台」是次要动作：同高、无填充、只在 hover 时给描边。 */
+.youth-strix-go {
+	flex: 0 0 auto;
+	height: 24px;
+	padding: 0 10px;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--sx-dim);
+	font: inherit;
+	font-size: 11.5px;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.youth-strix-go:hover {
+	border-color: var(--sx-rule);
+	color: var(--sx-green);
+}
+
+/* 团队会话的只读说明：占发送键那个位置，但它是字，不是键。 */
+.youth-strix-readonly-note {
+	font-size: 11.5px;
+	line-height: 1.2;
+	max-width: 22em;
+	text-align: right;
+}
+
+/* 发送键：与环境下拉同高同圆角。禁用时压到 40%——它同时是“还没写东西”的信号。 */
+.youth-strix-send {
+	flex: 0 0 auto;
+	height: 24px;
+	padding: 0 12px;
+	border: 1px solid color-mix(in srgb, var(--sx-green) 50%, transparent);
+	border-radius: 6px;
+	background: color-mix(in srgb, var(--sx-green) 12%, transparent);
+	color: var(--sx-green);
+	font: inherit;
+	font-size: 11.5px;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.youth-strix-send:hover:not(:disabled) {
+	border-color: var(--sx-green);
+	background: color-mix(in srgb, var(--sx-green) 20%, transparent);
+}
+
+.youth-strix-send:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+/* 首屏底部那条（快捷键 / 版本 / 桥接状态）已移除：桥接状态进了「连接」，版本跟在它后面。
+   留着空规则只会让下面的人以为还有那块。 */
+
+.youth-strix-hints,
+.youth-strix-boot-line {
+	display: flex;
+	align-items: baseline;
+	gap: 4px 16px;
+}
+
+.youth-strix-hints {
+	flex-wrap: wrap;
+	gap: 4px 18px;
+}
+
+/* 首屏「话在对话里说」那条说明：它是替代输入框的那句话，语气是提示、不是错误。 */
+.youth-strix-launch-note {
+	margin: 0;
+	max-width: 72ch;
+	font-size: 11.5px;
+	line-height: 1.6;
+	color: var(--sx-dim);
+}
+
+/* 工作台底部：同样的意思，只一行——工作台里不需要再解释一次“这里不是聊天框”。 */
+.youth-strix-composer-panel {
+	/* 底部与左右都留出间隙：输入框贴边时看起来像被裁掉了。 */
+	padding: 0 clamp(8px, 2vw, 16px) 14px;
+}
+
+.youth-strix-workbench-note {
+	margin: 0;
+	padding: 6px clamp(0px, 2vw, 14px) 8px;
+	border-top: 1px solid var(--sx-rule);
+	font-size: 11px;
+	line-height: 1.5;
+	color: var(--sx-dim);
+}
+
+/* 目标行末尾的来源标签：「声明」与「从对话」必须一眼能分开。 */
+.youth-strix-target-tag {
+	margin-left: 6px;
+	font-size: 10.5px;
+	opacity: 0.85;
+}
+
+/* 目标里从对话认出的候选：比声明那条轻一档，但仍然可读。 */
+.youth-strix-targets > li[data-derived="yes"] > span:nth-child(2) {
+	color: var(--sx-dim);
+}
+
+/* 连接列表：一行一枚，死的（dead）用琥珀点——与状态行同一套颜色语义。 */
+.youth-strix-conn-list {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+}
+
+.youth-strix-conn {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+}
+
+/* 右侧一组：桥接状态 + 版本。整组不换行——版本号单独掉到第二行是用户看到的那张截图。 */
+.youth-strix-boot-line {
+	align-items: baseline;
+	gap: 8px;
+	margin-left: auto;
+	white-space: nowrap;
+}
+
+.youth-strix-prompt:focus-within {
+	border-color: var(--sx-green);
+}
+.youth-strix-prompt-row {
+	display: flex;
+	/* 发送键贴底（flex-end）：一行时它落在文字行上，多行时留在框的下沿。 */
+	align-items: flex-end;
+	gap: 8px;
+	cursor: text;
+}
+
+/* 文字字段自己占满剩余宽度；发送键固定在右侧，不随字数漂。 */
+.youth-strix-prompt-field {
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.youth-strix-prompt-caret {
+	color: var(--sx-green);
+	font-weight: 700;
+	line-height: 1.5;
+	flex: 0 0 auto;
+}
+
+.youth-strix-prompt-input {
+	/* 拖拽设定的高度；未设定时回落到 textarea 自己的 rows。 */
+	height: var(--sx-composer-h, auto);
+	overflow-y: auto;
+	flex: 1;
+	min-width: 0;
+	background: transparent;
+	border: 0;
+	outline: none;
+	resize: none;
+	padding: 0;
+	color: var(--sx-white);
+	font-family: inherit;
+	font-size: inherit;
+	line-height: 1.5;
+	/* A terminal composer does not show a focus ring: the panel border is the focus. */
+	box-shadow: none;
+}
+
+.youth-strix-prompt-input::placeholder {
+	color: var(--sx-placeholder);
+	opacity: 1;
+}
+
+.youth-strix-prompt-input:disabled {
+	color: var(--sx-dim);
+}
+
+.youth-strix-meta {
+	margin: 0;
+	display: block;
+	font-size: 12px;
+	color: var(--sx-white);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.youth-strix-meta-dot {
+	color: var(--sx-green);
+	margin-right: 0.5ch;
+}
+
+.youth-strix-meta-name {
+	color: var(--sx-white);
+}
+
+.youth-strix-launch-log {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 0 2ch;
+	font-size: 12px;
+}
+
+.youth-strix-launch-log p {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.youth-strix-launch-blocked {
+	margin: 0;
+	padding: 0 2ch;
+	color: var(--sx-amber);
+	font-size: 12px;
+}
+
+.youth-strix-hints {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+	/* Aligned to the composer's interior, as the footer sits in the CLI. */
+	padding: 0 2ch;
+	font-size: 12px;
+}
+
+.youth-strix-hints-left {
+	display: flex;
+	align-items: baseline;
+	white-space: nowrap;
+	gap: 0;
+}
+
+.youth-strix-hints-gap {
+	display: inline-block;
+	width: 3ch;
+}
+
+.youth-strix-key {
+	color: var(--sx-white);
+}
+
+/* A key and its label read as one unit, with the tab's own spacing rather than
+   a literal space that HTML collapses against the neighbouring span. */
+.youth-strix-hint {
+	display: inline-flex;
+	gap: 0.7ch;
+}
+
+/* ---- tone helpers ---------------------------------------------------- */
+
+.youth-strix-dim {
+	color: var(--sx-dim);
+}
+
+.youth-strix-green {
+	color: var(--sx-green);
+}
+
+.youth-strix-amber {
+	color: var(--sx-amber);
+}
+
+.youth-strix-red {
+	color: var(--sx-red);
+}
+
+.youth-strix-error {
+	color: var(--sx-red);
+}
+
+
+.youth-strix-sev-critical {
+	color: #dc2626;
+}
+
+.youth-strix-sev-high {
+	color: #ea580c;
+}
+
+.youth-strix-sev-medium {
+	color: var(--sx-amber);
+}
+
+.youth-strix-sev-low {
+	color: #65a30d;
+}
+
+.youth-strix-sev-info {
+	color: #0284c7;
+}
+
+/* ---- workbench (ADR strix-0004) -------------------------------------- */
+
+/* One status band, a transcript, a rail. The band wraps before it ever shrinks a
+   value to unreadable, because a status you cannot read is not a status. */
+.youth-strix-track,
+.youth-strix-workbench {
+	flex-direction: column;
+	gap: 0;
+}
+
+.youth-strix-band {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 14px;
+	padding: 8px clamp(8px, 2vw, 14px);
+	border-bottom: 1px solid var(--sx-rule);
+	font-size: 12px;
+}
+
+.youth-strix-band-state {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.youth-strix-band-gap {
+	flex: 1 1 auto;
+}
+
+.youth-strix-band-note {
+	font-size: 11.5px;
+}
+
+.youth-strix-band-stop {
+	height: 22px;
+	padding: 0 10px;
+	border: 1px solid var(--sx-rule);
+	border-radius: 6px;
+	background: transparent;
+	color: var(--sx-text);
+	font: inherit;
+	font-size: 11.5px;
+	cursor: pointer;
+}
+
+.youth-strix-band-stop:hover:not(:disabled) {
+	border-color: var(--sx-red);
+	color: var(--sx-red);
+}
+
+.youth-strix-band-stop:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+
+.youth-strix-workbench-grid {
+	display: grid;
+	/* 右栏跟随视口宽度：固定 19rem 在 900px 左右的窗口里把左栏压成一窄条。 */
+	grid-template-columns: minmax(0, 1fr) clamp(15rem, 22vw, 19rem);
+	gap: 0;
+	flex: 1;
+	min-height: 0;
+}
+
+@media (max-width: 860px) {
+	.youth-strix-workbench-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.youth-strix-rail {
+		display: none;
+	}
+}
+
+.youth-strix-transcript {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	min-width: 0;
+}
+
+/* 这一栏的标题：它说清自己是运行记录，不是第二份对话。 */
+.youth-strix-transcript-title {
+	margin: 0;
+	padding: 10px clamp(10px, 2.4vw, 20px) 0;
+	color: var(--sx-dim);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Line length, not the window width, decides how wide the text runs: tool output is
+   long, prose is short, and a very wide line of either is unreadable.
+   但可读宽度**不能**加在滚动容器上（1.0.7）：max-width 会把滚动条一起拉到面板中间，
+   隔着一条空白。容器满宽、滚动条贴右边缘，收窄的是里面的行。 */
+.youth-strix-transcript-body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 10px;
+	padding: clamp(10px, 2.2vh, 16px) clamp(10px, 2.4vw, 20px) 8px;
+	width: auto;
+	max-width: none;
+	scrollbar-gutter: stable;
+	margin: 0;
+}
+
+/* 行宽在子元素上收：滚动条管位置，可读性管行。 */
+.youth-strix-transcript-body > * {
+	max-width: 118ch;
+}
+
+
+/* “还有 N 行”：截断要说出来，而不是默默只画前 8 行。 */
+/* 合并计数：不抢字号，只告诉读者“这条重复了几次”。 */
+.youth-strix-note-count {
+	color: var(--sx-dim);
+	font-size: 10.5px;
+	margin-left: 4px;
+}
+
+
+/* 笔记的折叠预览：一眼能看出这条是不是你要找的那条。 */
+.youth-strix-note-preview {
+	display: block;
+	margin-top: 1px;
+	color: var(--sx-placeholder);
+	font-size: 10.5px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.youth-strix-list-more {
+	margin: 4px 0 0;
+	color: var(--sx-dim);
+	font-size: 11px;
+}
+
+/* 笔记行可展开：一整行是按钮，因为能点的地方比文字大才好点。 */
+.youth-strix-list-open {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.youth-strix-list-open:hover .youth-strix-list-text {
+	color: var(--sx-white);
+}
+
+.youth-strix-note-body {
+	margin: 6px 0 0;
+	padding: 8px 10px;
+	border-left: 2px solid var(--sx-rule);
+	max-height: 18rem;
+	overflow: auto;
+}
+
+.youth-strix-note-body pre {
+	margin: 0;
+	color: var(--sx-text);
+	font-family: inherit;
+	font-size: 11.5px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+/* “N 条新消息”：读者往上滚了才出现，点一下回到底部。 */
+.youth-strix-new-rows {
+	position: sticky;
+	bottom: 4px;
+	align-self: center;
+	margin-top: 8px;
+	padding: 2px 10px;
+	border: 1px solid var(--sx-green);
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--sx-green) 12%, var(--background, #fff));
+	color: var(--sx-green);
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.youth-strix-transcript-body:focus-within {
+	outline: none;
+}
+
+.youth-strix-empty {
+	margin: 0;
+	padding: 2px 0;
+	font-size: 12.5px;
+	line-height: 1.7;
+	color: var(--sx-dim);
+	max-width: 62ch;
+}
+
+.youth-strix-statusline {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 0 2px;
+	font-size: 12px;
+	min-height: 18px;
+}
+
+.youth-strix-statusline-stop {
+	margin-left: auto;
+	background: none;
+	border: 1px solid var(--sx-dark);
+	border-radius: 6px;
+	color: var(--sx-dim);
+	font: inherit;
+	font-size: 11.5px;
+	padding: 0 8px;
+	cursor: pointer;
+}
+
+.youth-strix-statusline-stop:hover:not(:disabled) {
+	color: var(--sx-white);
+	border-color: var(--sx-dim);
+}
+
+.youth-strix-statusline-stop:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+
+.youth-strix-spinner {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	border: 1.5px solid var(--sx-dark);
+	border-top-color: var(--sx-green);
+	animation: youth-strix-spin 0.9s linear infinite;
+	flex: 0 0 auto;
+}
+
+@keyframes youth-strix-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* ---- trace ----------------------------------------------------------- */
+
+.youth-strix-tool {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 12.5px;
+}
+
+.youth-strix-tool-head {
+	color: var(--sx-dim);
+}
+
+.youth-strix-tool-name {
+	color: var(--sx-blue);
+	font-weight: 700;
+}
+
+/* 逐工具色调（ADR 0009）：字形与标题取上游同一套语义色。 */
+.youth-strix-tool-glyph-mark {
+	margin-right: 6px;
+	font-weight: 700;
+}
+
+.youth-strix-tool-head[data-tone="emerald"] .youth-strix-tool-glyph-mark,
+.youth-strix-tool-head[data-tone="emerald"] .youth-strix-tool-name {
+	color: var(--sx-green);
+}
+
+.youth-strix-tool-head[data-tone="amber"] .youth-strix-tool-glyph-mark,
+.youth-strix-tool-head[data-tone="amber"] .youth-strix-tool-name {
+	color: var(--sx-amber);
+}
+
+.youth-strix-tool-head[data-tone="red"] .youth-strix-tool-glyph-mark,
+.youth-strix-tool-head[data-tone="red"] .youth-strix-tool-name {
+	color: var(--sx-red);
+}
+
+.youth-strix-tool-head[data-tone="slate"] .youth-strix-tool-glyph-mark,
+.youth-strix-tool-head[data-tone="slate"] .youth-strix-tool-name {
+	color: var(--sx-text);
+}
+
+.youth-strix-tool-args {
+	color: var(--sx-text);
+	white-space: pre-wrap;
+	word-break: break-all;
+	padding-left: 2ch;
+	font-family: inherit;
+	font-size: 12px;
+}
+
+.youth-strix-tool-status {
+	display: flex;
+	align-items: baseline;
+	gap: 4px;
+	background: none;
+	border: 0;
+	padding: 0;
+	font: inherit;
+	font-size: 12px;
+	text-align: left;
+	color: inherit;
+	cursor: default;
+}
+
+.youth-strix-tool-status[data-state="ok"] {
+	color: var(--sx-green);
+}
+
+.youth-strix-tool-status[data-state="fail"] {
+	color: var(--sx-red);
+}
+
+.youth-strix-tool-status[data-state="running"] {
+	color: #f59e0b;
+}
+
+.youth-strix-tool-status[aria-expanded] {
+	cursor: pointer;
+}
+
+.youth-strix-tool-output {
+	margin: 2px 0 0;
+	padding: 6px 8px;
+	border-left: 2px solid var(--sx-dark);
+	color: var(--sx-dim);
+	font-family: inherit;
+	font-size: 11.5px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 14rem;
+	overflow: auto;
+}
+
+.youth-strix-tool-meta {
+	margin-left: 6px;
+	color: var(--sx-dark);
+	font-size: 10.5px;
+}
+
+.youth-strix-prose {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.youth-strix-host {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.youth-strix-host p {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: 12.5px;
+}
+
+.youth-strix-host-bar {
+	color: var(--sx-amber);
+	margin-right: 0.5ch;
+}
+
+.youth-strix-host-name {
+	color: var(--sx-amber);
+	font-weight: 700;
+}
+
+.youth-strix-host-text {
+	color: var(--sx-text);
+	padding-left: 1.5ch;
+}
+
+.youth-strix-say {
+	margin: 0;
+	color: var(--sx-text);
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: 12.5px;
+}
+
+.youth-strix-you {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.youth-strix-you p {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-size: 12.5px;
+}
+
+.youth-strix-you-bar {
+	color: var(--sx-blue);
+	margin-right: 0.5ch;
+}
+
+.youth-strix-you-name {
+	color: var(--sx-white);
+	font-weight: 700;
+}
+
+.youth-strix-note {
+	margin: 0;
+	color: var(--sx-dim);
+	font-style: italic;
+	font-size: 12px;
+	white-space: pre-wrap;
+}
+
+/* ---- sidebar --------------------------------------------------------- */
+
+/* The rail is a column of sections, not a stack of boxes: a border around every
+   group of two lines is ink spent on nothing (ADR strix-0004). */
+.youth-strix-rail {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow-y: auto;
+	border-left: 1px solid var(--sx-rule);
+	background: color-mix(in srgb, var(--sx-white) 2%, transparent);
+}
+
+.youth-strix-section {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--sx-rule);
+}
+
+.youth-strix-section:last-child {
+	border-bottom: 0;
+}
+
+.youth-strix-section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sx-dim);
+}
+
+/* A zero is not information; it is a hole with a border. */
+.youth-strix-count {
+	margin-left: auto;
+	min-width: 1.6em;
+	text-align: center;
+	border-radius: 999px;
+	padding: 0 6px;
+	font-size: 10.5px;
+	background: color-mix(in srgb, var(--sx-white) 8%, transparent);
+	color: var(--sx-text);
+}
+
+.youth-strix-count[data-empty="yes"] {
+	background: transparent;
+	color: var(--sx-placeholder);
+}
+
+.youth-strix-section-empty {
+	margin: 0;
+	font-size: 12px;
+	line-height: 1.6;
+	color: var(--sx-placeholder);
+}
+
+/* Collapsed empty section: one dim line plus a small +/− button. */
+.youth-strix-section-note {
+	margin-left: auto;
+	font-size: 10.5px;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+	color: var(--sx-placeholder);
+}
+
+.youth-strix-section-toggle {
+	align-self: flex-start;
+	width: 20px;
+	height: 20px;
+	border: 1px solid var(--sx-rule);
+	border-radius: 5px;
+	background: transparent;
+	color: var(--sx-dim);
+	font: inherit;
+	font-size: 12px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.youth-strix-section-toggle:hover {
+	border-color: var(--sx-dim);
+	color: var(--sx-text);
+}
+
+.youth-strix-section-collapsed-body {
+	padding-top: 2px;
+}
+
+.youth-strix-chip-live {
+	margin-left: auto;
+	font-size: 10px;
+	text-transform: none;
+	letter-spacing: 0;
+	color: var(--sx-green);
+}
+
+.youth-strix-boot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 12px;
+	color: var(--sx-dim);
+}
+
+.youth-strix-boot[data-state="ready"] {
+	color: var(--sx-green);
+}
+
+.youth-strix-box {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	border: 1px solid var(--sx-dark);
+	border-radius: 10px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.youth-strix-box-focused {
+	border-color: var(--sx-green);
+}
+
+.youth-strix-box-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 4px 10px;
+	border-bottom: 1px solid var(--sx-rule);
+}
+
+.youth-strix-box-title {
+	color: var(--sx-dim);
+	font-size: 10.5px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.youth-strix-box-hint {
+	color: var(--sx-dim);
+	font-size: 10.5px;
+	font-variant-numeric: tabular-nums;
+}
+
+.youth-strix-box-body {
+	padding: 6px 10px;
+	overflow-y: auto;
+	max-height: 15rem;
+	font-size: 12px;
+}
+
+.youth-strix-box-body p {
+	margin: 0;
+}
+
+.youth-strix-kv {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.youth-strix-kv > div {
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	gap: 6px;
+	align-items: baseline;
+}
+
+.youth-strix-kv dt {
+	color: var(--sx-dim);
+	font-size: 11px;
+}
+
+.youth-strix-kv dd {
+	margin: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--sx-text);
+}
+
+.youth-strix-targets {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.youth-strix-targets li {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--sx-white);
+}
+
+/* ---- findings -------------------------------------------------------- */
+
+.youth-strix-findings {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.youth-strix-finding[data-open="yes"] {
+	background: #0d0d0d;
+	border-radius: 6px;
+}
+
+.youth-strix-finding-row {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	width: 100%;
+	background: none;
+	border: 0;
+	padding: 2px 4px;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	border-radius: 6px;
+}
+
+.youth-strix-finding-row:hover {
+	background: #101010;
+}
+
+.youth-strix-severity {
+	flex: 0 0 4.4rem;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 10.5px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.youth-strix-severity-dot {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.youth-strix-finding-title {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--sx-text);
+}
+
+.youth-strix-tool-chevron {
+	color: var(--sx-dim);
+	font-size: 10px;
+}
+
+.youth-strix-finding-detail {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 4px 6px 8px 4.9rem;
+	color: var(--sx-text);
+	font-size: 11.5px;
+}
+
+.youth-strix-finding-detail p {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.youth-strix-finding-facts {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+	color: var(--sx-dim);
+	font-size: 10.5px;
+	font-variant-numeric: tabular-nums;
+}
+
+.youth-strix-detail-label {
+	color: var(--sx-dim);
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.youth-strix-evidence {
+	margin: 0;
+	padding: 6px 8px;
+	border: 1px solid var(--sx-dark);
+	border-radius: 6px;
+	color: var(--sx-text);
+	font-family: inherit;
+	font-size: 11px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 10rem;
+	overflow: auto;
+}
+
+/* ---- render failure -------------------------------------------------- */
+
+.youth-strix-panel-broken {
+	padding: 16px;
+	background: transparent;
+	color: var(--sx-text);
+	font-family: var(--sx-mono);
+}
+
+.youth-strix-crash {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 60rem;
+	border: 1px solid #7f1d1d;
+	border-radius: 8px;
+	padding: 12px 14px;
+}
+
+.youth-strix-crash-title {
+	margin: 0;
+	font-weight: 600;
+	color: var(--sx-red);
+}
+
+.youth-strix-error-text {
+	margin: 0;
+	color: var(--sx-dim);
+	font-family: inherit;
+	font-size: 11.5px;
+	white-space: pre-wrap;
+	word-break: break-word;
+	max-height: 16rem;
+	overflow: auto;
+}
+/* ---- working artefacts (todos / coverage / notes) --------------------- */
+
+.youth-strix-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.youth-strix-list-row {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	min-width: 0;
+	padding: 1px 0;
+}
+
+.youth-strix-list-row[data-state="done"] .youth-strix-list-text {
+	color: var(--sx-dim);
+	text-decoration: line-through;
+}
+
+.youth-strix-list-row[data-state="in_progress"] .youth-strix-glyph {
+	color: #f59e0b;
+}
+
+.youth-strix-list-row[data-state="clean"] .youth-strix-list-text {
+	color: var(--sx-dim);
+}
+
+.youth-strix-glyph {
+	flex: 0 0 auto;
+	color: var(--sx-dim);
+	font-size: 10px;
+}
+
+.youth-strix-list-text {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--sx-text);
+}
+
+.youth-strix-micro {
+	font-size: 10px;
+	flex: 0 0 auto;
+}
+
+/* ---- a question from the agent -------------------------------------- */
+
+.youth-strix-question {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	border: 1px solid color-mix(in srgb, var(--sx-amber) 55%, #171717);
+	border-radius: 10px;
+	padding: 8px 10px;
+}
+
+.youth-strix-question-text {
+	margin: 0;
+	color: var(--sx-white);
+	font-size: 12.5px;
+	white-space: pre-wrap;
+}
+
+.youth-strix-question-options {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+}
+
+.youth-strix-chip {
+	background: transparent;
+	border: 1px solid var(--sx-dark);
+	border-radius: 999px;
+	color: var(--sx-text);
+	font: inherit;
+	font-size: 11.5px;
+	padding: 1px 10px;
+	cursor: pointer;
+}
+
+.youth-strix-chip:hover {
+	border-color: var(--sx-amber);
+	color: var(--sx-white);
+}
+
+.youth-strix-mcp {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.youth-strix-mcp li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+}
+
+.youth-strix-mcp[data-dead] li[data-dead="yes"] .youth-strix-mcp-name {
+	text-decoration: line-through;
+	color: var(--sx-dim);
+}
+
+.youth-strix-mcp-name {
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.youth-strix-mcp-count {
+	font-variant-numeric: tabular-nums;
+}
+
+/* 团队花名册（1.0.10）：与 MCP 列表同构——名字占满、计数贴右。项目长在名字上。 */
+.youth-strix-team,
+.youth-strix-history {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.youth-strix-team li,
+.youth-strix-history li {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+	font-size: 11.5px;
+}
+
+.youth-strix-team li[data-lead="yes"] .youth-strix-team-name {
+	color: var(--sx-white);
+	font-weight: 600;
+}
+
+.youth-strix-team-name,
+.youth-strix-history-targets {
+	flex: 1 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.youth-strix-team-filed {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+/* 历史条目的第三条信息（发现数 / 有没有报告）也贴右，方便竖直扫一眼。 */
+.youth-strix-history li > .youth-strix-dim:last-child {
+	white-space: nowrap;
+}
+
+/* 额度用满时这一行是琥珀色：它不是错误，是“该改额度或收尾了”。 */
+.youth-strix-kv > div[data-exhausted="yes"] dd {
+	color: var(--sx-amber);
+}
+
+/* ---- 窄与矮：两种真实的屏幕，不是同一种“小尺寸” ---------------------- */
+
+/* 窄面板（宿主侧栏里的标签页、平板竖屏）：字不是问题，**间距**是。
+   标题下的 wordmark 已经按视口宽度收字号；这里把只占地方的元素让出去。 */
+@media (max-width: 480px) {
+	.youth-strix-term.youth-strix-launch-surface {
+		padding: 12px 10px;
+	}
+
+	.youth-strix-launch {
+		gap: 12px;
+	}
+
+	/* 3 行日志 + 快捷键提示在 400px 宽里会把输入框顶出视野 */
+	.youth-strix-launch-log {
+		max-height: 3.2em;
+		overflow: hidden;
+	}
+
+	.youth-strix-hints {
+		flex-wrap: wrap;
+		gap: 4px 10px;
+	}
+
+	.youth-strix-meta {
+		font-size: 11.5px;
+	}
+}
+
+/* 矮面板（拖小了标签页高度）：纵向预算不够时先舍掉辅助信息，
+   保证“能输入”和“能看见命令”这两件事不被挤掉。 */
+@media (max-height: 560px) {
+	.youth-strix-term.youth-strix-launch-surface {
+		padding-top: 8px;
+		padding-bottom: 8px;
+	}
+
+	.youth-strix-launch {
+		gap: 10px;
+	}
+
+	.youth-strix-hints {
+		display: none;
+	}
+
+	.youth-strix-launch-log {
+		max-height: 2.4em;
+		overflow: hidden;
+	}
+
+	.youth-strix-band {
+		gap: 2px 10px;
+	}
+}
+
+/* 上游 sweepView 的 CSS 版：6 个方块 + 一个来回扫的绿色波。
+   亮度档取自 view.go 的 palette（#0a3d1f → #052e16 → #0d4a2a → #15803d → #22c55e → #86efac），
+   用 keyframes 抬亮而不是 JS 计时器——不占主线程，也不与滚动/resize 抢帧。 */
+.youth-strix-sweep {
+	display: inline-flex;
+	gap: 2px;
+	align-items: center;
+	margin-right: 8px;
+}
+
+.youth-strix-sweep > span {
+	display: block;
+	width: 5px;
+	height: 5px;
+	background: #0a3d1f;
+	animation: youth-strix-sweep-wave 1.8s ease-in-out infinite;
+}
+
+.youth-strix-sweep[data-active="no"] > span {
+	animation: none;
+	background: #052e16;
+}
+
+@keyframes youth-strix-sweep-wave {
+	0%,
+	100% {
+		background: #0a3d1f;
+	}
+	20% {
+		background: #052e16;
+	}
+	40% {
+		background: #15803d;
+	}
+	50% {
+		background: #86efac;
+	}
+	60% {
+		background: #22c55e;
+	}
+	80% {
+		background: #0d4a2a;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-sweep > span {
+		animation: none;
+		background: #0d4a2a;
+	}
+}
+
+/* ---- 磷光档（ADR 0011：用户选定「全绿磷光」） -------------------------------
+   单色绿系：绿为主，红只留给失败、琥珀只留给进行中。字体全部等宽。
+   做法是在 .youth-strix-term 上覆盖同一批变量，而不是改上面的宿主令牌：
+   宿主亮色主题下这些变量本就被主题覆盖，追加一档不会把面板钉死成黑底。 */
+.youth-strix-term.youth-strix-phosphor {
+	--sx-green: #22c55e;
+	--sx-green-bright: #86efac;
+	--sx-blue: #4ade80;
+	--sx-white: #d1fae5;
+	--sx-text: #a7f3d0;
+	--sx-dim: color-mix(in srgb, #34d399 62%, transparent);
+	--sx-placeholder: color-mix(in srgb, #34d399 46%, transparent);
+	--sx-dark: color-mix(in srgb, #22c55e 24%, transparent);
+	--sx-rule: color-mix(in srgb, #22c55e 20%, transparent);
+	--sx-red: #f87171;
+	--sx-amber: #fbbf24;
+
+	background: color-mix(in srgb, #04120a 92%, var(--background, #ffffff));
+}
+
+/* 扫描线纹理：1px 水平线，极低不透明度；只在磷光档出现。 */
+.youth-strix-term.youth-strix-phosphor::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image: repeating-linear-gradient(
+		to bottom,
+		color-mix(in srgb, #22c55e 8%, transparent) 0 1px,
+		transparent 1px 3px
+	);
+	opacity: 0.35;
+	z-index: 0;
+}
+
+.youth-strix-term.youth-strix-phosphor > *:not(.youth-strix-rain):not(.youth-strix-backdrop) {
+	position: relative;
+	z-index: 1;
+}
+
+/* ---- 数据流背景（ADR 0011，1.0.2 加密并铺到工作台） ---------------------
+   列数与字数在 components/hacker-rain.tsx 里（首屏 46 列 / 工作台 58 列，各 34 字）。
+   这里只控制"看起来多密"：字号更小、行高更紧、列间距去掉，于是同样的宽度能塞下更多列。
+   两档不透明度：首屏是主角，工作台永远压在命令与输出之下。 */
+.youth-strix-rain {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	justify-content: space-between;
+	gap: 0;
+	overflow: hidden;
+	pointer-events: none;
+	color: #22c55e;
+	font-family: var(--sx-mono);
+	font-size: 10px;
+	line-height: 1.02;
+	letter-spacing: 0;
+	z-index: 0;
+	user-select: none;
+	opacity: 0.16;
+}
+
+.youth-strix-rain[data-density="workbench"] {
+	/* 工作台：更密更淡——它后面是本该被读的文本。 */
+	font-size: 9.5px;
+	opacity: 0.07;
+}
+
+.youth-strix-rain > span {
+	writing-mode: vertical-rl;
+	text-orientation: upright;
+	letter-spacing: 0.12em;
+	/* 向下流动 + 顶部渐隐：流的“源头”在画面上方，而不是从中间冒出来。 */
+	/* 自上而下：顶部清晰，接近底部时渐隐消失——这样才看得出“在往下流”。 */
+	mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 96%);
+	animation: youth-strix-rain-fall 9s linear infinite;
+	white-space: nowrap;
+}
+
+/* 逐列的速度 / 相位 / 亮度由组件 inline 给出（hacker-rain.tsx 的 hash）。
+   不要回到 nth-child 分档：只剩四档时整屏会周期性对齐成一道道横波。 */
+
+@keyframes youth-strix-rain-fall {
+	from {
+		transform: translateY(-60%);
+	}
+	to {
+		transform: translateY(110%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-rain > span {
+		animation: none;
+	}
+	.youth-strix-rain {
+		opacity: 0.06;
+	}
+}
+
+/* ---- 轨迹行首的微缩扫光（用户选定：状态带 + 行首） -------------------------
+   4 格而不是状态带的 6 格：一行里的动静要比标题栏小一档。 */
+.youth-strix-sweep[data-size="row"] {
+	gap: 1px;
+	margin-right: 6px;
+}
+
+.youth-strix-sweep[data-size="row"] > span {
+	width: 3px;
+	height: 3px;
+}
+
+
+/* 状态带的两个导航按钮：首屏 / 新会话（ADR 0014）。 */
+.youth-strix-band-button {
+	padding: 1px 8px;
+	border: 1px solid var(--sx-rule);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--sx-dim);
+	font: inherit;
+	font-size: 11px;
+	cursor: pointer;
+}
+
+.youth-strix-band-button:hover {
+	color: var(--sx-green);
+	border-color: var(--sx-green);
+}
+
+/* 工作台里所有内容层压在雨之上（雨是 term 的第一个子元素）。 */
+.youth-strix-term.youth-strix-workbench > *:not(.youth-strix-rain):not(.youth-strix-backdrop) {
+	position: relative;
+	z-index: 1;
+}
+
+/* ---- 首屏输入框以下：一条左边缘（1.0.3） -----------------------------------
+   之前 model / env / hints / boot 各自带不同缩进，看起来像四段没对齐的文字。
+   现在只定义一次 gutter，所有行都从它开始；行的内部间距由 gap 控制。 */
+.youth-strix-launch > * {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.youth-strix-meta,
+.youth-strix-env,
+.youth-strix-hints,
+.youth-strix-boot,
+.youth-strix-launch-log {
+	margin: 0;
+	padding-left: 2px;
+	line-height: 1.6;
+}
+
+.youth-strix-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0;
+	font-size: 12px;
+	color: var(--sx-text);
+}
+
+.youth-strix-meta[data-missing="yes"] {
+	color: var(--sx-amber);
+}
+
+.youth-strix-meta-name {
+	color: var(--sx-text);
+	font-weight: 600;
+}
+
+.youth-strix-hints {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 18px;
+	font-size: 11.5px;
+	color: var(--sx-dim);
+}
+
+.youth-strix-boot {
+	font-size: 11.5px;
+	color: var(--sx-green);
+}
+
+/* 拖拽手柄默认几乎不可见：它占 8px 命中区，但视觉上只在 hover/focus 时出现，
+   否则会像一条悬在输入框上方的绿线（真机截图里就是这样）。 */
+.youth-strix-resize-handle::before {
+	opacity: 0;
+}
+
+.youth-strix-prompt:hover .youth-strix-resize-handle::before,
+.youth-strix-prompt:focus-within .youth-strix-resize-handle::before,
+.youth-strix-composer:hover .youth-strix-resize-handle::before,
+.youth-strix-composer:focus-within .youth-strix-resize-handle::before {
+	opacity: 1;
+}
+
+/* ---- 输入框以下：两列 rows（1.0.4） ----------------------------------------
+   标签列固定宽，值列占满其余；所有行共用这两个栅格列，因此文字、下拉、按钮、
+   日志、快捷键、桥接状态都落在同一条左边缘上（1.0.3 是各行为自己加 padding，
+   于是出现"参差不齐"）。 */
+.youth-strix-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	margin: 0;
+}
+
+.youth-strix-row {
+	display: grid;
+	grid-template-columns: 5.2em minmax(0, 1fr);
+	align-items: center;
+	column-gap: 10px;
+	/* 带 select / 按钮的行天生比纯文字行高 4px；给所有行同一个下限，
+	   一行行读下来才是等距的（1.2.0 之前是 18 / 22 交替）。 */
+	min-height: 22px;
+}
+
+.youth-strix-row-label {
+	color: var(--sx-dim);
+	font-size: 11.5px;
+	white-space: nowrap;
+}
+
+.youth-strix-row-value {
+	display: block;
+	min-width: 0;
+	font-size: 12px;
+	color: var(--sx-text);
+}
+
+/* 模型行缺模型时整行转琥珀：data-missing 在 row 上（1.0.4 起）。 */
+.youth-strix-row[data-missing="yes"] .youth-strix-row-value {
+	color: var(--sx-amber);
+}
+
+/* 环境：下拉 + 状态 + 动作**一行**（宽度不够才换行）。
+   1.0.7 把动作另起一行，用户看到的就是“刷新环境”单独掉到下面（1.0.8）。 */
+.youth-strix-env-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	font-size: 11.5px;
+}
+
+.youth-strix-env-status {
+	color: var(--sx-dim);
+	font-size: 11.5px;
+}
+
+.youth-strix-row[data-state="noDocker"] .youth-strix-env-status,
+.youth-strix-row[data-state="noImage"] .youth-strix-env-status {
+	color: var(--sx-amber);
+}
+
+.youth-strix-row[data-state="ready"] .youth-strix-env-status {
+	color: var(--sx-green);
+}
+
+/* 动作与下拉同在同一条 flex 行上：不 margin-top、不另起一行。 */
+.youth-strix-env-actions {
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+/* 下拉：与正文同高、同字色；底色自己带，不靠父级背景。 */
+.youth-strix-env-select {
+	appearance: none;
+	height: 22px;
+	padding: 0 20px 0 8px;
+	border: 1px solid color-mix(in srgb, var(--sx-green) 38%, transparent);
+	border-radius: 5px;
+	background-color: color-mix(in srgb, #04120a 90%, transparent);
+	color: var(--sx-white, #d1fae5);
+	font: inherit;
+	font-size: 11.5px;
+	line-height: 20px;
+	cursor: pointer;
+	background-image: linear-gradient(45deg, transparent 50%, var(--sx-green) 50%),
+		linear-gradient(135deg, var(--sx-green) 50%, transparent 50%);
+	background-position: calc(100% - 11px) 52%, calc(100% - 7px) 52%;
+	background-size: 4px 4px, 4px 4px;
+	background-repeat: no-repeat;
+	vertical-align: middle;
+}
+
+.youth-strix-env-select option {
+	background-color: #04120a;
+	color: #d1fae5;
+}
+
+.youth-strix-env-select:focus-visible {
+	outline: 1px solid var(--sx-green);
+	outline-offset: 1px;
+}
+
+.youth-strix-env-action {
+	height: 22px;
+	padding: 0 9px;
+	border: 1px solid color-mix(in srgb, var(--sx-green) 38%, transparent);
+	border-radius: 5px;
+	background: transparent;
+	color: var(--sx-green);
+	font: inherit;
+	font-size: 11px;
+	line-height: 20px;
+	cursor: pointer;
+}
+
+.youth-strix-env-action:hover {
+	background: color-mix(in srgb, var(--sx-green) 14%, transparent);
+}
+
+/* 日志 / 快捷键 / 桥接状态：都在值列里，垂直节奏一致。 */
+.youth-strix-row-value.youth-strix-launch-log {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	max-height: 4.8em;
+	overflow: hidden;
+	font-size: 11.5px;
+}
+
+.youth-strix-row-value.youth-strix-launch-log > span {
+	display: block;
+}
+
+.youth-strix-row-value.youth-strix-hints {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 16px;
+	font-size: 11.5px;
+	color: var(--sx-dim);
+}
+
+.youth-strix-hints-version {
+	/* 与桥接状态同组，由 .youth-strix-boot-line 的 gap 排开（1.0.8）。 */
+	flex: 0 0 auto;
+}
+
+.youth-strix-row-value .youth-strix-boot {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11.5px;
+}
+
+/* 首屏三块（标题 / 对话框 / 事实行）共用列宽，右边缘才是一条线。
+   1.2.0 把后两块收到 72ch，结果标题比它们宽 130px，看上去像两栏没对齐。
+   72ch 的可读性上限只留给正文（工作台的运行记录），配置页不需要。 */
+.youth-strix-launch .youth-strix-tagline {
+	max-width: 72ch;
+}
+
+/* ---- Wordmark 居中（1.0.5） -------------------------------------------------
+   1.0.4 把整块收成 680px 并居中，但块内的 wordmark 仍然左对齐：面板正中一块，
+   里面却从左边开始写，读起来还是"没居中"。这里只把**头部**（wordmark + 标语）
+   居中，下面的行保持左对齐——终端里居中的 logo + 左对齐的内容，是唯一不别扭的组合。 */
+.youth-strix-launch-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.youth-strix-launch-head .youth-strix-wordmark {
+	margin: 0;
+}
+
+.youth-strix-launch-head .youth-strix-tagline {
+	margin-top: 8px;
+	max-width: 52ch;
+}
+
+/* ---- 首屏「团队」行（1.0.12） --------------------------------------------------
+   chip 而不是一行文字：四个名字要能"扫一眼认出谁上场"，hover 才需要看职责。 */
+.youth-strix-team-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.youth-strix-team-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	height: 20px;
+	padding: 0 8px;
+	border: 1px solid var(--sx-rule);
+	border-radius: 10px;
+	font-size: 11px;
+	color: var(--sx-text);
+	cursor: default;
+}
+
+/* 队长是唯一对用户说话的人：给一档更亮的边框，不额外加标签。 */
+.youth-strix-team-chip[data-lead="yes"] {
+	border-color: color-mix(in srgb, var(--sx-green) 55%, transparent);
+	color: var(--sx-green-bright, var(--sx-green));
+}
+
+.youth-strix-team-chip-glyph {
+	color: var(--sx-green);
+	font-size: 11px;
+}
+
+/* ---- 侧栏分区标题 = 折叠开关（1.0.12） ---------------------------------------
+   与 panel-box 里那个 20px 的 +/− 按钮不是同一个东西：这里整条标题可点，
+   收起时只留"字形 + 名称 + 计数 + 一个 +"。 */
+.youth-strix-section-head {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+.youth-strix-section-head:hover {
+	color: var(--sx-white, var(--sx-text));
+}
+
+.youth-strix-section-head:focus-visible {
+	outline: 1px solid var(--sx-green);
+	outline-offset: 2px;
+}
+
+.youth-strix-section-ico {
+	color: var(--sx-green);
+	font-size: 11px;
+}
+
+.youth-strix-section[data-collapsed="yes"] > *:not(.youth-strix-section-title) {
+	display: none;
+}
+
+.youth-strix-section[data-collapsed="yes"] .youth-strix-section-head::after {
+	content: "+";
+	margin-left: 6px;
+	color: var(--sx-dim);
+}
+
+.youth-strix-section:not([data-collapsed="yes"]) .youth-strix-section-head::after {
+	content: "−";
+	margin-left: 6px;
+	color: color-mix(in srgb, var(--sx-green) 36%, transparent);
+}
+
+/* ---- 连接：MCP 与桥接状态两行（1.2.2） ---------------------------------------
+   桥接状态原先独占首屏最底下一整行，信息只有“就绪”两个字。它属于「连接」这一组事实，
+   现在与 MCP 列表同列、同一条左边缘，版本号跟在后面。 */
+.youth-strix-conn-lines {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.youth-strix-bridge-line {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+/* ---- 标题与副标题：与对话框同轴居中（1.2.2） -------------------------------- */
+.youth-strix-launch-head {
+	text-align: center;
+}
+
+.youth-strix-tagline {
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* ---- 安装位置：两列对齐，路径不换行（1.2.2） --------------------------------
+   标签列按内容取宽，路径列吃掉剩余宽度；路径不换行 + 省略号。
+   折行会把两列的对齐彻底打散，所以宁可截断（全文在 title 里）。 */
+.youth-strix-paths {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.youth-strix-paths-toggle {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 11.5px;
+	cursor: pointer;
+	text-align: left;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.youth-strix-paths-toggle:hover {
+	color: var(--sx-green);
+}
+
+.youth-strix-paths-list {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+	margin-top: 2px;
+	border-left: 1px solid var(--sx-rule);
+	padding-left: 8px;
+}
+
+.youth-strix-path-line {
+	display: grid;
+	grid-template-columns: minmax(6.5em, max-content) minmax(0, 1fr) max-content;
+	align-items: baseline;
+	column-gap: 12px;
+	width: 100%;
+	padding: 1px 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 11px;
+	line-height: 1.5;
+	cursor: pointer;
+	text-align: left;
+}
+
+.youth-strix-path-line:hover {
+	background: color-mix(in srgb, var(--sx-green) 6%, transparent);
+}
+
+.youth-strix-path-label {
+	white-space: nowrap;
+	color: var(--sx-dim);
+}
+
+/* 路径是这张表的主角：等宽、不换行、超出就省略。 */
+.youth-strix-path-value {
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 10.5px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: var(--sx-text);
+}
+
+.youth-strix-path-line[data-scope="container"] .youth-strix-path-value {
+	color: var(--sx-dim);
+}
+
+.youth-strix-path-line[data-missing="yes"] .youth-strix-path-value,
+.youth-strix-path-line[data-missing="yes"] .youth-strix-path-label {
+	opacity: 0.55;
+}
+
+.youth-strix-path-act {
+	white-space: nowrap;
+	font-size: 10.5px;
+	color: var(--sx-dim);
+}
+
+.youth-strix-path-line:hover .youth-strix-path-act {
+	color: var(--sx-green);
+}
+
+.youth-strix-paths-note {
+	margin-top: 3px;
+	font-size: 10.5px;
+	line-height: 1.5;
+	color: var(--sx-dim);
+	opacity: 0.8;
+}
+
+/* ---- 免责声明：小字、上边框、可读但不抢视线（1.2.2） ----------------------- */
+.youth-strix-disclaimer {
+	/* 与列同宽：小字不等于窄栏，窄一截右边缘就断了。 */
+	padding-top: 10px;
+	font-size: 10.5px;
+	border-top: 1px solid var(--sx-rule);
+	color: var(--sx-dim);
+	opacity: 0.78;
+}
+
+.youth-strix-disclaimer-title {
+	margin: 0 0 3px;
+	font-size: 10px;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.youth-strix-disclaimer-body {
+	margin: 0 0 3px;
+	font-size: 10.5px;
+	line-height: 1.65;
+}
+
+.youth-strix-disclaimer-dim {
+	margin: 0;
+	font-size: 10px;
+	line-height: 1.6;
+	opacity: 0.85;
+}
+
+/* ---- 输入框占位符：淡一点，逐字敲出时不刺眼 ------------------------------- */
+.youth-strix-prompt-input::placeholder {
+	color: var(--sx-dim);
+	opacity: 0.72;
+}
+
+/* ---- 背景氛围层（1.4.0） ----------------------------------------------------
+   四层：极光（绿/青/紫三团）、点阵网格、斜切扫光、边角压暗。它们都是装饰，
+   aria-hidden，且不透明度上限写死 —— 对比度比花哨重要。
+   为什么不用网络图片：许可证与分辨率不可控，换成别人的图之后绿字就可能糊在图上。
+   这里的颜色全部来自 --sx-aurora-* 变量，所以换主题、改磷光档都能跟着走。 */
+.youth-strix-backdrop {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	overflow: hidden;
+	/* 冷色三团：绿是主色（与 --sx-green 同族），青与紫只做边缘的彩。 */
+	--sx-aurora-a: #10b981;
+	--sx-aurora-b: #0891b2;
+	--sx-aurora-c: #7c3aed;
+}
+
+.youth-strix-backdrop > span {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+/* 极光：三个径向色团 + 一条斜向底色。游动幅度只有 4%，是呼吸不是闪烁。 */
+.youth-strix-aurora {
+	background-image:
+		radial-gradient(62% 46% at 16% 10%, color-mix(in srgb, var(--sx-aurora-a) 62%, transparent), transparent 72%),
+		radial-gradient(52% 44% at 88% 24%, color-mix(in srgb, var(--sx-aurora-b) 56%, transparent), transparent 74%),
+		radial-gradient(56% 48% at 58% 92%, color-mix(in srgb, var(--sx-aurora-c) 50%, transparent), transparent 76%),
+		linear-gradient(126deg, color-mix(in srgb, var(--sx-aurora-b) 16%, transparent), transparent 48%, color-mix(in srgb, var(--sx-aurora-a) 14%, transparent));
+	opacity: 0.5;
+	animation: youth-strix-aurora-drift 26s ease-in-out infinite alternate;
+}
+
+/* 网格：8px 细点 + 64px 主格线。点用极小半径的 radial-gradient 平铺，代价极低。 */
+.youth-strix-mesh {
+	background-image:
+		radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--sx-aurora-a) 72%, transparent) 1px, transparent 0),
+		linear-gradient(to right, color-mix(in srgb, var(--sx-aurora-b) 30%, transparent) 1px, transparent 1px),
+		linear-gradient(to bottom, color-mix(in srgb, var(--sx-aurora-b) 30%, transparent) 1px, transparent 1px);
+	background-size: 8px 8px, 64px 64px, 64px 64px;
+	opacity: 0.12;
+}
+
+/* 扫光：一条光带缓慢横穿。
+   实现上用**子元素 + transform**，不用 background-position 动画：后者每帧重绘整屏，
+   实测 5 秒内主线程 0.395s；换成 transform 后只有 0.019s（20 倍），视觉完全一样。 */
+.youth-strix-sheen {
+	overflow: hidden;
+	opacity: 0.16;
+}
+
+.youth-strix-sheen::after {
+	content: "";
+	position: absolute;
+	/* 比容器高一点：旋转/位移之后上下边缘不露白。 */
+	top: -25%;
+	bottom: -25%;
+	left: -70%;
+	width: 70%;
+	background-image: linear-gradient(
+		102deg,
+		transparent 42%,
+		color-mix(in srgb, var(--sx-aurora-b) 42%, transparent) 48%,
+		color-mix(in srgb, var(--sx-aurora-c) 26%, transparent) 54%,
+		transparent 58%
+	);
+	will-change: transform;
+	animation: youth-strix-sheen-pass 18s linear infinite;
+}
+
+/* 压暗：四角收到接近底色，视线落在中间一列字上。 */
+.youth-strix-vignette {
+	background-image: radial-gradient(120% 100% at 50% 46%, transparent 58%, color-mix(in srgb, #020604 48%, transparent) 100%);
+}
+
+/* 工作台：后面就是要读的字，整体压到一半以下。 */
+.youth-strix-backdrop[data-density="workbench"] .youth-strix-aurora {
+	opacity: 0.2;
+	animation-duration: 34s;
+}
+
+.youth-strix-backdrop[data-density="workbench"] .youth-strix-mesh {
+	opacity: 0.07;
+}
+
+.youth-strix-backdrop[data-density="workbench"] .youth-strix-sheen {
+	opacity: 0.08;
+}
+
+@keyframes youth-strix-aurora-drift {
+	from {
+		transform: translate3d(-2%, -1%, 0) scale(1.02);
+	}
+	to {
+		transform: translate3d(2%, 1%, 0) scale(1.06);
+	}
+}
+
+@keyframes youth-strix-sheen-pass {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(340%, 0, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-aurora,
+	.youth-strix-sheen {
+		animation: none;
+	}
+}
+
+/* 雷达同心环：以右下角为圆心，16px 一档，极淡；整体缓慢旋转（reduced-motion 下静止）。 */
+.youth-strix-rings {
+	background-image: repeating-radial-gradient(
+		circle at 86% 92%,
+		color-mix(in srgb, var(--sx-aurora-b) 40%, transparent) 0 1px,
+		transparent 1px 16px
+	);
+	opacity: 0.1;
+	transform-origin: 86% 92%;
+	animation: youth-strix-rings-turn 90s linear infinite;
+}
+
+.youth-strix-backdrop[data-density="workbench"] .youth-strix-rings {
+	opacity: 0.06;
+}
+
+@keyframes youth-strix-rings-turn {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-rings {
+		animation: none;
+	}
+}
+
+/* 地平线：底部 42% 高的透视网格。perspective 给纵深感，竖线用 repeating 渐变拉出辐条；
+   整体极淡（0.16），只做背景结构，不抢正文。 */
+.youth-strix-horizon {
+	inset: auto 0 0 0;
+	height: 42%;
+	opacity: 0.16;
+	mask-image: linear-gradient(to top, #000 0%, transparent 92%);
+	background-image:
+		repeating-linear-gradient(to right, color-mix(in srgb, var(--sx-aurora-b) 55%, transparent) 0 1px, transparent 1px 48px),
+		repeating-linear-gradient(to top, color-mix(in srgb, var(--sx-aurora-b) 45%, transparent) 0 1px, transparent 1px 26px);
+	transform: perspective(320px) rotateX(58deg);
+	transform-origin: 50% 100%;
+}
+
+/* 噪点：内联 SVG 的 feTurbulence，3.5% 不透明度。
+   它让大块渐变看起来像屏幕而不是墙纸，也顺手掩盖深色渐变的 8bit 条带。 */
+.youth-strix-grain {
+	opacity: 0.035;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.6'/></svg>");
+	background-size: 120px 120px;
+	background-repeat: repeat;
+}
+
+.youth-strix-backdrop[data-density="workbench"] .youth-strix-horizon {
+	opacity: 0.09;
+}
+
+/* ---- 1.5.0：状态带、光带、免责声明、背景与侧栏 ------------------------------ */
+
+/* 状态带的分项：标签与值之间必须有冒号。真实截图里是「目标3」，读起来是错字。 */
+.youth-strix-fact {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0;
+}
+
+.youth-strix-fact-label::after {
+	content: ": ";
+	opacity: 0.75;
+}
+
+.youth-strix-fact + .youth-strix-fact {
+	margin-left: 14px;
+}
+
+/* 输入框外圈光带：两屏共用 `.youth-strix-prompt`，所以只写一次。
+   实现上是一条渐变描边 + 一层很淡的外发光；不做 `filter: blur`（那会每帧重绘整框）。 */
+.youth-strix-prompt {
+	position: relative;
+	border-color: color-mix(in srgb, var(--sx-green) 26%, transparent);
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--sx-green) 18%, transparent),
+		0 0 22px -8px color-mix(in srgb, var(--sx-green) 55%, transparent);
+}
+
+.youth-strix-prompt::before {
+	content: "";
+	position: absolute;
+	inset: -1px;
+	border-radius: inherit;
+	/* 需要一条透明边框，background-clip 才有 border-box 可画。 */
+	border: 1px solid transparent;
+	/* 便携写法：两层背景（padding-box 画底色、border-box 画渐变），
+	   靠 background-clip 让渐变只出现在 1px 的边上。
+	   不再用 mask-composite——旧 WebKit（macOS 上常见）不支持 `exclude`，
+	   那一来描边整条消失、内容还会被拉到框外，用户看到的就是“界面乱套”。 */
+	/* 1.7.0：去掉漩涡（conic 渐变在窄框里会聚成一个尖角）。
+	   改成一条柔和的斜向光带，缓慢平移——有方向感，没有“尖”。 */
+	background-image: linear-gradient(transparent, transparent), linear-gradient(
+		115deg,
+		color-mix(in srgb, var(--sx-green) 62%, transparent),
+		transparent 34%,
+		color-mix(in srgb, var(--sx-aurora-b, #0891b2) 48%, transparent) 52%,
+		transparent 70%,
+		color-mix(in srgb, var(--sx-green) 62%, transparent)
+	);
+	background-size: 100% 100%, 220% 100%;
+	background-position: 0 0, 0 0;
+	background-origin: border-box;
+	background-clip: padding-box, border-box;
+	opacity: 0.55;
+	pointer-events: none;
+	overflow: hidden;
+	animation: youth-strix-prompt-sweep 6s ease-in-out infinite;
+}
+
+.youth-strix-prompt:focus-within {
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--sx-green) 40%, transparent),
+		0 0 28px -6px color-mix(in srgb, var(--sx-green) 70%, transparent);
+}
+
+.youth-strix-prompt:focus-within::before {
+	opacity: 1;
+}
+
+@keyframes youth-strix-prompt-sweep {
+	0%, 100% { background-position: 0 0, 0 0; opacity: 0.5; }
+	50% { background-position: 0 0, 100% 0; opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.youth-strix-prompt::before {
+		animation: none;
+	}
+}
+
+/* 免责声明：项目符号列表，行距紧凑，仍然是小字。 */
+.youth-strix-disclaimer-list {
+	margin: 0 0 4px;
+	padding-left: 1.15em;
+	list-style: none;
+}
+
+.youth-strix-disclaimer-list > li {
+	position: relative;
+	font-size: 10.5px;
+	line-height: 1.7;
+}
+
+.youth-strix-disclaimer-list > li::before {
+	content: "•";
+	position: absolute;
+	left: -1.15em;
+	color: color-mix(in srgb, var(--sx-green) 70%, transparent);
+}
+
+/* 历史里可点的那一行：给一点“能点”的反馈，但不喧哗。 */
+.youth-strix-history-row {
+	cursor: pointer;
+}
+
+.youth-strix-history-row:hover {
+	background: color-mix(in srgb, var(--sx-green) 7%, transparent);
+}
+
+.youth-strix-history-row:hover .youth-strix-history-targets {
+	color: var(--sx-green);
+}
+
+/* 报告预览：盖在工作台上，滚动留在自己的框里。 */
+.youth-strix-report {
+	/* absolute 而不是 fixed：fixed 在带 transform 的祖先里会以那个祖先为参照，
+	   宿主给面板套了 transform 时它会跑到屏幕外（macOS 截图里的“乱套”）。 */
+	position: absolute;
+	inset: 6% 8%;
+	z-index: 40;
+	display: flex;
+	flex-direction: column;
+	background: color-mix(in srgb, #04120a 96%, var(--background, #ffffff));
+	border: 1px solid color-mix(in srgb, var(--sx-green) 35%, transparent);
+	border-radius: 10px;
+	box-shadow: 0 24px 60px -30px #000;
+}
+
+.youth-strix-report-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--sx-rule);
+	font-size: 11px;
+}
+
+.youth-strix-report-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	margin: 0;
+	padding: 12px 14px;
+	overflow: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 11.5px;
+	line-height: 1.65;
+	color: var(--sx-text);
+}
+
+/* 侧栏列表：24 行之后才截断，所以给一个滚动上限，别把整栏顶出去。 */
+.youth-strix-list,
+.youth-strix-history {
+	max-height: 16rem;
+	overflow-y: auto;
+}
+
+/* 背景：雨更大更密；页面在后台时全部暂停（Chromium 降频但不会停，长跑就是它把宿主拖慢的）。 */
+.youth-strix-rain {
+	font-size: 13px;
+	line-height: 1.02;
+	opacity: 0.2;
+}
+[data-quiet="yes"] .youth-strix-rain > span,
+[data-quiet="yes"] .youth-strix-aurora,
+[data-quiet="yes"] .youth-strix-sheen::after,
+[data-quiet="yes"] .youth-strix-rings {
+	animation-play-state: paused;
+}
+
+/* 噪点不再用混合模式：overlay 会让整屏在每一帧重新混合，代价远高于它带来的质感。 */
+.youth-strix-grain {
+	mix-blend-mode: normal;
+	opacity: 0.05;
+}
+
+/* 标题与对话框同一中心线：字标是等宽块，靠 margin 居中而不是靠父级 text-align。 */
+.youth-strix-launch-head {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+}
+
+.youth-strix-wordmark {
+	margin-inline: auto;
+	text-align: center;
+}
+
+/* ---- 1.7.1：首屏尺寸不依赖继承与视口 ---------------------------------------
+   背景：真机上面板被放进了一个会缩放的容器，继承来的 font-size 变大，
+   于是字标、输入框、事实行一起被放大并撑破右边缘。以下四条把它们钉死，
+   上限用 100% —— 容器再大也不放大，容器再小也不溢出。 */
+.youth-strix-launch {
+	box-sizing: border-box;
+	width: 680px;
+	max-width: 100%;
+	margin-inline: auto;
+	/* 父级的 font-size 不再向下传递：这一列的所有相对单位都以 13px 为基准。 */
+	font-size: 13px;
+}
+
+.youth-strix-launch .youth-strix-wordmark {
+	/* 不再用 em / vw：两者都会跟着外部环境变化。 */
+	font-size: 13.65px;
+	line-height: 1.12;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+.youth-strix-launch .youth-strix-composer-panel,
+.youth-strix-launch .youth-strix-rows {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.youth-strix-launch .youth-strix-prompt {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+/* ---- 1.7.2：拖窄面板时的文字挤压与溢出 ------------------------------------
+   两条规则解决两类问题：
+   ① 没有空格的记号（路径 / URL / 模型 id / 会话 id）必须能断行；
+   ② flex/grid 子项必须允许收缩，否则它们按内容撑开、把邻居挤扁。 */
+
+/* ① 断行：覆盖原来那些 `word-break: break-word`（它不断无空格记号）。 */
+.youth-strix-say,
+.youth-strix-tool-args,
+.youth-strix-tool-output,
+.youth-strix-tool-meta,
+.youth-strix-prose p,
+.youth-strix-host p,
+.youth-strix-kv dd,
+.youth-strix-kv dt,
+.youth-strix-list li,
+.youth-strix-history li,
+.youth-strix-team-name {
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
+/* 工具行的参数不要 break-all：那会把中文也逐字拆开，读起来像乱码。 */
+.youth-strix-tool-args {
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+/* ② 可收缩：这些是 flex/grid 的直接子项，缺 min-width:0 就会按内容撑开。 */
+.youth-strix-transcript-body > *,
+.youth-strix-say-row,
+.youth-strix-prose,
+.youth-strix-tool,
+.youth-strix-tool-head,
+.youth-strix-tool-status,
+.youth-strix-transcript-head {
+	min-width: 0;
+}
+
+/* 工具名与状态同一行：名字先缩，状态不被挤走。 */
+.youth-strix-tool-name {
+	min-width: 0;
+	flex: 0 1 auto;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 运行记录右侧不出现横向滚动条：需要横滚的只有工具输出块自己。 */
+.youth-strix-transcript-body {
+	overflow-x: hidden;
+}
+
+/* 标题行（运行记录 + 清除）在窄宽度下换行，而不是把按钮挤出去。 */
+.youth-strix-transcript-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	justify-content: space-between;
+}
+
+/* 面板拖到很窄时：留白与字号各降一档，工具行不再双列排参数。 */
+@media (max-width: 560px) {
+	.youth-strix-transcript-title {
+		padding: 8px 10px 0;
+	}
+	.youth-strix-tool,
+	.youth-strix-say {
+		font-size: 12px;
+	}
+	.youth-strix-tool-output {
+		max-height: 10rem;
+	}
+}
+
+/* ---- 1.7.2：版面按**面板自身**宽度响应，而不是按窗口宽度 -------------------
+   面板是一个可拖拽的 tab，窗口 1475px 时把它拖到 420px 是常态。
+   以前所有窄版规则都是 @media（视口），拖窄时一条都不触发，右栏照旧占 22vw，
+   左栏被压成一条、文字挤压并溢出。这里以 .youth-strix-workbench 的行内宽度为准。 */
+.youth-strix-workbench {
+	container-type: inline-size;
+	container-name: sx-workbench;
+}
+
+/* 网格两轨都必须可收缩：`minmax(0, …)` 是允许子项小于内容宽度的前提。 */
+.youth-strix-workbench-grid {
+	grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+}
+
+/* 容器窄于 720px：右栏让位，运行记录独占整宽。 */
+@container sx-workbench (max-width: 720px) {
+	.youth-strix-workbench-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.youth-strix-rail {
+		display: none;
+	}
+}
+
+/* 容器窄于 480px：留白与字号各降一档，工具输出不再占满半屏高。 */
+@container sx-workbench (max-width: 480px) {
+	.youth-strix-transcript-title {
+		padding: 8px 10px 0;
+	}
+
+	.youth-strix-transcript-body {
+		padding: 8px 10px 6px;
+	}
+
+	.youth-strix-tool,
+	.youth-strix-say {
+		font-size: 12px;
+	}
+
+	.youth-strix-tool-output {
+		max-height: 10rem;
+	}
+}
+
+/* ---- 流式段落：一个字都不许出框 -------------------------------------------
+   流式期间每 400ms 追加一段，包含路径 / URL / 会话 id 这类无空格长记号。
+   `pre-wrap` 保住作者写的换行，`anywhere` 让长记号也能断，
+   `min-width:0` 让它在 flex 里允许收缩 —— 三者缺一都会溢出。 */
+.youth-strix-say-row {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.youth-strix-say,
+.youth-strix-say-row[data-live="yes"] .youth-strix-say {
+	min-width: 0;
+	max-width: 100%;
+	white-space: pre-wrap;
+	word-break: break-word;
+	overflow-wrap: anywhere;
+}
+
+/* 工具行的参数与输出同理：不换行的长路径会把整块推出右边缘。 */
+.youth-strix-tool,
+.youth-strix-tool-head,
+.youth-strix-tool-args,
+.youth-strix-tool-output {
+	min-width: 0;
+	max-width: 100%;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* 只有工具输出允许横向滚动（对齐的日志表），并且滚动条留在块内。 */
+.youth-strix-tool-output {
+	overflow-x: auto;
+}

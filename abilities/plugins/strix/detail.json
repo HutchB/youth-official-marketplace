@@ -1,0 +1,73 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "hero",
+			"eyebrow": "Security testing",
+			"title": "Drive Strix from the chat, watch it in the tab",
+			"description": "The sandbox, the bundled toolchain, the skill library and the findings ledger are served by the plugin's own local service, and the model calls them through strix_* tools. The panel is a window on that same run, so it follows the host conversation instead of living beside it. No second API key.",
+			"badges": [
+				"Autonomous agents",
+				"Proof of concept",
+				"SARIF export"
+			]
+		},
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-thread",
+				"canvas": "generic",
+				"brand_name": "Strix",
+				"user_prompt": "Pentest staging.example.com and prove whatever you find.",
+				"assistant_reply": "Sandbox is up; one critical IDOR is filed with a working proof-of-concept request."
+			}
+		},
+		{
+			"type": "feature-grid",
+			"items": [
+				{
+					"title": "Tools, right in the chat",
+					"description": "strix_environment, strix_sandbox_start, strix_exec, strix_file_finding, strix_report and 35 more come from the plugin's local service, in the order an assessment needs them.",
+					"icon": "solar:plug-circle-bold"
+				},
+				{
+					"title": "The real toolchain",
+					"description": "nmap, nuclei, ffuf, sqlmap, subfinder, Katana, Caido, agent-browser, trivy, gitleaks and trufflehog, inside one sandbox.",
+					"icon": "solar:shield-keyhole-bold"
+				},
+				{
+					"title": "Strix's own skills",
+					"description": "13 tool manuals ship with the plugin; with strix-agent installed it reads the engine's full library instead, loading what matches the target.",
+					"icon": "solar:document-text-bold"
+				},
+				{
+					"title": "Your model, no new key",
+					"description": "The panel follows the model of the host conversation: the model and plan you already picked in Youth.",
+					"icon": "solar:cpu-bolt-bold"
+				}
+			]
+		},
+		{
+			"type": "steps",
+			"items": [
+				{
+					"title": "Toggle the capsule, name the target",
+					"description": "The Strix capsule in the composer puts the tools on this turn; target, scope and instruction go into the same message, with no skill names to memorise."
+				},
+				{
+					"title": "Or open the tab on the same run",
+					"description": "The panel reads the same sandbox and ledger; as soon as the host turn starts it leaves the launch screen and follows."
+				},
+				{
+					"title": "Watch and read",
+					"description": "Commands run in the sandbox and appear in the trace; each confirmed issue lands in Findings with proof and fix."
+				}
+			]
+		},
+		{
+			"type": "callout",
+			"tone": "warning",
+			"content": "Only scan systems you are authorised to test. Strix sends real attack traffic to the targets you give it."
+		}
+	]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "@vetta-marketplace/strix",
+  "version": "1.7.5",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build && node scripts/build-service.mjs && node scripts/stamp-service.mjs",
+    "build:service": "node scripts/build-service.mjs",
+    "test": "vitest run",
+    "check:service": "node scripts/check-service.mjs",
+    "stamp-service": "node scripts/stamp-service.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check": "npm run typecheck && npm test && npm run check:service",
+    "check:browser": "node test/browser/launch-centering.mjs",
+    "parity": "node scripts/dev/parity.mjs",
+    "parity:ui": "node scripts/dev/parity.mjs --ui",
+    "parity:capability": "node scripts/dev/parity.mjs --capability",
+    "vendor-skills": "node scripts/dev/vendor-skills.cjs"
+  },
+  "devDependencies": {
+    "@vetta-org/plugin-sdk": "^0.3.13",
+    "@vetta-org/plugin-vite": "^0.2.4",
+    "@tailwindcss/vite": "^4.1.12",
+    "@testing-library/dom": "^10.4.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.1",
+    "jsdom": "^26.1.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.4",
+    "@vetta-org/plugin-cli": "^0.1.7",
+    "adm-zip": "0.5.18"
+  }
+}

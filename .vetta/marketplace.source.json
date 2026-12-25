@@ -1445,6 +1445,47 @@
         "path": "abilities/plugins/open-ai-canvas"
       },
       "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "strix",
+      "name": "Strix",
+      "description": "Run an autonomous penetration test from the conversation: Strix agents probe your code, APIs and running apps, then report exploitable findings with proof and fixes.",
+      "version": "1.7.5",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "security",
+        "penetration-testing",
+        "vulnerability",
+        "appsec",
+        "docker"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Strix",
+            "description": "在对话里跑一次自主渗透测试：Strix 智能体探测代码、API 与运行中的应用，交出带验证过程与修复建议的可利用漏洞。",
+            "tags": [
+              "安全测试",
+              "渗透测试",
+              "漏洞扫描",
+              "应用安全",
+              "Docker"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/strix"
+      },
+      "minAppVersion": "0.5.60"
     }
   ]
 }
