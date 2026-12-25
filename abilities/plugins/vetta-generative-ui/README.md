@@ -33,6 +33,12 @@ The model-facing schema describes nested container blocks by reference to keep i
 - `window.vetta.sendPrompt(text)` posts to the host. The host accepts messages only from that iframe's window and asks the user to confirm before sending.
 - Height follows content (120–1600 px) unless `height` is set. Partial HTML is not mounted while the call is streaming.
 
+### `render_html` source view, open with and side panel
+
+- The card header has a Preview / Source toggle (same segmented control as host Markdown code blocks). Source shows the **model-written HTML only** — no injected sandbox stylesheet, theme variables, bridge script or vendored libs — with lightweight HTML/CSS highlighting (`src/domain/highlight-html.ts`), line numbers, wrap-lines toggle and copy.
+- The "Open with" button opens a menu matching the host file preview's open-with menu: search, **Open with default app**, `.html`-associated apps (Windows, with icons) and **Choose another app…**. It calls `ctx.ui.listHtmlDocumentOpenWithApps()` and `ctx.ui.openHtmlDocument(srcDoc, { title, openWith })` (Plugin API `^2.33.0`; permission `shell.openExternal`), handing the assembled sandbox document (theme + injected libs) to the chosen program. Older hosts only get the default item via the pre-2.33 API; hosts without `openHtmlDocument` hide the button. The side-panel view reuses the same menu.
+- "Open in side panel" puts the same sandbox view, full height, in a host activity-panel tab (`registerActivityTab` + `openActivityTab(HTML_PANEL_TAB_ID, { width: "max" })`, permission `ui.slot.activity-tab`, `initiallyVisible: false`). Theme switches keep pushing into the panel iframe, and the document state stays alive while switching tabs. Both this entry and the enlarged dialog are kept: the side panel is for docked, long-lived viewing; the dialog is for a quick wide check inside the conversation.
+
 ## Layout width
 
 The view renders inside the conversation column, which the host caps at about 768px (`max-w-3xl`). Generated views must not depend on a wider budget:

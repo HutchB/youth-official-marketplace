@@ -4,6 +4,8 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import en from "../../locales/en.json";
 import { InteractionStore } from "../domain/interaction-store";
+import { HtmlPanelView } from "../features/html-view/components/html-panel-view";
+import { openPanelView, resetPanelViewForTests } from "../features/html-view/services/panel-view-store";
 import { RenderHtmlSlot } from "../features/tool-call-slots/components/render-html-slot";
 import { RenderUiSlot } from "../features/tool-call-slots/components/render-ui-slot";
 import type { GenerativeUiDeps } from "../shared/state/generative-ui-deps";
@@ -111,10 +113,53 @@ vi.mock("@vetta-org/ui", async () => {
                 : null,
         );
     };
+    const DropdownContext = React.createContext<{ open: boolean; setOpen: (next: boolean) => void } | null>(null);
+    const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }: AnyProps) => {
+        const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false);
+        const open = controlledOpen ?? uncontrolledOpen;
+        const setOpen = (next: boolean) => {
+            if (controlledOpen === undefined) setUncontrolledOpen(next);
+            onOpenChange?.(next);
+        };
+        return React.createElement(DropdownContext.Provider, { value: { open, setOpen } }, children);
+    };
+    const DropdownMenuTrigger = ({ children }: AnyProps) => {
+        const context = React.useContext(DropdownContext);
+        if (!context) return children;
+        return React.createElement(
+            "span",
+            { style: { display: "contents" }, onClick: () => context.setOpen(!context.open) },
+            children,
+        );
+    };
+    const DropdownMenuContent = ({ children }: AnyProps) => {
+        const context = React.useContext(DropdownContext);
+        if (!context?.open) return null;
+        return React.createElement("div", { role: "menu" }, children);
+    };
+    const DropdownMenuItem = ({ children, onSelect, disabled }: AnyProps) =>
+        React.createElement(
+            "button",
+            {
+                type: "button",
+                role: "menuitem",
+                disabled,
+                onClick: () => {
+                    if (!disabled) onSelect?.({ preventDefault: () => {} });
+                },
+            },
+            children,
+        );
+    const DropdownMenuSeparator = () => React.createElement("div", { role: "separator" });
     return {
         Button: ({ children, ...props }: AnyProps) => React.createElement("button", props, children),
         Input: (props: AnyProps) => React.createElement("input", props),
         cn: (...values: unknown[]) => values.filter(Boolean).join(" "),
+        DropdownMenu,
+        DropdownMenuContent,
+        DropdownMenuItem,
+        DropdownMenuSeparator,
+        DropdownMenuTrigger,
         // 放大查看用宿主的 Dialog：这里只保留 role/aria 语义，焦点与遮罩不在被测范围内。
         Dialog: ({ children }: AnyProps) => React.createElement(React.Fragment, null, children),
         DialogContent: ({ children, ...props }: AnyProps) =>
@@ -149,7 +194,10 @@ vi.mock("@vetta-org/ui", async () => {
 Object.assign(Element.prototype, { hasPointerCapture: () => false, setPointerCapture() {}, releasePointerCapture() {}, scrollIntoView() {} });
 globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as never;
 
-afterEach(cleanup);
+afterEach(() => {
+    cleanup();
+    resetPanelViewForTests();
+});
 
 function setup(storage = new FakeStorage()) {
     const sendPrompt = vi.fn(async () => ({ status: "sent" as const }));
@@ -343,6 +391,117 @@ describe("render_ui layout", () => {
 });
 
 describe("render_html view", () => {
+    it("switches to the model's raw HTML source and copies it without sandbox scaffolding", async () => {
+        const { deps, user } = setup();
+        const html = '<button class="go">Go</button>';
+        const writeText = vi.fn(async () => {});
+        Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+        render(<RenderHtmlSlot toolCall={call("render_html", { title: "Calculator", html })} deps={deps} />);
+        expect(await screen.findByTitle("Calculator")).toBeTruthy();
+
+        await user.click(screen.getByRole("button", { name: "Source" }));
+        expect(screen.queryByTitle("Calculator")).toBeNull();
+        const sourceText = document.body.textContent ?? "";
+        expect(sourceText).toContain('<button class="go">Go</button>');
+        // 只展示模型写的原始 HTML；沙箱注入的主题变量/桥接脚本不应出现在源码里。
+        expect(sourceText).not.toContain("vetta-generative-ui");
+        expect(screen.getByRole("button", { name: "Wrap lines" }).getAttribute("aria-pressed")).toBe("true");
+
+        await user.click(screen.getByRole("button", { name: "Wrap lines" }));
+        expect(screen.getByRole("button", { name: "Wrap lines" }).getAttribute("aria-pressed")).toBe("false");
+        await user.click(screen.getByRole("button", { name: "Copy source" }));
+        expect(writeText).toHaveBeenCalledWith(html);
+        expect(await screen.findByRole("button", { name: "Copied" })).toBeTruthy();
+
+        await user.click(screen.getByRole("button", { name: "Preview" }));
+        expect(await screen.findByTitle("Calculator")).toBeTruthy();
+    });
+
+    it("lists HTML-associated apps and opens the built document with the chosen target", async () => {
+        const { deps, user } = setup();
+        const open = vi.fn(async () => {});
+        const listApps = vi.fn(async () => ({
+            supported: true,
+            apps: [
+                { id: "chrome.exe", name: "Google Chrome", icon: "data:image/png;base64,AAA" },
+                { id: "msedge.exe", name: "Microsoft Edge" },
+            ],
+        }));
+        const htmlDeps: GenerativeUiDeps = { ...deps, openWith: { listApps, open } };
+        render(<RenderHtmlSlot toolCall={call("render_html", { title: "Calculator", html: "<p>calc</p>" })} deps={htmlDeps} />);
+        expect(await screen.findByTitle("Calculator")).toBeTruthy();
+
+        await user.click(screen.getByRole("button", { name: "Open with" }));
+        expect(await screen.findByRole("menuitem", { name: "Google Chrome" })).toBeTruthy();
+        expect(screen.getByRole("menuitem", { name: "Microsoft Edge" })).toBeTruthy();
+        expect(screen.getByRole("menuitem", { name: "Choose another app…" })).toBeTruthy();
+        await user.click(screen.getByRole("menuitem", { name: "Google Chrome" }));
+        expect(open).toHaveBeenCalledWith(
+            expect.stringContaining("<p>calc</p>"),
+            { title: "Calculator", openWith: { appId: "chrome.exe" } },
+        );
+
+        await user.click(screen.getByRole("button", { name: "Open with" }));
+        await user.click(await screen.findByRole("menuitem", { name: "Open with default app" }));
+        expect(open).toHaveBeenLastCalledWith(expect.stringContaining("<p>calc</p>"), { title: "Calculator" });
+
+        await user.click(screen.getByRole("button", { name: "Open with" }));
+        await user.click(await screen.findByRole("menuitem", { name: "Choose another app…" }));
+        expect(open).toHaveBeenLastCalledWith(expect.stringContaining("<p>calc</p>"), {
+            title: "Calculator",
+            openWith: "choose",
+        });
+        expect(listApps).toHaveBeenCalledTimes(1);
+    });
+
+    it("reports app-list and open failures to the user instead of failing silently", async () => {
+        const { deps, notify, user } = setup();
+        const listError = new Error("powershell failed");
+        const openError = new Error("no application");
+        const htmlDeps: GenerativeUiDeps = {
+            ...deps,
+            openWith: {
+                listApps: vi.fn(async () => {
+                    throw listError;
+                }),
+                open: vi.fn(async () => {
+                    throw openError;
+                }),
+            },
+        };
+        render(<RenderHtmlSlot toolCall={call("render_html", { html: "<p>calc</p>" })} deps={htmlDeps} />);
+        expect(await screen.findByTitle("Interactive view")).toBeTruthy();
+
+        await user.click(screen.getByRole("button", { name: "Open with" }));
+        await waitFor(() => expect(notify).toHaveBeenCalledWith({ message: "Could not list available apps", error: listError }));
+        await user.click(await screen.findByRole("menuitem", { name: "Open with default app" }));
+        await waitFor(() => expect(notify).toHaveBeenCalledWith({ message: "Could not open this view", error: openError }));
+    });
+
+    it("requests the side panel for the parsed document", async () => {
+        const { deps, user } = setup();
+        const openSidePanel = vi.fn();
+        render(
+            <RenderHtmlSlot
+                toolCall={call("render_html", { title: "Calculator", html: "<p>calc</p>" })}
+                deps={{ ...deps, openSidePanel }}
+            />,
+        );
+        await user.click(await screen.findByRole("button", { name: "Open in side panel" }));
+        expect(openSidePanel).toHaveBeenCalledWith({ title: "Calculator", html: "<p>calc</p>" });
+    });
+
+    it("shows the opened document in the side panel and keeps the empty state", async () => {
+        const { deps } = setup();
+        const { rerender } = render(<HtmlPanelView deps={deps} />);
+        expect(screen.getByText("No view is open here yet.")).toBeTruthy();
+        act(() => openPanelView({ title: "Panel calculator", html: "<p>panel</p>" }));
+        rerender(<HtmlPanelView deps={deps} />);
+        const frame = (await screen.findByTitle("Panel calculator")) as HTMLIFrameElement;
+        expect(frame.getAttribute("sandbox")).toBe("allow-scripts");
+        expect(frame.getAttribute("srcdoc")).toContain("<p>panel</p>");
+    });
+
     it("mounts the HTML in an opaque-origin sandbox and asks before sending its prompt", async () => {
         const { deps, sendPrompt, user } = setup();
         render(<RenderHtmlSlot toolCall={call("render_html", { title: "Calculator", html: "<button>Go</button>" })} deps={deps} />);

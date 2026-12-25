@@ -13,10 +13,12 @@
   ],
   "permissions": [
     "ui.slot.tool-call",
+    "ui.slot.activity-tab",
     "agent.tools.register",
     "agent.toolHandler.execute",
     "agent.systemPrompt.write",
     "agent.session.write",
+    "shell.openExternal",
     "storage.read",
     "storage.write"
   ],
