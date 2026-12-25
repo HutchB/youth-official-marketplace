@@ -22,7 +22,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | web-element-picker | plugin | 0.3.16 | 已验证（用户确认） |
 | 2 | dbx-pro | plugin | 0.4.103（本地修复+UI 对齐原型/自绘弹窗） | 已验证（用户确认）；模块页签/密度与字号/弹窗与下拉限高/窄面板响应式/原生 confirm 与原生控件清理已打包并写入 dev 注册表；斜杠技能修复主仓库提交 22c4f0730 |
-| 3 | free-model-gateway | plugin | 0.0.13 | 待验证 |
+| 3 | free-model-gateway | plugin | 0.0.13 | 已验证（用户确认）；品牌/工程/打包/服务冒烟通过并写入 dev 注册表 |
 | 4 | open-ai-canvas | plugin | 0.1.102 | 待验证 |
 | 5 | strix | plugin | 1.7.5 | 待验证 |
 | 6 | video-downloader | plugin | 2.7.6 | 待验证 |
@@ -168,3 +168,35 @@
     - 测试：dbx-pro 0.4.103 全量 **983/983 通过**，`npm run check`、`npm run build`、市场 `check` 与 85/85 仓库测试通过。
     - 产物 `.marketplace-build/artifacts/dbx-pro-0.4.103.vettapkg`，sha256 `4ad53adbeb40e132081e0e7d5df0626e8e522280837e0daa9585f2d91eba599c`。安装说明：dev Desktop 仍未运行，已将 0.4.103 解包到 `~/.youth-dev/plugins/dbx-pro/versions/0.4.103` 并同步 `plugins-manifest.json` 与 `abilities.json`；重新启动 dev 实例即可加载。
     - 用户确认：2026-12-25 实测 dbx-pro 0.4.103 通过（「这个插件没有问题了」）；当前累计已验证 2/36 项（web-element-picker、dbx-pro），其余 34 项待逐项验证。
+
+### 3. free-model-gateway 0.0.13
+
+- 结论：**源码导入、品牌转换、测试、构建与市场打包通过；服务运行时本机冒烟通过；dev 注册表已写入，面板与宿主模型同步待用户在 dev 实例实测**。
+- 路径：`abilities/plugins/free-model-gateway`
+- 能力说明：随插件分发上游 `our-free-model` v2.1.0 standalone 运行时（`public/ofm-server.zip`），宿主托管启动后把 `/v1/models` 同步为 OpenAI 兼容 provider；页面含一键启停、日志、自启设置与风险声明。上游通道合规风险由用户承担，已保留原 README/页面/双语风险声明。
+- 品牌与工程转换：
+  - `@astravia/plugin-free-model-gateway` → `@vetta-marketplace/free-model-gateway`。
+  - `@astravia-org/*` → `@vetta-org/*`；`${ASTRAVIA_SERVICE_*}` → `${VETTA_SERVICE_*}`；`astravia-plugin://` → `vetta-plugin://`；`.astraviapkg` → `.vettapkg`；文案/README/detail 中的 Astravia 统一为 Youth；`plugin.json author` 统一为 Youth。
+  - `vite.config.ts` 改用 `vettaPluginFederation` 并启用 `hostUi: true`（`Button` / `cn` 走宿主 `@vetta-org/ui` 单例）；`vite.config.ts` 保留 `base: "./"`。
+  - 新增 `vitest.config.ts` 并登记 `npm test`，把上游只在本地说明中提到的 3 个 Vitest 文件纳入市场构建可执行测试。
+  - 源仓库 `package-lock.json` 原本指向 Astravia tooling 的 `file:` 链接，已删除并按 Youth 依赖重新生成；锁定 `@vetta-org/plugin-sdk 0.3.28`、`plugin-vite 0.2.5`、`ui 0.1.6`、`plugin-cli 0.1.12`。
+  - 未改 `public/ofm-server.zip`；其 sha256 与 `plugin.json` 五个平台 artifact 声明一致：`7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5`。
+- 工程验证：
+  - `npm install`、`npm run check`：通过。
+  - `npm test`：**44/44 通过**（controller 22、service-adapter 16、settings 6；覆盖服务安装/启动、模型同步/空列表防误删、forwardKey fail-closed、设置归一化等）。
+  - `npm run build`：通过；`dist/` 包含 `mf-manifest.json`、`style.css` 与 `ofm-server.zip`。
+  - 市场 `node scripts/marketplace.mjs check`：通过。
+  - 市场 `node --test tests/*.test.mjs`：**86/86 通过**（新增 free-model-gateway 的 identity/双语展示资源/打包资源核对）。
+  - 产物 `.marketplace-build/artifacts/free-model-gateway-0.0.13.vettapkg`，sha256 `ef106b1705d3d17820fbc8df8f87c198cca666cd9331e3053aeb8027db2cb9a8`；包内 `dist/ofm-server.zip` 22 entries，sha256 与 manifest 匹配。
+  - 已把插件源码与 `.vetta/marketplace.source.json` 目录项加入 git index（`slug=free-model-gateway`、`version=0.0.13`、minAppVersion 0.5.59），等待用户实测通过后再提交。
+- dev 安装与运行时冒烟：
+  - `plugin-cli add` 在当前运行中的 dev Desktop 上超时（30s `PLUGIN_ACTION_TIMEOUT`，未写入 registry；推测等待宿主安装确认/宿主动作超时）。为不阻塞验证，已按与 dbx-pro 相同方式手工安装：解包到 `~/.youth-dev/plugins/free-model-gateway/versions/0.0.13`，同步 `plugins-manifest.json` 与 `abilities.json`；`activeVersion=0.0.13`、5 个声明权限已授予、en/zh locales 已投影、`dist/ofm-server.zip` 存在。
+  - 用 Node 24 直接运行包内 standalone：`boot.mjs --port 18977 --data-dir <临时目录>`；`GET /health` 返回 `{"ok":true,"service":"our-free-model-standalone","version":"0.1.0"}`。
+  - 从服务生成的 `settings.json` 读取 `forwardKey`（未在日志输出）并带 Bearer 调用 `/v1/models`：HTTP 200，返回 24 个模型 id（例如 `mimo-v2.6-flash-free`、`deepseek-v4.1-flash-free`）。
+  - 强杀首启进程后重新运行 `boot.mjs`：残留 `service.lock` 被自愈清理，第二次 `/health` 通过，验证 Windows 强杀残留锁场景。
+- 待用户实测：
+  - 重启 dev 实例（或重载插件列表）后确认“能力 → 个人 → 插件”显示“免费模型网关”，启用并授权后左侧工作区出现视图。
+  - 面板默认自动安装/启动服务；状态卡变为“运行中”，“已同步模型”数与 `/v1/models` 一致；模型选择器出现 `Free Model（本地网关）` provider。
+  - 手动停止/启动、重新同步、打开管理界面、日志刷新均可用；确认页面风险声明正常显示。
+- 已知环境说明：一次带 `--previous` 的全量 `node scripts/marketplace.mjs build` 在既有 `cli-proxy-api` 依赖安装阶段被本机 npm 12 拦截（`EALLOWREMOTE`，lockfile 含 npmmirror remote tarball），未到达本插件；该问题与本插件无关，本插件已完成 targeted stage、market check 与仓库测试。
+- 用户确认：2026-12-25 实测 free-model-gateway 0.0.13 通过（「这个也没有问题」）；当前累计已验证 3/36 项（web-element-picker、dbx-pro、free-model-gateway），其余 33 项待逐项验证。

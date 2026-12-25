@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-over-canvas",
+				"canvas": "generic",
+				"user_prompt": "Start my local model server and add its models.",
+				"assistant_reply": "Server up, health check passed; free models added to your list."
+			}
+		},
+		{
+			"type": "feature-grid",
+			"title": "Works right after install",
+			"items": [
+				{
+					"title": "Runtime ships with the plugin",
+					"description": "The whole upstream standalone server tree is bundled; the host starts it with its managed Node and injects the port and data directory. No repo clone, no path setup.",
+					"icon": "solar:box-linear"
+				},
+				{
+					"title": "One-click lifecycle",
+					"description": "Installs and starts on activation, cleaned up automatically on plugin disable and app quit; manual start/stop, restart and logs included.",
+					"icon": "solar:play-circle-linear"
+				},
+				{
+					"title": "Models auto-listed",
+					"description": "Once ready it reads the server-generated key, fetches /v1/models and writes them into the host model registry as an OpenAI-compatible endpoint.",
+					"icon": "solar:widget-5-linear"
+				},
+				{
+					"title": "Informed risk",
+					"description": "A built-in disclaimer: the upstream reuses vendor free channels and may violate their terms; the user accepts all consequences.",
+					"icon": "solar:danger-triangle-linear"
+				}
+			]
+		}
+	]
+}

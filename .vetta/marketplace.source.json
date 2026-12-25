@@ -1362,6 +1362,47 @@
         "path": "abilities/plugins/dbx-pro"
       },
       "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "free-model-gateway",
+      "name": "Free Model Gateway",
+      "description": "Run a managed local gateway that reuses upstream free-model channels, syncs models into Youth and ships a one-click UI for start/stop, logs and risk.",
+      "version": "0.0.13",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "models",
+        "gateway",
+        "free",
+        "llm",
+        "local"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "免费模型网关",
+            "description": "运行受管的本地网关，复用上游免费模型通道并同步模型到 Youth，提供一键启停、日志与风险声明界面。",
+            "tags": [
+              "模型",
+              "网关",
+              "免费",
+              "大模型",
+              "本地"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/free-model-gateway"
+      },
+      "minAppVersion": "0.5.59"
     }
   ]
 }

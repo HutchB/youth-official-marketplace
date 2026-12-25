@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "free-model-gateway",
+  "version": "0.0.13",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/Ebony-Vinyl/dsh-our-free-model"
+      },
+      {
+        "key": "license",
+        "value": "MIT"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "name": "免费模型网关",
+        "description": "运行受管的本地网关，复用上游免费模型通道并同步模型到 Youth，提供一键启停、日志与风险声明界面。",
+        "tags": [
+          "模型",
+          "网关",
+          "免费",
+          "大模型",
+          "本地"
+        ],
+        "path": "detail.zh.json"
+      }
+    }
+  }
+}
