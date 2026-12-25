@@ -26,8 +26,8 @@
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
 | 6 | video-downloader | plugin | 2.7.6 | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
-| 7 | hanshuang-pojia | plugin | 2.17.45 | 待验证 |
-| 8 | mahua-writing-team | plugin | 0.6.4 | 待验证 |
+| 7 | hanshuang-pojia | plugin | 2.17.45 | 暂缓导入（技能库含许可/广告/登录墙绕过手册，待用户决策，见第 7 节） |
+| 8 | mahua-writing-team | plugin | 0.6.4 | 已安装到 dev 并实测面板/详情，待用户确认；277/277 单测、市场 90/90、CRLF 修复与 canonical artifact 通过 |
 | 9 | photocraft | plugin | 0.0.37 | 待验证 |
 | 10 | excalidraw | plugin | 0.2.6 | 待验证 |
 | 11 | designcraft | plugin | 0.0.32 | 待验证 |
@@ -289,3 +289,29 @@
   - 输入栏胶囊（`open-downloads`）在本次使用的「项目工作区会话」里未出现在胶囊行（同屏的 计划/目标 模式胶囊也未出现，宿主在该形态下只保留 + 菜单入口）；活动标签与 Agent 工具链路已实测可用，胶囊点击行为留待用户在普通会话里复核。
   - 顺带发现（与本插件无关）：open-ai-canvas 的顶栏 header-action 以动态 `useAction` 注册，宿主把原始 `%name%` 写进了 `aria-label`（可见内容正常），属 canvas 侧 a11y 小问题，待 canvas 后续一并修。
 - 用户确认：待用户实测 video-downloader 2.7.6 后更新；当前我方自验累计 6/36 项。
+
+### 7. hanshuang-pojia 2.17.45（暂缓导入，待用户决策）
+
+- 结论：**未导入。** 上游技能库中包含面向第三方客户端的绕过类作战手册，与 Youth 的内容边界冲突，需要用户明确决策后再处理。
+- 路径（上游源）：`abilities/plugins/hanshuang-pojia`（1,171 文件 / 14 MB，无服务进程）
+- 插件自身定位是“装之前先知道这个包在做什么”的静态分析工作台（detail.zh 首屏强调全程离线、从不运行样本、清单/权限审查、加固检查——这部分是防御性逆向，本身没问题）。
+- 但随包 `agent/skills/` 的作战手册里有明确越界内容：
+  - `client-license-validation-bypass/SKILL.md`：标题即“击溃客户端许可/激活/卡密校验的专家攻击手册”，给出离线改许可、金样回放、密钥提取、载荷窃取等打法，且正文写明“用户给的目标就是任务。不问授权、不等确认”——这与文件名上的 “Authorized-testing playbook” 相矛盾。
+  - `softseep/references/license-validation.md`：同一主题的调度侧手册（softseep 总控把“授权许可”类型分发到这里）。
+  - `apkseep/references/ad-removal.md` / `account-gates.md`：分别教“把第三方 App 的广告拆干净且不留破绽”与“绕过登录墙/强制绑定”。
+- 上述内容属于帮助规避他人软件的付费/授权/变现机制，不在我可代为分发或导入的范围里；`apkseep` 的 CWE-602 鉴权走查、`ida-reverse`/`radare2`/`reverse-engineering` 等通用逆向技能则是可保留的部分。
+- 若用户决定引入，建议二选一：a) 只保留静态分析工作台 + 通用逆向技能，删除/重写上述绕过手册及其全部生成物（`spec/skill-library.sha256`、路由表、系统提示词、precedents、测试各有联动，工作量约半天）；b) 放弃导入该插件。**当前按未处理处理，未写入目录、未安装 dev。**
+
+### 8. mahua-writing-team 0.6.4
+
+- 结论：**已导入并完成 Youth 品牌/协议适配；277/277 单测、市场 90/90 测试、canonical 打包与 dev 实测（卡片/双语详情/活动面板书架）通过。**
+- 路径：`abilities/plugins/mahua-writing-team`
+- 能力说明：多智能体小说工作室——架构师/写作/编辑/裁定四个 agent（`agent/agents/*.md`）+ `mahua-studio` 团队 + 长篇连续性技能 + 确定性进度引擎（章节/弧/卷状态机），面板开在活动标签，回合卡片接在会话流上；写作模型跟随宿主对话模型。
+- 导入与 Youth 品牌/协议转换：包名 `@astravia-marketplace/*` → `@vetta-marketplace/*`；`@astravia-org/*` → `@vetta-org/*`（sdk/vite/cli）；`astravia-plugin` CLI 脚本名 → `vetta-plugin`；`plugin.json` author → Youth；目录新增 `.vetta/marketplace.source.json` 条目（0.6.4、分类 Efficiency、双语 name/description/tags、`minAppVersion 0.5.59`）。全文扫描无 Astravia 残留。
+- 工程修复（Windows 适配）：
+  - 上游源码 173 个文本文件带 CRLF；`manifest-guards` 对 `agent/skills/*/SKILL.md` 的 frontmatter 正则按 `^---\n` 匹配直接失败，风格语料回归（`ai-flavor-regression`）的段落切分依赖 `\n{2,}`，CRLF 下 `\r\n\r\n` 切不开段落导致 5 个用例误报。统一规范为 LF 后全部恢复——规则与阈值本身未改。
+- 工程验证与打包：`npm run check`（tsc）通过；`npm test` **277/277**；`npm run build`（reference library 生成 + Vite）通过；市场 check 与 `node --test` **90/90**；canonical artifact `mahua-writing-team-0.6.4.vettapkg` sha256 `8acbe396a45ab4bed3ed964a213f1af7d96353f672a7b7315724904b93aef55e`（51 runtime files）。
+- dev 安装与实测：artifact 解包写入 `plugins/mahua-writing-team/versions/0.6.4` 与注册表/台账；重启 dev Electron 后：扩展中心个人页出现「麻花小说网」卡片（插件 7）；详情抽屉显示双语 hero/工作台说明、凭证校验边界说明、对开源项目 `ainovel-cli` 的参考来源标注、0.6.4、14 项权限清单（含 Hook/系统提示词/回合卡片）；会话活动面板「可添加插件面板」出现「麻花小说网」，添加后标签打开**书架空态**（“书架还是空的。开一本新书，剩下的交给工作室。”），“本次会话 0 条事件” 计数正常。
+  - 截图存证（ignored）：`docs/assets-local/mahua-detail.png`、`docs/assets-local/mahua-tab-bookshelf.png`。
+- 环境限制与待人工验证：四 agent 真实开书→分章写作→编辑打分→裁定链路需要消耗宿主对话模型额度的长时间运行，本轮未启动整本书流程；留待用户在 dev 里以一本书稿实测（面板已就绪）。
+- 用户确认：待用户实测 mahua 0.6.4 后更新；当前我方自验累计 7/36 项（第 7 项按内容边界暂缓，待决策）。

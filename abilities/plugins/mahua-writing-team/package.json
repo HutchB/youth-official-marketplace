@@ -1,0 +1,42 @@
+{
+  "name": "@vetta-marketplace/mahua-writing-team",
+  "version": "0.6.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-reference-library.mjs && vite build",
+    "references": "node scripts/build-reference-library.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "vetta-plugin dev",
+    "pack": "vetta-plugin pack",
+    "validate": "vetta-plugin validate",
+    "docs": "vetta-plugin-cli docs",
+    "install:youth": "node scripts/build-reference-library.mjs && vite build && vetta-plugin pack && vetta-plugin-cli add ."
+  },
+  "dependencies": {
+    "@noble/curves": "^1.9.7"
+  },
+  "devDependencies": {
+    "@vetta-org/plugin-cli": "^0.1.7",
+    "@vetta-org/plugin-sdk": "^0.3.13",
+    "@vetta-org/plugin-vite": "^0.2.4",
+    "@iconify-json/lucide": "^1.2.149",
+    "@iconify-json/solar": "^1.2.2",
+    "@iconify/tailwind4": "^1.0.6",
+    "@tailwindcss/vite": "^4.1.12",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.1",
+    "jsdom": "^26.1.0",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "tailwindcss": "^4.1.12",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,455 @@
+/* 麻花小说网工作台的纸面。
+ *
+ * 三条不能动的约束：
+ * 1. 不导 preflight——全局重置会污染宿主侧边栏与主题色，插件只重置自己这棵树（见下方 @layer base）；
+ * 2. `@theme inline` 不向 :root 发射变量，只把取值内联进本插件的工具类，因此不会改写宿主的 token。
+ *    `@vetta-org/plugin-vite` 会在 tailwind 导入之后自动注入 `@vetta-org/plugin-sdk/tailwind-theme.css`，
+ *    那份桥上已经占了 accent / background / border / card / foreground / muted / primary / ring 等名字，
+ *    所以这里刻意避开它们：抬起的纸叫 `raised`，朱砂叫 `cinnabar`，墨的深浅叫 `ink-soft` / `ink-faint`。
+ * 3. 取值**全部**从宿主 token 派生（见 `.mahua-root`），深浅两色共用一套算式，靠 `light-dark()` 按
+ *    `color-scheme` 解析——插件不再自己判断模式，也不再挂 `data-mahua-mode`。宿主的浅色是白/灰、
+ *    mono 主题又是另一套中性色，写死的米纸在它们里面都会「发黄、跟不动」。 */
+
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "@iconify/tailwind4";
+
+@theme inline {
+	/* 标题字体：Fraunces 缺位时退到宋体，仍然是大字书的味道；界面字与等宽字沿用宿主/系统栈。 */
+	--font-display: "Fraunces Variable", "Fraunces", ui-serif, "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+
+	/* 颜色一律经由 `--mahua-*` 间接：这一层只负责把变量内联进本插件的工具类，
+	 * 真正的取值在下面 `.mahua-root` 一处（深浅两支写在同一个 `light-dark()` 里），
+	 * 宿主切主题时工具类不用重生成，取值自己换。fallback 只是兵底：即便某天有人把工作台
+	 * 挂到 `.mahua-root` 之外，也只会退回设计稿的米纸，不会变成透明。 */
+
+	/* 一张纸的五个明度：相邻两档只差 3–4%，抬起的卡与压下去的槽靠这点差分开。 */
+	--color-canvas: var(--mahua-canvas, #efe7d7);
+	--color-chrome: var(--mahua-chrome, #f2ebdc);
+	--color-surface: var(--mahua-surface, #fbf7ee);
+	--color-raised: var(--mahua-raised, #fffdf8);
+	--color-inset: var(--mahua-inset, #f4edde);
+
+	/* 三个「不占层级」的层：不是第五张纸，而是纸面上的呼吸。
+	 * wash 是悬停的水痕（半透明，叠在任何纸上都只加一点点墨），
+	 * well 是压下去的小坑（实色，比纸面低一档）。从前这两件事都拿 inset 顶，
+	 * 于是进度槽、卡片底、悬停态挤在同一档明度上，行与槽分不开。 */
+	--color-wash: var(--mahua-wash, rgb(0 0 0 / 0.05));
+	--color-wash-strong: var(--mahua-wash-strong, rgb(0 0 0 / 0.09));
+	--color-well: var(--mahua-well, #f6f6f6);
+
+	/* 墨的三档，加三种线的粗细。 */
+	--color-ink: var(--mahua-ink, #221e17);
+	--color-ink-soft: var(--mahua-ink-soft, #6f6757);
+	--color-ink-faint: var(--mahua-ink-faint, #a19682);
+	--color-line-soft: var(--mahua-line-soft, #eee7d7);
+	--color-line: var(--mahua-line, #e4dbc6);
+	--color-line-strong: var(--mahua-line-strong, #ccc1a6);
+
+	/* 朱砂：落款、当前章、正在写的那一笔。 */
+	--color-cinnabar: var(--mahua-cinnabar, #a8402b);
+	--color-cinnabar-foreground: var(--mahua-cinnabar-foreground, #fff8f2);
+	--color-cinnabar-soft: var(--mahua-cinnabar-soft, #f6e6df);
+	--color-cinnabar-ink: var(--mahua-cinnabar-ink, #8c3323);
+
+	/* 三档状态：已提交、等交稿、必改。 */
+	--color-pass: var(--mahua-pass, #4f6b4a);
+	--color-pass-soft: var(--mahua-pass-soft, #e7ede3);
+	--color-wait: var(--mahua-wait, #97662a);
+	--color-wait-soft: var(--mahua-wait-soft, #f4eadb);
+	--color-fail: var(--mahua-fail, #7e3223);
+	--color-fail-soft: var(--mahua-fail-soft, #f2e2dc);
+
+
+	/* 字号阶梯。行高与字距跟着字号走，正文一档从 20 起（阅读页）。 */
+	--text-hero: 46px;
+	--text-hero--line-height: 54px;
+	--text-hero--letter-spacing: -0.5px;
+	--text-display: 34px;
+	--text-display--line-height: 42px;
+	--text-display--letter-spacing: -0.3px;
+	--text-title: 28px;
+	--text-title--line-height: 36px;
+	--text-title--letter-spacing: -0.2px;
+	--text-heading: 22px;
+	--text-heading--line-height: 30px;
+	--text-section: 18px;
+	--text-section--line-height: 26px;
+	--text-body: 15px;
+	--text-body--line-height: 24px;
+	--text-body-sm: 13px;
+	--text-body-sm--line-height: 20px;
+	--text-caption: 12px;
+	--text-caption--line-height: 18px;
+	--text-micro: 11px;
+	--text-micro--line-height: 16px;
+	--text-micro-up: 10.5px;
+	--text-micro-up--line-height: 14px;
+	--text-micro-up--letter-spacing: 0.08em;
+	--text-reader: 20px;
+	--text-reader--line-height: 36px;
+	--text-reader--letter-spacing: 0.01em;
+
+	/* 圆角比常见后台放大一档：tile < control < panel < sheet < window。 */
+	--radius-tile: 6px;
+	--radius-control: 9px;
+	--radius-panel: 13px;
+	--radius-sheet: 18px;
+	--radius-window: 14px;
+	--radius-pill: 9999px;
+
+	/* 投影只做「纸比纸高 1px」，不做悬浮卡片。颜色走中性黑，不带暖调——宿主换 mono 主题时
+	 * 暖褐投影是第一批暴露「这不是宿主自己的界面」的细节。 */
+	--shadow-raise: 0 1px 2px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4));
+	--shadow-pop: 0 10px 28px -12px light-dark(rgb(0 0 0 / 0.18), rgb(0 0 0 / 0.5));
+	--shadow-sheet: 0 24px 60px -28px light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.6));
+}
+
+@layer base {
+	/* 不导 preflight：下面这些只重置工作台这棵树，不碰宿主。 */
+
+	/* 纸的取值：**一套算式，深浅两支**，全部从宿主 token 派生。
+	 *
+	 * 插件 CSS 活在 `@scope ([data-vetta-plugin-root=<id>])` 里，`:root[data-mode="dark"]` 这类
+	 * 祖先条件永远落不到 scope 内，所以不能照抄宿主的写法。宿主在 `:root, [data-mode="dark"]` 与
+	 * `[data-mode="light"]` 上都设了 `color-scheme`，它会继承进插件子树，`light-dark()` 于是**知道**
+	 * 当前是哪一色——这就是唯一的模式通道，插件不再用 JS 读 `data-mode`，也不再往根上挂标志。
+	 * 注意根上不能写 `color-scheme: light`（从前那一行让 `light-dark()` 恒取第一支，于是深色宿主
+	 * 里插件永远是米纸）。
+	 *
+	 * 五级明度照设计稿的层级关系重排，但比例改由宿主自己给：canvas 是沟、chrome 是报头与竖栏、
+	 * surface 是纸面、raised 是抬起来的卡、inset 是内嵌槽。浅色宿主里 background 比 card 更亮，
+	 * 所以 raised 取 `--background`；深色正好相反，取 card 往上混一点前景色。相邻两档只差 3–6%，
+	 * 与设计稿一致——层级靠投影和圆角读，不靠色阶堆。
+	 *
+	 * 朱砂跟随宿主主色：宿主默认深色主色是靓蓝、mono 主题是中性灰，写死品牌红在它们里面都很突兀。
+	 * 代价是麻花自己的红不再出现，换来的是任何宿主主题下都协调。 */
+	.mahua-root {
+		--mahua-canvas: light-dark(
+			color-mix(in oklab, var(--card, #fafafa) 94%, var(--foreground, #000)),
+			var(--background, #14161e)
+		);
+		--mahua-chrome: light-dark(
+			color-mix(in oklab, var(--background, #ffffff) 97%, var(--foreground, #000)),
+			color-mix(in oklab, var(--card, #1a1c24) 94%, var(--foreground, #dce0ea))
+		);
+		--mahua-surface: var(--card, #fafafa);
+		--mahua-raised: light-dark(
+			var(--background, #ffffff),
+			color-mix(in oklab, var(--card, #1a1c24) 88%, var(--foreground, #dce0ea))
+		);
+		--mahua-inset: light-dark(
+			color-mix(in oklab, var(--card, #fafafa) 93%, var(--foreground, #000)),
+			color-mix(in oklab, var(--card, #1a1c24) 84%, var(--background, #14161e))
+		);
+
+		/* wash 用半透明墨而不是实色：同一枚 hover 落在 raised / surface / well 上都只
+		 * 加深一点，不会因为底不同而出现三种灰。well 反过来必须是实色——它要盖住底下的
+		 * 纹样与分区线，半透明会让下面的东西透上来变成两层。 */
+		--mahua-wash: color-mix(in oklab, var(--foreground, #000) 5%, transparent);
+		--mahua-wash-strong: color-mix(in oklab, var(--foreground, #000) 9%, transparent);
+		--mahua-well: light-dark(
+			color-mix(in oklab, var(--card, #fafafa) 96%, var(--foreground, #000)),
+			color-mix(in oklab, var(--card, #1a1c24) 96%, var(--background, #14161e))
+		);
+
+		/* 页边与卡内节奏：七个页面共用这两个数，禁止各页各写一套 px/pt/mt。 */
+		--mahua-page-pad: 20px 24px 20px;
+		--mahua-gap: 12px;
+
+		--mahua-ink: var(--foreground, #000);
+		--mahua-ink-soft: color-mix(in oklab, var(--foreground, #000) 78%, var(--card, #fafafa));
+		--mahua-ink-faint: light-dark(
+			color-mix(in oklab, var(--foreground, #000) 42%, var(--card, #fafafa)),
+			var(--muted-foreground, #8a90a0)
+		);
+		--mahua-line-soft: color-mix(in oklab, var(--border, #e6e6e6) 55%, var(--card, #fafafa));
+		--mahua-line: var(--border, #e6e6e6);
+		--mahua-line-strong: color-mix(in oklab, var(--border, #e6e6e6) 70%, var(--foreground, #000));
+
+		--mahua-cinnabar: var(--primary, #4f46e5);
+		--mahua-cinnabar-foreground: var(--primary-foreground, #ffffff);
+		--mahua-cinnabar-soft: color-mix(in oklab, var(--primary, #4f46e5) 14%, var(--card, #fafafa));
+		--mahua-cinnabar-ink: light-dark(
+			color-mix(in oklab, var(--primary, #4f46e5) 86%, var(--foreground, #000)),
+			color-mix(in oklab, var(--primary, #4f46e5) 72%, var(--foreground, #dce0ea))
+		);
+
+		/* 状态色没有宿主对应物（宿主只给 destructive 一支），所以保留语义字面量，只按深浅分开取值：
+		 * 深色下必须提亮，否则在深底上读不出「通过 / 待定 / 不通过」。soft 变体一律从当前纸面混出。 */
+		--mahua-pass: light-dark(#4f6b4a, #8fbd86);
+		--mahua-pass-soft: color-mix(in oklab, var(--mahua-pass) 16%, var(--card, #fafafa));
+		--mahua-wait: light-dark(#97662a, #e0b072);
+		--mahua-wait-soft: color-mix(in oklab, var(--mahua-wait) 16%, var(--card, #fafafa));
+		--mahua-fail: light-dark(#7e3223, #ec9a86);
+		--mahua-fail-soft: color-mix(in oklab, var(--mahua-fail) 16%, var(--card, #fafafa));
+	}
+
+	/* 只重置工作台这棵树。放在 base 层，任何 utility 仍然压得住它。 */
+	.mahua-root button,
+	.mahua-root input,
+	.mahua-root textarea,
+	.mahua-root select {
+		margin: 0;
+		border: 0;
+		padding: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-align: inherit;
+	}
+
+	.mahua-root button {
+		cursor: pointer;
+	}
+
+	.mahua-root h1,
+	.mahua-root h2,
+	.mahua-root h3,
+	.mahua-root h4,
+	.mahua-root p,
+	.mahua-root figure,
+	.mahua-root blockquote {
+		margin: 0;
+		font-size: inherit;
+		font-weight: inherit;
+	}
+
+	.mahua-root ul,
+	.mahua-root ol {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mahua-root table {
+		border-collapse: collapse;
+		border-spacing: 0;
+	}
+
+	.mahua-root svg {
+		display: block;
+	}
+
+	/* 自给自足的两条兜底：宿主假如某天不再导 preflight，这里的盒子也不会按 content-box 算；
+	 * 而 `border: 0 solid` 会把边线色留成 currentColor —— 那是墨色，一行发丝线就成了一条黑带。
+	 * 零特异度的 `:where()` 只当缺省值，`border-line` / `border-line-strong` 这类 utility 一律压得住。 */
+	.mahua-root,
+	.mahua-root *,
+	.mahua-root ::before,
+	.mahua-root ::after {
+		box-sizing: border-box;
+	}
+
+	.mahua-root :where(*) {
+		border-color: var(--mahua-line, #e4dbc6);
+	}
+
+	.mahua-root :focus-visible {
+		outline: 1px solid var(--mahua-line-strong, #ccc1a6);
+		outline-offset: 1px;
+	}
+}
+
+/* 版面节奏：七个页面共用四个语义类，不再每页各写一套 px / pt / mt。
+ *
+ * 为什么必须收在这一层：
+ * - `.mahua-page` 负责「页边」：从前书架与书库是 `px-7 pt-6`、运行台是 `px-6 pt-5`、
+ *   激活页是 `p-3`，同一扇窗里换页时内容会跳一格。
+ * - `.mahua-card` 管「一张纸」：圆角 + 抬起的底色 + 投影 + `overflow-hidden`。
+ *   少了 `overflow-hidden`，卡里的圆角行会在卡角上冒出直角。
+ * - `.mahua-well` 管「纸面里的坑」：分组、进度槽、空态都往里坐，不带描边。
+ * - 容器之间的间距统一为 `--mahua-gap`；卡内 padding 统一 16px（`p-4`）。
+ *
+ * 嵌套圆角只守一条：**内层必须看得出来比外层小**。
+ * 卡是 18；贴边（内缩 8）的行用 9，内缩 16 的分组用 13；同级并排的容器用同一个半径。
+ * 这条不是审美偏好——内层圆角大于外层的可用弧度时，内层的角会从外层的弧上戳出来，
+ * 看起来就是「圆角容器里的字歪出去了」。`overflow: hidden` 只是把戳出来的部分裁掉，
+ * 裁掉的那一角正是字上方的留白。
+ *
+ * 别把它读成「外层减内边距」的算式。内缩 16 的分组照那条算只剩 2，2 就是直角——
+ * 全部分组一律变方，比弧线错开更难看出层次。半径要的是「比外层收进去一档」，不是
+ * 让两条弧在数学上刚好相切；真正需要相切的是贴边元素，那种情况这里用 9。
+ *
+ * 放 components 层是因为 utilities 能压过它：某一页真的需要例外时，写一行工具类就行，
+ * 不必回来改这里。 */
+@layer components {
+	.mahua-page {
+		display: flex;
+		flex: 1 1 0%;
+		flex-direction: column;
+		/* `min-width: 0` 是 flex 子项的通行证：少了它，页里最宽的那个不换行子项
+		 * （表头、筛选带、一行代码）会把整页撑得比面板宽，`overflow: hidden`
+		 * 于是把右边几列直接裁掉——看起来就是「字被圆角容器压住」。
+		 * 页面要能缩，缩不下的部分交给各自的横向滚动条。 */
+		min-width: 0;
+		min-height: 0;
+		overflow: hidden;
+		padding: var(--mahua-page-pad);
+	}
+
+	/* 圆角与阴影直接写字面量，不写成 `var(--radius-sheet, 18px)`。
+	 *
+	 * `@theme inline` 把取值**内联进工具类**，不向 `:root` 发射变量。手写 CSS 里
+	 * `var(--radius-sheet)` 在当前构建下是未定义的，唯一让它有值的就是逗号后面那个 fallback——
+	 * 写下 fallback 就等于承认「这个变量可能不在」，这正是要删掉的东西。而删掉 fallback 只写字面量
+	 * 之外的 `var()` 会让卡片真的失去圆角，没有第三条路。
+	 *
+	 * 代价是刻度多了第二处。`test/style-tokens.test.ts` 把两处逐字绑住：改了 `@theme` 的
+	 * `--radius-*` 却忘记这里，测试会红。 */
+	.mahua-card {
+		border-radius: 18px;
+		background-color: var(--mahua-raised);
+		box-shadow: 0 1px 2px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4));
+		overflow: hidden;
+	}
+
+	/* 分节标题：四类组合在十几个地方重复，收成一条。字距由 `text-micro-up` 自带 0.08em。 */
+	.mahua-eyebrow {
+		@apply text-micro-up font-semibold uppercase text-ink-faint;
+	}
+
+	.mahua-well {
+		border-radius: 13px;
+		background-color: var(--mahua-well);
+	}
+
+	/* 窄过 720 时页边收到 16 / 12：外壳本身已经是 `@container`，这里问的是工作台宽度，
+	 * 不是窗口宽度——面板被拖窄时两个数才一起变。 */
+	@container (max-width: 720px) {
+		.mahua-page {
+			padding: 16px 16px 12px;
+		}
+	}
+}
+
+/* 窄栏收起成图标列：宽度与「藏起文字」由父级的 data 属性驱动。
+ * 收起只有一个触发点（调用方算好的 `collapsed = 手动收起 || 容器 < 640px`），
+ * 视觉也只有一个实现，就在这里——从前另有一套 `@max-[640px]` 工具类各写一半，
+ * 两套间距叠加时图标就歪了。
+ *
+ * 必须留在 utilities 这一层：`w-[208px]` 也是 utility，跨层时层序优先于 specificity，
+ * 放进 components 会被它盖掉；同一层里 0,2,0 才压得住 0,1,0。 */
+@layer utilities {
+	.mahua-rail[data-collapsed="true"] {
+		width: 44px;
+		padding-inline-end: 0;
+	}
+
+	.mahua-rail[data-collapsed="true"] .mahua-rail-item {
+		justify-content: center;
+		gap: 0;
+		padding-inline: 0;
+	}
+
+	.mahua-rail[data-collapsed="true"] .mahua-rail-label,
+	.mahua-rail[data-collapsed="true"] .mahua-rail-block {
+		display: none;
+	}
+
+	/* 未读小红点：行内时靠 `ml-auto` 靠右，收起时行内布局只剩图标被居中，
+	 * 那半个点宽会把图标顶偏，所以收起后它改成一枚不占位的角标。 */
+	.mahua-rail[data-collapsed="true"] .mahua-rail-dot {
+		position: absolute;
+		top: 5px;
+		right: 4px;
+		margin-left: 0;
+	}
+}
+
+/* 从前这里有一套「报头兼作窗口标题栏」的 `-webkit-app-region` 规则，只服务于已经拆掉的
+ * 全屏蒙层：那是插件自己在 `document.body` 上盖一层、顺便自己画标题栏的做法。
+ * 现在「铺满」走宿主的面板宽度通道，面板报头从来不是窗口标题栏，没有可拖区，
+ * 也就不需要给红绿灯让位——留着这两条只会让人以为报头可以拖。 */
+
+
+/* 稿纸正文：段落首行缩进两字，行距按纸的密度给。
+ *
+ * `overflow-wrap` 是给没有空格的长串的：链接、拼音、英文人名连着写会整块顶出纸面，
+ * 而 `.mahua-page` 是 `overflow: hidden`，顶出去的部分直接被裁掉、没有任何提示。
+ * 中文本身逐字断行，不受影响。 */
+.mahua-prose {
+	overflow-wrap: anywhere;
+}
+
+.mahua-prose p {
+	margin-block: 0 0.7em;
+	text-indent: 2em;
+}
+
+.mahua-prose p:last-child {
+	margin-block-end: 0;
+}
+
+/* 封面：纸的三种底色、三种纹样，全都放在这里——
+ * 视图层（src/features/**）不许写死颜色，图案只能靠 data-layer / data-motif 选。
+ *
+ * 底色不再写米色字面量，而是从**已解析的**纸面 token 混出来：宿主换成中性灰或深色时，
+ * 封面跟同一套明度走。从前那三张暖米色在 mono 主题下是整页唯一的黄块，
+ * 书架一列书排开就像贴了张不属于这套界面的图。
+ *
+ * 三支只是「同一张纸的三个深度」，不靠色相区分：深一档、浅一档、带一点主色。 */
+.mahua-cover {
+	--cover-bg: color-mix(in oklab, var(--mahua-raised, #ffffff) 88%, var(--mahua-ink, #000));
+	--cover-ink: var(--mahua-ink, #000);
+	--cover-band: color-mix(in oklab, var(--mahua-ink, #000) 24%, var(--mahua-raised, #ffffff));
+	background-color: var(--cover-bg);
+	color: var(--cover-ink);
+	box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--mahua-ink, #000) 9%, transparent);
+}
+
+.mahua-cover[data-layer="1"] {
+	--cover-bg: color-mix(in oklab, var(--mahua-raised, #ffffff) 78%, var(--mahua-ink, #000));
+	--cover-band: color-mix(in oklab, var(--mahua-ink, #000) 34%, var(--mahua-raised, #ffffff));
+}
+
+.mahua-cover[data-layer="2"] {
+	--cover-bg: color-mix(in oklab, var(--mahua-cinnabar, #4f46e5) 12%, var(--mahua-raised, #ffffff));
+	--cover-band: color-mix(in oklab, var(--mahua-cinnabar, #4f46e5) 46%, var(--mahua-raised, #ffffff));
+}
+
+.mahua-cover .cover-line {
+	stroke: var(--cover-band);
+	opacity: 0.5;
+}
+
+.mahua-cover .cover-dot {
+	fill: var(--cover-band);
+}
+
+/* 封面字是这套界面的「题字」，拿不到 Fraunces 时也要退到衬线，不能退回无衬线的界面字。
+ *
+ * 字体栈同样直接写：`--font-display` 在 `@theme inline` 里，手写 CSS 引用它同样要赌那份
+ * 作用域变量存在，而 `var()` 解析失败会让整条 `font-family` 作废，那才真是观感突变。 */
+.mahua-cover .cover-glyph {
+	font-family:
+		"Fraunces Variable", "Fraunces", ui-serif, "Songti SC", "Source Han Serif SC",
+		"Noto Serif CJK SC", serif;
+}
+
+/* 纸纹底片：乘在纸底色上，只留纤维感。透明度与混合模式写在这里，
+ * 视图就不必知道那也是张照片。 */
+.mahua-cover .cover-texture {
+	opacity: 0.18;
+	mix-blend-mode: multiply;
+	filter: saturate(0);
+}
+
+/* 横向筛选带：宽屏时它就是原来那一条；窄到放不下时整条横向滚动，
+ * 而不是让每一组凹槽各自折行——`flex-wrap` 会让 chip 在凹槽里折成两三行，
+ * 凹槽跟着长高，台账被挤掉一半。滚动条只在真的需要时才出现（窄屏），
+ * 宽屏下 `overflow-x: auto` 不占位。 */
+.mahua-strip {
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: thin;
+	scrollbar-color: var(--mahua-line-strong, #ccc1a6) transparent;
+}
+
+.mahua-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: var(--mahua-line-strong, #ccc1a6) transparent;
+}

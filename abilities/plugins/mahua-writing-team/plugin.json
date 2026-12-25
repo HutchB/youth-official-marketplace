@@ -1,0 +1,121 @@
+{
+  "id": "mahua-writing-team",
+  "name": "%plugin.name%",
+  "version": "0.6.4",
+  "icon": "assets/icon.svg",
+  "defaultLocale": "zh",
+  "pluginApiVersion": "^2.3.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "mahua_writing_team",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "agent.hookHandler.execute",
+    "agent.hooks.register",
+    "agent.session.read",
+    "agent.session.write",
+    "agent.skills.control",
+    "agent.systemPrompt.write",
+    "agent.toolHandler.execute",
+    "agent.tools.register",
+    "fs.read",
+    "fs.write",
+    "storage.read",
+    "storage.write",
+    "ui.slot.activity-tab",
+    "ui.slot.turn-card"
+  ],
+  "agent": {
+    "systemPrompt": {
+      "promptPaths": [
+        "agent/prompts/routing.md"
+      ]
+    },
+    "skillPaths": [
+      "agent/skills"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "hidden"
+    },
+    "agents": [
+      {
+        "id": "mahua-architect",
+        "name": "%agent.architect.name%",
+        "description": "%agent.architect.description%",
+        "mentionHandle": "architect",
+        "systemPromptPath": "agent/agents/architect.md",
+        "abilities": "own",
+        "roles": [
+          "planner"
+        ]
+      },
+      {
+        "id": "mahua-writer",
+        "name": "%agent.writer.name%",
+        "description": "%agent.writer.description%",
+        "mentionHandle": "writer",
+        "systemPromptPath": "agent/agents/writer.md",
+        "abilities": "own",
+        "roles": [
+          "writer"
+        ]
+      },
+      {
+        "id": "mahua-editor",
+        "name": "%agent.editor.name%",
+        "description": "%agent.editor.description%",
+        "mentionHandle": "editor",
+        "systemPromptPath": "agent/agents/editor.md",
+        "abilities": "own",
+        "roles": [
+          "auditor"
+        ]
+      },
+      {
+        "id": "mahua-arbiter",
+        "name": "%agent.arbiter.name%",
+        "description": "%agent.arbiter.description%",
+        "mentionHandle": "arbiter",
+        "systemPromptPath": "agent/agents/arbiter.md",
+        "abilities": "own",
+        "roles": [
+          "steward"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "mahua-studio",
+        "name": "%team.studio.name%",
+        "description": "%team.studio.description%",
+        "members": [
+          {
+            "agent": "mahua-architect",
+            "responsibility": "Turns the brief into volumes, arcs and one-line chapter outlines."
+          },
+          {
+            "agent": "mahua-writer",
+            "responsibility": "Writes one chapter at a time from the stored outline and revises against must-fix items.",
+            "instructionsPath": "agent/prompts/briefs/writer.md"
+          },
+          {
+            "agent": "mahua-editor",
+            "responsibility": "Scores seven dimensions and blocks any chapter that is not fit to commit.",
+            "instructionsPath": "agent/prompts/briefs/editor.md"
+          },
+          {
+            "agent": "mahua-arbiter",
+            "responsibility": "Resolves premise conflicts, deadlocks and author overrides with a recorded ruling."
+          }
+        ],
+        "workflowPath": "agent/prompts/team-workflow.md"
+      }
+    ]
+  },
+  "description": "%plugin.description%",
+  "author": "Youth"
+}

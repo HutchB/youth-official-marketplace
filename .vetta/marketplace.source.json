@@ -1527,6 +1527,47 @@
         "path": "abilities/plugins/video-downloader"
       },
       "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "mahua-writing-team",
+      "name": "Mahua Writing Team",
+      "description": "Write a novel with four agents who cannot skip steps: an architect, a writer, a seven-dimension editor and an arbiter keep the schedule deterministic.",
+      "version": "0.6.4",
+      "configVersion": 2,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Efficiency",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Efficiency"
+      },
+      "tags": [
+        "writing",
+        "novel",
+        "multi-agent",
+        "creative",
+        "story"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "麻花小说网",
+            "description": "多智能体小说工作室：确定性引擎管进度，架构师、写作、编辑与裁定四个角色负责创作。",
+            "tags": [
+              "写作",
+              "小说",
+              "多智能体",
+              "创作",
+              "网文"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/mahua-writing-team"
+      },
+      "minAppVersion": "0.5.59"
     }
   ]
 }
