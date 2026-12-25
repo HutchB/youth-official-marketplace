@@ -27,7 +27,7 @@
         },
         {
           "title": "2. Load a module either way",
-          "description": "Type a slash command such as `/tdd` or `/code-review`, or click the skill icon next to the composer and pick one by name. Both routes are equivalent: the module name is the command. All thirty-nine modules are registered as commands — engineering, productivity, in-progress and misc alike — so nothing in the catalog has to be read by hand."
+          "description": "Type a slash command such as `/tdd` or `/code-review`, or click the skill icon next to the composer and pick one by name. Both routes are equivalent: the module name is the command. All thirty-eight modules are registered as commands — engineering, productivity, in-progress and misc alike — so nothing in the catalog has to be read by hand."
         },
         {
           "title": "3. Sharpen the idea before building",
@@ -91,11 +91,11 @@
       "type": "callout",
       "tone": "info",
       "title": "Faithful to upstream",
-      "content": "All 39 modules are byte-identical to mattpocock/skills (MIT, revision 4ae2317) — including supporting docs, scripts and agent definitions. Modules marked as user-invoked upstream (grill-me, to-spec, retro and others) trigger when you ask for them by name. See NOTICE.md for attribution."
+      "content": "All 38 modules are byte-identical to mattpocock/skills (MIT, revision d1478fcb) — including supporting docs, scripts and agent definitions. Modules marked as user-invoked upstream (grill-me, to-spec, retro and others) trigger when you ask for them by name. See NOTICE.md for attribution."
     },
     {
       "type": "markdown",
-      "content": "## Module map\n\n- **Engineering (20)**: ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement-spec, implement, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets, triage, wayfinder, wizard\n- **Productivity (7)**: grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents\n- **Misc (4)**: git-guardrails-claude-code, migrate-to-shoehorn, scaffold-exercises, setup-pre-commit\n- **In progress (8)**: chief-of-staff, claude-handoff, loop-me, setup-ts-deep-modules, software-factory, writing-beats, writing-fragments, writing-shape\n\nThese skills are intentionally small and hackable. If one fights your repo's conventions, change it — they are designed to be adapted."
+      "content": "## Module map\n\n- **Engineering (20)**: ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-with-docs, implement-spec, implement, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, to-spec, to-tickets, triage, wayfinder, wizard\n- **Productivity (7)**: grill-me, grilling, handoff, teach, to-questionnaire, wait-what, writing-for-agents\n- **Misc (4)**: git-guardrails-claude-code, migrate-to-shoehorn, scaffold-exercises, setup-pre-commit\n- **In progress (7)**: chief-of-staff, claude-handoff, loop-me, setup-ts-deep-modules, writing-beats, writing-fragments, writing-shape\n\nThese skills are intentionally small and hackable. If one fights your repo's conventions, change it — they are designed to be adapted."
     }
   ]
 }

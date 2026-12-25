@@ -8,7 +8,7 @@ import { toolFileName } from "../tools/tool-paths.js";
  * service executes. `sha256` values come from the release's own asset digests, and the download
  * is verified against them before the binary is put on disk (`ytdlp-installer.ts`).
  */
-export const YTDLP_VERSION = "2026.08.19";
+export const YTDLP_VERSION = "2026.12.12";
 
 const BASE = `https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}`;
 
@@ -39,12 +39,12 @@ interface AssetRecord {
 
 /** The standalone builds published for this release, one entry per platform key. */
 const ASSETS: Record<string, AssetRecord> = {
-  "darwin-x64": { asset: "yt-dlp_macos", sha256: "0f192b7ec147ab6288885d6351d9ab67367640029b4377576ef46dd79cf7b202", bytes: 37_146_048 },
-  "darwin-arm64": { asset: "yt-dlp_macos", sha256: "0f192b7ec147ab6288885d6351d9ab67367640029b4377576ef46dd79cf7b202", bytes: 37_146_048 },
-  "linux-x64": { asset: "yt-dlp_linux", sha256: "58162f9bfdc27458ea47bfcb311cf47028f17d8154a8bf7d689861d46399230a", bytes: 40_446_224 },
-  "linux-arm64": { asset: "yt-dlp_linux_aarch64", sha256: "b16e4dab368a816cd05d477d698a605a6ae87ccee1c8ffd38fa21d7254141fcc", bytes: 40_167_448 },
-  "win32-x64": { asset: "yt-dlp.exe", sha256: "66674953fe251b89f4d08c5f0e35e0728679bd67ab3d7d05c0562af101dd3e7a", bytes: 17_840_399 },
-  "win32-arm64": { asset: "yt-dlp_arm64.exe", sha256: "05b438997bafc3affdfda9d041353c9d73e04dc842207254b655b0887c4445b0", bytes: 21_159_286 },
+  "darwin-x64": { asset: "yt-dlp_macos", sha256: "1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619", bytes: 37_929_376 },
+  "darwin-arm64": { asset: "yt-dlp_macos", sha256: "1f5896e8d8f6a29c97ce1b9831923284cbe852d086a52b9d7286065e5bbed619", bytes: 37_929_376 },
+  "linux-x64": { asset: "yt-dlp_linux", sha256: "57fb976d662123be366065e364f0f4a8924007c2988c7b1ca3b309201333cc7a", bytes: 41_443_808 },
+  "linux-arm64": { asset: "yt-dlp_linux_aarch64", sha256: "13bfe554bc33a4c476a57f95484ddc3003a67d57381002ce2193005b84cbb81a", bytes: 40_853_744 },
+  "win32-x64": { asset: "yt-dlp.exe", sha256: "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6", bytes: 23_676_803 },
+  "win32-arm64": { asset: "yt-dlp_arm64.exe", sha256: "3d672ebda85418e572033f6239c9f93f1c93b0db4f85460a84e62333e3e2a229", bytes: 22_899_179 },
 };
 
 export function ytdlpBinaryName(platform: NodeJS.Platform = process.platform): string {

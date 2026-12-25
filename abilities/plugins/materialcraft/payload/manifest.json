@@ -3,9 +3,9 @@
   "slug": "materialcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/materialcraft",
-  "release": "0.1.0",
-  "commit": "fc98b115f0584aca9540baa4899cfb6176f5ba2e",
-  "asset": "materialcraft-web-0.1.0.zip",
-  "sha256": "b9362c39f0d5523aa5c7d34eac49dd314a5ca19c21722b49f953b909bc766b38",
+  "release": "0.5.0",
+  "commit": "c913d46dd0d04061be13b885212dc366e6a89123",
+  "asset": "materialcraft-web-0.5.0.zip",
+  "sha256": "fe7f3c7295f7ab709702c5c8f23beee7b68eafdf06e73d55208fc29d7fa57120",
   "builtBy": "scripts/build-craft-web.mjs"
 }

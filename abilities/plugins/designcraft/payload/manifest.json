@@ -3,9 +3,9 @@
   "slug": "designcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/designcraft",
-  "release": "0.16.0",
-  "commit": "81cca513ba3120900b7f81a05df48b5672ee9a7b",
-  "asset": "designcraft-web-0.16.0.zip",
-  "sha256": "1e74074b32d59185210042f303f28041b49dd3cc1a70d4d378a75ef23e4b0186",
+  "release": "0.23.0",
+  "commit": "e5000ffe675b4e0fc1b992e2ae81367c9e4034f3",
+  "asset": "designcraft-web-0.23.0.zip",
+  "sha256": "3d00ca5335d5caba4a801e899c62714db619f210a7c3eb3e38bdf6de5a4a1b55",
   "builtBy": "scripts/build-craft-web.mjs"
 }

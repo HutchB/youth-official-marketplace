@@ -3,10 +3,10 @@
   "slug": "lightcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/lightcraft",
-  "release": "0.17.0",
-  "commit": "ebe247710867f8c47512fab1ff488f17815161e5",
-  "asset": "lightcraft-web-0.17.0.zip",
-  "sha256": "24df2d75857846ae3114293f3bef99a7b0fc83f09d329f178a76490622d389c0",
+  "release": "0.24.0",
+  "commit": "3fce8cc399e982319f362c7d819221fd1b379562",
+  "asset": "lightcraft-web-0.24.0.zip",
+  "sha256": "5aba29711eba34e103ff8d3f86ed3a41538b525bfc135b3bc208e57f0319a57c",
   "skipPrecompressed": true,
   "builtBy": "scripts/build-craft-web.mjs"
 }

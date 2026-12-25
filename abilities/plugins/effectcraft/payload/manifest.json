@@ -3,9 +3,9 @@
   "slug": "effectcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/effectcraft",
-  "release": "0.20.0",
-  "commit": "a646bdcc2e7b9684c40f0fc83bab77eb62fa645b",
-  "asset": "effectcraft-web-0.20.0.zip",
-  "sha256": "24189ed0dc8e9b5ed893dbd65b27f4f130ce5294b4a4f6b4cd506746f916c13e",
+  "release": "0.27.0",
+  "commit": "f34b176a0ced3c852ecc5be9addffcfdbbdc1573",
+  "asset": "effectcraft-web-0.27.0.zip",
+  "sha256": "1ab5e26e1aee316f7bb7e8a2cdadcdec8cbf7f2d6f1f1f273c57b89e9d1b2cce",
   "builtBy": "scripts/build-craft-web.mjs"
 }

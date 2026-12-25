@@ -3,9 +3,9 @@
   "slug": "pdfcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/pdfcraft",
-  "release": "0.17.0",
-  "commit": "168a3cb91e90333a7069f2bac63835140c6d0f5b",
-  "asset": "pdfcraft-web-0.17.0.zip",
-  "sha256": "393420ab35e25afc174cb6d1791098bb714099aca91cf6598b4553e57c48a835",
+  "release": "0.23.2",
+  "commit": "1955e5635f37405e001a086eb00f06762d3296a7",
+  "asset": "pdfcraft-web-0.23.2.zip",
+  "sha256": "b5e754838b000e4ad1633cfe9f73b268a3a1dc905ffcfbfdbadd530c9358dedb",
   "builtBy": "scripts/build-craft-web.mjs"
 }

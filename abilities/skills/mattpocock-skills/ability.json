@@ -4,7 +4,7 @@
   "slug": "mattpocock-skills",
   "name": "mattpocock-skills",
   "description": "Run real-engineering loops with Matt Pocock's composable skill modules: TDD, code review, bug diagnosis, specs and tickets, triage, PRs, prototyping, research, grilling interviews, handoffs and more — 39 modules in one package.",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "configVersion": 1,
   "license": "MIT",
   "author": "Matt Pocock",
@@ -32,7 +32,7 @@
       },
       {
         "label": "Upstream revision",
-        "value": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d"
+        "value": "d1478fcb140db0b93c0c8df17bcfd311844749d0"
       },
       {
         "key": "license",

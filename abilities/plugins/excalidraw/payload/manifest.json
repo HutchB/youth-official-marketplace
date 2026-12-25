@@ -5,9 +5,9 @@
   "build": {
     "kind": "source-build",
     "upstream": "https://github.com/excalidraw/excalidraw",
-    "commit": "dd2f8fc32b92cbf56f4abee6a0cf3b14681b4b55",
+    "commit": "c2afe49b0c37eef1983e65fc6a4a15d873a1fd0c",
     "package": "excalidraw-app",
     "recipe": "abilities/plugins/excalidraw/scripts/build-excalidraw-web.mjs",
-    "recipeVersion": 2
+    "recipeVersion": 3
   }
 }

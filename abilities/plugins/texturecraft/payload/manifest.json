@@ -3,9 +3,9 @@
   "slug": "texturecraft",
   "site": "web",
   "upstream": "https://github.com/storytold/texturecraft",
-  "release": "0.3.0",
-  "commit": "9dc33d894e9cd8e25ce84f6074fd1b476dad5698",
-  "asset": "texturecraft-web-0.3.0.zip",
-  "sha256": "b6229b1b75c2d007f1c817e2b2d3850e625f74c4b19bb6324fbc9ccf1346a048",
+  "release": "0.7.4",
+  "commit": "a9bcffc905db6ae3d9c421474ac21b5c3d692227",
+  "asset": "texturecraft-web-0.7.4.zip",
+  "sha256": "a3e9927b5a2dd6300a9a847c2fddf391c42ce369cb29d1bd953a4c3f77eb7d58",
   "builtBy": "scripts/build-craft-web.mjs"
 }

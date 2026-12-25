@@ -23,6 +23,7 @@ import { jsRuntimeArgs, proxyArgs } from "../ytdlp/engine-args.js";
 import { needsDirectRoute, proxyForUrl } from "../network/egress.js";
 import { flattenYtdlpEntries, normalizeYtdlpInfo } from "../ytdlp/normalize.js";
 import { YTDLP_VERSION, ytdlpBinaryName, ytdlpReleaseFor, ytdlpReleasePath } from "../ytdlp/ytdlp-release.js";
+import { inspectYtdlp } from "../ytdlp/ytdlp-binary.js";
 import { YtdlpInstaller } from "../ytdlp/ytdlp-installer.js";
 
 const HEADER = "name=value; uid=abc123";
@@ -269,6 +270,22 @@ describe("yt-dlp release pinning", () => {
       const release = ytdlpReleaseFor(platform, arch);
       expect(release?.sha256).toMatch(/^[0-9a-f]{64}$/u);
       expect(release?.bytes).toBeGreaterThan(1_000_000);
+    }
+  });
+});
+
+describe("inspectYtdlp", () => {
+  it("drops a stale provisioned binary instead of reporting the newly pinned version", async () => {
+    const root = await mkdtemp(join(tmpdir(), "ytdlp-stale-"));
+    try {
+      const bin = ytdlpReleasePath(root);
+      await mkdir(join(root, "bin"), { recursive: true });
+      await writeFile(bin, "stale bytes from an older pin");
+      const capability = await inspectYtdlp(root);
+      expect(capability.source).not.toBe("bundled");
+      await expect(stat(bin)).rejects.toThrow();
+    } finally {
+      await rm(root, { recursive: true, force: true });
     }
   });
 });

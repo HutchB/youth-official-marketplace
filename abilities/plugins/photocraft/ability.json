@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "photocraft",
-  "version": "0.0.37",
+  "version": "0.0.38",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

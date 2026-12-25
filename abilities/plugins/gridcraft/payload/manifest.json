@@ -3,9 +3,9 @@
   "slug": "gridcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/gridcraft",
-  "release": "0.16.0",
-  "commit": "92cdc2a975b6e014da6ff25477232b500e3c1cf6",
-  "asset": "gridcraft-web-0.16.0.zip",
-  "sha256": "31ec624efd27db5c63343006c8f74dfd4994cf8c5d9ae139169f2afcf68fc246",
+  "release": "0.20.0",
+  "commit": "fc9fd456b70041e7beced6d295085b83349c3ea3",
+  "asset": "gridcraft-web-0.20.0.zip",
+  "sha256": "0ae1cc078775c692fcdb1f034367024d56f41cd143d9e47086f1b63796f07e4e",
   "builtBy": "scripts/build-craft-web.mjs"
 }

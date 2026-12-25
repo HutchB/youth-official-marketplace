@@ -25,25 +25,25 @@
 | 3 | free-model-gateway | plugin | 0.0.14 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev |
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
-| 6 | video-downloader | plugin | 2.7.6 | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
+| 6 | video-downloader | plugin | 2.7.8（上游更新） | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
 | 7 | hanshuang-pojia | plugin | 2.17.45 | 暂缓导入（技能库含许可/广告/登录墙绕过手册，待用户决策，见第 7 节） |
 | 8 | mahua-writing-team | plugin | 0.6.4 | 已安装到 dev 并实测面板/详情，待用户确认；277/277 单测、市场 90/90、CRLF 修复与 canonical artifact 通过 |
-| 9 | photocraft | plugin | 0.0.37 | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
-| 10 | excalidraw | plugin | 0.2.6 | 已导入/构建/打包/写入 dev，卡片与标签实测，画布交互待用户实测 |
-| 11 | designcraft | plugin | 0.0.32 | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
-| 12 | effectcraft | plugin | 0.0.33 | 同 craft 家族批量验证（见第 9–24 节） |
-| 13 | filmcraft | plugin | 0.0.32 | 同 craft 家族批量验证（见第 9–24 节） |
-| 14 | lightcraft | plugin | 0.0.32 | 同 craft 家族批量验证（见第 9–24 节） |
-| 15 | pdfcraft | plugin | 0.0.33 | 同 craft 家族批量验证（见第 9–24 节） |
+| 9 | photocraft | plugin | 0.0.38（上游更新） | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
+| 10 | excalidraw | plugin | 0.2.7（上游更新） | 已导入/构建/打包/写入 dev，卡片与标签实测，画布交互待用户实测 |
+| 11 | designcraft | plugin | 0.0.33（上游更新） | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
+| 12 | effectcraft | plugin | 0.0.34（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 13 | filmcraft | plugin | 0.0.33（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 14 | lightcraft | plugin | 0.0.33（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 15 | pdfcraft | plugin | 0.0.34（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
 | 16 | vectorcraft | plugin | 0.0.34 | 同 craft 家族批量验证（见第 9–24 节） |
-| 17 | cadcraft | plugin | 0.0.27 | 同 craft 家族批量验证（见第 9–24 节） |
-| 18 | deckcraft | plugin | 0.0.27 | 同 craft 家族批量验证（见第 9–24 节） |
-| 19 | figcraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
-| 20 | gridcraft | plugin | 0.0.29 | 同 craft 家族批量验证（见第 9–24 节） |
-| 21 | wordcraft | plugin | 0.0.29 | 同 craft 家族批量验证（见第 9–24 节） |
-| 22 | texturecraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
-| 23 | materialcraft | plugin | 0.0.28 | 同 craft 家族批量验证（见第 9–24 节） |
-| 24 | craft-anything | plugin | 0.0.30 | 同 craft 家族批量验证（见第 9–24 节） |
+| 17 | cadcraft | plugin | 0.0.28（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 18 | deckcraft | plugin | 0.0.28（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 19 | figcraft | plugin | 0.0.29（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 20 | gridcraft | plugin | 0.0.30（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 21 | wordcraft | plugin | 0.0.30（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 22 | texturecraft | plugin | 0.0.29（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 23 | materialcraft | plugin | 0.0.29（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
+| 24 | craft-anything | plugin | 0.0.31（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
 | 25 | boardmix | plugin | 0.1.1 | 已导入并写入 dev（95/95 单测），登录后使用待用户实测 |
 | 26 | magpie | plugin | 0.4.4 | 已导入并写入 dev（147 通过/4 跳过），需本机 magpie 进程的用例待用户实测 |
 | 27 | todesk | plugin | 0.4.20 | 已导入并写入 dev（100/100 单测），真实远控待用户实测 |
@@ -54,7 +54,7 @@
 | 32 | codebase-migration-refactor | skill | 1.0.7 | 已导入并写入 dev 技能清单，效果待用户会话试用 |
 | 33 | kali-linux | skill | 0.1.5 | 已导入并写入 dev 技能清单（授权目标前提下使用） |
 | 34 | qiushi-skill | skill | 2.5.4 | 已导入并写入 dev 技能清单 |
-| 35 | mattpocock-skills | skill | 1.0.9 | 已导入并写入 dev 技能清单 |
+| 35 | mattpocock-skills | skill | 1.1.0（上游更新） | 已导入并写入 dev 技能清单 |
 | 36 | zread | mcp | 1.0.2 | 已导入并登记目录；连接需用户粘贴 Z.ai API Key（凭据阻塞，见第 36 节） |
 
 ## 详细记录
@@ -379,3 +379,8 @@
 - 结论：**已导入并登记目录；连接验证被凭据阻塞。**
 - 形态：远程 HTTP MCP（`https://api.z.ai/api/mcp/zread/mcp`），单一必需参数 `Authorization`（`Bearer {value}`，secret 标记，helpUrl 指向 Z.ai 控制台），`browserAuth:false`。目录条目 type=mcp、分类 Development、author Youth；`node scripts/marketplace.mjs check` 与市场测试通过。
 - 未做真实连接：需要用户的 Z.ai API Key（GLM Coding Plan），自动化不得读取或代填凭据；用户在“扩展中心 → MCP → Zread”里粘贴 Key 后即可让 Agent 查询任意公开 GitHub 仓库。
+
+
+## 上游版本核查与更新（2026-12-26）
+
+完整清单见 [`docs/astravia-upstream-inventory.md`](astravia-upstream-inventory.md)：逐项列出 36 项的底层开源产品/仓库、原 pin、上游最新版本与处理结果。本轮更新了 15 个插件（craft 14 个、excalidraw、video-downloader 含 yt-dlp 2026.12.12 与旧引擎替换缺陷修复）、1 个 skill（mattpocock-skills → v1.3.2 / 1.1.0）；vectorcraft 因上游 0.27.0 的 223MB wasm 超出 50MB 包上限保持 0.20.0；strix/mahua/viral-topic-distill 因是重实现或未记录上游 pin 列为人工评估；其余（free-model-gateway、open-ai-canvas、dbx engine、qiushi、kali-pentest、ffmpeg-static 等）已与上游一致或属专有/自研。

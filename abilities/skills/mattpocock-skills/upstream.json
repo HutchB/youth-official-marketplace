@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mattpocock/skills",
-  "revision": "4ae2317ddb22b046e26455e4f9c9b3aaaf62212d",
+  "revision": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
   "sourcePath": "skills",
   "license": "MIT",
   "licenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -11,7 +11,6 @@
     "Add bilingual Youth catalog metadata, product details, the AI Hero mark as the catalog icon (upstream ships no standalone logo asset), and the repository MIT license copy."
   ],
   "registrationSurface": "All 39 modules under references/ register as host commands, plus this package's router — 40 entries in the host skill panel. This is deliberately wider than upstream: .claude-plugin/plugin.json declares only the 27 engineering and productivity modules, while references/in-progress (8) and references/misc (4) are kept upstream as files without being declared. They are registered here anyway so no shipped module is unreachable; modules carrying disable-model-invocation: true still stay user-invoked, matching upstream's own gating.",
-  "localEdits": [
-    "references/in-progress/software-factory/SKILL.md: quote the frontmatter description value. It contains a colon, so unquoted YAML parses as a nested mapping and the host drops the module with a diagnostic instead of registering it."
-  ]
+  "localEdits": [],
+  "version": "1.3.2"
 }

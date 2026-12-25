@@ -3,9 +3,9 @@
   "slug": "wordcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/wordcraft",
-  "release": "0.15.0",
-  "commit": "ffb155a0321bba08da495efda66495104c1c8b9a",
-  "asset": "wordcraft-web-0.15.0.zip",
-  "sha256": "c5a02d4e4f1d3e59288da4647d2d734296fd31e39ccd060a83ac2d2faa12a79a",
+  "release": "0.22.0",
+  "commit": "e059dd7ec2d5477a367195d7789ad085a39a8368",
+  "asset": "wordcraft-web-0.22.0.zip",
+  "sha256": "ea3eeb3b4239964de05b27264e46fe0b2722f68b3bcffb3a2e7425ce5f416b40",
   "builtBy": "scripts/build-craft-web.mjs"
 }

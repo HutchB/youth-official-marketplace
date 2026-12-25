@@ -3,9 +3,9 @@
   "slug": "figcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/figcraft",
-  "release": "0.15.0",
-  "commit": "35684eaa028e636d264073a666ef11881620fa0e",
-  "asset": "figcraft-web-0.15.0.zip",
-  "sha256": "b936b42ca6e49115f0c7fb1b5fe2cbe0de9317bc42ecd2b4cbba96333cfb59af",
+  "release": "0.21.0",
+  "commit": "8484515ecdaaeb1da86e4a452cad52b4d9bd5857",
+  "asset": "figcraft-web-0.21.0.zip",
+  "sha256": "d67f3efca648206a0c986edb2a23f1fecb8cab4ec7539682abadf1acdad20be9",
   "builtBy": "scripts/build-craft-web.mjs"
 }

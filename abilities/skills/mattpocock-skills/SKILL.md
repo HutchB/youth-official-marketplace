@@ -2,7 +2,7 @@
 name: mattpocock-skills
 alias: Pocock 工程流
 description: Matt Pocock's composable engineering workflow skills, consolidated from github.com/mattpocock/skills. Covers test-driven development, code review, bug diagnosis, domain modeling, specs and tickets, issue triage, PR writing, prototyping, research, retrospectives, grilling/planning interviews, conversation handoffs, teaching, writing for agents, git guardrails, pre-commit setup and more. Use for any real-engineering workflow task, or when the user asks for one of the named skills (tdd, code-review, to-spec, to-tickets, triage, grill-me, handoff, etc.).
-version: 1.0.9
+version: 1.1.0
 references:
   - engineering
   - productivity
@@ -28,7 +28,7 @@ This is a consolidated package of Matt Pocock's agent skills ("Skills For Real E
 
 ## Activation in the host
 
-All thirty-nine modules — `references/engineering/` (20), `references/productivity/` (7), `references/in-progress/` (8) and `references/misc/` (4) — are each a real `SKILL.md` with its upstream frontmatter, and the host registers every one of them as its own skill, so each answers to its upstream name: `/tdd`, `/code-review`, `/to-spec`, `/grill-me`, `/git-guardrails-claude-code`, …, or by picking it out of the skill panel. Nothing in the catalog is out of reach. This package's own entry is the router you are reading: when a conversation arrives through the package entry instead of a module, follow the catalog and load the module file directly.
+All thirty-eight modules — `references/engineering/` (20), `references/productivity/` (7), `references/in-progress/` (7) and `references/misc/` (4) — are each a real `SKILL.md` with its upstream frontmatter, and the host registers every one of them as its own skill, so each answers to its upstream name: `/tdd`, `/code-review`, `/to-spec`, `/grill-me`, `/git-guardrails-claude-code`, …, or by picking it out of the skill panel. Nothing in the catalog is out of reach. This package's own entry is the router you are reading: when a conversation arrives through the package entry instead of a module, follow the catalog and load the module file directly.
 
 `references/in-progress/` holds modules upstream has not promoted yet and `references/misc/` holds third-party utilities it keeps on disk without declaring them; both are registered here anyway, because a module you cannot invoke is a module you do not have. Some of them — `chief-of-staff`, `claude-handoff`, `setup-pre-commit` and others — carry `disable-model-invocation: true` upstream, so the host lists them for the user but never auto-invokes them: act on an explicit request, mirroring upstream.
 
@@ -96,7 +96,6 @@ Shipped but still evolving upstream and likewise absent from its manifest; sligh
 | `claude-handoff` | Hand the conversation to a fresh background agent that continues the work. |
 | `loop-me` | Grill about specs for workflows the user wants to build. |
 | `setup-ts-deep-modules` | Wire dependency-cruiser into a TypeScript repo for deep-module structure. |
-| `software-factory` | Shared language for designing a software factory (tasks, services, runners, trackers). |
 | `writing-beats` | Writing, exploit: assemble raw material into a journey of beats. |
 | `writing-fragments` | Writing, explore: mine raw fragments, no structure yet. |
 | `writing-shape` | Writing, exploit: shape raw material into an article, paragraph by paragraph. |

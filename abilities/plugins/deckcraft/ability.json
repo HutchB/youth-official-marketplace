@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "deckcraft",
-  "version": "0.0.27",
+  "version": "0.0.28",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

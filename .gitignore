@@ -16,3 +16,5 @@ node_modules/
 # scripts/ 下 Python 发布与测试脚本的本地缓存
 __pycache__/
 *.pyc
+
+.cache/

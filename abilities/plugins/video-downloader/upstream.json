@@ -1,7 +1,7 @@
 {
   "name": "yt-dlp/yt-dlp",
-  "version": "2026.08.19",
-  "revision": "2026.08.19",
+  "version": "2026.12.12",
+  "revision": "2026.12.12",
   "license": "Unlicense",
   "repository": "https://github.com/yt-dlp/yt-dlp",
   "updatePolicy": "pinned",
@@ -13,7 +13,7 @@
     "linux-x64": "yt-dlp_linux",
     "linux-arm64": "yt-dlp_linux_aarch64"
   },
-  "notes": "The only download engine. Binaries are pinned to the 2026.08.19 release and fetched from the upstream GitHub release the first time the service starts, never resolved from 'latest'. Digests are the release digests published by GitHub for each asset and are verified before the binary is executed.",
+  "notes": "The only download engine. Binaries are pinned to the 2026.12.12 release and fetched from the upstream GitHub release the first time the service starts, never resolved from 'latest'. Digests are the release digests published by GitHub for each asset and are verified before the binary is executed.",
   "ffmpeg": {
     "name": "eugeneware/ffmpeg-static",
     "version": "b6.1.1",

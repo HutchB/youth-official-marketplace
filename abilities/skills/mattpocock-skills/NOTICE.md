@@ -3,7 +3,7 @@
 本能力包是对 **Matt Pocock / Skills For Real Engineers** 技能集合的整合分发：
 
 - 上游仓库：<https://github.com/mattpocock/skills>
-- 上游修订：`4ae2317ddb22b046e26455e4f9c9b3aaaf62212d`
+- 上游修订：`d1478fcb140db0b93c0c8df17bcfd311844749d0`
 - 许可：MIT（全文见本包根目录 `LICENSE`，与上游 `LICENSE` 逐字一致）
 - 版权：Copyright (c) 2026 Matt Pocock
 

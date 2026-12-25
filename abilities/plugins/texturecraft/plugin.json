@@ -2,7 +2,7 @@
   "id": "texturecraft",
   "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.0.28",
+  "version": "0.0.29",
   "defaultLocale": "en",
   "pluginApiVersion": "^2.4.0",
   "entry": "dist/mf-manifest.json",

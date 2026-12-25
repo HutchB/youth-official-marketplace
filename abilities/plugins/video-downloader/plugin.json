@@ -3,7 +3,7 @@
   "name": "%name%",
   "description": "%description%",
   "icon": "assets/icon.svg",
-  "version": "2.7.6",
+  "version": "2.7.8",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "styles": [
@@ -41,14 +41,14 @@
         "id": "video-downloader",
         "runtime": {
           "kind": "host-node",
-          "version": "2.7.0",
+          "version": "2.7.2",
           "entry": "service/dist/main.js",
           "platforms": {
             "win32-x64": {
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -58,7 +58,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -68,7 +68,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -78,7 +78,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -88,7 +88,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -98,7 +98,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "56ac5d4801f330c58998226fd59647673aa9e3dcbeb3a443e8b02973cd760a4d",
+                  "sha256": "dd59967b75695f920de781119af0835a6547888c30fba056e908ccbd2b2b78ed",
                   "archive": "zip",
                   "destination": "service"
                 }

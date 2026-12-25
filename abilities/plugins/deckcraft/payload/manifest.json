@@ -3,9 +3,9 @@
   "slug": "deckcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/deckcraft",
-  "release": "0.15.0",
-  "commit": "82ec8137dc39f29b0f51b18630b409d655066fce",
-  "asset": "deckcraft-web-0.15.0.zip",
-  "sha256": "b617413b27514cc7f037877a1414a02bd4d4810a1b3f8d18cf7ab59cf97d5769",
+  "release": "0.20.0",
+  "commit": "99f845c691382f9d6e38d224cd19b617ac49096d",
+  "asset": "deckcraft-web-0.20.0.zip",
+  "sha256": "43df09982a8472b7abf3519b9018c049f3b5024e77f7983ed7fd9644860e0551",
   "builtBy": "scripts/build-craft-web.mjs"
 }

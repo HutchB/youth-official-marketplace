@@ -27,7 +27,7 @@
         },
         {
           "title": "2. 两种方式调起模块",
-          "description": "对话框输入斜杠命令（如 `/tdd`、`/code-review`），或点对话框第一个技能图标，在面板里按名字选。两种方式等价；模块名就是命令名。全部 39 个模块都已注册为命令——engineering、productivity、in-progress、misc 一视同仁——目录里没有哪个模块需要你手动去翻文件。"
+          "description": "对话框输入斜杠命令（如 `/tdd`、`/code-review`），或点对话框第一个技能图标，在面板里按名字选。两种方式等价；模块名就是命令名。全部 38 个模块都已注册为命令——engineering、productivity、in-progress、misc 一视同仁——目录里没有哪个模块需要你手动去翻文件。"
         },
         {
           "title": "3. 先把想法拷问清楚",
@@ -91,11 +91,11 @@
       "type": "callout",
       "tone": "info",
       "title": "忠实还原上游",
-      "content": "全部 39 个模块与 mattpocock/skills（MIT，revision 4ae2317）逐字节一致——包括附属文档、脚本与 agent 定义。上游标记为用户手动调用（user-invoked）的模块（grill-me、to-spec、retro 等）会在你点名时触发。署名信息见 NOTICE.md。"
+      "content": "全部 38 个模块与 mattpocock/skills（MIT，revision d1478fcb）逐字节一致——包括附属文档、脚本与 agent 定义。上游标记为用户手动调用（user-invoked）的模块（grill-me、to-spec、retro 等）会在你点名时触发。署名信息见 NOTICE.md。"
     },
     {
       "type": "markdown",
-      "content": "## 模块地图\n\n- **Engineering（20）**：ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement-spec、implement、improve-codebase-architecture、pr、prototype、research、retro、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard\n- **Productivity（7）**：grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents\n- **Misc（4）**：git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises、setup-pre-commit\n- **In progress（8）**：chief-of-staff、claude-handoff、loop-me、setup-ts-deep-modules、software-factory、writing-beats、writing-fragments、writing-shape\n\n这些技能刻意做得小而可改。如果某个模块与你的仓库约定冲突，直接改它——它们本来就是为被改造而设计的。"
+      "content": "## 模块地图\n\n- **Engineering（20）**：ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement-spec、implement、improve-codebase-architecture、pr、prototype、research、retro、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard\n- **Productivity（7）**：grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents\n- **Misc（4）**：git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises、setup-pre-commit\n- **In progress（7）**：chief-of-staff、claude-handoff、loop-me、setup-ts-deep-modules、writing-beats、writing-fragments、writing-shape\n\n这些技能刻意做得小而可改。如果某个模块与你的仓库约定冲突，直接改它——它们本来就是为被改造而设计的。"
     }
   ]
 }

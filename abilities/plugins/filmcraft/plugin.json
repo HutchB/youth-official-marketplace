@@ -2,7 +2,7 @@
   "id": "filmcraft",
   "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.0.32",
+  "version": "0.0.33",
   "defaultLocale": "en",
   "pluginApiVersion": "^2.4.0",
   "entry": "dist/mf-manifest.json",

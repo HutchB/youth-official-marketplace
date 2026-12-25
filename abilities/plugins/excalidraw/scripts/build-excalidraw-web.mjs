@@ -178,10 +178,25 @@ export const ExcalidrawAPIProvider = ({ children }) => (
 
 // The package declares no subpath export for its dist file, so the shim points at it
 // with a relative path computed once the working directory is known.
+function findBrowserFsAccess(sourceDir) {
+  const hoisted = join(sourceDir, 'node_modules/browser-fs-access/dist/index.modern.js');
+  if (existsSync(hoisted)) return hoisted;
+  // pnpm 不提升传递依赖：真实包在 node_modules/.pnpm/<name>@<ver>/node_modules/ 下。
+  const pnpmDir = join(sourceDir, 'node_modules/.pnpm');
+  if (existsSync(pnpmDir)) {
+    for (const entry of readdirSync(pnpmDir)) {
+      if (!entry.startsWith('browser-fs-access@')) continue;
+      const candidate = join(pnpmDir, entry, 'node_modules/browser-fs-access/dist/index.modern.js');
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
+
 function legacyFsStub(sourceDir, appDir) {
-  const dist = join(sourceDir, 'node_modules/browser-fs-access/dist/index.modern.js');
-  if (!existsSync(dist)) {
-    fail(`browser-fs-access is not installed at ${dist}`);
+  const dist = findBrowserFsAccess(sourceDir);
+  if (!dist) {
+    fail(`browser-fs-access is not installed under ${sourceDir}/node_modules`);
   }
   const specifier = relative(appDir, dist).split(sep).join('/');
   return LEGACY_FS_STUB.replace('__MODULE__', specifier.startsWith('.') ? specifier : `./${specifier}`);
@@ -257,11 +272,19 @@ if (!existsSync(join(appDir, 'vite.config.mts'))) {
 
 // ------------------------------------------------------------------ toolchain
 if (!existsSync(join(sourceDir, 'node_modules/vite/package.json'))) {
-  log('installing upstream dependencies (yarn classic, frozen lockfile)');
+  const usesPnpm = existsSync(join(sourceDir, 'pnpm-lock.yaml'));
+  const manager = usesPnpm ? 'pnpm@11.28.12' : 'yarn@1.22.22';
+  log(`installing upstream dependencies (${usesPnpm ? 'pnpm' : 'yarn classic'}, frozen lockfile)`);
+  // Windows 下 npx 是 .cmd，Node 直接 spawn 找不到；用 shell 走 PATHEXT。
   execFileSync(
     'npx',
-    ['-y', 'yarn@1.22.22', 'install', '--frozen-lockfile', '--ignore-engines', '--non-interactive', '--ignore-scripts'],
-    { cwd: sourceDir, stdio: 'inherit', env: { ...process.env, YARN_CACHE_FOLDER: join(cacheDir, 'yarn-cache') } },
+    ['-y', manager, 'install', '--frozen-lockfile', '--ignore-engines', '--non-interactive', '--ignore-scripts'],
+    {
+      cwd: sourceDir,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+      env: { ...process.env, YARN_CACHE_FOLDER: join(cacheDir, 'yarn-cache') },
+    },
   );
 }
 
@@ -272,9 +295,9 @@ writeFileSync(join(appDir, 'youth-excalidraw-api.tsx'), API_SHIM);
 
 // ---------------------------------------------------------------------- build
 log('building the site');
-const viteBin = join(sourceDir, 'node_modules/.bin/vite');
+const viteEntry = join(sourceDir, 'node_modules/vite/bin/vite.js');
 rmSync(join(appDir, 'build'), { recursive: true, force: true });
-execFileSync(existsSync(viteBin) ? viteBin : 'npx', existsSync(viteBin) ? ['build', '--config', 'vite.youth.config.mts'] : ['-y', 'vite', 'build', '--config', 'vite.youth.config.mts'], {
+execFileSync(process.execPath, [viteEntry, 'build', '--config', 'vite.youth.config.mts'], {
   cwd: appDir,
   stdio: 'inherit',
   env: {
