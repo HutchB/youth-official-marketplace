@@ -1,7 +1,7 @@
 // 打包插件安装包 release/<id>-<version>.vettapkg（=zip）。
 //
 // 为什么需要脚本而不是手工压缩：安装包必须自包含——dist/ofm-server.zip（宿主托管服务的
-// 运行时物料，约 4.6MB）必须进包，并与其在 plugin.json providers.services[].runtime 里
+// 运行时物料，约 4.7MB）必须进包，并与其在 plugin.json providers.services[].runtime 里
 // 声明的 sha256 一致。手工压缩容易漏掉这个大文件（0.2.0 首次打包就漏了，导致
 // 「服务运行时安装失败」），因此这里做三重校验：文件存在、sha256 匹配 manifest、条目含 zip。
 //

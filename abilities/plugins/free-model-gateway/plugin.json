@@ -2,7 +2,7 @@
   "id": "free-model-gateway",
   "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "defaultLocale": "zh",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
@@ -26,14 +26,14 @@
         "id": "ofm-gateway",
         "runtime": {
           "kind": "host-node",
-          "version": "2.1.0",
+          "version": "3.2.6",
           "entry": "server/boot.mjs",
           "platforms": {
             "win32-x64": {
               "executable": "server/packages/standalone/cli.mjs",
               "artifacts": [
                 {
-                  "sha256": "7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5",
+                  "sha256": "cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786",
                   "archive": "zip",
                   "destination": "server"
                 }
@@ -43,7 +43,7 @@
               "executable": "server/packages/standalone/cli.mjs",
               "artifacts": [
                 {
-                  "sha256": "7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5",
+                  "sha256": "cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786",
                   "archive": "zip",
                   "destination": "server"
                 }
@@ -53,7 +53,7 @@
               "executable": "server/packages/standalone/cli.mjs",
               "artifacts": [
                 {
-                  "sha256": "7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5",
+                  "sha256": "cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786",
                   "archive": "zip",
                   "destination": "server"
                 }
@@ -63,7 +63,7 @@
               "executable": "server/packages/standalone/cli.mjs",
               "artifacts": [
                 {
-                  "sha256": "7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5",
+                  "sha256": "cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786",
                   "archive": "zip",
                   "destination": "server"
                 }
@@ -73,7 +73,7 @@
               "executable": "server/packages/standalone/cli.mjs",
               "artifacts": [
                 {
-                  "sha256": "7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5",
+                  "sha256": "cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786",
                   "archive": "zip",
                   "destination": "server"
                 }

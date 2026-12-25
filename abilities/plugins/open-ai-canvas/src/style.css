@@ -1,0 +1,76 @@
+/* 导入 theme 层 + utilities 层（不要 preflight，避免 reset 污染宿主全局）。 */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* 图标库：与宿主一致，用 iconify 的 `icon-[solar--*]` 工具类。 */
+@plugin "@iconify/tailwind4";
+
+/* 主题切换跟随宿主，而不是操作系统偏好。
+ *
+ * Tailwind v4 的 `dark:` 默认编译成 `@media (prefers-color-scheme: dark)`；
+ * 插件里写 `dark:text-emerald-400` 时，若用户是浅色系统 + 深色宿主，就会拿到
+ * 浅色那一档，深色卡片上几乎看不见。宿主把模式挂在 `data-mode` 上，所以这里
+ * 覆写 dark 变体（与 gh-workbench 的写法一致）。 */
+@custom-variant dark (&:is([data-mode="dark"] *));
+
+/* 工作汇报里「进行中」那一步的呼吸点（ADR-0018 七）。
+ * 用插件自己的关键帧而不是 animate-pulse：宿主对插件的 utility 覆盖不可控，
+ * 而这一处正是「卡片是不是活的」唯一证据，不能靠概率。 */
+@keyframes canvas-step-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+
+.canvas-step-pulse {
+  animation: canvas-step-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-step-pulse { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+ * 工作区卡片与按钮
+ *
+ * 与主程序设置页保持同一套语汇：实心 card 底 + 细边框 + 轻投影，不再覆写宿主
+ * Button 的胶囊/毛玻璃外观（之前的半透明胶囊在办公场景显得花哨且降低对比度）。
+ * 颜色全部走宿主主题变量，浅色/深色自动跟随。
+ * ------------------------------------------------------------------------- */
+.canvas-glass-card {
+  border: 1px solid color-mix(in oklab, var(--border) 78%, transparent);
+  background: var(--card);
+  box-shadow: 0 1px 2px color-mix(in oklab, black 5%, transparent);
+}
+
+.canvas-hero-card {
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--primary) 5%, var(--card)), var(--card) 60%);
+}
+
+.canvas-stat-card {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.canvas-stat-card:hover {
+  border-color: color-mix(in oklab, var(--border) 100%, transparent);
+  box-shadow: 0 2px 6px color-mix(in oklab, black 6%, transparent);
+}
+
+.canvas-attention-card {
+  box-shadow: 0 1px 2px color-mix(in oklab, black 5%, transparent);
+}
+
+/* 能力详情页的工作台入口卡片：在宿主页面里使用，不依赖工作区作用域类。 */
+.canvas-workbench-entry {
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.canvas-workbench-entry:hover {
+  border-color: color-mix(in oklab, var(--border) 100%, transparent);
+  box-shadow: 0 2px 8px color-mix(in oklab, black 6%, transparent);
+}
+
+/* 圆圈详情按钮：设置行里的 info 按钮，保持轻量描边即可。 */
+.canvas-glass-circle {
+  background: var(--muted);
+}

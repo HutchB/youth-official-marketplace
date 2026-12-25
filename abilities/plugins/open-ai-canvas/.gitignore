@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+.DS_Store
+.cache/
+.payload/
+
+# 服务运行时源码是 server/boot.mjs（由 scripts/build-service.mjs 生成并提交）；
+# 构建时 vite 把它发射为 dist/assets/runtime/boot.mjs 随 .astraviapkg 分发。

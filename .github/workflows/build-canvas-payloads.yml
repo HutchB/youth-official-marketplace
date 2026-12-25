@@ -1,0 +1,338 @@
+name: build-canvas-payloads
+
+# 原生载荷构建场（ADR-0005）。
+#
+# 为什么是五个原生 runner 而不是交叉编译：后端强制 CGO（gorm + mattn/go-sqlite3），
+# `zig cc` / `osxcross` 能编出来但跑不起来，而用户第一次点「启动」就撞上段错误，
+# 比晚几分钟发布糟得多。web 只构一次，五个平台共用同一份 dist。
+#
+# 发布顺序是硬约束：先上传 zip，最后上传 payload-manifest.json。清单是提交点——
+# 插件读到新清单时，它引用的每个文件都已经在 Release 上了。
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: "上游 tag（例如 v1.6.9.2）"
+        required: true
+      payload_version:
+        description: "载荷版本（例如 1.6.9.2.1；同一 tag 重发时递增最后一段）"
+        required: true
+  schedule:
+    # 每天检查一次上游是否有新 tag。没有新 tag 时除 web 外的所有任务都在
+    # resolve 步骤里提前退出，不会消耗发布额。
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: canvas-payloads
+  cancel-in-progress: false
+
+jobs:
+  resolve:
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.pick.outputs.tag }}
+      commit: ${{ steps.pick.outputs.commit }}
+      payload_version: ${{ steps.pick.outputs.payload_version }}
+      should_build: ${{ steps.pick.outputs.should_build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve upstream tag and commit
+        id: pick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.upstream_tag }}
+          INPUT_VERSION: ${{ inputs.payload_version }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG}"
+          if [ -z "${TAG}" ]; then
+            TAG=$(gh api repos/ddcat-ai/open-ai-canvas/releases/latest --jq .tag_name)
+          fi
+          # 40 位不可变 commit：清单里钉 tag 会随上游移动，钉 commit 不会。
+          SHA=$(gh api "repos/ddcat-ai/open-ai-canvas/commits/${TAG}" --jq .sha)
+          if [ -z "${SHA}" ] || [ "${#SHA}" -ne 40 ]; then
+            echo "::error::cannot resolve commit for ${TAG}"
+            exit 1
+          fi
+
+          VERSION="${INPUT_VERSION}"
+          if [ -z "${VERSION}" ]; then
+            VERSION="${TAG#v}"
+          fi
+
+          SHOULD_BUILD=true
+          if [ -z "${INPUT_TAG}" ] && [ -z "${INPUT_VERSION}" ]; then
+            # 定时任务：已发布的清单里已经是这个 commit 就什么都不做。
+            EXISTING=$(gh release download plugin-open-ai-canvas-payloads \
+              --repo "${GITHUB_REPOSITORY}" --pattern payload-manifest.json --dir /tmp/m 2>/dev/null || true)
+            if [ -n "${EXISTING}" ]; then
+              CURRENT=$(jq -r '.upstream.commit // ""' /tmp/m/payload-manifest.json)
+              if [ "${CURRENT}" = "${SHA}" ]; then
+                SHOULD_BUILD=false
+                echo "upstream ${TAG} (${SHA}) already published"
+              fi
+            fi
+          fi
+
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "commit=${SHA}" >> "$GITHUB_OUTPUT"
+          echo "payload_version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "should_build=${SHOULD_BUILD}" >> "$GITHUB_OUTPUT"
+
+  web:
+    needs: resolve
+    if: needs.resolve.outputs.should_build == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      # 构建配方在插件里（scripts/build-service-zip.mjs --web），这里只负责挑 runner、
+      # 装 bun、把上游检出到 upstream/。把 upstream/web 这种目录知识写在 YAML 里，
+      # 写错时的报错是 "Bun could not find a package.json"，跟 web 一个字都不沾。
+      - name: Checkout plugin (build recipes live here)
+        uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - name: Checkout upstream at pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ddcat-ai/open-ai-canvas
+          ref: ${{ needs.resolve.outputs.commit }}
+          path: upstream
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.3.9"
+
+      - name: Build web
+        shell: bash
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        run: |
+          set -euo pipefail
+          node scripts/build-service-zip.mjs --web --canvas-dir "${{ github.workspace }}/upstream"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: upstream/web/dist
+          retention-days: 3
+
+  payload:
+    needs: [resolve, web]
+    if: needs.resolve.outputs.should_build == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: win32-x64
+            runner: windows-2022
+            goos: windows
+            goarch: amd64
+            ext: ".exe"
+          # macos-13 已退役（2026-10-25 实测：该 job 排队 20 分钟没有 runner；
+          # 文档里只剩 macos-14 / macos-15 / macos-15-intel）。Intel 只能用 macos-15-intel。
+          - platform: darwin-x64
+            runner: macos-15-intel
+            goos: darwin
+            goarch: amd64
+            ext: ""
+          - platform: darwin-arm64
+            runner: macos-14
+            goos: darwin
+            goarch: arm64
+            ext: ""
+          - platform: linux-x64
+            runner: ubuntu-22.04
+            goos: linux
+            goarch: amd64
+            ext: ""
+          - platform: linux-arm64
+            runner: ubuntu-24.04-arm
+            goos: linux
+            goarch: arm64
+            ext: ""
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - name: Checkout upstream at pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: ddcat-ai/open-ai-canvas
+          ref: ${{ needs.resolve.outputs.commit }}
+          path: upstream
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: web-dist
+          path: upstream/web/dist
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.25.x"
+          cache-dependency-path: upstream/backend/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.19.0"
+
+      - name: Prepare build tools (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          # 两件事：
+          #   1. mattn/go-sqlite3 需要 C 编译器 —— CGO_ENABLED=1 没有 gcc 只能产出跑不起来的包；
+          #   2. 上游 plugin-packages/build-packages.sh 第 133 行直接调 `zip`，Git Bash 不带它
+          #      （2026-10-25 的真实失败：`zip: command not found` 退出码 127）。
+          # 两者都大声校验：静默缺一个是又一个 25 分钟的往返。
+          choco install mingw zip --no-progress -y
+          $candidates = @(
+            "C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin",
+            "C:\ProgramData\chocolatey\bin"
+          )
+          foreach ($dir in $candidates) { if (Test-Path $dir) { $dir | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append } }
+          $extra = ($candidates | Where-Object { Test-Path $_ }) -join ";"
+          $env:Path = "$extra;$env:Path"
+          gcc --version
+          zip -v
+
+      - name: Build payment plugin packages
+        shell: bash
+        working-directory: upstream
+        env:
+          PAYMENT_PLUGIN_GOOS: ${{ matrix.goos }}
+          PAYMENT_PLUGIN_GOARCH: ${{ matrix.goarch }}
+          PAYMENT_PLUGIN_CGO_ENABLED: "0"
+        run: |
+          set -euo pipefail
+          # 与上游 backend/Dockerfile 的 payment-package-build 阶段同一命令：
+          # 载荷里的 plugin-packages/*.yingce-plugin 是构建产物，不在源码里。
+          sh ./plugin-packages/build-packages.sh --payments-only
+          sh ./plugin-packages/verify-payment-packages.sh "$PAYMENT_PLUGIN_GOOS" "$PAYMENT_PLUGIN_GOARCH"
+
+      # 编译配方（模块名、入口、ldflags 注入的 buildinfo 字段）也在插件里。
+      # 这里传 --platform 是因为二进制名要跟目标平台走（windows 带 .exe）。
+      - name: Build backend binary
+        # 必须显式声明 bash：Windows 默认是 pwsh，`\` 续行在那里是 ParserError。
+        shell: bash
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        run: |
+          set -euo pipefail
+          node scripts/build-service-zip.mjs --backend \
+            --canvas-dir "${{ github.workspace }}/upstream" \
+            --platform "${{ matrix.platform }}" \
+            --commit "${{ needs.resolve.outputs.commit }}"
+
+      - name: Build pi runtime dependencies
+        shell: bash
+        working-directory: upstream/backend/agent-runtime/pi
+        run: |
+          set -euo pipefail
+          npm ci --omit=dev --ignore-scripts
+
+      - name: Install plugin build dependencies
+        shell: bash
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        run: |
+          set -euo pipefail
+          # 只需要 adm-zip：装了完整 devDependencies 就得依赖未发布的 @vetta-org/*。
+          npm install --no-save --no-audit --no-fund adm-zip@0.5.18
+
+      - name: Build payload zip
+        shell: bash
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        env:
+          CGO_ENABLED: "1"
+          PAYLOAD_VERSION: ${{ needs.resolve.outputs.payload_version }}
+        run: |
+          set -euo pipefail
+          node scripts/build-service-zip.mjs --payload \
+            --canvas-dir "${{ github.workspace }}/upstream" \
+            --platform "${{ matrix.platform }}"
+
+      - name: Build agent runtime zip
+        shell: bash
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        run: |
+          set -euo pipefail
+          # 不传 --node-bin：脚本默认用正在跑它的 node（setup-node 装的 22.19.0）。
+          # `command -v node` 在 Git Bash 下会给出不带 .exe 的原生路径，白掉一轮 CI。
+          node scripts/build-service-zip.mjs --agent-runtime \
+            --canvas-dir "${{ github.workspace }}/upstream" \
+            --platform "${{ matrix.platform }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: payload-${{ matrix.platform }}
+          path: plugin/abilities/plugins/open-ai-canvas/.payload/*.zip
+          # .payload 是隐藏目录，upload-artifact v4 默认不扫隐藏文件：
+          # 第五轮五平台全部 success，publish 里却是 0 artifact。
+          include-hidden-files: true
+          retention-days: 3
+
+  publish:
+    needs: [resolve, payload]
+    if: needs.resolve.outputs.should_build == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: plugin
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: payload-*
+          path: dist
+          merge-multiple: true
+
+      - name: Verify artifacts arrived
+        shell: bash
+        run: |
+          set -euo pipefail
+          # 5 个 payload + 5 个 agent。数量不对就在这里挂，
+          # 而不是等到上传 release 时才发现少平台（或根本没有文件）。
+          count=$(ls -1 dist/*.zip 2>/dev/null | wc -l | tr -d ' ')
+          echo "zips=$count"
+          ls -la dist || true
+          [ "$count" = "10" ] || { echo "::error::期望 10 个 zip（5 payload + 5 agent），实际 $count"; exit 1; }
+
+      - name: Assemble payload manifest
+        working-directory: plugin/abilities/plugins/open-ai-canvas
+        run: |
+          set -euo pipefail
+          node scripts/build-payload-manifest.mjs \
+            --dir "${{ github.workspace }}/dist" \
+            --out "${{ github.workspace }}/dist/payload-manifest.json" \
+            --payload-version "${{ needs.resolve.outputs.payload_version }}" \
+            --upstream-tag "${{ needs.resolve.outputs.tag }}" \
+            --upstream-commit "${{ needs.resolve.outputs.commit }}"
+
+      - name: Upload zips to the payload release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: plugin-open-ai-canvas-payloads
+          name: open-ai-canvas payloads
+          body: |
+            Native payloads for the open-ai-canvas plugin.
+            Latest: ${{ needs.resolve.outputs.tag }} (${{ needs.resolve.outputs.commit }})
+            payloadVersion: ${{ needs.resolve.outputs.payload_version }}
+          files: |
+            dist/payload-*.zip
+            dist/agent-runtime-*.zip
+          fail_on_unmatched_files: true
+          overwrite_files: false
+
+      - name: Upload manifest last (commit point)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: plugin-open-ai-canvas-payloads
+          files: dist/payload-manifest.json
+          overwrite_files: true

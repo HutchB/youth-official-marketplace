@@ -1367,8 +1367,8 @@
       "type": "plugin",
       "slug": "free-model-gateway",
       "name": "Free Model Gateway",
-      "description": "Run a managed local gateway that reuses upstream free-model channels, syncs models into Youth and ships a one-click UI for start/stop, logs and risk.",
-      "version": "0.0.13",
+      "description": "Run a managed local gateway bundling the latest upstream our-free-model standalone service, sync its free-model channels into Youth and ship a one-click UI for start/stop, management, logs and risk.",
+      "version": "0.0.14",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1401,6 +1401,48 @@
       },
       "source": {
         "path": "abilities/plugins/free-model-gateway"
+      },
+      "minAppVersion": "0.5.59"
+    },
+    {
+      "type": "plugin",
+      "slug": "open-ai-canvas",
+      "name": "Open AI Canvas",
+      "description": "Run the open-source Yingce AI canvas locally on the latest upstream release (v1.9.2). Start and manage it from a dedicated workbench, bridge Youth text models into the canvas and expose canvas image/video models as a host media provider; 45 MCP tools, bundled craft skills, agents and a visible cursor cover projects, canvases, workflows and batch generation.",
+      "version": "0.1.103",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Creative",
+      "categoryI18n": {
+        "zh": "创意",
+        "en": "Creative"
+      },
+      "tags": [
+        "canvas",
+        "image-generation",
+        "video-generation",
+        "mcp",
+        "local"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "影策",
+            "description": "在本地运行开源影策 AI 画布（基于上游 v1.9.2）：独立工作台一键启动、连接模型并管理运行时；Youth 文本模型可同步进画布，画布图片/视频模型可接入 Youth，支持智能体协作与光标跟随。",
+            "tags": [
+              "画布",
+              "文生图",
+              "图生视频",
+              "MCP",
+              "技能库",
+              "本地"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/open-ai-canvas"
       },
       "minAppVersion": "0.5.59"
     }

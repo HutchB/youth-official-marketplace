@@ -33,7 +33,7 @@ function serviceStatus(overrides: Partial<PluginServiceStatus> = {}): PluginServ
 		serviceId: SERVICE_ID,
 		phase: "stopped",
 		installed: true,
-		version: "2.1.0",
+		version: "3.2.6",
 		recentOutput: "",
 		...overrides,
 	};

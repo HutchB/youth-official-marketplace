@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Yingce — your local AI canvas workbench inside Youth",
+      "eyebrow": "AI canvas workbench",
+      "description": "Run the open-source Yingce canvas (built on open-ai-canvas v1.9.2) locally and bring text-to-image, image-to-video, short-drama batches and ecommerce creation into Youth conversations.",
+      "badges": [
+        "Local runtime",
+        "Two-way model bridge",
+        "45 MCP tools",
+        "Visible agent cursor"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "List my canvas projects; create a launch-video one.",
+        "assistant_reply": "3 projects found. Created 'Launch Video' — open it to add nodes."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What you get",
+      "items": [
+        {
+          "title": "A dedicated workbench, ready to use",
+          "description": "Open “Yingce” from the left sidebar to start the canvas, review runtime status, connect models and check for updates on one page — no terminal or extra setup needed.",
+          "icon": "solar:box-linear"
+        },
+        {
+          "title": "Use Youth models inside the canvas",
+          "description": "Youth text models are written into the canvas “Youth” channel through a local bridge; image and video models configured in the canvas can be registered as Youth media providers while keys stay in the canvas.",
+          "icon": "solar:routing-2-linear"
+        },
+        {
+          "title": "Agent collaboration you can watch",
+          "description": "45 MCP tools cover projects, canvases, nodes, workflows and batch generation. When the agent edits the canvas, an open canvas page shows the cursor and highlight so changes are visible.",
+          "icon": "solar:widget-5-linear"
+        },
+        {
+          "title": "Short-drama and ecommerce toolkit",
+          "description": "30 bundled craft skills cover storyboards, prompts, ecommerce main images, detail pages and commerce videos; the canvas runtime skill library can grow further.",
+          "icon": "solar:notebook-bookmark-linear"
+        },
+        {
+          "title": "One-click lifecycle and runtime updates",
+          "description": "The host manages the canvas backend and agent runtime. Start, restart, check for updates and switch runtime builds in place without reinstalling the plugin.",
+          "icon": "solar:play-circle-linear"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Getting started",
+      "items": [
+        {
+          "title": "Open the workbench",
+          "description": "Click “Open workbench” above in the ability detail page, or choose “Yingce” from the left sidebar. In a conversation you can also use the “Yingce” composer chip or the canvas button in the header."
+        },
+        {
+          "title": "Start the canvas",
+          "description": "Click “Start canvas” in the workbench. The first start prepares the local runtime; once ready, open the canvas in a browser tab or the activity panel."
+        },
+        {
+          "title": "Sign in and connect models",
+          "description": "Register or sign in on first use, then sync Youth text models from the “Model bridge” tab or expose canvas image and video models as Youth media providers."
+        },
+        {
+          "title": "Create with the agent",
+          "description": "Turn on the “Yingce” chip in the composer to let the agent list projects, build canvases and run batch generation. The overview tab summarizes model sync and runtime status."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Text models are bridged one way (Youth → canvas). Image and video models travel the other way as Youth media providers; API keys stay inside the canvas. Reference-image upload and pushing generated media back into the canvas are not bridged yet."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "First launch downloads the platform runtime when needed and verifies its sha256. Slow connections may take a few minutes; this dev environment already has v1.9.2 runtime and agent payloads preloaded."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "The “Open workbench” entry on this detail page is provided by a plugin slot. If it is disabled, confirm the plugin is enabled and all 18 permissions are granted."
+    }
+  ]
+}

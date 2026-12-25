@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "影策 —— Youth 里的本地 AI 画布工作台",
+      "eyebrow": "AI 画布工作台",
+      "description": "在本地运行开源影策画布（基于 open-ai-canvas v1.9.2），把文生图、图生视频、短剧批产与电商创作直接接进 Youth 会话。",
+      "badges": [
+        "本地托管",
+        "模型双向衔接",
+        "45 个 MCP 工具",
+        "智能体光标跟随"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "列出我的画布项目，并为产品发布视频创建一个新项目。",
+        "assistant_reply": "找到 3 个项目。已创建项目「产品发布视频」。现在可以在画布中打开它并添加节点。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "核心能力",
+      "items": [
+        {
+          "title": "独立工作台，开箱即用",
+          "description": "从左侧菜单「影策」进入工作台：启动画布、查看运行状态、连接模型与检查更新都在一个页面完成，不需要命令行或额外环境。",
+          "icon": "solar:box-linear"
+        },
+        {
+          "title": "在画布里使用 Youth 模型",
+          "description": "Youth 的文本模型通过本机模型桥写入画布的「Youth」渠道；画布中配置好的图片/视频模型也可以登记为 Youth 媒体 Provider，密钥始终留在画布侧。",
+          "icon": "solar:routing-2-linear"
+        },
+        {
+          "title": "智能体协作，改动画布看得见",
+          "description": "45 个 MCP 工具覆盖项目、画布、节点、工作流与批量生成；智能体修改画布时，打开的画布页面会出现光标与高亮，过程清晰可见。",
+          "icon": "solar:widget-5-linear"
+        },
+        {
+          "title": "短剧与电商创作工具包",
+          "description": "随插件分发 30 个创作技能，覆盖短剧分镜、提示词、电商主图、详情页与带货视频等流程；画布运行时技能库可继续扩展。",
+          "icon": "solar:notebook-bookmark-linear"
+        },
+        {
+          "title": "一键生命周期与运行时更新",
+          "description": "宿主托管画布后端与 Agent 运行时，工作台支持启动、重启、检查更新与就地切换新版运行时，不必反复重装插件。",
+          "icon": "solar:play-circle-linear"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "开始使用",
+      "items": [
+        {
+          "title": "打开工作台",
+          "description": "在能力详情点击上方「打开工作台」按钮，或从左侧菜单选择「影策」。会话中也可以点输入栏的「影策」开关，或使用会话顶栏的画布按钮。"
+        },
+        {
+          "title": "启动画布",
+          "description": "在工作台点「启动画布」。首次启动会准备本地运行时；就绪后可在浏览器标签页或活动面板中打开画布界面。"
+        },
+        {
+          "title": "完成登录并连接模型",
+          "description": "首次打开画布按提示注册/登录。随后在「模型衔接」页同步宿主文本模型，或把画布里的图片/视频模型登记为 Youth 媒体 Provider。"
+        },
+        {
+          "title": "通过智能体创作",
+          "description": "在会话输入栏打开「影策」开关，让智能体列出项目、搭建画布、批量生成；工作台「总览」会汇总模型同步与运行状态。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "文本模型单向桥接（Youth → 画布）；图片/视频模型反向登记为 Youth 媒体 Provider，API Key 留在画布侧。图生图、图生视频的参考图上传与生成结果回灌暂未桥接。"
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "首次启动在需要时下载本平台运行时并校验 sha256，网络较慢时请耐心等待；当前 dev 环境已预置 v1.9.2 运行时与 Agent 载荷，可直接启动。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "能力详情页的「打开工作台」入口来自插件插槽；如果按钮不可用，请先确认插件已启用并授予所需权限（共 18 项）。"
+    }
+  ]
+}

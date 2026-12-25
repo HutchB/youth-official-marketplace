@@ -1,0 +1,344 @@
+{
+  "id": "open-ai-canvas",
+  "name": "%name%",
+  "icon": "assets/icon.png",
+  "version": "0.1.103",
+  "defaultLocale": "zh",
+  "pluginApiVersion": "^2.4.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "openAiCanvas",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.workspace-view",
+    "ui.slot.activity-tab",
+    "ui.slot.ability-detail",
+    "agent.mcp.control",
+    "storage.read",
+    "storage.write",
+    "shell.openExternal",
+    "ai.models.list",
+    "ai.complete",
+    "media.provider.register",
+    "agent.skills.control",
+    "ui.slot.input-action",
+    "ui.slot.tool-call",
+    "ui.slot.turn-card",
+    "ui.slot.header-action",
+    "agent.session.read",
+    "media.generate",
+    "models.manage"
+  ],
+  "providers": {
+    "services": [
+      {
+        "id": "open-ai-canvas",
+        "runtime": {
+          "kind": "host-node",
+          "version": "0.2.69",
+          "entry": "server/boot.mjs",
+          "platforms": {
+            "win32-x64": {
+              "executable": "server/boot.mjs",
+              "artifacts": [
+                {
+                  "sha256": "8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53",
+                  "archive": "file",
+                  "destination": "server/boot.mjs"
+                }
+              ]
+            },
+            "darwin-x64": {
+              "executable": "server/boot.mjs",
+              "artifacts": [
+                {
+                  "sha256": "8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53",
+                  "archive": "file",
+                  "destination": "server/boot.mjs"
+                }
+              ]
+            },
+            "darwin-arm64": {
+              "executable": "server/boot.mjs",
+              "artifacts": [
+                {
+                  "sha256": "8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53",
+                  "archive": "file",
+                  "destination": "server/boot.mjs"
+                }
+              ]
+            },
+            "linux-x64": {
+              "executable": "server/boot.mjs",
+              "artifacts": [
+                {
+                  "sha256": "8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53",
+                  "archive": "file",
+                  "destination": "server/boot.mjs"
+                }
+              ]
+            },
+            "linux-arm64": {
+              "executable": "server/boot.mjs",
+              "artifacts": [
+                {
+                  "sha256": "8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53",
+                  "archive": "file",
+                  "destination": "server/boot.mjs"
+                }
+              ]
+            }
+          }
+        },
+        "process": {
+          "args": [],
+          "env": {
+            "VETTA_SERVICE_PORT": "${VETTA_SERVICE_PORT}",
+            "VETTA_SERVICE_DATA_DIR": "${VETTA_SERVICE_DATA_DIR}",
+            "VETTA_SERVICE_RUNTIME_DIR": "${VETTA_SERVICE_RUNTIME_DIR}",
+            "VETTA_SERVICE_CACHE_DIR": "${VETTA_SERVICE_CACHE_DIR}",
+            "VETTA_SERVICE_SECRET_SESSION_KEY": "${VETTA_SERVICE_SECRET_SESSION_KEY}"
+          }
+        },
+        "credentials": [
+          {
+            "id": "session-key",
+            "bytes": 32
+          }
+        ],
+        "health": {
+          "path": "/api/health/ready",
+          "timeoutMs": 120000
+        }
+      }
+    ]
+  },
+  "agent": {
+    "skillPaths": [
+      "agent/skills"
+    ],
+    "mcpServers": {
+      "open-ai-canvas": {
+        "type": "service",
+        "serviceId": "open-ai-canvas",
+        "path": "/mcp",
+        "displayName": "Open AI Canvas tools",
+        "description": "Manage canvas projects, canvases, nodes and generation tasks through the host agent."
+      }
+    },
+    "skillPresentation": {
+      "defaultVisibility": "visible",
+      "surfaces": {
+        "abilityCatalog": "visible",
+        "agentConfiguration": "visible",
+        "commandPalette": "visible",
+        "pluginDetail": "visible",
+        "skillPicker": "visible"
+      },
+      "skills": {
+        "amazon-a-plus": {
+          "displayName": "%skill.amazon-a-plus.name%",
+          "displayDescription": "%skill.amazon-a-plus.description%"
+        },
+        "amazon-white-background": {
+          "displayName": "%skill.amazon-white-background.name%",
+          "displayDescription": "%skill.amazon-white-background.description%"
+        },
+        "dialogue-and-audio": {
+          "displayName": "%skill.dialogue-and-audio.name%",
+          "displayDescription": "%skill.dialogue-and-audio.description%"
+        },
+        "ecom-main-image-prompts": {
+          "displayName": "%skill.ecom-main-image-prompts.name%",
+          "displayDescription": "%skill.ecom-main-image-prompts.description%"
+        },
+        "em-episode-hooks": {
+          "displayName": "%skill.em-episode-hooks.name%",
+          "displayDescription": "%skill.em-episode-hooks.description%"
+        },
+        "em-iteration": {
+          "displayName": "%skill.em-iteration.name%",
+          "displayDescription": "%skill.em-iteration.description%"
+        },
+        "forest-laoli-h3": {
+          "displayName": "%skill.forest-laoli-h3.name%",
+          "displayDescription": "%skill.forest-laoli-h3.description%"
+        },
+        "hook-3s-script": {
+          "displayName": "%skill.hook-3s-script.name%",
+          "displayDescription": "%skill.hook-3s-script.description%"
+        },
+        "item-detail": {
+          "displayName": "%skill.item-detail.name%",
+          "displayDescription": "%skill.item-detail.description%"
+        },
+        "item-selling-point": {
+          "displayName": "%skill.item-selling-point.name%",
+          "displayDescription": "%skill.item-selling-point.description%"
+        },
+        "kunka-character": {
+          "displayName": "%skill.kunka-character.name%",
+          "displayDescription": "%skill.kunka-character.description%"
+        },
+        "live-stream-clips": {
+          "displayName": "%skill.live-stream-clips.name%",
+          "displayDescription": "%skill.live-stream-clips.description%"
+        },
+        "model-try-on": {
+          "displayName": "%skill.model-try-on.name%",
+          "displayDescription": "%skill.model-try-on.description%"
+        },
+        "multi-angle-set": {
+          "displayName": "%skill.multi-angle-set.name%",
+          "displayDescription": "%skill.multi-angle-set.description%"
+        },
+        "multi-model-shot-prompts": {
+          "displayName": "%skill.multi-model-shot-prompts.name%",
+          "displayDescription": "%skill.multi-model-shot-prompts.description%"
+        },
+        "open-ai-canvas": {
+          "displayName": "%skill.open-ai-canvas.name%",
+          "displayDescription": "%skill.open-ai-canvas.description%"
+        },
+        "product-video-ad": {
+          "displayName": "%skill.product-video-ad.name%",
+          "displayDescription": "%skill.product-video-ad.description%"
+        },
+        "sd-decision-engine": {
+          "displayName": "%skill.sd-decision-engine.name%",
+          "displayDescription": "%skill.sd-decision-engine.description%"
+        },
+        "sd-script-engine": {
+          "displayName": "%skill.sd-script-engine.name%",
+          "displayDescription": "%skill.sd-script-engine.description%"
+        },
+        "seedance-prompt-zh": {
+          "displayName": "%skill.seedance-prompt-zh.name%",
+          "displayDescription": "%skill.seedance-prompt-zh.description%"
+        },
+        "selling-point-storyboard": {
+          "displayName": "%skill.selling-point-storyboard.name%",
+          "displayDescription": "%skill.selling-point-storyboard.description%"
+        },
+        "short-drama-assets": {
+          "displayName": "%skill.short-drama-assets.name%",
+          "displayDescription": "%skill.short-drama-assets.description%"
+        },
+        "short-drama-breakdown": {
+          "displayName": "%skill.short-drama-breakdown.name%",
+          "displayDescription": "%skill.short-drama-breakdown.description%"
+        },
+        "short-drama-edit": {
+          "displayName": "%skill.short-drama-edit.name%",
+          "displayDescription": "%skill.short-drama-edit.description%"
+        },
+        "short-drama-review": {
+          "displayName": "%skill.short-drama-review.name%",
+          "displayDescription": "%skill.short-drama-review.description%"
+        },
+        "short-drama-storyboard": {
+          "displayName": "%skill.short-drama-storyboard.name%",
+          "displayDescription": "%skill.short-drama-storyboard.description%"
+        },
+        "short-drama-video-prompts": {
+          "displayName": "%skill.short-drama-video-prompts.name%",
+          "displayDescription": "%skill.short-drama-video-prompts.description%"
+        },
+        "unboxing-comparison-review": {
+          "displayName": "%skill.unboxing-comparison-review.name%",
+          "displayDescription": "%skill.unboxing-comparison-review.description%"
+        },
+        "visual-comedy-director": {
+          "displayName": "%skill.visual-comedy-director.name%",
+          "displayDescription": "%skill.visual-comedy-director.description%"
+        },
+        "yingce-short-drama-workflow": {
+          "displayName": "%skill.yingce-short-drama-workflow.name%",
+          "displayDescription": "%skill.yingce-short-drama-workflow.description%"
+        }
+      }
+    },
+    "agents": [
+      {
+        "id": "yingce-director",
+        "name": "%agent.director.name%",
+        "description": "%agent.director.description%",
+        "mentionHandle": "yingce",
+        "avatar": "agent/agents/avatars/avatar-yingce-director.png",
+        "systemPromptPath": "agent/agents/yingce-director.md",
+        "abilities": "all",
+        "roles": [
+          "director"
+        ]
+      },
+      {
+        "id": "yingce-writer",
+        "name": "%agent.writer.name%",
+        "description": "%agent.writer.description%",
+        "mentionHandle": "yingce-writer",
+        "avatar": "agent/agents/avatars/avatar-yingce-writer.png",
+        "systemPromptPath": "agent/agents/yingce-writer.md",
+        "abilities": "all",
+        "roles": [
+          "writer"
+        ]
+      },
+      {
+        "id": "yingce-storyboard",
+        "name": "%agent.storyboard.name%",
+        "description": "%agent.storyboard.description%",
+        "mentionHandle": "yingce-storyboard",
+        "avatar": "agent/agents/avatars/avatar-yingce-storyboard.png",
+        "systemPromptPath": "agent/agents/yingce-storyboard.md",
+        "abilities": "all",
+        "roles": [
+          "storyboard"
+        ]
+      },
+      {
+        "id": "yingce-visual",
+        "name": "%agent.visual.name%",
+        "description": "%agent.visual.description%",
+        "mentionHandle": "yingce-visual",
+        "avatar": "agent/agents/avatars/avatar-yingce-visual.png",
+        "systemPromptPath": "agent/agents/yingce-visual.md",
+        "abilities": "all",
+        "roles": [
+          "ecommerce"
+        ]
+      }
+    ],
+    "teams": [
+      {
+        "id": "yingce-studio",
+        "name": "%team.studio.name%",
+        "description": "%team.studio.description%",
+        "members": [
+          {
+            "agent": "yingce-director",
+            "responsibility": "Takes the brief, picks the skill, edits the canvas and reports what changed."
+          },
+          {
+            "agent": "yingce-writer",
+            "responsibility": "Turns a novel, outline or script into episodes, scenes and playable dialogue."
+          },
+          {
+            "agent": "yingce-storyboard",
+            "responsibility": "Turns a script into a shot list with per-shot video prompts."
+          },
+          {
+            "agent": "yingce-visual",
+            "responsibility": "Plans product images, detail pages and commerce video visuals with prompts."
+          }
+        ],
+        "workflowPath": "agent/agents/team-workflow.md"
+      }
+    ]
+  },
+  "description": "%description%",
+  "author": "Youth"
+}

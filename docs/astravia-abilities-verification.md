@@ -22,8 +22,8 @@
 | --- | --- | --- | --- | --- |
 | 1 | web-element-picker | plugin | 0.3.16 | 已验证（用户确认） |
 | 2 | dbx-pro | plugin | 0.4.103（本地修复+UI 对齐原型/自绘弹窗） | 已验证（用户确认）；模块页签/密度与字号/弹窗与下拉限高/窄面板响应式/原生 confirm 与原生控件清理已打包并写入 dev 注册表；斜杠技能修复主仓库提交 22c4f0730 |
-| 3 | free-model-gateway | plugin | 0.0.13 | 已验证（用户确认）；品牌/工程/打包/服务冒烟通过并写入 dev 注册表 |
-| 4 | open-ai-canvas | plugin | 0.1.102 | 待验证 |
+| 3 | free-model-gateway | plugin | 0.0.14 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev |
+| 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 待验证 |
 | 6 | video-downloader | plugin | 2.7.6 | 待验证 |
 | 7 | hanshuang-pojia | plugin | 2.17.45 | 待验证 |
@@ -169,34 +169,66 @@
     - 产物 `.marketplace-build/artifacts/dbx-pro-0.4.103.vettapkg`，sha256 `4ad53adbeb40e132081e0e7d5df0626e8e522280837e0daa9585f2d91eba599c`。安装说明：dev Desktop 仍未运行，已将 0.4.103 解包到 `~/.youth-dev/plugins/dbx-pro/versions/0.4.103` 并同步 `plugins-manifest.json` 与 `abilities.json`；重新启动 dev 实例即可加载。
     - 用户确认：2026-12-25 实测 dbx-pro 0.4.103 通过（「这个插件没有问题了」）；当前累计已验证 2/36 项（web-element-picker、dbx-pro），其余 34 项待逐项验证。
 
-### 3. free-model-gateway 0.0.13
+### 3. free-model-gateway 0.0.14（上游 v3.2.6）
 
-- 结论：**源码导入、品牌转换、测试、构建与市场打包通过；服务运行时本机冒烟通过；dev 注册表已写入，面板与宿主模型同步待用户在 dev 实例实测**。
+- 结论：**0.0.13 已由用户确认；本轮按上游最新 release 升级到 0.0.14 并写入 dev，代码/测试/构建/迁移冒烟/dev 实测通过，随本轮验证记录提交。**
 - 路径：`abilities/plugins/free-model-gateway`
-- 能力说明：随插件分发上游 `our-free-model` v2.1.0 standalone 运行时（`public/ofm-server.zip`），宿主托管启动后把 `/v1/models` 同步为 OpenAI 兼容 provider；页面含一键启停、日志、自启设置与风险声明。上游通道合规风险由用户承担，已保留原 README/页面/双语风险声明。
-- 品牌与工程转换：
-  - `@astravia/plugin-free-model-gateway` → `@vetta-marketplace/free-model-gateway`。
-  - `@astravia-org/*` → `@vetta-org/*`；`${ASTRAVIA_SERVICE_*}` → `${VETTA_SERVICE_*}`；`astravia-plugin://` → `vetta-plugin://`；`.astraviapkg` → `.vettapkg`；文案/README/detail 中的 Astravia 统一为 Youth；`plugin.json author` 统一为 Youth。
-  - `vite.config.ts` 改用 `vettaPluginFederation` 并启用 `hostUi: true`（`Button` / `cn` 走宿主 `@vetta-org/ui` 单例）；`vite.config.ts` 保留 `base: "./"`。
-  - 新增 `vitest.config.ts` 并登记 `npm test`，把上游只在本地说明中提到的 3 个 Vitest 文件纳入市场构建可执行测试。
-  - 源仓库 `package-lock.json` 原本指向 Astravia tooling 的 `file:` 链接，已删除并按 Youth 依赖重新生成；锁定 `@vetta-org/plugin-sdk 0.3.28`、`plugin-vite 0.2.5`、`ui 0.1.6`、`plugin-cli 0.1.12`。
-  - 未改 `public/ofm-server.zip`；其 sha256 与 `plugin.json` 五个平台 artifact 声明一致：`7fba718242b57bcdd0853bf0905d8e186a85ec3462bd268e5b943023931481b5`。
-- 工程验证：
-  - `npm install`、`npm run check`：通过。
-  - `npm test`：**44/44 通过**（controller 22、service-adapter 16、settings 6；覆盖服务安装/启动、模型同步/空列表防误删、forwardKey fail-closed、设置归一化等）。
-  - `npm run build`：通过；`dist/` 包含 `mf-manifest.json`、`style.css` 与 `ofm-server.zip`。
-  - 市场 `node scripts/marketplace.mjs check`：通过。
-  - 市场 `node --test tests/*.test.mjs`：**86/86 通过**（新增 free-model-gateway 的 identity/双语展示资源/打包资源核对）。
-  - 产物 `.marketplace-build/artifacts/free-model-gateway-0.0.13.vettapkg`，sha256 `ef106b1705d3d17820fbc8df8f87c198cca666cd9331e3053aeb8027db2cb9a8`；包内 `dist/ofm-server.zip` 22 entries，sha256 与 manifest 匹配。
-  - 已把插件源码与 `.vetta/marketplace.source.json` 目录项加入 git index（`slug=free-model-gateway`、`version=0.0.13`、minAppVersion 0.5.59），等待用户实测通过后再提交。
-- dev 安装与运行时冒烟：
-  - `plugin-cli add` 在当前运行中的 dev Desktop 上超时（30s `PLUGIN_ACTION_TIMEOUT`，未写入 registry；推测等待宿主安装确认/宿主动作超时）。为不阻塞验证，已按与 dbx-pro 相同方式手工安装：解包到 `~/.youth-dev/plugins/free-model-gateway/versions/0.0.13`，同步 `plugins-manifest.json` 与 `abilities.json`；`activeVersion=0.0.13`、5 个声明权限已授予、en/zh locales 已投影、`dist/ofm-server.zip` 存在。
-  - 用 Node 24 直接运行包内 standalone：`boot.mjs --port 18977 --data-dir <临时目录>`；`GET /health` 返回 `{"ok":true,"service":"our-free-model-standalone","version":"0.1.0"}`。
-  - 从服务生成的 `settings.json` 读取 `forwardKey`（未在日志输出）并带 Bearer 调用 `/v1/models`：HTTP 200，返回 24 个模型 id（例如 `mimo-v2.6-flash-free`、`deepseek-v4.1-flash-free`）。
-  - 强杀首启进程后重新运行 `boot.mjs`：残留 `service.lock` 被自愈清理，第二次 `/health` 通过，验证 Windows 强杀残留锁场景。
-- 待用户实测：
-  - 重启 dev 实例（或重载插件列表）后确认“能力 → 个人 → 插件”显示“免费模型网关”，启用并授权后左侧工作区出现视图。
-  - 面板默认自动安装/启动服务；状态卡变为“运行中”，“已同步模型”数与 `/v1/models` 一致；模型选择器出现 `Free Model（本地网关）` provider。
-  - 手动停止/启动、重新同步、打开管理界面、日志刷新均可用；确认页面风险声明正常显示。
-- 已知环境说明：一次带 `--previous` 的全量 `node scripts/marketplace.mjs build` 在既有 `cli-proxy-api` 依赖安装阶段被本机 npm 12 拦截（`EALLOWREMOTE`，lockfile 含 npmmirror remote tarball），未到达本插件；该问题与本插件无关，本插件已完成 targeted stage、market check 与仓库测试。
-- 用户确认：2026-12-25 实测 free-model-gateway 0.0.13 通过（「这个也没有问题」）；当前累计已验证 3/36 项（web-element-picker、dbx-pro、free-model-gateway），其余 33 项待逐项验证。
+- 上游与版本：
+  - 上游地址：`https://github.com/Ebony-Vinyl/dsh-our-free-model`
+  - 最新 release/tag：`v3.2.6`；上一版内嵌 standalone 为 `v2.1.0`（`/health` 报 `0.1.0`）。
+  - 从 v3.2.6 的 `scripts/pack-standalone.mjs` `standaloneSourceFiles()` 导出 standalone 整树（481 文件，14,804,680 bytes）重建 `public/ofm-server.zip`（483 entries，4,732,296 bytes），保留插件 `boot.mjs` 清理陈旧 `service.lock` 后 `import("./packages/standalone/cli.mjs")` 的包装器。
+  - 同步更新 `plugin.json`（version `0.0.14`、`runtime.version 3.2.6`、五平台 artifact sha256 `cab20e04bb670b7e5eee6018b4be143fd15325d48e59540de8f5fc46be72d786`）、`package.json` / `ability.json` / `README` / 双语 detail / locales / controller 测试 fixture；市场 catalog 描述同步更新。
+- 工程验证与打包：
+  - `npm run check` 通过；`npm test` **44/44 通过**；`npm run build` 通过。
+  - canonical artifact `.marketplace-build/artifacts/free-model-gateway-0.0.14.vettapkg`：22 entries，sha256 `f1afb7135a481f82514180560159721353cf650749e34e08a6045d08156f1f19`。
+- 运行时冒烟与迁移：
+  - 使用 v3.2.6 standalone 启动临时服务：`GET /health` 返回 `{"ok":true,"service":"our-free-model-standalone","product":"standalone","version":"3.2.6",...}`；以服务自生成的 `forwardKey` 带 Bearer 请求 `/v1/models` 返回 200（迁移副本 24 个模型，dev 当前 25 个模型）。
+  - 使用旧 dev 数据副本迁移：保留旧 `settings.json` 中 `forwardKey` 与配置，v3.2.6 正常读取并返回模型列表；验证 Windows 强杀残留 `service.lock` 可由 `boot.mjs` 自愈。
+- dev 安装与实测：
+  - canonical artifact 解包到 `~/.youth-dev/plugins/free-model-gateway/versions/0.0.14`，同步 `plugins-manifest.json` 与 `abilities.json`；5 个权限已授予。
+  - dev Desktop 重启后详情页显示版本 `0.0.14`、上游仓库链接 `https://github.com/Ebony-Vinyl/dsh-our-free-model`；工作台实测显示“运行中”、服务地址 `http://127.0.0.1:52883`、已同步模型 `25`，控制台 0 错误。
+  - 进程路径确认：`~/.youth-dev/plugin-services/free-model-gateway/ofm-gateway/runtime/versions/3.2.6/server/boot.mjs`；`/health` 返回版本 `3.2.6`；带本地密钥 `/v1/models` 返回 25 个模型。
+  - 0.0.13 历史记录：此前已完成 Astravia→Youth 品牌/包名/权限/协议转换，`npm test` 44/44、market test 86/86 通过，用户确认 0.0.13 可用。
+- 用户确认：0.0.13 已确认；0.0.14 升级已完成运行时/迁移冒烟与 dev 实测，随本轮 open-ai-canvas 验证记录一并提交。
+
+### 4. open-ai-canvas 0.1.103（上游 v1.9.2）
+
+- 结论：**底层已从 Astravia 的 1.9.0 载荷切换为上游 `ddcat-ai/open-ai-canvas` 最新 v1.9.2；工作台总览改版、能力详情工作台入口、总览停止/重启控制、CORS/状态广播闪烁修复均完成并通过测试；用户已实测确认。**
+- 路径：`abilities/plugins/open-ai-canvas`
+- 能力说明：开源 AI 画布“影策”的 Youth 插件版。插件前端提供侧栏工作区、活动面板画布页签、输入栏开关、会话顶栏按钮、工具调用卡片与能力详情入口；宿主托管 `host-node` 服务（`server/boot.mjs`）本地拉起画布 Go 后端与前端；文本模型经 `/bridge/v1` 桥接，画布图片/视频模型登记为宿主媒体 Provider；随包附带 45 个 MCP 工具、30 个创作技能与 4 位专家/1 支团队 Agent 配置。
+- 上游与载荷升级（v1.9.0 → v1.9.2）：
+  - 画布上游：`https://github.com/ddcat-ai/open-ai-canvas`，最新 release `v1.9.2`，commit `ff1211f762c9922e5b7ea89e7da69243be1e4c11`。
+  - 不再跟随 Astravia 的 1.9.0 载荷，按上游 v1.9.2 源码本地构建 win32-x64 后端/前端与 Agent 运行时：
+    - 后端 Go 使用 SQLite（CGO），使用便携 WinLibs MinGW gcc 构建；上游克隆在 Windows `core.autocrlf=true` 下会把内嵌许可文件转成 CRLF，导致后端启动时“电商技能许可校验失败”，将 tracked 文本文件统一为 LF 后重构建通过。
+    - 前端 `web` 使用 Bun 构建；`backend/agent-runtime/pi` 使用 `npm ci --omit=dev --ignore-scripts`；使用插件 `scripts/build-service-zip.mjs --backend/--agent-runtime/--payload` 组装。
+  - 产物与校验：
+    - `payload-1.9.2-win32-x64.zip`（234MB，2632 entries，sha256 `50e3175ec5f0bc1811a3f8a1a43d1ea51107d60dcc129026c6318ec679336600`）
+    - `agent-runtime-0.0.1-win32-x64.zip`（66MB，15597 entries，sha256 `634b7eb9948801cf1bdc388dbd56f7524ce68e54868517a212399cc458cf226d`）
+    - `payload-manifest.json`：`payloadVersion 1.9.2`、`upstream v1.9.2`、commit `ff1211f7…`、win32-x64 payload/agent sha 与 bytes。
+  - 真实 shim 冒烟与旧数据迁移：使用 1.9.2 载荷启动 `server/boot.mjs` 成功；旧 dev DB 副本自动从 schema 120 迁移到 121（`yingce` schema 5），`/__canvas/state` 返回 `payloadVersion=1.9.2`、`canvasVersion=v1.9.2`、`canvasCommit=ff1211f7…`、`ready=true`、`backend=true`。
+- CORS 与“信息闪烁”根因修复：
+  - 根因一（用户日志）：插件渲染进程源 `http://127.0.0.1:3020` 请求 shim 的 `/bridge/media/jobs` 触发 Authorization 预检、`/__canvas/agent/events` 建立 EventSource，但 shim 无 OPTIONS 应答与 `Access-Control-Allow-Origin`，浏览器每 1.5–2 秒拦截/重连，日志持续报 CORS 错误且页面闪烁。
+  - 修复：新增 `server/src/http/cors-headers.ts`，仅允许 `null`、`file/app/vetta://`、loopback `http(s)://127.0.0.1|localhost|[::1][:port]`；在 `stable-origin-binding.ts` 的 HTTP 入口对 `/bridge/*`、`/__canvas/*` 统一加 ACAO/Allow-Methods/Allow-Headers/Max-Age/Vary，OPTIONS 返回 204；外部 Origin 不获许可。
+  - 根因二（实测定位的请求风暴）：宿主 `captureOutput` 会把服务每次 stdout/stderr 片段广播成同 phase 的 `SERVICE_STATUS`；旧 `handleStatusChange` 每次都 `confirmReady()/applyReady()`，反复探测并触发 `/__canvas/state`、`/__canvas/features`、`/__canvas/update-check`、`/__canvas/agent/policy` 与模型同步；请求又让后端产生日志，形成反馈环（修复前实测 10 秒内约 260 次 state、130 次 features/update-check/agent-policy，状态反复更新）。
+  - 修复：`handleStatusChange` 仅在 `state.phase !== "running"` 时走 `confirmReady()`；`confirmReady()` 并发去重；`applyReady()` 仅在首次进入 running 时触发同步/拉取；`stateValueEqual` 对对象字段按内容比较避免无效通知；`BridgeExecutor` 上报模型后回调 `probeState()` 刷新读数；shim `POST /bridge/models` 同步更新 `lastPollAt`，首屏无需等待 `/bridge/jobs` 长轮询即显示桥在线。
+  - 回归测试：新增 `src/test/cors-headers.test.ts`（4 项）、`src/test/runtime-status-broadcast.test.ts`（3 项，日志广播不发起请求、applyReady 幂等、停止复位桥状态）、`src/test/bridge-executor.test.ts`（1 项，服务更换后重新上报模型）；`scripts/verify-web-hosting.mjs` 增加预检/外部 Origin/SSE CORS 断言；`scripts/verify-bridge.mjs` 增加“上报模型即视为执行者在线”断言。
+- 页面重设计与能力详情入口：
+  - 工作台总览：`canvas-view.tsx` / `canvas-run-panel.tsx` / `style.css` 重构为办公友好的 B 端信息层级：`max-w-64rem` 顶部品牌+页签、单滚动正文、实心卡片/细边框/轻投影并使用宿主 `Button` 设计系统（移除旧玻璃胶囊样式覆写）；首屏 hero 主操作卡（运行状态、版本、打开画布/重启/停止、进度、稳定 origin 复制）、4 个指标卡（服务状态/宿主文本模型/智能体工具/运行时版本）、左侧“开始使用”4 步清单、右侧“会话与协作”（画布会话/智能体操控/最近工作流）与“版本与更新”；页签文案改为“总览 / 模型衔接 / 能力与工具 / 运行诊断”；locale 中英文各 560 键同步更新。
+  - 能力详情入口：新增 `src/features/ability-detail/ability-workbench-entry.tsx`；`src/index.tsx` 注册 `ctx.ui.registerAbilityDetailSlot({ id: "open-ai-canvas:workbench-entry", abilityId: "open-ai-canvas", component })`，详情页显示“打开影策工作台”卡片、入口说明与主按钮，点击调用 `ctx.ui.openWorkspaceView(VIEW_ID)` 直达 `/workspace/open-ai-canvas/open-ai-canvas-view`，未安装/未启用时禁用；`plugin.json` 新增 `ui.slot.ability-detail` 权限（共 18 项），`scripts/check-permissions.mjs` 守卫，`detail.json` / `detail.zh.json` 同步更新文案与入口说明。
+  - 服务启停与生命周期：运行中总览主操作卡提供“打开画布 / 重启 / 停止”三个动作（停止也可在“运行诊断”底部操作区找到）；停止调用 `controller.stop()`（宿主 `services.stop`），停后状态回 `idle`、清空桥在线与模型读数。启动含义：宿主以受管 `host-node` 拉起随包 `server/boot.mjs` shim 子进程，shim 再拉起画布 `yingce-backend.exe` 并在本机回环端口承载 Web 前端，不是另装一个桌面程序；插件只是 UI 控制台与模型桥。停用/卸载/重载插件或退出 Youth 时由宿主插件生命周期 `stopServices` / `stopAll` 终止服务进程，无需先手点停止；本轮另修复停止再启动后 `BridgeExecutor` 缓存旧 token/模型上报标记导致新 shim 模型清单为空的问题（`resetServiceState()` 重新握手与上报）。
+  - 新增测试：`ability-workbench-entry.test.tsx` 2 项、`canvas-overview.test.tsx` 2 项（idle 启动、running 打开/停止/重启/版本/完成态）、`runtime-status-broadcast.test.ts` 3 项（含停止后状态与桥读数复位）、`bridge-executor.test.ts` 1 项（服务更换后重新上报模型）。
+- 工程验证与产物：
+  - `npm run check` 通过；`npm run test:unit` **103/103 通过**（19 个 Vitest 文件）；`npm test` **全部 20 段通过**（含 `verify:workflow` 19/19、`verify:bridge` 27/27、`verify:web-hosting` 20/20、`verify:payload-sources` 23/23、`verify:origin` 24/24、`verify:mcp-tools` 74/74、`verify:agent-overlay` 93/93、`verify:tool-registry` 9/9、文案 560 键与权限 18 项检查）。
+  - `npm run build` 通过；`server/boot.mjs` 与 `dist/assets/runtime/boot.mjs` 更新为 `runtime.version 0.2.69`、sha256 `8f0014ab9f67f387ef7265a872b1dfb86b07d82e4ad9ed144e3c20e581005a53`（五平台一致）；`release/open-ai-canvas-0.1.103.vettapkg` 262 runtime files。
+  - canonical artifact `.marketplace-build/artifacts/open-ai-canvas-0.1.103.vettapkg`：205 entries，sha256 `fd5f11698ff26a2b706015e401e7ae00bc8a5b9db0ccfebc6cc7a0c571a18c85`。
+  - 市场 `node scripts/marketplace.mjs check` 通过；`node --test tests/*.test.mjs` **87/87 通过**。
+- dev 安装与实测：
+  - canonical artifact 解包到 `~/.youth-dev/plugins/open-ai-canvas/versions/0.1.103`（保留 0.1.102 版本目录），同步 `plugins-manifest.json`（`activeVersion=0.1.103`、18 个权限全授予、locales 投影、`serviceProviders` 指向 runtime 0.2.69）与 `abilities.json`；预置 `runtime/1.9.2`、`runtime/agent-1.9.2` 与 `payload-manifest.json`（仅 win32-x64，本地复用不联网），并在 `plugin-services/.../runtime/versions/0.2.69/server/boot.mjs` 写入新 shim。
+  - 实测流程：扩展中心 → 个人 → 影策点击“查看详情” → 出现“打开影策工作台”卡片 → 点击“打开工作台”跳转 `#/workspace/open-ai-canvas/open-ai-canvas-view` → 点击“启动画布”启动服务；页面显示“运行中 / v1.9.2 / 宿主文本模型 33 / 桥在线 / 智能体工具 45 / 运行时版本 v1.9.2”，标签页切换正常；10 秒网络监听仅 `/bridge/media/jobs` 7 次，控制台错误 0、失败请求 0、5 秒 DOM 变更 0。
+  - 停止/启动复测：点击总览“停止”后页面变为“已停止 / 桥离线 / 宿主文本模型 0”，`http://127.0.0.1:47810` 端口关闭；再点“启动画布”恢复“运行中 / 桥在线 / 33”，桥模型重新上报成功（停止瞬间 SSE/feature 请求出现预期的一次性连接中断日志，不属于 CORS 错误）。
+  - 截图存证（ignored）：`docs/assets-local/canvas-workspace-1.9.2-final.png`。
+  - 0.1.102 历史记录：此前已完成 Astravia→Youth 品牌/包名协议/权限/依赖锁转换与 Windows 假后端适配，91/91 单测、20 段 npm test、market test 87/87 与 0.1.102 打包通过；本轮保留该历史基线并按上述内容升级。
+- 已知发布前置：
+  - Youth 市场仓库尚未上传五平台 1.9.2 载荷 + agent zip 与 `payload-manifest.json`；本地 dev 仅预置 win32-x64，正式发布前需触发 `.github/workflows/build-canvas-payloads.yml` 或手工上传 5 平台资产与清单到 Release；否则新装用户首次启动会报 `payload-unreachable`。
+  - `plugin.json` 中 runtime version 0.2.69 对应的 shim 已同步五平台 sha；发布前需随 `open-ai-canvas-0.1.103.vettapkg` 一起上传。
+- 用户确认：2026-12-26 实测 open-ai-canvas 0.1.103 通过（含工作台入口、页面改版、停止/重新启动与模型桥恢复）；当前累计已验证 4/36 项（web-element-picker、dbx-pro、free-model-gateway、open-ai-canvas），其余 32 项待逐项验证。

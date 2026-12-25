@@ -10,7 +10,7 @@ our-free-model 通过模拟厂商 IDE 客户端复用其免费推理通道，可
 
 ## 它是怎么工作的
 
-- 插件包内 `public/ofm-server.zip`（约 4.6MB，上游运行时全树 + `boot.mjs`）由 `plugin.json` 的 `providers.services[0]` 声明为 `host-node` 运行时；
+- 插件包内 `public/ofm-server.zip`（约 4.7MB，上游运行时全树 + `boot.mjs`）由 `plugin.json` 的 `providers.services[0]` 声明为 `host-node` 运行时；
 - 插件激活后调用 `ctx.services.install()` 把 zip 交给宿主（sha256 校验、原子部署），再 `start()`；宿主用**托管 Node**（22.22.2，随 App 分发）拉起 `server/boot.mjs`，注入 `--port ${VETTA_SERVICE_PORT}` 与 `--data-dir ${VETTA_SERVICE_DATA_DIR}`，健康检查 `/health`（无鉴权，45s 超时）通过即 ready；
 - `boot.mjs` 启动前自愈 `service.lock`：宿主在 Windows 上停服务走 `taskkill /T /F`（上游的 SIGTERM 优雅路径不执行），死锁残留会让下次启动报「数据目录已被占用」，boot 包装探测 pid 存活后清理；
 - ready 后插件读服务数据目录的 `settings.json` 拿到自生成的 `forwardKey`，请求 `/v1/models`，写进宿主模型注册表 `free-model` provider；
@@ -26,8 +26,8 @@ our-free-model 通过模拟厂商 IDE 客户端复用其免费推理通道，可
 
 ## 设计边界
 
-- **自包含外置插件**：运行时随包分发（供应链固定在上游 v2.1.0 的树快照），但**不进 presets、不随 App 分发**，由用户自行安装并承担合规责任。
-- **构建产物只提交 zip**：`server-src/`（上游 vendor 树）与 `dist/` 都不入库，仓库里只提交预打包的 `public/ofm-server.zip`（上游 v2.1.0 树快照）。CI 干净检出时没有上游源码、也只跑 `vite build`，由 vite 把 `public/` 拷进 `dist/`——漏提交 zip 就等于安装后 `dist/ofm-server.zip` 404。zip 的 sha256 必须与 `plugin.json` 五个平台条目的声明一致，防止漂移。
+- **自包含外置插件**：运行时随包分发（供应链固定在上游 v3.2.6 的树快照），但**不进 presets、不随 App 分发**，由用户自行安装并承担合规责任。
+- **构建产物只提交 zip**：`server-src/`（上游 vendor 树）与 `dist/` 都不入库，仓库里只提交预打包的 `public/ofm-server.zip`（上游 v3.2.6 树快照）。CI 干净检出时没有上游源码、也只跑 `vite build`，由 vite 把 `public/` 拷进 `dist/`——漏提交 zip 就等于安装后 `dist/ofm-server.zip` 404。zip 的 sha256 必须与 `plugin.json` 五个平台条目的声明一致，防止漂移。
 - **单进程单端点**：一个 owned provider（`free-model`）承载全部模型，`api: "openai-completions"`，`baseUrl = <服务地址>/v1`。
 - **防误删**：`replaceOwnedProviders` 是原子快照（省略即删除），上游一次空响应会被拒绝同步，绝不把用户已可用的模型列表清空。
 - **密钥零明文**：forwardKey 每次同步时从服务数据目录读取、即取即用，不写进插件配置、不进日志（宿主对服务 stdout 做密钥脱敏）。
