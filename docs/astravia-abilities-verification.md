@@ -372,7 +372,7 @@
 - 结论：**全部导入、转换、登记目录并写入 dev 技能清单。**
 - 转换：包内 Astravia 残留清零（brand 扫描通过）；catalog 新增 5 条 skill 条目（名称/双语描述/分类取自上游并去品牌化，author Youth）。dev 侧解包到 `~/.youth-dev/skills/<slug>` 并写 `skills-manifest.json` + `abilities.json`（`skill:<slug>`）。
 - kali-linux（安全）说明：该技能是官方 Kali Linux 运行时的按需供给器（Windows 走 WSL2 发行版、macOS/Linux 走 kalilinux/kali-rolling 容器），自带 16 个场景手册与 270 条工具参考，明确“范围与破坏性操作由对话与用户决定、全部命令进审计日志”。保留导入；使用时仍应只针对已授权目标。
-- 验证口径：skill 无可运行单测；验证 = frontmatter/路由结构完整（上游自带 README 与 references 相互引用在目录测试里核对）、市场 118/118、dev 技能清单落位。触发效果需在真实会话里由用户试用（例如让 Agent 用 tailored-resume-generator 改一份简历）。
+- 验证口径：skill 无可运行单测；验证 = frontmatter/路由结构完整（上游自带 README 与 references 相互引用在目录测试里核对）、市场 118/118、dev 技能清单落位。重启 dev Electron 后，扩展中心个人页「技能」计数 30，五个新技能（Resume Tailoring / Codebase Migration and Refactoring / Kali Linux / Qiushi Methodology / Matt Pocock Engineering Workflows）全部可见（截图 `docs/assets-local/dev-personal-abilities.png`）；触发效果需在真实会话里由用户试用（例如让 Agent 用 tailored-resume-generator 改一份简历）。
 
 ### 36. zread 1.0.2（MCP）
 
