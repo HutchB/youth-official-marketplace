@@ -19,7 +19,10 @@
       }
     ],
     "i18n": {
-      "zh": { "path": "detail.zh.json" }
+      "zh": {
+        "path": "detail.zh.json"
+      }
     }
-  }
+  },
+  "name": "xlsx"
 }

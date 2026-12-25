@@ -26,11 +26,40 @@ vi.mock("@vetta-org/plugin-sdk", () => ({
 // Stands in for the host's chat renderer; records what the panel hands it.
 vi.mock("@vetta-org/theme-ui/plugin-ui", () => ({
 	Markdown: ({ text, isStreamingTail }: { text: string; isStreamingTail?: boolean }) => (
-		<div data-testid="host-markdown" data-streaming={isStreamingTail ? "true" : "false"}>
+		<div data-testid="markdown-text" data-streaming={isStreamingTail ? "true" : "false"}>
 			{text}
 		</div>
 	),
 }));
+
+// 宿主 UI 包（.tooling 里的 junction）自带一份 React，与测试这一份不是同一实例，
+// 真实组件一进 DOM 就 `useMemo` 读 null。面板测试关心行为，所以设计系统换成最薄的替身。
+vi.mock("@vetta-org/ui", async () => {
+	const React = await import("react");
+	const el = (tag: string) =>
+		React.forwardRef<HTMLElement, Record<string, unknown>>((props, ref) => {
+			const { children, className, ...rest } = props as { children?: React.ReactNode; className?: string };
+			return React.createElement(tag, { ...rest, ref, className: typeof className === "string" ? className : undefined }, children);
+		});
+	const box = el("div");
+	const button = el("button");
+	return {
+		cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(" "),
+		Button: button,
+		ButtonGroup: box,
+		ButtonGroupItem: button,
+		Popover: ({ children }: { children?: React.ReactNode }) => React.createElement("div", null, children),
+		PopoverTrigger: el("span"),
+		PopoverContent: box,
+		DropdownMenu: ({ children }: { children?: React.ReactNode }) => React.createElement("div", null, children),
+		DropdownMenuTrigger: el("span"),
+		DropdownMenuContent: box,
+		DropdownMenuLabel: box,
+		DropdownMenuRadioGroup: box,
+		DropdownMenuRadioItem: button,
+		Spin: () => React.createElement("span", { "data-testid": "spin" }),
+	};
+});
 
 beforeAll(() => {
 	Element.prototype.scrollIntoView ??= () => {};
@@ -97,8 +126,8 @@ describe("SideChatPanel", () => {
 
 		expect(screen.getByText(en["suggest.status"])).toBeTruthy();
 		// Streamdown wraps streamed words in their own spans, so match on the thread text.
-		await waitFor(() => expect(screen.getByTestId("host-markdown").textContent).toBe("It is"));
-		expect(screen.getByTestId("host-markdown").dataset.streaming).toBe("true");
+		await waitFor(() => expect(screen.getByTestId("markdown-text").textContent).toBe("It is"));
+		expect(screen.getByTestId("markdown-text").dataset.streaming).toBe("true");
 		expect(screen.getByRole("button", { name: en["composer.stop"] })).toBeTruthy();
 
 		const request = host.stream.mock.calls[0]?.[0];
@@ -107,8 +136,9 @@ describe("SideChatPanel", () => {
 		expect(request?.maxTokens).toBeGreaterThan(0);
 
 		await act(async () => release());
-		await waitFor(() => expect(screen.getByTestId("host-markdown").textContent).toBe("It is **refactoring** the parser."));
-		expect(screen.getByTestId("host-markdown").dataset.streaming).toBe("false");
+		// 本地渲染器解析 Markdown，DOM 文本里不含 `**`；交给输入框的仍是原文（下一条断言）。
+		await waitFor(() => expect(screen.getByTestId("markdown-text").textContent).toBe("It is refactoring the parser."));
+		expect(screen.getByTestId("markdown-text").dataset.streaming).toBe("false");
 		expect(screen.getByRole("button", { name: en["composer.send"] })).toBeTruthy();
 
 		await user.click(screen.getByRole("button", { name: en["reply.toMain"] }));

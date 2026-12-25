@@ -36,7 +36,7 @@ describe("switching a provider on", () => {
     expect(billionContext.providers?.find((provider) => provider.id === "deepseek")?.gateway).toEqual(GATEWAY);
   });
 
-  it("leaves the switch off when the user declines Vetta's confirmation", async () => {
+  it("leaves the switch off when the user declines Youth's confirmation", async () => {
     const f = fixture({ status: { phase: "stopped", installed: true }, providers: [DEEPSEEK], storage: { "settings.json": '{"schemaVersion":1,"autoStart":false}' } });
     f.declineConfirmation();
     const billionContext = open(f);
@@ -70,7 +70,7 @@ describe("switching a provider on", () => {
   });
 });
 
-describe("when Vetta starts the plugin", () => {
+describe("when Youth starts the plugin", () => {
   it("starts the service when a provider is switched on", async () => {
     const f = fixture({ status: { phase: "stopped", installed: true }, providers: [DEEPSEEK], switchedOn: ["deepseek"] });
 
@@ -102,7 +102,7 @@ describe("when Vetta starts the plugin", () => {
   });
 });
 
-describe("keeping the proxy in step with Vetta", () => {
+describe("keeping the proxy in step with Youth", () => {
   it("rewrites the windows and reloads the running proxy when the provider list changes", async () => {
     vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     const f = fixture({ providers: [DEEPSEEK], switchedOn: ["deepseek"] });

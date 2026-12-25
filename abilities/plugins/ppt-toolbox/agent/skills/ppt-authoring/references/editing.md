@@ -5,18 +5,18 @@ Prefer surgical edits. There are two safe paths:
 ## A. Zero-loss OOXML edit (recommended when animations/media/layout must survive)
 
 ```bash
-python3 "$SKILL_DIR/scripts/ppt_unpack.py" in.pptx work --force
+python3 "$SKILL_DIR/../ppt-master/scripts/ppt_unpack.py" in.pptx work --force
 # edit only the parts you need under work/ (usually ppt/slides/slideN.xml, ppt/media/, rels)
-python3 "$SKILL_DIR/scripts/ppt_pack.py" work out.pptx
-python3 "$SKILL_DIR/scripts/ppt_validate.py" out.pptx
+python3 "$SKILL_DIR/../ppt-master/scripts/ppt_pack.py" work out.pptx
+python3 "$SKILL_DIR/../ppt-master/scripts/pptx_delivery_check.py" out.pptx
 ```
 
-Use `lxml.etree` with namespaces from `_ppt_common.py` (`SKILL_DIR` is the absolute path given in the skill prompt, not an environment variable — substitute it directly):
+Use `lxml.etree` with namespaces from `_ppt_common.py`:
 ```python
-import sys
-sys.path.insert(0, r"<SKILL_DIR>/scripts")   # 替换成技能提示给出的绝对路径
-from _ppt_common import parse_xml, serialize_xml, qn, ordered_slide_parts
-# 用 ordered_slide_parts(entries) 取真实放映顺序；读取 work/ppt/slides/<name>，改 <a:t> 或插入元素后写回
+import sys, os
+sys.path.insert(0, os.path.join(os.environ["SKILL_DIR"], "..", "ppt-master", "scripts"))
+from _ppt_common import parse_xml, serialize_xml, qn, slide_parts, qn
+# read work/ppt/slides/slide1.xml, change <a:t> text or insert elements, write bytes back
 ```
 - Keep `p:sld` children in order: `p:cSld`, `p:clrMapOvr`, `p:transition`, `p:timing`, `p:extLst`.
 - Relationship targets are relative to the source part directory; add missing rels to `<part dir>/_rels/<name>.rels`.

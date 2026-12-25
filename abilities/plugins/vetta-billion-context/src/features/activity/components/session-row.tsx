@@ -1,11 +1,9 @@
 import { useTranslation } from "@vetta-org/plugin-sdk";
 import { type ReactElement } from "react";
 import type { ProxySession } from "../../../domain/proxy-activity";
+import { Icon } from "../../../shared/components/icon";
 import { countKey } from "../../../shared/formatters/count-key";
 import { formatTokenCount } from "../../../shared/formatters/token-count";
-
-const FOLDED_STRIPES =
-  "bg-primary/15 [background-image:repeating-linear-gradient(135deg,color-mix(in_srgb,var(--primary)_45%,transparent)_0_2px,transparent_2px_6px)]";
 
 /**
  * One conversation the proxy handled. The bar is the model's context window:
@@ -26,18 +24,23 @@ export function SessionRow({ session }: { session: ProxySession }): ReactElement
     t(countKey("activity.session.requests", session.requests), { count: session.requests })
   ];
   return (
-    <li className="space-y-1.5 py-2.5">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="min-w-0 truncate text-sm text-foreground">{session.title ?? t("activity.session.untitled")}</p>
-        {session.model ? <span className="shrink-0 text-xs text-muted-foreground">{session.model}</span> : null}
+    <li className="rounded-lg px-3 py-3 transition-colors hover:bg-[var(--bc-wash)]">
+      <div className="flex items-center justify-between gap-4">
+        <p className="min-w-0 truncate text-[13px] font-medium text-foreground">{session.title ?? t("activity.session.untitled")}</p>
+        {session.model ? (
+          <span className="bc-inset shrink-0 px-1.5 py-0.5 text-[11px] text-muted-foreground">{session.model}</span>
+        ) : null}
       </div>
       {contextWindow ? (
-        <div className="flex h-1.5 overflow-hidden rounded-sm bg-muted" aria-hidden="true">
+        <div className="mt-2.5 flex h-1.5 overflow-hidden rounded-full bg-[var(--bc-well)]" aria-hidden="true">
           <span className="bg-primary" style={{ width: `${used * 100}%` }} />
-          <span className={FOLDED_STRIPES} style={{ width: `${folded * 100}%` }} />
+          <span className="bc-stripes" style={{ width: `${folded * 100}%` }} />
         </div>
       ) : null}
-      <p className="text-xs text-muted-foreground">{facts.join(" · ")}</p>
+      <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted-foreground">
+        <Icon name="compress" className="size-3" />
+        <span>{facts.join(" · ")}</span>
+      </p>
     </li>
   );
 }

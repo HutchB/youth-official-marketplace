@@ -1,16 +1,16 @@
 {
   "name": "@vetta-marketplace/ego",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "vite build",
     "check": "tsc --noEmit",
     "test": "vitest run",
+    "docs": "vetta-plugin-cli docs",
     "dev": "vetta-plugin dev",
     "pack": "vetta-plugin pack",
     "validate": "vetta-plugin validate",
-    "docs": "vetta-plugin-cli docs",
     "install:vetta": "vite build && vetta-plugin pack && vetta-plugin-cli add ."
   },
   "devDependencies": {

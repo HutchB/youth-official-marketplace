@@ -1,7 +1,7 @@
 {
   "id": "vetta-billion-context",
   "name": "%name%",
-  "version": "0.2.0",
+  "version": "0.2.10",
   "icon": "assets/icon.png",
   "pluginApiVersion": "^2.19.0",
   "entry": "dist/mf-manifest.json",
@@ -15,6 +15,7 @@
   "permissions": [
     "ui.slot.ability-detail",
     "ui.slot.workspace-view",
+    "ui.slot.turn-card",
     "models.gateway",
     "storage.read",
     "storage.write",
@@ -33,7 +34,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -43,7 +44,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -53,7 +54,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -63,7 +64,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -73,7 +74,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -83,7 +84,7 @@
               "executable": "service/node_modules/billion-context/dist/index.js",
               "artifacts": [
                 {
-                  "sha256": "92b09b1c383bdba00198c0a9ec91617884413c8f22c9c3188aa1d1dcf9e4b3f3",
+                  "sha256": "3c533afc0b82d41dcebe5f4d3512601a760931a4151c493ba997b2bb7cbef66e",
                   "archive": "zip",
                   "destination": "service"
                 }

@@ -17,9 +17,11 @@ const SPARKLINE_HEIGHT = 120;
 export function SpeedPanel({
 	snapshot,
 	history,
+	stale,
 }: {
 	snapshot: GenerationMetricsSnapshot;
 	history: readonly SpeedSample[];
+	stale: boolean;
 }) {
 	const { t } = useTranslation();
 	const readout = toSpeedReadout(snapshot);
@@ -32,15 +34,31 @@ export function SpeedPanel({
 		);
 	}
 
-	const live = readout.state === "live";
-	const running = turn?.status === "running";
+	const live = readout.state === "live" && !stale;
+	const running = turn?.status === "running" && !stale;
+	// 大号速度：生成中看最近 2 秒（始终估算），轮次结束后看整轮平均，其余看本次调用平均。
+	// 停更时同样退到结算值：详情页在会话结束后应当显示最终数字，而不是一片横杠。
 	const hero = live
 		? { value: readout.tokensPerSecond, approximate: true, caption: t("details.liveSpeed") }
 		: turn && !running
 			? { value: turn.tokensPerSecond, approximate: turn.estimated, caption: t("details.turnAverage") }
-			: { value: call.tokensPerSecond, approximate: call.estimated, caption: t("details.callAverage") };
+			: stale
+				? {
+						value: turn?.tokensPerSecond ?? call.tokensPerSecond,
+						approximate: turn ? turn.estimated : call.estimated,
+						caption: turn ? t("details.turnAverage") : t("details.callAverage"),
+					}
+				: { value: call.tokensPerSecond, approximate: call.estimated, caption: t("details.callAverage") };
 	const heroText = formatSpeed(hero.value, hero.approximate).replace(/ tok\/s$/, "");
-	const status = running ? t(`phase.${snapshot.phase}`) : t(`turnStatus.${turn?.status ?? "completed"}`);
+	// 轮次已有终态就是终态，哪怕这次调用漏了结束事件；只有「还在跑」才需要停更文案。
+	const status =
+		turn && turn.status !== "running"
+			? t(`turnStatus.${turn.status}`)
+			: stale
+				? t("readout.ended")
+				: running
+					? t(`phase.${snapshot.phase}`)
+					: t("turnStatus.completed");
 	const showEstimateNote = hero.approximate || call.estimated;
 
 	return (
@@ -66,7 +84,12 @@ export function SpeedPanel({
 					<span className="truncate text-xs text-muted-foreground">{t("details.trend")}</span>
 				</div>
 				<div className="mt-auto flex flex-col gap-1 text-xs text-muted-foreground">
-					<span className="truncate">{t("details.model", { value: call.model?.id ?? "—" })}</span>
+					{/* 模型 ID 可能很长（provider/model/...），truncate 负责省略号；
+					 * 额外加 title 让鼠标悬停能看到完整名。不改布局、不新增样式类。 */}
+					<span className="truncate" title={call.model?.id ?? undefined}>
+						{t("details.model", { value: call.model?.id ?? "—" })}
+					</span>
+					{/* estimated 时才可见；隐藏时仍占位，布局与数据无关。 */}
 					<span className="truncate" style={{ visibility: showEstimateNote ? "visible" : "hidden" }}>
 						{t("details.estimatedNote")}
 					</span>
@@ -91,6 +114,8 @@ export function SpeedPanel({
 					<span className="text-xs font-semibold text-foreground">{t("details.usage")}</span>
 					<TokenUsageBar
 						usage={call.usage}
+						// provider 不报 usage 时（估算模式）至少显示估算的输出 token，而不是四行全是「—」。
+						fallbackOutput={call.outputTokens > 0 ? { tokens: call.outputTokens, estimated: call.estimated } : undefined}
 						labels={{
 							input: t("metric.inputTokens"),
 							cacheRead: t("metric.cacheRead"),

@@ -171,14 +171,14 @@ export function buildHandoffPrompt(input: HandoffInput): string {
                 ...(cn
                     ? [
                           `用 \`gh issue view ${item.number} -R ${item.repo} --comments\` 读取内容和全部讨论，弄清期望的行为。信息不足、无法复现或不该修改时先停下，说明原因并附一份回复草稿。`,
-                          `用 \`git status\` 确认工作区干净，有未提交改动先告诉我，不要丢弃；然后基于默认分支的最新代码新建分支（例如 \`fix/issue-${item.number}\`）。`,
+                          `用 \`gh repo view ${item.repo} --json defaultBranchRef -q .defaultBranchRef.name\` 确认默认分支；用 \`git status\` 确认工作区干净，有未提交改动先告诉我，不要丢弃；基于默认分支最新代码新建分支（例如 \`fix/issue-${item.number}\`）。`,
                           "定位相关代码；如果是 bug，先复现，能写测试就先补一个会失败的测试。",
                           "完成修改，并在本地运行相关测试或检查确认通过。",
                           `总结根因、改动和测试结果，按仓库已有风格起草提交信息和 PR 标题、描述，描述里写上 \`Fixes #${item.number}\`。`,
                       ]
                     : [
                           `Read it and the full discussion with \`gh issue view ${item.number} -R ${item.repo} --comments\` and work out the expected behavior. If it lacks information, cannot be reproduced or should not be changed, stop and explain why with a draft reply.`,
-                          `Check \`git status\` is clean; if there are uncommitted changes, tell me instead of discarding them. Then create a branch from the latest default branch (e.g. \`fix/issue-${item.number}\`).`,
+                          `Confirm the default branch with \`gh repo view ${item.repo} --json defaultBranchRef -q .defaultBranchRef.name\`; check \`git status\` is clean (tell me instead of discarding uncommitted changes), then create a branch from the latest default branch (e.g. \`fix/issue-${item.number}\`).`,
                           "Find the relevant code; for a bug, reproduce it first and add a failing test when practical.",
                           "Make the change and run the relevant tests or checks locally to confirm.",
                           `Summarize the root cause, the change and test results, and draft a commit message plus PR title and description in the repository's style, including \`Fixes #${item.number}\`.`,

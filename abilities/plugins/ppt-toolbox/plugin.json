@@ -1,33 +1,47 @@
 {
-	"id": "ppt-toolbox",
-	"name": "%plugin.name%",
-	"icon": "assets/icon.png",
-	"version": "0.2.1",
-	"defaultLocale": "en",
-	"pluginApiVersion": "^2.0.0",
-	"entry": "dist/mf-manifest.json",
-	"moduleFederation": {
-		"remoteName": "ppt_toolbox",
-		"expose": "./plugin"
-	},
-	"permissions": [
-		"agent.skills.control"
-	],
-	"agent": {
-		"skillPaths": [
-			"agent/skills"
-		],
-		"skillPresentation": {
-			"defaultVisibility": "hidden",
-			"skills": {
-				"ppt-authoring": {
-					"defaultVisibility": "visible",
-					"displayName": "%skill.name%",
-					"displayDescription": "%skill.description%"
-				}
-			}
-		}
-	},
-	"description": "%plugin.description%",
-	"author": "rggameffl1"
+  "id": "ppt-toolbox",
+  "name": "%plugin.name%",
+  "icon": "assets/icon.png",
+  "version": "0.4.12",
+  "defaultLocale": "en",
+  "pluginApiVersion": "^2.0.0",
+  "entry": "dist/mf-manifest.json",
+  "styles": [
+    "dist/style.css"
+  ],
+  "moduleFederation": {
+    "remoteName": "ppt_toolbox",
+    "expose": "./plugin"
+  },
+  "permissions": [
+    "ui.slot.workspace-view",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "agent.skills.control",
+    "agent.session.write",
+    "fs.read",
+    "fs.write"
+  ],
+  "agent": {
+    "skillPaths": [
+      "agent/skills"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "hidden",
+      "skills": {
+        "ppt-authoring": {
+          "defaultVisibility": "hidden",
+          "displayName": "%skill.name%",
+          "displayDescription": "%skill.description%"
+        },
+        "ppt-master": {
+          "defaultVisibility": "visible",
+          "displayName": "%skill.master.name%",
+          "displayDescription": "%skill.master.description%"
+        }
+      }
+    }
+  },
+  "description": "%plugin.description%",
+  "author": "rggameffl1"
 }

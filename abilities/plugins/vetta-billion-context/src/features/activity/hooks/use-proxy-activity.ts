@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { BillionContext } from "../../../billion-context";
 import type { ProxyActivity } from "../../../domain/proxy-activity";
 import { toDisplayErrorMessage } from "../../../error-message";
@@ -13,6 +13,8 @@ const ACTIVITY_REFRESH_MS = 5_000;
 export function useProxyActivity(billionContext: BillionContext, serviceReady: boolean) {
   const [activity, setActivity] = useState<ProxyActivity>();
   const [error, setError] = useState<string>();
+  const [reloadToken, setReloadToken] = useState(0);
+  const refresh = useCallback(() => setReloadToken((token) => token + 1), []);
 
   useEffect(() => {
     if (!serviceReady) {
@@ -48,7 +50,7 @@ export function useProxyActivity(billionContext: BillionContext, serviceReady: b
       clearInterval(timer);
       document.removeEventListener("visibilitychange", read);
     };
-  }, [billionContext, serviceReady]);
+  }, [billionContext, serviceReady, reloadToken]);
 
-  return { activity, error };
+  return { activity, error, refresh };
 }

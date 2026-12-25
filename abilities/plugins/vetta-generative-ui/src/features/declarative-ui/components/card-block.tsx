@@ -12,7 +12,7 @@ interface CardBlockProps {
 
 export function CardBlock({ title, description, blocks, path, env }: CardBlockProps) {
     return (
-        <section className="rounded-2xl bg-muted/60 p-5">
+        <section className="min-w-0 rounded-2xl bg-muted/60 p-4 @lg:p-5">
             {title || description ? (
                 <header className="mb-4">
                     {title ? <h4 className="text-sm font-semibold text-foreground">{title}</h4> : null}

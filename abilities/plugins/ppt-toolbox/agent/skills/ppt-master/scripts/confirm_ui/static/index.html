@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">PPT Master - Confirm Design</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="topbar">
+            <div id="topbar-inner">
+                <div class="brand-row">
+                    <img class="brand-icon" src="/static/brand-icon.png" alt="">
+                    <span class="brand-name">PPT 工具箱</span>
+                    <span class="brand-sep">/</span>
+                    <span class="brand-project" id="brand-project">确认设计</span>
+                </div>
+
+                <nav id="stage-nav" class="stage-nav" aria-label="Confirm stages">
+                    <div class="stage-step" data-stage="1">
+                        <span class="stage-step-no" data-step-no>1</span>
+                        <span class="stage-step-label" data-step-label></span>
+                    </div>
+                    <span class="stage-chevron" aria-hidden="true">›</span>
+                    <div class="stage-step" data-stage="2">
+                        <span class="stage-step-no" data-step-no>2</span>
+                        <span class="stage-step-label" data-step-label></span>
+                    </div>
+                    <span class="stage-chevron" aria-hidden="true">›</span>
+                    <div class="stage-step" data-stage="3">
+                        <span class="stage-step-no" data-step-no>3</span>
+                        <span class="stage-step-label" data-step-label></span>
+                    </div>
+                </nav>
+
+                <div class="topbar-right">
+                    <div class="lang-select">
+                        <button id="btn-lang-toggle" class="lang-select-btn" type="button" title="Switch language" aria-haspopup="listbox" aria-expanded="false"><span id="lang-current"></span><span class="lang-caret" aria-hidden="true">▾</span></button>
+                        <ul id="lang-menu" class="lang-menu" role="listbox" hidden>
+                            <li role="option" tabindex="0" aria-selected="false" data-lang="zh">中文</li>
+                            <li role="option" tabindex="0" aria-selected="false" data-lang="en">English</li>
+                            <li role="option" tabindex="0" aria-selected="false" data-lang="ja">日本語</li>
+                        </ul>
+                    </div>
+                    <span class="port-pill"><span class="port-dot"></span><span id="server-port">127.0.0.1:5050</span></span>
+                </div>
+
+                <div class="topbar-titles" hidden>
+                    <h1 data-i18n="page_title">PPT Master - Confirm Design</h1>
+                    <p id="topbar-hint" data-i18n="topbar_hint">After confirming, return to the chat and say “done”.</p>
+                </div>
+            </div>
+        </header>
+
+        <div id="app-body">
+            <main id="form">
+                <div id="stage-head">
+                    <h2 id="stage-heading"></h2>
+                    <p id="stage-sub"></p>
+                    <span id="stage-meta" class="stage-meta"></span>
+                </div>
+                <div id="loading" data-i18n="loading">Loading recommendations…</div>
+                <div id="error" style="display:none;"></div>
+                <div id="sections" style="display:none;"></div>
+            </main>
+
+            <aside id="summary-side" aria-label="Summary">
+                <section id="side-preview-card" class="side-card side-preview-card">
+                    <div class="side-card-title" id="side-preview-title"></div>
+                    <div id="topbar-preview"></div>
+                    <div class="side-card-note" id="side-preview-note"></div>
+                </section>
+                <div id="side-summary"></div>
+            </aside>
+        </div>
+
+        <footer id="actionbar" style="display:none;">
+            <div class="action-copy">
+                <div id="action-stage" class="action-stage"></div>
+                <div id="action-hint" class="action-hint"></div>
+            </div>
+            <span id="confirm-status"></span>
+            <button id="btn-prev-stage" class="btn-ghost" type="button" style="display:none;"></button>
+            <button id="btn-back-chat" class="btn-ghost" type="button"></button>
+            <button id="btn-confirm" data-i18n="btn_confirm">Confirm</button>
+        </footer>
+    </div>
+
+    <div id="confirmed-overlay" style="display:none;">
+        <div class="cf-card">
+            <div class="cf-mark" aria-hidden="true">✓</div>
+            <div class="cf-title">✓ Confirmed</div>
+            <div class="cf-hint">Your choices are saved. You can close this page.</div>
+            <button id="btn-close-confirmed" class="btn-primary-soft" type="button"></button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

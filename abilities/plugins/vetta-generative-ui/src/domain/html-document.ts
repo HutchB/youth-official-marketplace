@@ -57,7 +57,7 @@ export const SANDBOX_LIBS = ["tailwind", "chartjs"] as const;
 export type SandboxLib = (typeof SANDBOX_LIBS)[number];
 export type SandboxLibSources = Partial<Record<SandboxLib, string>>;
 
-/** Tailwind without preflight, wired to the host theme so `bg-primary`, `text-muted-foreground` etc. match Vetta. */
+/** Tailwind without preflight, wired to the host theme so `bg-primary`, `text-muted-foreground` etc. match Youth. */
 const TAILWIND_THEME = `@layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);
@@ -93,7 +93,7 @@ export const THEME_VARIABLES: Record<Exclude<keyof HostPalette, "colorScheme">, 
 
 const BRIDGE_SCRIPT = `(function(){var S=${JSON.stringify(BRIDGE_SOURCE)},V=${JSON.stringify(THEME_VARIABLES)};function post(m){m.source=S;parent.postMessage(m,"*")}
 window.vetta={palette:["#6366f1","#14b8a6","#f59e0b","#ec4899","#0ea5e9","#84cc16","#a855f7","#f97316"],sendPrompt:function(t){if(typeof t==="string"&&t.trim())post({kind:"prompt",text:t.slice(0,4000)})}};
-function report(){post({kind:"resize",height:Math.ceil(Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0))})}
+function report(){var d=document.documentElement,b=document.body;var w=Math.max(d.scrollWidth,b?b.scrollWidth:0);post({kind:"resize",height:Math.ceil(Math.max(d.scrollHeight,b?b.scrollHeight:0)),overflowX:w>Math.ceil(d.clientWidth)+1})}
 window.addEventListener("message",function(e){var d=e.data;if(e.source!==parent||!d||d.source!==S||d.kind!=="theme"||!d.palette)return;var r=document.documentElement.style;for(var k in V){var v=d.palette[k];if(typeof v==="string")r.setProperty(V[k],v.replace(/[<>;{}]/g,""))}if(d.palette.colorScheme==="dark"||d.palette.colorScheme==="light")r.colorScheme=d.palette.colorScheme});
 function edge(){var e=document.scrollingElement||document.documentElement,t=e.scrollTop,m=e.scrollHeight-e.clientHeight;post({kind:"scroll",top:t<=1,bottom:m-t<=1})}
 window.addEventListener("scroll",edge,{passive:true});
@@ -122,7 +122,10 @@ export function buildHtmlDocument(html: string, palette: HostPalette, libs: Sand
     return `<!doctype html><html><head>${head}</head><body>${html}</body></html>`;
 }
 
-export type BridgeMessage = { kind: "resize"; height: number } | { kind: "prompt"; text: string } | { kind: "scroll"; top: boolean; bottom: boolean };
+export type BridgeMessage =
+    | { kind: "resize"; height: number; overflowX?: boolean }
+    | { kind: "prompt"; text: string }
+    | { kind: "scroll"; top: boolean; bottom: boolean };
 
 /** Narrows an untrusted postMessage payload from the sandboxed view. */
 export function parseBridgeMessage(data: unknown): BridgeMessage | null {
@@ -130,7 +133,10 @@ export function parseBridgeMessage(data: unknown): BridgeMessage | null {
     const message = data as Record<string, unknown>;
     if (message.source !== BRIDGE_SOURCE) return null;
     if (message.kind === "resize" && typeof message.height === "number" && Number.isFinite(message.height)) {
-        return { kind: "resize", height: message.height };
+        // overflowX 只在对方给得出布尔值时才带上：老消息形态（只有 height）依然成立。
+        return typeof message.overflowX === "boolean"
+            ? { kind: "resize", height: message.height, overflowX: message.overflowX }
+            : { kind: "resize", height: message.height };
     }
     if (message.kind === "scroll" && typeof message.top === "boolean" && typeof message.bottom === "boolean") {
         return { kind: "scroll", top: message.top, bottom: message.bottom };

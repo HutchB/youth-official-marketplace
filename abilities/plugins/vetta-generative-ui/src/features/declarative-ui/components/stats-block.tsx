@@ -8,13 +8,15 @@ const TREND = {
 
 export function StatsBlock({ items }: { items: Stat[] }) {
     return (
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3">
+        <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(120px,1fr))] gap-3">
             {items.map((item, index) => {
                 const trend = TREND[item.trend ?? "flat"];
                 return (
-                    <div key={`${item.label}-${index}`} className="rounded-xl bg-muted/60 px-4 py-3.5">
-                        <div className="truncate text-xs text-muted-foreground">{item.label}</div>
-                        <div className="mt-1 text-xl font-semibold tracking-tight tabular-nums text-foreground">{item.value}</div>
+                    <div key={`${item.label}-${index}`} className="min-w-0 rounded-xl bg-muted/60 px-4 py-3.5">
+                        <div className="truncate text-xs text-muted-foreground" title={item.label}>
+                            {item.label}
+                        </div>
+                        <div className="mt-1 text-xl font-semibold tracking-tight tabular-nums break-words text-foreground">{item.value}</div>
                         {item.delta || item.hint ? (
                             <div className="mt-1 flex items-center gap-1.5 text-xs">
                                 {item.delta ? (

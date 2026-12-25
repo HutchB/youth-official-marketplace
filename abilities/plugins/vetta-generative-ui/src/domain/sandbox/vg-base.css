@@ -1,7 +1,7 @@
 /*
- * Vetta base styles for model-written views. Everything sits in `@layer base` with zero-specificity
+ * Youth base styles for model-written views. Everything sits in `@layer base` with zero-specificity
  * selectors, so the model's own CSS and Tailwind utilities (later layers / unlayered) always win,
- * while bare HTML elements already look like Vetta: filled, borderless, soft.
+ * while bare HTML elements already look like Youth: filled, borderless, soft.
  * Theme values arrive as --vg-* variables (see THEME_VARIABLES) and follow light/dark switches.
  */
 @layer vg-base, theme, base, components, utilities;

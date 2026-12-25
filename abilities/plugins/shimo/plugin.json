@@ -1,7 +1,8 @@
 {
   "id": "shimo-reader",
   "name": "%name%",
-  "version": "1.0.24",
+  "icon": "assets/nav-icon.png",
+  "version": "1.0.30",
   "pluginApiVersion": "^2.1.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {

@@ -1,7 +1,8 @@
 {
   "id": "feishu",
   "name": "%name%",
-  "version": "1.0.5",
+  "icon": "assets/icon.png",
+  "version": "1.0.10",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -19,19 +20,27 @@
         "id": "lark-cli",
         "command": "lark-cli",
         "probe": {
-          "args": ["--version"],
+          "args": [
+            "--version"
+          ],
           "timeoutMs": 10000
         },
         "install": {
           "command": "npx",
-          "args": ["-y", "@larksuite/cli@latest", "install"],
+          "args": [
+            "-y",
+            "@larksuite/cli@latest",
+            "install"
+          ],
           "timeoutMs": 600000
         }
       }
     ]
   },
   "agent": {
-    "skillPaths": ["agent/skills/feishu"]
+    "skillPaths": [
+      "agent/skills/feishu"
+    ]
   },
   "description": "%description%",
   "author": "Youth / Lark Suite",

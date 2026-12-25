@@ -12,6 +12,12 @@ export type ProxyConfig = {
   advisoryCheck: false;
   releaseNotesCheck: false;
   storage: { sqliteAutoDownload: false };
+  /**
+   * Match the upstream plugin: the proxy emits its own ACP visibility markers
+   * into the assistant stream so the user gets feedback in the middle of the
+   * conversation whenever it compresses, restores, searches or reports status.
+   */
+  compress: { visibilityMarkers: true };
   providers: Record<string, ProviderEntry>;
 };
 
@@ -21,7 +27,7 @@ function sorted<T>(record: Record<string, T>): Record<string, T> {
 
 /**
  * The proxy only compresses against a window it knows, and it cannot learn one
- * from a model name it has never seen. So every model Vetta can route is written
+ * from a model name it has never seen. So every model Youth can route is written
  * under the base URL its traffic arrives on (`/bili/<url>` traffic keys on the
  * bare URL, without a trailing slash), whether or not its provider is switched
  * on: flipping a switch then never has to touch this file.
@@ -53,6 +59,7 @@ export function buildProxyConfig(providers: readonly PluginGatewayProvider[]): P
     advisoryCheck: false,
     releaseNotesCheck: false,
     storage: { sqliteAutoDownload: false },
+    compress: { visibilityMarkers: true },
     providers: sorted(table)
   };
 }

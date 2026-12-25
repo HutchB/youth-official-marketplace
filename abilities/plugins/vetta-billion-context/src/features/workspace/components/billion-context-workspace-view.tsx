@@ -10,8 +10,8 @@ import { ServiceSection } from "../../service/components/service-section";
 import { useServiceStatus } from "../../service/hooks/use-service-status";
 
 /**
- * The plugin's own page: the service, the providers it compresses for, and what
- * it has done, top to bottom. Sections are set apart by space alone.
+ * The plugin's own page: the service, what it has done, and the providers it
+ * compresses for, top to bottom. Sections are set apart by space alone.
  */
 export function BillionContextWorkspaceView({ billionContext }: { billionContext: BillionContext }): ReactElement {
   const { t } = useTranslation();
@@ -26,9 +26,12 @@ export function BillionContextWorkspaceView({ billionContext }: { billionContext
   }, [billionContext]);
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="mx-auto max-w-3xl space-y-12 px-8 py-10">
-        <p className="max-w-2xl text-sm leading-relaxed text-foreground">{t("view.lead")}</p>
+    <div className="bc-root h-full overflow-y-auto bg-background">
+      <div className="mx-auto max-w-4xl space-y-7 px-6 py-8">
+        <header className="space-y-1.5">
+          <h1 className="text-[15px] font-semibold tracking-tight text-foreground">{t("view.heading")}</h1>
+          <p className="max-w-2xl text-[12px] leading-relaxed text-muted-foreground">{t("view.lead")}</p>
+        </header>
         <ServiceSection
           status={service.status}
           busy={service.busy}

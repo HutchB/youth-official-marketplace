@@ -1,17 +1,19 @@
+// @ts-nocheck — 与其余插件相同的实例分裂问题：plugin-vite 内部的 vite 与本包
+// node_modules/vite 是两个物理实例，rollup 私有类型不兼容，只影响 IDE 红线。
 import tailwindcss from "@tailwindcss/vite";
-import { vettaPluginFederation } from "@vetta-org/plugin-vite";
 import { defineConfig } from "vite";
+import { vettaPluginFederation } from "@vetta-org/plugin-vite";
 
 export default defineConfig({
-    plugins: [
-        tailwindcss(),
-        vettaPluginFederation({
-            name: "gh_workbench",
-            entry: "./src/index.tsx",
-            // Host design-system primitives (@vetta-org/ui) come from the app singleton.
-            hostUi: true,
-        }),
-    ],
-    esbuild: { jsx: "automatic", jsxImportSource: "react" },
-    test: { environment: "jsdom" },
+	base: "./",
+	plugins: [
+		tailwindcss(),
+		vettaPluginFederation({
+			name: "gh_workbench",
+			entry: "./src/index.tsx",
+			// 宿主设计系统组件（@vetta-org/ui）由应用单例提供，不打进插件包。
+			hostUi: true,
+		}),
+	],
+	esbuild: { jsx: "automatic", jsxImportSource: "react" },
 });

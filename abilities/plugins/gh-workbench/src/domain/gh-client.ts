@@ -39,10 +39,26 @@ function looksUnauthenticated(stderr: string): boolean {
 
 /** Runs the GitHub CLI with the user's own login; the plugin never stores a token. */
 export class GhClient {
+    /**
+     * Per folder: did the last `git` call actually start a process?
+     *
+     * It separates "this folder is not a repository" (git ran, exited non-zero) from "git could not
+     * run at all" — on macOS the host refuses `/usr/bin/git` while the command-line tools are
+     * missing, and reporting that as "not a GitHub repository" sends the user hunting for the wrong
+     * problem. The probe asks this to pick the right message.
+     */
+    private readonly gitStarted = new Map<string, boolean>();
+
     constructor(
         private readonly run: CommandRunner,
         private readonly windows = IS_WINDOWS,
     ) {}
+
+    /** Whether the previous `git` call in `cwd` got as far as starting the process. */
+    didGitStart(cwd: string): boolean {
+        return this.gitStarted.get(cwd) !== false;
+    }
+
 
     async gh(args: string[], options: { cwd?: string; timeoutMs?: number } = {}): Promise<string> {
         let result: Awaited<ReturnType<CommandRunner>>;
@@ -85,8 +101,10 @@ export class GhClient {
     async git(args: string[], cwd: string): Promise<string | null> {
         try {
             const result = await this.run("git", args, { cwd, timeoutMs: 15_000 });
+            this.gitStarted.set(cwd, true);
             return result.exitCode === 0 ? result.stdout.trim() : null;
         } catch {
+            this.gitStarted.set(cwd, false);
             return null;
         }
     }

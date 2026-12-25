@@ -1,7 +1,9 @@
 # Create a deck with ppt_lib
 
-Write a small `build.py` in the project working directory and run:
+Only when `ppt-master` explicitly delegates a raw-script build (or the user explicitly requests raw python-pptx), write a small `build.py` in the project working directory and run:
 `python3 "$SKILL_DIR/scripts/ppt_run.py" build.py`
+
+Creating a normal deck must start from `ppt-master`; do not use this script to bypass its confirmation and preview gates.
 
 All coordinates are **inches** (`13.333 × 7.5` = 16:9, `10 × 7.5` = 4:3). Colors are 6-digit hex strings.
 
@@ -46,8 +48,8 @@ save(prs, "quarterly-review.pptx")
 
 Then run:
 ```bash
-python3 "$SKILL_DIR/scripts/ppt_validate.py" quarterly-review.pptx
-python3 "$SKILL_DIR/scripts/ppt_render.py" quarterly-review.pptx --out render   # look at PNGs
+python3 "$SKILL_DIR/../ppt-master/scripts/pptx_delivery_check.py" quarterly-review.pptx
+python3 "$SKILL_DIR/../ppt-master/scripts/ppt_render.py" quarterly-review.pptx --out render   # look at PNGs
 ```
 
 ## API quick reference

@@ -11,7 +11,7 @@ const IMAGE_TYPE = /^image\/(?:png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg
 
 /**
  * 从首页 HTML 里找站点声明的图标（`<link rel="icon">`、`apple-touch-icon`），
- * 最多取 3 个，再补上约定俗成的 `/favicon.ico`。与 Vetta 自己给链接配图标的口径一致。
+ * 最多取 3 个，再补上约定俗成的 `/favicon.ico`。与桌面端自身给链接配图标的口径一致。
  */
 export function discoverIconUrls(html: string, page: URL): URL[] {
 	const document = new DOMParser().parseFromString(html.slice(0, MAX_HTML_CHARS), "text/html");

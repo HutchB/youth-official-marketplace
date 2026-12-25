@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page_title">PPT 工具箱 - 实时预览</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="topbar">
+            <div class="brand-row">
+                <img class="brand-icon" src="/static/brand-icon.png" alt="">
+                <span class="brand-name" data-i18n="brand_name">PPT 工具箱</span>
+                <span class="brand-sep">/</span>
+                <span class="brand-page" data-i18n="brand_page">实时预览</span>
+                <span class="brand-sep">/</span>
+                <span id="brand-project" class="brand-project"></span>
+            </div>
+            <div id="pending-status" class="pending-status"></div>
+            <div class="topbar-right">
+                <div class="lang-select">
+                    <button id="btn-lang-toggle" class="lang-select-btn" type="button" title="Switch language" aria-haspopup="listbox" aria-expanded="false"><span id="lang-current"></span><span class="lang-caret" aria-hidden="true">▾</span></button>
+                    <ul id="lang-menu" class="lang-menu" role="listbox" hidden>
+                        <li role="option" tabindex="0" aria-selected="false" data-lang="zh">中文</li>
+                        <li role="option" tabindex="0" aria-selected="false" data-lang="en">English</li>
+                        <li role="option" tabindex="0" aria-selected="false" data-lang="ja">日本語</li>
+                    </ul>
+                </div>
+                <button id="btn-overview" class="icon-btn" type="button" title="总览 (G)" aria-label="总览">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                </button>
+                <button id="btn-present" class="icon-btn" type="button" title="放映 (F)" aria-label="放映">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+                </button>
+                <button id="btn-undo" class="topbar-btn" type="button" data-i18n="btn_undo" disabled>撤销</button>
+                <button id="btn-save" class="topbar-btn primary" type="button" data-i18n="btn_submit_annotations">应用修改</button>
+                <button id="btn-exit-preview" class="topbar-btn" type="button" data-i18n="btn_exit_preview">退出预览</button>
+            </div>
+        </header>
+
+        <div id="app-body">
+            <aside id="panel-left">
+                <div class="rail-head">
+                    <span class="rail-title" data-i18n="panel_slides">幻灯片</span>
+                    <span id="slide-count" class="rail-count"></span>
+                </div>
+                <input id="slide-search" class="rail-search" type="search" placeholder="搜索页面" autocomplete="off">
+                <div id="slide-list"></div>
+                <div class="rail-foot">
+                    <span data-i18n="rail_hint">点击缩略图切换页面</span>
+                </div>
+            </aside>
+
+            <main id="panel-center">
+                <div id="stage-top">
+                    <div id="slide-nav">
+                        <button id="nav-first" class="icon-btn small" type="button" data-i18n-title="nav_first">&laquo;</button>
+                        <button id="nav-prev"  class="icon-btn small" type="button" data-i18n-title="nav_prev">&lsaquo;</button>
+                        <button id="nav-next"  class="icon-btn small" type="button" data-i18n-title="nav_next">&rsaquo;</button>
+                        <button id="nav-last"  class="icon-btn small" type="button" data-i18n-title="nav_last">&raquo;</button>
+                    </div>
+                    <div id="nav-label">
+                        <span id="nav-name"></span>
+                        <span id="nav-counter">— / —</span>
+                    </div>
+                </div>
+                <div id="svg-container">
+                    <div id="slide-glow" aria-hidden="true"></div>
+                    <div id="rubber-band-overlay"></div>
+                    <div id="svg-placeholder" data-i18n="placeholder_select_slide">Select a slide on the left to begin</div>
+                    <div id="svg-content" style="display:none;"></div>
+                </div>
+                <div id="stage-dock">
+                    <div class="dock-group">
+                        <button id="btn-zoom-out" class="dock-btn" type="button" aria-label="缩小">−</button>
+                        <span id="zoom-val" class="mono">100%</span>
+                        <button id="btn-zoom-in" class="dock-btn" type="button" aria-label="放大">+</button>
+                        <button id="btn-zoom-fit" class="dock-btn wide" type="button" data-i18n="btn_fit">适应</button>
+                    </div>
+                </div>
+            </main>
+
+            <aside id="panel-right">
+                <div class="panel-scroll">
+                    <section class="inspector-card">
+                        <div class="card-head">
+                            <span class="card-title" data-i18n="label_selected_element">Selected element</span>
+                        </div>
+                        <div id="selected-element" class="empty" data-i18n="empty_selected_element">Click an element on the slide to select it</div>
+                        <div id="element-props" style="display:none;"></div>
+                    </section>
+
+                    <section id="annotation-input" class="inspector-card" style="display:none;">
+                        <div class="card-head">
+                            <span class="card-title" data-i18n="label_edit_instruction">Edit instruction</span>
+                        </div>
+                        <div id="annotation-quick-actions"></div>
+                        <textarea id="annotation-text" data-i18n-placeholder="placeholder_annotation" placeholder="Describe how the AI should modify this element..."></textarea>
+                        <button id="btn-add-annotation" class="card-btn" data-i18n="btn_add_annotation">Add annotation</button>
+                    </section>
+
+                    <section id="annotation-list" class="inspector-card">
+                        <div class="card-head">
+                            <span class="card-title" data-i18n="label_annotations_on_slide">Annotations on this slide</span>
+                        </div>
+                        <div id="annotations"></div>
+                    </section>
+
+                    <section id="notes-card" class="inspector-card">
+                        <div class="card-head">
+                            <span class="card-title" data-i18n="label_speaker_notes">演讲者备注</span>
+                            <span class="card-hint" data-i18n="notes_readonly">只读</span>
+                        </div>
+                        <div id="notes-text" class="notes-text"></div>
+                    </section>
+                </div>
+            </aside>
+        </div>
+
+        <footer id="statusbar">
+            <span class="status-item"><span class="status-dot"></span><span id="status-service"></span></span>
+            <span class="status-item" id="status-mode"></span>
+            <span class="status-spacer"></span>
+            <span class="status-item" id="status-selected"></span>
+            <span class="status-item"><span id="status-page"></span></span>
+            <span class="status-item"><span id="status-canvas" class="mono"></span></span>
+            <span class="status-item"><span id="status-zoom" class="mono">100%</span></span>
+        </footer>
+    </div>
+
+    <div id="overview-overlay" hidden>
+        <div class="overlay-head">
+            <span class="overlay-title" data-i18n="overview_title">全部幻灯片</span>
+            <button id="btn-overview-close" class="dock-btn" type="button" data-i18n="btn_close">关闭</button>
+        </div>
+        <div id="overview-grid"></div>
+    </div>
+
+    <div id="present-overlay" hidden>
+        <div id="present-stage">
+            <img id="present-slide" alt="">
+        </div>
+        <div id="present-notes" hidden></div>
+        <div id="present-bar">
+            <span id="present-counter" class="mono">1 / 1</span>
+            <button id="present-prev" class="dock-btn" type="button">‹</button>
+            <button id="present-next" class="dock-btn" type="button">›</button>
+            <span id="present-timer" class="mono">00:00</span>
+            <button id="btn-present-notes" class="dock-btn" type="button" data-i18n="btn_notes">备注</button>
+            <button id="btn-present-exit" class="dock-btn" type="button" data-i18n="btn_exit_present">退出放映</button>
+        </div>
+    </div>
+
+    <div id="modal-overlay" hidden>
+        <div id="modal">
+            <div id="modal-message"></div>
+            <div id="modal-buttons">
+                <button id="modal-confirm" data-i18n="modal_submit">Submit</button>
+                <button id="modal-cancel" data-i18n="modal_cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

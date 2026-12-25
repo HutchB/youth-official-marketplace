@@ -15,7 +15,11 @@ const DIALOG_WIDTH = 680;
 const DIALOG_HEIGHT = 456;
 
 /**
- * 回复 HUD 的详情：标签页切换「速度 / 来源」。用宿主 Dialog（焦点、Esc、遮罩由 Vetta 负责）。
+ * 回复 HUD 的详情：标签页切换「速度 / 来源」。
+ * 用宿主设计系统的 Dialog / ButtonGroup——与卡片其余部分同一套观感，焦点、Esc、遮罩都由宿主负责。
+ *
+ * 之前一度换成自绘覆盖层，是因为卡片曾抛 `Host API access denied`；那是 `window.vetta`
+ * 直连造成的，与 UI 组件无关。宿主 UI 在这层子树里渲染正常，改回上游做法。
  */
 export function HudDetailsDialog({
 	tab,
@@ -23,6 +27,7 @@ export function HudDetailsDialog({
 	onOpenChange,
 	snapshot,
 	history,
+	stale,
 	sources,
 }: {
 	tab: HudTab;
@@ -30,6 +35,7 @@ export function HudDetailsDialog({
 	onOpenChange: (open: boolean) => void;
 	snapshot: GenerationMetricsSnapshot;
 	history: readonly SpeedSample[];
+	stale: boolean;
 	sources: readonly TurnSource[];
 }) {
 	const { t } = useTranslation();
@@ -66,11 +72,7 @@ export function HudDetailsDialog({
 				</DialogHeader>
 
 				<div role="tabpanel" className="min-h-0 overflow-hidden">
-					{tab === "speed" ? (
-						<SpeedPanel snapshot={snapshot} history={history} />
-					) : (
-						<SourceListPanel sources={sources} />
-					)}
+					{tab === "speed" ? <SpeedPanel snapshot={snapshot} history={history} stale={stale} /> : <SourceListPanel sources={sources} />}
 				</div>
 			</DialogContent>
 		</Dialog>

@@ -36,9 +36,9 @@ export const OVERVIEW = {
 
 type FixtureOptions = {
   status?: Partial<PluginServiceStatus>;
-  /** Providers configured in Vetta, without their switches. */
+  /** Providers configured in Youth, without their switches. */
   providers?: PluginGatewayProvider[];
-  /** Provider ids whose switch is already on, as Vetta persisted it. */
+  /** Provider ids whose switch is already on, as Youth persisted it. */
   switchedOn?: string[];
   /** Plugin storage as left by an earlier run. */
   storage?: Record<string, string>;
@@ -46,7 +46,7 @@ type FixtureOptions = {
 
 /**
  * A host double that behaves like the real one where the plugin depends on it:
- * Vetta owns the provider list and the switches, asks the user once per
+ * Youth owns the provider list and the switches, asks the user once per
  * provider before the first switch-on, and gives the proxy a new port on every
  * start. Storage and the service data directory persist across contexts.
  */
@@ -138,9 +138,9 @@ export function fixture(options: FixtureOptions = {}) {
     context, services, ui, request, storage, listGatewayProviders, setProviderGateway,
     setStatus,
     address,
-    /** The user answers No to Vetta's confirmation. */
+    /** The user answers No to Youth's confirmation. */
     declineConfirmation: () => { userAccepts = false; },
-    /** The user edits providers in Vetta's model settings. */
+    /** The user edits providers in Youth's model settings. */
     setProviders: (next: PluginGatewayProvider[]) => { providers = structuredClone(next); },
     setOverview: (next: unknown) => { overview = next; },
     isSwitchedOn: (providerId: string) => gateways.has(providerId),

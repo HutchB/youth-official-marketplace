@@ -2,11 +2,8 @@
 """运行一个使用 ppt_lib 的构建/编辑脚本：自动把本 scripts 目录加入 sys.path。"""
 from __future__ import annotations
 
-import sys
-
-sys.dont_write_bytecode = True
-
 import runpy
+import sys
 from pathlib import Path
 
 
@@ -15,9 +12,9 @@ def main() -> int:
         print("用法：python3 ppt_run.py <script.py> [args...]", file=sys.stderr)
         return 2
     script = sys.argv[1]
-    scripts_dir = str(Path(__file__).resolve().parent)
-    script_dir = str(Path(script).expanduser().resolve().parent)
-    for directory in (script_dir, scripts_dir):
+    scripts_dir = Path(__file__).resolve().parent
+    master_scripts_dir = scripts_dir.parents[1] / "ppt-master" / "scripts"
+    for directory in (str(master_scripts_dir), str(scripts_dir)):
         if directory not in sys.path:
             sys.path.insert(0, directory)
     sys.argv = [script, *sys.argv[2:]]
@@ -25,13 +22,7 @@ def main() -> int:
         runpy.run_path(script, run_name="__main__")
         return 0
     except SystemExit as exit_error:
-        code = exit_error.code
-        if code is None:
-            return 0
-        if isinstance(code, int):
-            return code
-        print(code, file=sys.stderr)
-        return 1
+        return int(exit_error.code or 0)
 
 
 if __name__ == "__main__":

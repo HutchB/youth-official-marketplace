@@ -1,40 +1,41 @@
 {
-    "id": "gh-workbench",
-    "name": "%name%",
-    "version": "0.3.1",
-    "pluginApiVersion": "^2.12.0",
-    "entry": "dist/mf-manifest.json",
-    "moduleFederation": {
-        "remoteName": "gh_workbench",
-        "expose": "./plugin"
-    },
-    "styles": [
-        "dist/style.css"
-    ],
-    "permissions": [
-        "ui.slot.workspace-view",
-        "ui.slot.activity-tab",
-        "ui.slot.global",
-        "agent.command.run",
-        "agent.session.write",
-        "agent.tools.register",
-        "agent.toolHandler.execute",
-        "storage.read",
-        "storage.write",
-        "shell.openExternal"
-    ],
-    "commands": [
-        "gh",
-        "git",
-        "find"
-    ],
-    "guidingWords": [
-        "%guidingWords.inbox%",
-        "%guidingWords.review%",
-        "%guidingWords.digest%"
-    ],
-    "description": "%description%",
-    "author": "Youth",
-    "icon": "assets/icon.png",
-    "defaultLocale": "en"
+  "id": "gh-workbench",
+  "name": "%name%",
+  "version": "0.3.1",
+  "pluginApiVersion": "^2.4.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "gh_workbench",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.workspace-view",
+    "ui.slot.activity-tab",
+    "ui.slot.global",
+    "agent.command.run",
+    "agent.session.write",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "storage.read",
+    "storage.write",
+    "fs.read",
+    "shell.openExternal"
+  ],
+  "commands": [
+    "gh",
+    "git",
+    "find"
+  ],
+  "guidingWords": [
+    "%guidingWords.inbox%",
+    "%guidingWords.review%",
+    "%guidingWords.digest%"
+  ],
+  "description": "%description%",
+  "author": "Youth",
+  "icon": "assets/icon.png",
+  "defaultLocale": "en"
 }

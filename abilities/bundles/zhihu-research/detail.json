@@ -18,7 +18,7 @@
         "template": "chat-thread",
         "brand_name": "Youth",
         "user_prompt": "Find Zhihu discussions about standing desks for working from home. Summarize the benefits, common complaints and source links.",
-        "assistant_reply": "I’ll look for relevant experiences, separate recurring themes from individual opinions, and include links you can review. I’ll flag gaps in the evidence."
+        "assistant_reply": "I’ll group the experiences, keep opinions apart from evidence, and link the gaps."
       }
     },
     {
@@ -28,17 +28,17 @@
         {
           "title": "Understand real experiences",
           "description": "Ask about a product or a way of working, and compare what different people report.",
-          "icon": "solar:chat-round-dots-linear"
+          "icon": "assets/icons/chat-round-dots-linear.svg"
         },
         {
           "title": "Follow current discussions",
           "description": "Find topics people are discussing on Zhihu and focus on those relevant to your interests.",
-          "icon": "solar:chart-linear"
+          "icon": "assets/icons/chart-linear.svg"
         },
         {
           "title": "Keep the evidence",
           "description": "Request source links alongside the summary, then follow up on a particular point.",
-          "icon": "solar:link-linear"
+          "icon": "assets/icons/link-linear.svg"
         }
       ]
     },

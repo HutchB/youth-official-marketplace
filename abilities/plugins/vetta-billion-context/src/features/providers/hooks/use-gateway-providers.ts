@@ -3,8 +3,8 @@ import type { BillionContext } from "../../../billion-context";
 import { toDisplayErrorMessage } from "../../../error-message";
 
 /**
- * The providers Vetta can route and their switches. Vetta owns both, so the
- * list shown is always what Vetta last reported, never what a click hoped for.
+ * The providers Youth can route and their switches. Youth owns both, so the
+ * list shown is always what Youth last reported, never what a click hoped for.
  */
 export function useGatewayProviders(billionContext: BillionContext) {
   const [providers, setProviders] = useState(billionContext.providers);

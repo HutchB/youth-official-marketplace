@@ -133,7 +133,12 @@ describe("hand-off prompts", () => {
         const prompt = buildHandoffPrompt({ kind: "resolve", item, detail: null, inClone: true, locale: "en" });
         expect(prompt).toContain("fix/issue-6");
         expect(prompt).toContain("Fixes #6");
+        expect(prompt).toContain("defaultBranchRef");
         expect(prompt).toContain("Show me before committing, pushing, opening a PR");
+        const zhPrompt = buildHandoffPrompt({ kind: "resolve", item, detail: null, inClone: false, locale: "zh-CN" });
+        expect(zhPrompt).toContain("gh repo clone acme/app");
+        expect(zhPrompt).toContain("请处理 Issue");
+        expect(zhPrompt).toContain("提交、推送、创建 PR");
     });
 
     it("lists failing checks", () => {
@@ -299,9 +304,9 @@ describe("repository browsing", () => {
 
     it("accepts owner/name or a GitHub link", async () => {
         const { parseRepoInput } = await import("../domain/repo-input");
-        expect(parseRepoInput("openvetta/open-vetta")).toBe("openvetta/open-vetta");
-        expect(parseRepoInput("https://github.com/openvetta/open-vetta/issues")).toBe("openvetta/open-vetta");
-        expect(parseRepoInput("git@github.com:openvetta/open-vetta.git")).toBe("openvetta/open-vetta");
+        expect(parseRepoInput("octocat/hello-world")).toBe("octocat/hello-world");
+        expect(parseRepoInput("https://github.com/octocat/hello-world/issues")).toBe("octocat/hello-world");
+        expect(parseRepoInput("git@github.com:octocat/hello-world.git")).toBe("octocat/hello-world");
         expect(parseRepoInput("open vetta")).toBeNull();
     });
 

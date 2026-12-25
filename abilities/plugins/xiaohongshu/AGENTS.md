@@ -60,7 +60,7 @@ Desktop 校验、授权、安装。它**不会**直接写 `~/.vetta/plugins`。
 
 本仓库采用静态分发模式。修改插件版本时同步仓库根 .vetta/marketplace.source.json 与包内身份文件，回仓库根运行 node scripts/marketplace.mjs check。
 源码 PR 审核合入 main 后，CI 构建新版本并生成 gh-pages 索引。不要手工维护 marketplaceVersion 或 releases，也不要对源码目录运行旧的 Plugin CLI sync。
-生成目录由 CI 使用固定版本的 OpenVetta 校验器对账；详见根目录 AGENTS.md 与 docs/marketplace-v3.md。
+生成目录由 CI 使用固定版本的 OpenYouth 校验器对账；详见根目录 AGENTS.md 与 docs/marketplace-v3.md。
 
 ## 不可违反的几条
 

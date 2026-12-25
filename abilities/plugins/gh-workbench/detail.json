@@ -16,8 +16,8 @@
       "type": "showcase",
       "showcase": {
         "template": "chat-thread",
-        "user_prompt": "Review acme/web#128 \"Add offline mode\"\n\n- Author: @lin (first-time contributor)\n- Branch: feat/offline → main\n- Changes: 6 files, +214 / -18\n- CI: FAILURE (e2e)\n\nDraft only — do not post until I confirm.",
-        "assistant_reply": "Checked out the PR. The e2e failure comes from the new service worker caching the login page.\n\n**Blocking**\n1. `src/sw.ts:31` caches `/login`, so signed-out users see a stale page.\n\n**Suggestions**\n2. Show a banner when the app falls back to cached data.\n3. Add a test for the cache version bump.\n\nHere is a review draft you can post as-is…"
+        "user_prompt": "Review acme/web#128 — add offline mode. Author @lin, 6 files, +214/−18, e2e failing.",
+        "assistant_reply": "Checked out. e2e fails: the service worker caches /login for signed-out users."
       }
     },
     {

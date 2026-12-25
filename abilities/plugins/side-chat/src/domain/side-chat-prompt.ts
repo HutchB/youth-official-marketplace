@@ -37,7 +37,9 @@ export function buildSidePrompt(input: {
 					return `[${speaker(entry.role)}${tools}]\n${entry.text || "(no text)"}`;
 				})
 				.join("\n\n")
-		: "(The main conversation has no messages yet.)";
+		: mainRunning
+			? "(The main agent has not written any text yet in this turn. It is still working.)"
+			: "(The main conversation has no messages yet.)";
 	const status = mainRunning ? "The main agent is working right now." : "The main agent is idle.";
 	const omitted = transcript.omittedEarlier ? "\nEarlier turns are not included." : "";
 

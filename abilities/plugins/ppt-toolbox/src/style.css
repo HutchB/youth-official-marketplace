@@ -1,0 +1,157 @@
+/* Tailwind entry: theme + utilities only (no preflight) so the plugin does not
+   reset host styles. The workspace view is a fixed darkroom palette (lightbox
+   design), so tokens are scoped to .ppt-root instead of following the host theme. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@plugin "@iconify/tailwind4";
+
+@theme inline {
+  --color-surface: var(--ppt-surface);
+  --color-panel: var(--ppt-panel);
+  --color-rail: var(--ppt-rail);
+  --color-desk: var(--ppt-desk);
+  --color-well: var(--ppt-well);
+  --color-raised: var(--ppt-raised);
+  --color-foreground: var(--ppt-foreground);
+  --color-muted: var(--ppt-muted);
+  --color-faint: var(--ppt-faint);
+  --color-primary: var(--ppt-primary);
+  --color-primary-hover: var(--ppt-primary-hover);
+  --color-primary-foreground: var(--ppt-primary-foreground);
+  --color-success: var(--ppt-success);
+  --color-warning: var(--ppt-warning);
+  --color-danger: var(--ppt-danger);
+  --radius-card: 12px;
+  --font-display: "Bricolage Grotesque", "Public Sans", "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans", "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+}
+
+.ppt-root {
+  color-scheme: dark;
+  --ppt-surface: #0b090a;
+  --ppt-panel: #151213;
+  --ppt-rail: #100e0f;
+  --ppt-desk: #050405;
+  --ppt-well: #0e0c0d;
+  --ppt-raised: #272021;
+  --ppt-foreground: #f5f0f0;
+  --ppt-muted: #a39899;
+  --ppt-faint: #877c7e;
+  --ppt-primary: #ff5347;
+  --ppt-primary-hover: #ff6c61;
+  --ppt-primary-foreground: #1c0705;
+  --ppt-success: #56c28d;
+  --ppt-warning: #ecb45c;
+  --ppt-danger: #ff7a6e;
+}
+
+@keyframes ppt-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
+
+@layer utilities {
+  .ppt-root {
+    background: var(--ppt-surface) !important;
+    color: var(--ppt-foreground) !important;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+
+  .ppt-root ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .ppt-root ::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ppt-foreground) 12%, transparent);
+  }
+
+  .ppt-live-dot {
+    animation: ppt-live-pulse 1.6s ease-in-out infinite;
+  }
+
+  .ppt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-shrink: 0;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent;
+    color: var(--ppt-foreground);
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+  }
+
+  .ppt-btn:focus-visible {
+    outline: 2px solid var(--ppt-primary);
+    outline-offset: 1px;
+  }
+
+  .ppt-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .ppt-btn-sm {
+    height: 32px;
+    padding: 0 12px;
+  }
+
+  .ppt-btn-md {
+    height: 36px;
+    padding: 0 14px;
+  }
+
+  .ppt-btn-icon {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+  }
+
+  .ppt-btn-primary {
+    background: var(--ppt-primary) !important;
+    color: var(--ppt-primary-foreground) !important;
+  }
+
+  .ppt-btn-primary:hover:not(:disabled) {
+    background: var(--ppt-primary-hover) !important;
+  }
+
+  .ppt-btn-secondary {
+    background: var(--ppt-well) !important;
+    color: var(--ppt-foreground) !important;
+  }
+
+  .ppt-btn-secondary:hover:not(:disabled) {
+    background: var(--ppt-raised) !important;
+  }
+
+  .ppt-btn-ghost {
+    background: transparent !important;
+    color: var(--ppt-faint) !important;
+  }
+
+  .ppt-btn-ghost:hover:not(:disabled) {
+    background: var(--ppt-raised) !important;
+    color: var(--ppt-foreground) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ppt-live-dot,
+  .ppt-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

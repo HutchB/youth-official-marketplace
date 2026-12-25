@@ -1,4 +1,4 @@
-<!-- vetta-guide-revision: 3 -->
+<!-- plugin-guide-revision: 3 -->
 # GitHub Workbench
 
 Youth 桌面插件工程（插件 id：`gh-workbench`）。
@@ -36,18 +36,34 @@ npx vetta-plugin-cli docs --check-latest
 ## 常用命令
 
 ```bash
-npm run dev            # 开发服务器
-npm run build          # 产出 dist/
-npm run install:vetta  # 打包并装进正在运行的 Youth（需要 Youth 已启动）
+npm run check      # tsc --noEmit
+npm run test       # vitest
+npm run build      # 产出 dist/ 与 release/*.vettapkg
 
-npx vetta-plugin-cli watch       # 热更新：宿主改从本工程目录加载，改完即生效
-npx vetta-plugin-cli reload gh-workbench   # 装完提示有 pending 版本时用它
-npx vetta-plugin-cli uninstall   # 卸载（省略 id 即本工程对应的插件）
-npx vetta-plugin-cli sync        # 在 hub 仓库根上跑：把索引与各能力目录对账
+npx vetta-plugin-cli add ./release/gh-workbench-<版本>.vettapkg   # 装进正在运行的 Youth
+npx vetta-plugin-cli reload gh-workbench                            # 装完提示有 pending 版本时用它
 ```
 
-细节都在 `getting-started.md`。`docs` 打印了 `Marketplace index:` 就说明这个目录之上有能力
-市场索引，改完 `version` / `permissions` / `pluginApiVersion` 后要回仓库根跑 `sync`。
+在仓库根（本目录之上有能力市场索引）跑：
+
+```bash
+node scripts/marketplace.mjs check   # 校验源码条目
+node scripts/marketplace.mjs build   # 生成分发目录 .marketplace-build/
+```
+
+改过 `version` / `permissions` / `pluginApiVersion` 之后要回仓库根跑 `check`；正式发布由 CI 完成，
+本地 `build` 只用来提前发现制品问题。首次装依赖若 `npm` 解析不到宿主包，按仓库根 `AGENTS.md`
+的做法用 `.tooling/open-vetta` 里的本地路径安装。
+
+## 测试环境的宿主 UI 替身
+
+`src/test/host-ui-stand-in.tsx` 只在 vitest 里替换 `@vetta-org/ui`（见 `vitest.config.ts` 的
+alias）。原因不是想省事：那个包在本仓链接自 `.tooling/open-vetta`，自带第二份 React，而 radix
+用 CJS `require("react")` 解析，不经过 vite 的 alias——渲染任何 radix 组件都是
+`Cannot read properties of null (reading 'useMemo')`。替身只提供 role / aria / 点击流，
+prop 契约仍由 `npm run check` 对着真实包的类型检查。
+
+新增宿主组件时，替身里补一份同名导出；漏了会在测试里报「不是函数」，不会被静默跳过。
 
 ## 信息不足时
 

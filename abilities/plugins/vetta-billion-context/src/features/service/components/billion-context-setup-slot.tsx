@@ -19,17 +19,17 @@ export function BillionContextSetupSlot({ billionContext }: { billionContext: Bi
     ? t("setup.summary.none")
     : t(countKey(status?.phase === "ready" ? "setup.summary.compressing" : "setup.summary.direct", switchedOn), { count: switchedOn });
   return (
-    <section className="flex flex-wrap items-center gap-x-4 gap-y-3">
-      <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 text-xs leading-relaxed text-muted-foreground" role="status">
+    <section className="bc-root flex flex-wrap items-center gap-x-4 gap-y-3" aria-label={t("view.label")}>
+      <p className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 text-[12px] leading-relaxed text-muted-foreground" role="status">
         {status ? (
-          <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+          <span className="bc-inset inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-medium text-foreground">
             <StatusDot tone={phaseTone(status.phase)} working={isInTransition(status.phase)} />
             {t(`service.phase.${status.phase}`)}
           </span>
         ) : null}
         {providers ? <span>{summary}</span> : null}
       </p>
-      <Button tone="primary" onClick={() => billionContext.openWorkspace()}>{t("setup.open")}</Button>
+      <Button variant="primary" icon="arrowRight" onClick={() => billionContext.openWorkspace()}>{t("setup.open")}</Button>
     </section>
   );
 }

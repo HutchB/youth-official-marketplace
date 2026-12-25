@@ -8,14 +8,14 @@ import { gatewayModels, PROXY_GATEWAY, type PluginGatewayProvider } from "./gate
 import { createProxyConfigSync, ensureServiceStarted } from "./service-runtime";
 
 const PROVIDER_POLL_MS = 5_000;
-/** With no page open the list is read once a minute: enough for a model added in Vetta to get its window. */
+/** With no page open the list is read once a minute: enough for a model added in Youth to get its window. */
 const BACKGROUND_POLL_TICKS = 12;
 const ACTIVITY_TIMEOUT_MS = 10_000;
 
 export type BillionContext = {
-  /** The providers Vetta can route, as last read from it; undefined before the first read. */
+  /** The providers Youth can route, as last read from it; undefined before the first read. */
   readonly providers: readonly PluginGatewayProvider[] | undefined;
-  /** Reads the provider list from Vetta again. */
+  /** Reads the provider list from Youth again. */
   refreshProviders(): Promise<readonly PluginGatewayProvider[]>;
   /** Switches compression for one provider; resolves to whether it is on afterwards. */
   setProviderEnabled(providerId: string, enabled: boolean): Promise<boolean>;
@@ -40,7 +40,7 @@ export type BillionContext = {
 
 /**
  * The plugin's one application surface: activation and both UI surfaces go
- * through it. Vetta owns the provider list and the switches; this keeps the
+ * through it. Youth owns the provider list and the switches; this keeps the
  * service and the proxy's model windows in step with them.
  */
 export function createBillionContext(context: PluginContext): BillionContext {
@@ -73,7 +73,7 @@ export function createBillionContext(context: PluginContext): BillionContext {
   }
 
   /**
-   * Background upkeep: Vetta has no change event for the provider list, so it is
+   * Background upkeep: Youth has no change event for the provider list, so it is
    * read again and the proxy's model windows follow. A failure is reported once,
    * not on every poll.
    */
@@ -136,7 +136,10 @@ export function createBillionContext(context: PluginContext): BillionContext {
       await context.services.stop(SERVICE_ID);
     }),
     restartService: () => serialized(async () => {
-      await context.services.restart(SERVICE_ID);
+      // Stop first, then reuse the start path: it reinstalls a runtime whose
+      // digest changed with a plugin update and refreshes the proxy config.
+      await context.services.stop(SERVICE_ID);
+      await start(await readProviders());
     }),
     async readActivity() {
       const response = await context.services.request<unknown>(SERVICE_ID, {

@@ -10,7 +10,7 @@
       "slug": "feishu",
       "name": "Feishu",
       "description": "Use the official lark-cli and its built-in skills for Feishu documents, messages, calendars, Base, tasks and more.",
-      "version": "1.0.5",
+      "version": "1.0.10",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / Lark Suite",
@@ -95,7 +95,7 @@
       "slug": "notion",
       "name": "Notion",
       "description": "Connect a Notion workspace with browser authorization, then search, read, create and update pages directly from Youth.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "author": "Notion",
       "category": "Productivity",
@@ -134,7 +134,7 @@
       "slug": "baizhi-agent-toolkit",
       "name": "Baizhi Agent Toolkit",
       "description": "Connect your Baizhi Cloud account to use the agent tools available to your key in Youth, including web research and page extraction.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "author": "Youth / Baizhi Cloud / @ct-jaryn",
       "category": "Productivity",
@@ -173,7 +173,7 @@
       "slug": "shimo",
       "name": "Shimo",
       "description": "An immersive bilingual reading workspace for books, poetry and study notes in Youth, with Shimo reading Skills shipped inside the reader plugin.",
-      "version": "1.0.1",
+      "version": "1.0.6",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -217,7 +217,7 @@
             "source": {
               "path": "abilities/plugins/shimo"
             },
-            "version": "1.0.24",
+            "version": "1.0.30",
             "minAppVersion": "0.5.59"
           },
           {
@@ -345,7 +345,7 @@
       "slug": "docx",
       "name": "Word Document Toolkit",
       "description": "Create, edit, fill, reformat and convert Word documents with zero format loss via an OpenXML-level Python toolchain.",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -376,7 +376,7 @@
       "slug": "pdf",
       "name": "PDF Toolkit",
       "description": "Read, create and review PDFs where layout matters, verifying output by rendering pages instead of trusting the text layer.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "license": "Apache-2.0",
       "category": "Documents",
@@ -406,7 +406,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "category": "Development",
       "categoryI18n": {
@@ -436,7 +436,7 @@
       "slug": "xiaohongshu",
       "name": "Xiaohongshu Accounts",
       "description": "Manage multiple Xiaohongshu accounts and run built-in MCP tasks concurrently through the account selected for each task.",
-      "version": "1.1.23",
+      "version": "1.1.30",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth / xpzouying",
@@ -470,7 +470,7 @@
       "slug": "x-api-mcp",
       "name": "X API",
       "description": "Search X posts, users, trends and news through the official hosted X API MCP server.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "author": "X Developer Platform",
       "category": "Social",
@@ -503,7 +503,7 @@
       "slug": "deed-page",
       "name": "deed.page",
       "description": "Publish HTML pages and small static sites that Youth builds to a public URL, then update or delete them. No account or API key needed.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "author": "Avatar 8 LLC / @f-o-x11",
       "category": "Development",
@@ -597,7 +597,7 @@
       "slug": "vetta-tihu",
       "name": "Pelican Ride",
       "description": "A bicycle-riding pelican mini game in the activity panel. Chat with the AI to change its speed, make it jump, ring the bell or switch between day, dusk, night and rain.",
-      "version": "0.3.1",
+      "version": "0.3.7",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -676,36 +676,34 @@
       "type": "plugin",
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
-      "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, diagnose, draft a reply or resolve an issue.",
+      "description": "See every pull request and issue waiting on you across your repositories, then hand one to the AI in its own clone with the PR, CI and review context already filled in: review, fix CI, diagnose, draft a reply or resolve an issue.",
       "version": "0.3.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer Tools",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发工具",
+        "en": "Developer Tools"
       },
       "tags": [
         "github",
         "pull request",
         "code review",
-        "issues",
-        "ci",
-        "triage"
+        "issue",
+        "ci"
       ],
       "detail": {
         "i18n": {
           "zh": {
             "name": "GitHub 工作台",
-            "description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、诊断、起草回复或直接处理 Issue。",
+            "description": "一个页面看清所有等你处理的 PR 和 Issue，点一条就在它自己的克隆里交给 AI：审查、修 CI、诊断、起草回复或直接处理 Issue。",
             "tags": [
               "GitHub",
-              "PR",
+              "拉取请求",
               "代码审查",
               "Issue",
-              "CI",
-              "分诊"
+              "CI"
             ]
           }
         }
@@ -802,9 +800,9 @@
     {
       "type": "plugin",
       "slug": "ego",
-      "name": "Youth Ego",
+      "name": "Ego Browser",
       "description": "Let the agent use the ego browser — your own logged-in sites included — and make it the default for browser work and web app testing.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -823,7 +821,7 @@
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth Ego",
+            "name": "Ego 浏览器",
             "description": "让智能体使用 ego 浏览器（包括你已登录的网站），并让它成为浏览器操作与 Web 应用测试的默认选择。",
             "tags": [
               "浏览器",
@@ -933,9 +931,9 @@
     {
       "type": "plugin",
       "slug": "vetta-generative-ui",
-      "name": "Youth Generative UI",
+      "name": "Generative UI",
       "description": "Lets the AI answer with interactive views: forms, quick replies, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
-      "version": "0.2.1",
+      "version": "0.2.5",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -954,7 +952,7 @@
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth 生成式UI",
+            "name": "生成式 UI",
             "description": "让 AI 用可交互的界面回答：表单、快捷回复、指标卡、表格、Chart.js 图表与布局，风格与应用一致；也能在安全沙箱中运行自定义 HTML。",
             "tags": [
               "生成式UI",
@@ -974,9 +972,9 @@
     {
       "type": "plugin",
       "slug": "generation-speed",
-      "name": "Youth Reply HUD",
-      "description": "A heads-up line under the latest reply: live generation speed (tok/s) and the sources used this turn, with first-token latency, a speed trend, token usage and a copyable source list one click away.",
-      "version": "0.2.1",
+      "name": "Reply Enhancement",
+      "description": "A heads-up line under the latest reply: generation speed in tok/s, the token counts the provider reported and the pages this turn read, with a details panel for first-token latency, the speed trend and copyable sources.",
+      "version": "0.3.26",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -986,25 +984,22 @@
         "en": "Productivity"
       },
       "tags": [
-        "hud",
         "speed",
-        "tokens per second",
+        "tok/s",
+        "metrics",
         "sources",
-        "citations",
-        "latency",
         "usage"
       ],
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth 回复增强 HUD",
-            "description": "最新一轮回复下方的信息条：实时生成速度（tok/s）与本轮来源，点开可看首字延迟、速度走势、token 用量和可复制的来源清单。",
+            "name": "回复增强",
+            "description": "最新一轮回复下方的一行：生成速度（tok/s）、服务商上报的 token 用量与本轮读过的网页。点开可看首字延迟与速度走势，也能把来源整份复制走。",
             "tags": [
-              "HUD",
-              "生成速度",
+              "速度",
+              "tok/s",
+              "指标",
               "来源",
-              "引用",
-              "首字延迟",
               "用量"
             ]
           }
@@ -1020,7 +1015,7 @@
       "slug": "vetta-billion-context",
       "name": "Billion Context",
       "description": "Compress long conversations for the model providers you already use in Youth, with a service that runs on your computer, so they stay within the model's context window.",
-      "version": "0.2.0",
+      "version": "0.2.10",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / ranxianglei",
@@ -1115,7 +1110,7 @@
       "type": "plugin",
       "slug": "side-chat",
       "name": "Side Chat",
-      "description": "Ask quick questions about the current conversation in a side panel while the agent keeps working — no interruptions, no tools, your own models.",
+      "description": "A side panel for quick questions about the conversation on screen: what the agent is doing, why it chose an approach, what is left. Answers stream in while the main agent keeps working.",
       "version": "0.2.1",
       "configVersion": 1,
       "license": "MIT",
@@ -1126,23 +1121,21 @@
         "en": "Productivity"
       },
       "tags": [
-        "side chat",
-        "btw",
+        "chat",
+        "side-chat",
         "questions",
-        "context",
-        "conversation"
+        "context"
       ],
       "detail": {
         "i18n": {
           "zh": {
             "name": "侧聊",
-            "description": "在侧边面板里就当前对话快速提问，Agent 照常工作——不打断、不调用工具、用你自己的模型。",
+            "description": "挂在对话旁的小问答面板：问它在做什么、为什么这样改、还差哪一步。主会话继续跑，回答在面板里流式出现。",
             "tags": [
-              "侧聊",
-              "旁路提问",
               "问答",
-              "上下文",
-              "对话"
+              "侧边",
+              "提问",
+              "上下文"
             ]
           }
         }
@@ -1237,11 +1230,11 @@
       "type": "plugin",
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
-      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering).",
-      "version": "0.2.1",
+      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering), plus the bundled PPT Master workflow (browser confirm page, SVG slides, live preview and browser SVG editor).",
+      "version": "0.4.12",
       "configVersion": 1,
       "license": "MIT",
-      "author": "rggameffl1",
+      "author": "Youth",
       "category": "Documents",
       "categoryI18n": {
         "zh": "文档",
@@ -1261,7 +1254,7 @@
         "i18n": {
           "zh": {
             "name": "PPT工具箱",
-            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx）。",
+            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx），并附 PPT Master 确认页、实时预览与浏览器 SVG 编辑器工作流。",
             "tags": [
               "演示文稿",
               "PowerPoint",

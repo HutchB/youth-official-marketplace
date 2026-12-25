@@ -134,7 +134,7 @@ export function SettingsDialog({ deps, handoff, onClose }: { deps: WorkbenchDeps
                             onChange={(event) => setScopes(event.target.value)}
                             onBlur={() => void saveLists()}
                             rows={4}
-                            placeholder={"openvetta\nmy-org/my-repo"}
+                            placeholder={"octocat\nmy-org/my-repo"}
                             className={`${TEXTAREA_FILL_CLASS} w-full resize-y bg-background font-mono`}
                         />
                         {parseList(scopes).length ? (

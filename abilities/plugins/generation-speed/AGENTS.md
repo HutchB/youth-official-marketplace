@@ -1,4 +1,4 @@
-<!-- vetta-guide-revision: 3 -->
+<!-- plugin-guide-revision: 3 -->
 # Generation Speed
 
 Youth 桌面插件工程（插件 id：`generation-speed`）。
@@ -36,18 +36,27 @@ npx vetta-plugin-cli docs --check-latest
 ## 常用命令
 
 ```bash
-npm run dev            # 开发服务器
-npm run build          # 产出 dist/
-npm run install:vetta  # 打包并装进正在运行的 Youth（需要 Youth 已启动）
+npm run check      # tsc --noEmit
+npm run test        # vitest
+npm run build       # 产出 dist/ 与 release/*.vettapkg
 
-npx vetta-plugin-cli watch       # 热更新：宿主改从本工程目录加载，改完即生效
-npx vetta-plugin-cli reload generation-speed   # 装完提示有 pending 版本时用它
-npx vetta-plugin-cli uninstall   # 卸载（省略 id 即本工程对应的插件）
-npx vetta-plugin-cli sync        # 在 hub 仓库根上跑：把索引与各能力目录对账
+npx vetta-plugin-cli add ./release/generation-speed-<版本>.vettapkg   # 装进正在运行的 Youth
+npx vetta-plugin-cli reload generation-speed                            # 装完提示有 pending 版本时用它
 ```
 
-细节都在 `getting-started.md`。`docs` 打印了 `Marketplace index:` 就说明这个目录之上有能力
-市场索引，改完 `version` / `permissions` / `pluginApiVersion` 后要回仓库根跑 `sync`。
+在仓库根（本目录之上有能力市场索引）跑：
+
+```bash
+node scripts/marketplace.mjs check   # 校验源码条目
+node scripts/marketplace.mjs build   # 生成分发目录 .marketplace-build/
+```
+
+改过 `version` / `permissions` / `pluginApiVersion` 之后要回仓库根跑 `check`；正式发布由 CI 完成，
+本地 `build` 只用来提前发现制品问题。首次装依赖若 `npm` 解析不到宿主包，按仓库根 `AGENTS.md`
+的做法用 `.tooling/open-vetta` 里的本地路径安装。
+
+本插件的读数来源、与宿主能力的差异、以及「看不到这一行」的三步排查写在 `README.md`；改动那部分
+之前先读它。
 
 ## 信息不足时
 

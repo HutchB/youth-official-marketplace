@@ -24,7 +24,7 @@ export function SegmentedControl<T extends string>({
     className?: string;
 }): ReactElement {
     return (
-        <ButtonGroup variant="flat" aria-label={label} className={cn("max-w-full", className)}>
+        <ButtonGroup aria-label={label} className={cn("max-w-full", className)}>
             {options.map((option) => (
                 <ButtonGroupItem
                     key={option.value}

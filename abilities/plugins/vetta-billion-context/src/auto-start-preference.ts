@@ -5,7 +5,7 @@ const SETTINGS_FILE = "settings.json";
 type Settings = { schemaVersion: 1; autoStart: boolean };
 
 /**
- * Whether the service may come back by itself when Vetta starts. Pressing Stop
+ * Whether the service may come back by itself when Youth starts. Pressing Stop
  * turns it off; pressing Start, or switching a provider on, turns it back on.
  */
 export async function loadAutoStart(context: PluginContext): Promise<boolean> {

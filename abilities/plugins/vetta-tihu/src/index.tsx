@@ -15,6 +15,9 @@ export default definePlugin({
 				icon: <BikeIcon />,
 				component: createPelicanPanel(ctx.ui.notify),
 				scope_use: ["conversation", "project"],
+				// 默认不上栏：这是个玩具面板，入口是 agent 工具（改场景时由 openPanel 带出来）
+				// 和活动面板的「+」。常驻一枚鹈鹕标签只会占掉每一条会话的标签位。
+				initiallyVisible: false,
 				retention: "pinned",
 			}),
 			...registerTools(ctx),

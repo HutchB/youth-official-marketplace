@@ -55,9 +55,12 @@ node scripts/build-service.mjs --check   # confirm the committed archive matches
 ```
 
 The archive has fixed entry order, timestamps and modes, no symlinks and no `.bin`. Its SHA-256 is pinned for every
-platform in `plugin.json`. The plugin verifies it before calling `ctx.services.install`, and the host verifies it
-again. To upgrade billion-context, change `service/package.json`, refresh the lockfile, run `npm run build:service`,
-bump `runtime.version` in `plugin.json` and re-check the switches below.
+platform in `plugin.json`. During packaging, `service/web-ui-theme.css` is appended after the vendor stylesheet and
+`service/web-ui-enhance.js` runs after the vendor web client inside the browser dashboard bundle. They rebuild the
+presentation shell and theme (dark by default, light switch, host fonts and Solar icons) while keeping the dashboard
+markup, routes, forms and handlers intact. The plugin verifies the archive before calling `ctx.services.install`, and
+the host verifies it again. To upgrade billion-context, change `service/package.json`, refresh the lockfile, run
+`npm run build:service`, bump `runtime.version` in `plugin.json` and re-check the switches below.
 
 ## Runtime switches
 

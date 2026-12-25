@@ -1,28 +1,30 @@
 {
-	"id": "side-chat",
-	"name": "%plugin.name%",
-	"version": "0.2.1",
-	"pluginApiVersion": "^2.17.0",
-	"entry": "dist/mf-manifest.json",
-	"moduleFederation": {
-		"remoteName": "side_chat",
-		"expose": "./plugin"
-	},
-	"styles": [
-		"dist/style.css"
-	],
-	"permissions": [
-		"ui.slot.activity-tab",
-		"ui.slot.header-action",
-		"agent.session.read",
-		"agent.session.write",
-		"ai.complete",
-		"storage.read",
-		"storage.write"
-	],
-	"description": "%plugin.description%",
-	"author": "Youth",
-	"icon": "assets/icon.png",
-	"guidingWords": [],
-	"defaultLocale": "en"
+  "id": "side-chat",
+  "name": "%plugin.name%",
+  "version": "0.2.1",
+  "pluginApiVersion": "^2.11.0",
+  "entry": "dist/mf-manifest.json",
+  "moduleFederation": {
+    "remoteName": "side_chat",
+    "expose": "./plugin"
+  },
+  "styles": [
+    "dist/style.css"
+  ],
+  "permissions": [
+    "ui.slot.activity-tab",
+    "ui.slot.header-action",
+    "agent.session.read",
+    "agent.session.write",
+    "ai.complete",
+    "storage.read",
+    "storage.write",
+    "agent.hooks.register",
+    "agent.hookHandler.execute"
+  ],
+  "description": "%plugin.description%",
+  "author": "Youth",
+  "icon": "assets/icon.png",
+  "guidingWords": [],
+  "defaultLocale": "en"
 }

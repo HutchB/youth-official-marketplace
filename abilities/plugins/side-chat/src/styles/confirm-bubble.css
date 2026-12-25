@@ -1,12 +1,4 @@
 /*
- * The clear confirmation uses the host bubble, whose glass surface lets the reply text behind
- * it show through. Keep the glass look but make the surface nearly solid so the prompt reads
- * cleanly. Unlayered on purpose, so it wins over the bubble's own utility classes.
+ * 清空确认气泡不需要额外覆盖：宿主 `PopoverContent` 的底色本身是不透明的。
+ * 这里只保留一个空规则，避免 style.css 的 `@import` 指向不存在的文件。
  */
-[data-side-chat-confirm] [data-slot="bubble-surface"] {
-	background-color: rgb(255 255 255 / 0.97);
-}
-
-[data-side-chat-confirm] [data-slot="bubble-surface"]:is([data-mode="dark"] *) {
-	background-color: color-mix(in srgb, var(--popover) 96%, transparent);
-}

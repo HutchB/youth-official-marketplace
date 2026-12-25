@@ -59,7 +59,7 @@ describe("providers", () => {
     expect(f.isSwitchedOn("deepseek")).toBe(true);
   });
 
-  it("keeps the switch off when the user declines Vetta's confirmation", async () => {
+  it("keeps the switch off when the user declines Youth's confirmation", async () => {
     const { f, user } = mount({ providers: [DEEPSEEK] });
     f.declineConfirmation();
 
@@ -82,7 +82,7 @@ describe("providers", () => {
     expect(f.isSwitchedOn("deepseek")).toBe(false);
   });
 
-  it("tells the user to add a provider in Vetta first when there is none", async () => {
+  it("tells the user to add a provider in Youth first when there is none", async () => {
     mount({ providers: [] });
 
     expect(await screen.findByText("provider.empty.title")).toBeTruthy();
@@ -143,12 +143,14 @@ describe("activity", () => {
     expect(f.request.mock.calls.some(([, req]) => req.path === "/__bili/overview")).toBe(false);
   });
 
-  it("opens the full dashboard on the service's current address", async () => {
+  it("opens the service's own dashboard in the browser", async () => {
     const { f, user } = mount({ providers: [] });
 
     await user.click(await screen.findByRole("button", { name: "activity.openDashboard" }));
 
     await waitFor(() => expect(f.ui.openExternal).toHaveBeenCalledWith(`${f.address()}/`));
+    expect(f.services.connection).toHaveBeenCalledWith("proxy");
+    expect(f.ui.openWorkspaceView).not.toHaveBeenCalled();
   });
 
   it("credits billion-context with a working link", async () => {

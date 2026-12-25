@@ -6,7 +6,6 @@ import { copySourcesAsMarkdown, openSource } from "../services/open-source";
 
 /**
  * 详情对话框的「来源」页：编号列表，点击在浏览器打开，可一键复制为 Markdown。
- * 对话框挂在 body 上：只用宿主全局样式已有的类名。
  */
 export function SourceListPanel({ sources }: { sources: readonly TurnSource[] }) {
 	const { t } = useTranslation();

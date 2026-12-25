@@ -6,17 +6,25 @@
 //
 //   node scripts/build-service.mjs           build the archive and update plugin.json
 //   node scripts/build-service.mjs --check   rebuild in memory and fail if the committed archive differs
+//
+// The browser dashboard served by the vendor bundle gets a presentation-only
+// stylesheet (service/web-ui-theme.css) and shell enhancement
+// (service/web-ui-enhance.js) injected into the page it renders, and its conversation
+// markers rewritten into Markdown callouts (scripts/acp-marker-format.mjs).
 import AdmZip from "adm-zip";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { patchAcpMarkerFormat } from "./acp-marker-format.mjs";
 
 const pluginRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const serviceRoot = join(pluginRoot, "service");
 const archivePath = join(serviceRoot, "billion-context-service.zip");
 const manifestPath = join(pluginRoot, "plugin.json");
+const webThemePath = join(serviceRoot, "web-ui-theme.css");
+const webEnhancePath = join(serviceRoot, "web-ui-enhance.js");
 const SKIPPED_NAMES = new Set([".bin", ".package-lock.json", ".cache"]);
 const FILE_MODE = 0o644; // adm-zip takes permission bits and adds the regular-file type itself
 
@@ -41,6 +49,62 @@ function* walk(directory, prefix) {
   }
 }
 
+const WEB_STYLE_MARKER = "<style>${WEB_STYLES}</style>";
+const WEB_CLIENT_MARKER = "<script>${WEB_CLIENT}</script>";
+
+function injectWebTheme(entries) {
+  const css = readFileSync(webThemePath, "utf8");
+  if (css.includes("`") || css.includes("${")) {
+    throw new Error("service/web-ui-theme.css must not contain backticks or ${ because it is spliced into a template literal");
+  }
+  let patched = 0;
+  const next = entries.map((entry) => {
+    if (!entry.name.startsWith("node_modules/billion-context/dist/chunks/") || !entry.name.endsWith(".js")) return entry;
+    const source = entry.data.toString("utf8");
+    const occurrences = source.split(WEB_STYLE_MARKER).length - 1;
+    if (occurrences === 0) return entry;
+    if (occurrences !== 1) throw new Error(`Expected one web style marker in ${entry.name}, found ${occurrences}`);
+    patched += 1;
+    const themePayload = `${WEB_STYLE_MARKER}<style data-bili-web-theme="true">${css}</style>`;
+    return { ...entry, data: Buffer.from(source.replace(WEB_STYLE_MARKER, () => themePayload), "utf8") };
+  });
+  if (patched !== 1) throw new Error(`Expected to inject the web theme into one bundle chunk, patched ${patched}`);
+  return next;
+}
+
+function injectWebEnhance(entries) {
+  const js = readFileSync(webEnhancePath, "utf8");
+  if (js.includes("`") || js.includes("${") || js.includes("\\") || /<\/script/iu.test(js)) {
+    throw new Error("service/web-ui-enhance.js must not contain backticks, ${, backslashes or </script because it is spliced into a template literal");
+  }
+  let patched = 0;
+  const next = entries.map((entry) => {
+    if (!entry.name.startsWith("node_modules/billion-context/dist/chunks/") || !entry.name.endsWith(".js")) return entry;
+    const source = entry.data.toString("utf8");
+    const occurrences = source.split(WEB_CLIENT_MARKER).length - 1;
+    if (occurrences === 0) return entry;
+    if (occurrences !== 1) throw new Error(`Expected one web client marker in ${entry.name}, found ${occurrences}`);
+    patched += 1;
+    const payload = `${WEB_CLIENT_MARKER}<script data-bili-web-enhance="true">${js}</script>`;
+    return { ...entry, data: Buffer.from(source.replace(WEB_CLIENT_MARKER, () => payload), "utf8") };
+  });
+  if (patched !== 1) throw new Error(`Expected to inject the web enhancement into one bundle chunk, patched ${patched}`);
+  return next;
+}
+
+function injectAcpMarkerFormat(entries) {
+  let patched = 0;
+  const next = entries.map((entry) => {
+    if (!entry.name.startsWith("node_modules/billion-context/dist/chunks/") || !entry.name.endsWith(".js")) return entry;
+    const source = entry.data.toString("utf8");
+    if (!source.includes("function buildVisibilityMarker(toolName,result){")) return entry;
+    patched += 1;
+    return { ...entry, data: Buffer.from(patchAcpMarkerFormat(source), "utf8") };
+  });
+  if (patched !== 1) throw new Error(`Expected to patch ACP markers in one bundle chunk, patched ${patched}`);
+  return next;
+}
+
 function collectEntries() {
   const license = join(serviceRoot, "node_modules/billion-context/LICENSE");
   const entries = [
@@ -49,7 +113,7 @@ function collectEntries() {
     { name: "package-lock.json", data: readFileSync(join(serviceRoot, "package-lock.json")) },
     ...[...walk(join(serviceRoot, "node_modules"), "node_modules")].map(({ name, path }) => ({ name, data: readFileSync(path) }))
   ];
-  return entries.sort((a, b) => (a.name < b.name ? -1 : 1));
+  return injectAcpMarkerFormat(injectWebEnhance(injectWebTheme(entries.sort((a, b) => (a.name < b.name ? -1 : 1)))));
 }
 
 function buildArchive(entries) {

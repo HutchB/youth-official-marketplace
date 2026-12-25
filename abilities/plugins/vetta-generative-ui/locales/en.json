@@ -1,5 +1,5 @@
 {
-  "name": "Youth Generative UI",
+  "name": "Generative UI",
   "description": "Lets the AI answer with interactive views instead of plain text: forms, choices, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
   "guidingWords.form": "Help me plan a trip: ask me what you need in a form",
   "guidingWords.dashboard": "Show last quarter's sales as a dashboard with KPIs and a chart",
@@ -27,13 +27,9 @@
   "html.sandboxHint": "Runs isolated from Youth: no access to your data, files or the network APIs.",
   "html.confirmTitle": "This view wants to send a message",
   "html.send": "Send",
+  "html.wideHint": "This view is wider than the conversation column. Open it enlarged to see the full layout.",
+  "view.expand": "Open enlarged",
+  "view.untitled": "View",
   "error.libs": "Could not load the view's libraries",
-  "notice.details": "Details",
-  "html.openPanel": "Open in side panel",
-  "html.openBrowser": "Open in browser",
-  "html.browserUnavailable": "This Youth version can't open views in the browser yet. Update Youth to use this.",
-  "html.browserFailed": "Could not open the view in the browser",
-  "panel.tab": "View",
-  "panel.empty": "No view is open here yet.",
-  "panel.emptyHint": "In a conversation, use “Open in side panel” on a sandboxed view and it shows up here."
+  "notice.details": "Details"
 }

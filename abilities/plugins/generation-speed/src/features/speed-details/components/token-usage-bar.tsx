@@ -15,12 +15,23 @@ const SEGMENTS = [
  */
 export function TokenUsageBar({
 	usage,
+	fallbackOutput,
 	labels,
 }: {
 	usage: GenerationTokenUsage | null;
+	/** provider 没报用量时的兜底：只填「输出 token」一行，并标上估算。 */
+	fallbackOutput?: { tokens: number; estimated: boolean };
 	labels: Record<keyof GenerationTokenUsage, string>;
 }) {
 	const total = usage ? SEGMENTS.reduce((sum, segment) => sum + usage[segment.key], 0) : 0;
+
+	const valueOf = (key: keyof GenerationTokenUsage): string => {
+		if (usage) return formatTokens(usage[key]);
+		if (key === "output" && fallbackOutput) {
+			return `${fallbackOutput.estimated ? "≈" : ""}${formatTokens(fallbackOutput.tokens)}`;
+		}
+		return "—";
+	};
 
 	return (
 		<div className="flex flex-col gap-2">
@@ -46,7 +57,7 @@ export function TokenUsageBar({
 							/>
 							<span className="truncate">{labels[segment.key]}</span>
 						</span>
-						<span className="tabular-nums text-foreground">{usage ? formatTokens(usage[segment.key]) : "—"}</span>
+						<span className="tabular-nums text-foreground">{valueOf(segment.key)}</span>
 					</div>
 				))}
 			</div>

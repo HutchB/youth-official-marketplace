@@ -33,6 +33,12 @@ node scripts/build-service.mjs --check   # 只核对已提交的压缩包与锁�
 - **服务压缩包是固定字节。** 升级 billion-context 时只改 `service/package.json` 与锁文件，再运行
   `npm run build:service`；不得手改 `plugin.json` 里的 SHA-256，也不得在运行时下载任何组件。
   压缩包用 `npm ci --ignore-scripts --omit=optional` 构建，排序、时间戳与权限固定。
+- **浏览器完整面板的样式与外壳增强通过构建期注入。** `service/web-ui-theme.css` 插到厂商
+  `<style>${WEB_STYLES}</style>` 之后，`service/web-ui-enhance.js` 插到 `<script>${WEB_CLIENT}</script>` 之后
+  （均由 `scripts/build-service.mjs` 完成）；不要手改 `service/node_modules` 里的厂商文件。CSS 不得包含反引号、`${` 或反斜杠，
+  增强脚本不得包含反引号、`${`、反斜杠或 `</script`。增强脚本只包装展示外壳与主题，保留厂商 DOM id、hash 路由、
+  事件监听与翻译逻辑；改完运行 `npm run build:service` 并让 `--check` 通过。
+- **对话可见性标记通过构建期重写。** `scripts/acp-marker-format.mjs` 把厂商 `buildVisibilityMarker` 的输出改成 Markdown 引用块提示行（`> **[ACP]** …`），保留 `[ACP]` / `acp_status result:` 契约与旧 emoji 标记解析兼容；由 `build-service.mjs` 注入，不要手改 `service/node_modules`。改格式后运行 `npm run build:service` 并让 `--check` 与标记测试通过，决策见 `docs/adr/0001-acp-marker-editorial-callout.md`。
 - **代理不得自更新或联网取资源。** 关闭项同时写在 `plugin.json` 的服务环境变量和 `src/domain/proxy-config.ts`
   生成的配置里；升级 billion-context 后重新核对（见 README「运行时关闭项」）。
 - **网关 API 只在 `src/gateway-contract.ts` 声明。** `listGatewayProviders` / `setProviderGateway`（权限

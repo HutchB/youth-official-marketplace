@@ -2,7 +2,7 @@
   "id": "xiaohongshu",
   "name": "%name%",
   "icon": "assets/icon.png",
-  "version": "1.1.23",
+  "version": "1.1.30",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "styles": [
@@ -34,14 +34,14 @@
         "id": "xhs",
         "runtime": {
           "kind": "host-node",
-          "version": "1.1.22",
+          "version": "1.1.27",
           "entry": "service/dist/main.js",
           "platforms": {
             "win32-x64": {
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "11b57b5071a614ba7768fb0371cd9d2c0dd9d3130bef4f246ee7546c139f5afc",
+                  "sha256": "434c1240b626cb231a4b9c19ef53e37b8e95b6347a251befd23a4ae79b4006b5",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -51,7 +51,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "11b57b5071a614ba7768fb0371cd9d2c0dd9d3130bef4f246ee7546c139f5afc",
+                  "sha256": "434c1240b626cb231a4b9c19ef53e37b8e95b6347a251befd23a4ae79b4006b5",
                   "archive": "zip",
                   "destination": "service"
                 }
@@ -61,7 +61,7 @@
               "executable": "service/dist/main.js",
               "artifacts": [
                 {
-                  "sha256": "11b57b5071a614ba7768fb0371cd9d2c0dd9d3130bef4f246ee7546c139f5afc",
+                  "sha256": "434c1240b626cb231a4b9c19ef53e37b8e95b6347a251befd23a4ae79b4006b5",
                   "archive": "zip",
                   "destination": "service"
                 }

@@ -7,7 +7,7 @@ interface ToolNoticeProps {
 
 /**
  * Deliberately quiet: no red, no alert role. The badge says whose view this is, so a view that
- * cannot be shown is not mistaken for a fault in Vetta itself.
+ * cannot be shown is not mistaken for a fault in Youth itself.
  */
 export function ToolNotice({ title, detail }: ToolNoticeProps) {
     const { t } = useTranslation();

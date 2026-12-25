@@ -2,7 +2,7 @@ import type { PluginContext } from "@vetta-org/plugin-sdk";
 import { SERVICE_ID } from "./constants";
 
 /**
- * Vetta's provider gateway API (permission `models.gateway`): a plugin routes a
+ * Youth's provider gateway API (permission `models.gateway`): a plugin routes a
  * provider the user already configured through its own service, without adding
  * anything to the model picker. The published `@vetta-org/plugin-sdk` types
  * predate it, so this is the one place that declares it.
@@ -40,7 +40,7 @@ export interface PluginGatewayModelsApi {
 
 /**
  * What a switched-on provider gets: its requests go to `<proxy>/bili/<base URL>`,
- * and Vetta leaves context management to the proxy instead of compacting itself.
+ * and Youth leaves context management to the proxy instead of compacting itself.
  */
 export const PROXY_GATEWAY: PluginProviderGateway = {
   service: SERVICE_ID,

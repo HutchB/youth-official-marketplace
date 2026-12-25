@@ -2,20 +2,32 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "generation-speed",
-  "version": "0.2.1",
+  "version": "0.3.26",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
     "path": "detail.json",
-    "fallback": "README.md",
     "meta": [
       {
-        "label": "Docs",
+        "key": "repository",
+        "value": "https://github.com/HutchB/youth-official-marketplace"
+      },
+      {
+        "key": "docs",
         "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/plugins/generation-speed/README.md"
       }
     ],
     "i18n": {
       "zh": {
+        "name": "回复增强",
+        "description": "最新一轮回复下方的一行：生成速度、token 用量与本轮读过的网页。",
+        "tags": [
+          "速度",
+          "tok/s",
+          "指标",
+          "来源",
+          "用量"
+        ],
         "path": "detail.zh.json",
         "meta": [
           {

@@ -6,7 +6,11 @@
       "eyebrow": "Official CLI provider",
       "title": "Work with Feishu from a Youth conversation",
       "description": "Give the agent the official lark-cli command surface for documents, messages, calendars, Base, tasks and other supported Feishu domains.",
-      "badges": ["Official lark-cli", "26 built-in skills", "Shell-native"]
+      "badges": [
+        "Official lark-cli",
+        "26 built-in skills",
+        "Shell-native"
+      ]
     },
     {
       "type": "callout",
@@ -17,25 +21,25 @@
       "type": "showcase",
       "showcase": {
         "template": "chat-thread",
-        "user_prompt": "Summarize the Feishu document I linked and turn the action items into tasks.",
-        "assistant_reply": "I’ll inspect the relevant official lark-cli skill, read the document through the CLI, then create the requested tasks and report what changed."
+        "user_prompt": "Summarize the Feishu doc I linked; make tasks.",
+        "assistant_reply": "Read the doc via the lark skill, then create the tasks."
       }
     },
     {
       "type": "feature-grid",
       "items": [
         {
-          "icon": "solar:command-bold",
+          "icon": "assets/icons/command-bold.svg",
           "title": "Direct CLI access",
           "description": "The agent uses lark-cli through its existing shell. There is no extra Youth Action, MCP server or custom agent tool."
         },
         {
-          "icon": "solar:book-2-bold",
+          "icon": "assets/icons/book-2-bold.svg",
           "title": "Upstream skills stay current",
           "description": "A thin Youth skill tells the agent to discover and read the skills embedded in the installed official CLI instead of copying them into this plugin."
         },
         {
-          "icon": "solar:qr-code-bold",
+          "icon": "assets/icons/qr-code-bold.svg",
           "title": "Guided app setup",
           "description": "Installation stages and the exact opaque setup URL are surfaced on this page, including a scannable QR code and browser fallback."
         }

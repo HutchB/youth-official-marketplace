@@ -1,5 +1,5 @@
 import { useTranslation } from "@vetta-org/plugin-sdk";
-import { Button, ButtonGroupItem, Popover, PopoverBubbleContent, PopoverTrigger } from "@vetta-org/ui";
+import { Button, ButtonGroupItem, Popover, PopoverContent, PopoverTrigger } from "@vetta-org/ui";
 import { useState, type ReactElement } from "react";
 import { SolarIcon } from "../../../shared/components/solar-icon";
 import { PLUGIN_SCOPE_PROPS } from "../../../shared/state/plugin-scope";
@@ -16,7 +16,7 @@ export function ClearChatButton({ disabled, onClear }: { disabled: boolean; onCl
 			<PopoverTrigger asChild>
 				<ButtonGroupItem icon={<SolarIcon name="clear" />} aria-label={t("settings.clear")} title={t("settings.clear")} disabled={disabled} active={open} />
 			</PopoverTrigger>
-			<PopoverBubbleContent side="bottom" align="end" className="w-60" data-side-chat-confirm="" {...PLUGIN_SCOPE_PROPS}>
+			<PopoverContent side="bottom" align="end" className="w-60 p-0" {...PLUGIN_SCOPE_PROPS}>
 				<div className="flex flex-col gap-3 p-3">
 					<div className="flex flex-col gap-1">
 						<p className="text-[13px] font-medium text-foreground">{t("clear.title")}</p>
@@ -38,7 +38,7 @@ export function ClearChatButton({ disabled, onClear }: { disabled: boolean; onCl
 						</Button>
 					</div>
 				</div>
-			</PopoverBubbleContent>
+			</PopoverContent>
 		</Popover>
 	);
 }

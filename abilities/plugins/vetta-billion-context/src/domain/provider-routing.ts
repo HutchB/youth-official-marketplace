@@ -1,9 +1,9 @@
 import type { PluginGatewayProvider } from "../gateway-contract";
 
 /**
- * Where a provider's requests go right now. Vetta routes a switched-on provider
+ * Where a provider's requests go right now. Youth routes a switched-on provider
  * through the proxy only while the service is ready; otherwise the request goes
- * straight to the provider and Vetta's own compaction takes over again.
+ * straight to the provider and Youth's own compaction takes over again.
  */
 export type ProviderRouting = "compressing" | "direct" | "off";
 

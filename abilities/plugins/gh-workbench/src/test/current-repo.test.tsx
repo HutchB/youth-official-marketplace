@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import en from "../../locales/en.json";
@@ -108,6 +108,67 @@ describe("side panel", () => {
         await user.click(within(dialog).getByRole("button", { name: en["handoff.issue.triage"] }));
         expect(deps.insertPrompt).toHaveBeenCalledWith(expect.stringContaining("Please triage Issue acme/app#42"));
         expect(deps.insertPrompt).toHaveBeenCalledWith(expect.not.stringContaining("gh repo clone"));
+    });
+});
+
+describe("when the folder cannot be read as a clone", () => {
+    /** Renders the panel with a probe cache that answers however the test wants. */
+    function renderWith(probes: RepoProbeCache, fake = createFakeGithub()) {
+        const gh = new GhClient(fake.run);
+        const store = new WorkbenchStore(gh, new FakeStorage());
+        const deps: WorkbenchDeps = {
+            store,
+            probes,
+            repoCache: new RepoDataCache(),
+            handoff: createHandoffService(store, { createSession: vi.fn(), sendPrompt: vi.fn(async () => ({ status: "sent" as const })) }, () => "en"),
+            notify: vi.fn(),
+            openExternal: vi.fn(),
+            setHeader: vi.fn(),
+            openWorkbench: vi.fn(),
+            insertPrompt: vi.fn(),
+        };
+        render(<CurrentRepoPanel deps={deps} />);
+        return { deps, fake, user: userEvent.setup() };
+    }
+
+    it("blames git, not the folder, and offers a retry", async () => {
+        // macOS：宿主拒绝启动 /usr/bin/git（命令行工具没装），git remote 永远拿不到结果。
+        const gh = new GhClient(async () => {
+            throw Object.assign(new Error("Command failed to start: git (ENOENT)"), { code: "ENOENT" });
+        });
+        const { user } = renderWith(new RepoProbeCache(gh));
+
+        expect(await screen.findByText(en["repo.noGit.title"])).toBeTruthy();
+        expect(screen.queryByText(en["repo.notRepo.title"])).toBeNull();
+        await user.click(screen.getByRole("button", { name: en["repo.noGit.retry"] }));
+        // 重试只是重新探测，不会把面板打回骨架或抛错。
+        expect(await screen.findByText(en["repo.noGit.title"])).toBeTruthy();
+    });
+
+    it("still says the folder is not a clone when git works", async () => {
+        const fake = createFakeGithub();
+        fake.directories.add("/code/app");
+        renderWith(new RepoProbeCache(new GhClient(fake.run)), fake);
+        expect(await screen.findByText(en["repo.notRepo.title"])).toBeTruthy();
+        expect(screen.queryByText(en["repo.noGit.title"])).toBeNull();
+    });
+
+    it("picks up a clone made while the conversation stayed open", async () => {
+        // 0.0.5 之前：同一个 cwd 的结论在插件生命周期内不刷新，用户修好了目录也只能重启。
+        const fake = createFakeGithub();
+        fake.directories.add("/code/app");
+        const probes = new RepoProbeCache(new GhClient(fake.run));
+        renderWith(probes, fake);
+        expect(await screen.findByText(en["repo.notRepo.title"])).toBeTruthy();
+
+        // 用户在外部把仓库克隆到这个目录，然后回到 Youth 窗口。
+        fake.clones["/code/app"] = "acme/app";
+        act(() => {
+            window.dispatchEvent(new Event("focus"));
+        });
+
+        expect(await screen.findByText("acme/app")).toBeTruthy();
+        expect(screen.queryByText(en["repo.notRepo.title"])).toBeNull();
     });
 });
 

@@ -2,6 +2,7 @@ import { definePlugin } from "@vetta-org/plugin-sdk";
 import { createElement } from "react";
 import { createBillionContext } from "./billion-context";
 import { PLUGIN_ID, WORKSPACE_VIEW_ID } from "./constants";
+import { BillionContextTurnCard } from "./features/conversation/components/billion-context-turn-card";
 import { BillionContextSetupSlot } from "./features/service/components/billion-context-setup-slot";
 import { BillionContextWorkspaceView } from "./features/workspace/components/billion-context-workspace-view";
 import "./style.css";
@@ -25,7 +26,15 @@ export default definePlugin({
       abilityId: PLUGIN_ID,
       component: () => createElement(BillionContextSetupSlot, { billionContext })
     });
+    const turnCard = ctx.permissions.has("ui.slot.turn-card")
+      ? ctx.ui.registerTurnCard({
+        id: "billion-context-summary",
+        component: () => createElement(BillionContextTurnCard, { billionContext }),
+        scope_use: ["conversation", "project"]
+      })
+      : undefined;
     return async () => {
+      turnCard?.dispose();
       view.dispose();
       slot.dispose();
       await billionContext.dispose();

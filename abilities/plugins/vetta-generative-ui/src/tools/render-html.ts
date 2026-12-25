@@ -12,6 +12,7 @@ Environment:
 - Helpers: CSS variables --vg-bg, --vg-fg, --vg-muted, --vg-border, --vg-primary, --vg-primary-fg, --vg-radius, --vg-font; classes vg-card, vg-stat (+ vg-stat-label, vg-stat-value), vg-grid, vg-row, vg-stack, vg-label, vg-input, vg-btn, vg-btn-primary, vg-chip (aria-pressed), vg-badge, vg-muted. Tabs: a container with role="tablist" holding role="tab" buttons (aria-selected). Switch: <input type="checkbox" role="switch">. A submit button is primary. window.vetta.palette is an array of chart colours.
 - Optional "libs" (injected offline, prefer them over CDN links): "tailwind" gives Tailwind CSS v4 utilities themed to Youth (bg-card, bg-primary, text-primary-foreground, text-muted-foreground, bg-muted, rounded-xl...); "chartjs" gives a global Chart (colours and fonts already themed). Request only what the page uses.
 - Height follows the content automatically unless "height" is set.
+- Width: the frame is as wide as the conversation column, about 700px. Design a fluid layout that reflows at that width first; a fixed 1200px canvas gets squeezed and looks broken. Wrap wide tables in a container with overflow-x:auto, use max-width:100% on media, and prefer grid/flex with minmax(0,1fr) over fixed pixel columns. The user can open the view enlarged, but do not rely on it.
 - To send something back, call window.vetta.sendPrompt(text) from a user action. The user confirms it before it is sent, and it arrives as their next message.`;
 
 export function createRenderHtmlTool(): PluginAgentToolRegistration<HtmlDocument> {

@@ -7,5 +7,5 @@ export function useRepoProbe(cache: RepoProbeCache, cwd: string | null): ProbeRe
     useEffect(() => {
         if (cwd) cache.probe(cwd);
     }, [cache, cwd]);
-    return cwd ? cache.peek(cwd) : false;
+    return cwd ? cache.peek(cwd) : undefined;
 }

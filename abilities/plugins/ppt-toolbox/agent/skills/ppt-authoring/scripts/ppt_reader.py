@@ -2,13 +2,16 @@
 """读取 .pptx：大纲、单页详情、备注、图片/图表数量与动画/切换标记。"""
 from __future__ import annotations
 
-import sys
-
-sys.dont_write_bytecode = True
-
 import argparse
 import json
+import sys
+from pathlib import Path
+
 from lxml import etree
+
+_MASTER_SCRIPTS = Path(__file__).resolve().parents[2] / "ppt-master" / "scripts"
+if str(_MASTER_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_MASTER_SCRIPTS))
 
 from _ppt_common import (
     NS,
@@ -18,8 +21,8 @@ from _ppt_common import (
     print_error,
     read_zip,
     rels_of,
-    ordered_slide_parts,
     resolve_target,
+    slide_parts,
 )
 
 
@@ -31,7 +34,7 @@ def _slide_summary(entries: dict[str, bytes], name: str, root: etree._Element) -
     paragraph_lines: list[str] = []
     table_count = 0
     picture_count = len(root.findall(f".//{{{NS['p']}}}pic"))
-    graphic_frames = root.findall(f".//{{{NS['p']}}}graphicFrame")
+    chart_count = len(root.findall(f".//{{{NS['p']}}}graphicFrame"))
     sp_tree = root.find(f"{{{NS['p']}}}cSld/{{{NS['p']}}}spTree")
     if sp_tree is not None:
         for child in sp_tree:
@@ -57,17 +60,13 @@ def _slide_summary(entries: dict[str, bytes], name: str, root: etree._Element) -
     if transition_node is not None and len(transition_node):
         transition = etree.QName(transition_node[0]).localname
     timing = root.find(f"{{{NS['p']}}}timing")
-    animation_targets = (
-        len({target.get("spid") for target in timing.findall(f".//{{{NS['p']}}}spTgt") if target.get("spid")})
-        if timing is not None
-        else 0
-    )
+    animation_targets = len(timing.findall(f".//{{{NS['p']}}}spTgt")) if timing is not None else 0
     return {
         "texts": paragraph_lines,
         "title": paragraph_lines[0] if paragraph_lines else "",
         "tables": table_count,
-        "charts": max(0, len(graphic_frames) - table_count),
         "pictures": picture_count,
+        "charts_or_frames": chart_count,
         "notes": notes,
         "transition": transition,
         "animationTargets": animation_targets,
@@ -77,7 +76,7 @@ def _slide_summary(entries: dict[str, bytes], name: str, root: etree._Element) -
 def read_deck(path) -> dict:
     entries = read_zip(path)
     slides = []
-    for index, name in enumerate(ordered_slide_parts(entries), start=1):
+    for index, (_, name) in enumerate(slide_parts(list(entries)), start=1):
         root = parse_xml(entries[name])
         summary = _slide_summary(entries, name, root)
         summary["slide"] = index
@@ -102,10 +101,8 @@ def main() -> int:
     if args.slide is not None:
         selected = [item for item in deck["slides"] if item["slide"] == args.slide]
         if not selected:
-            return print_error(
-                PptError(f"找不到第 {args.slide} 页（共 {len(deck['slides'])} 页）"),
-                as_json=args.json,
-            )
+            print(f"找不到第 {args.slide} 页（共 {len(deck['slides'])} 页）")
+            return 1
         if args.json:
             print(json.dumps(selected[0], ensure_ascii=False, indent=2))
         else:
@@ -140,8 +137,6 @@ def main() -> int:
                 extras.append(f"{item['pictures']}p")
             if item["tables"]:
                 extras.append(f"{item['tables']}tbl")
-            if item.get("charts"):
-                extras.append(f"{item['charts']}chart")
             if item["transition"]:
                 extras.append(f"t:{item['transition']}")
             if item["animationTargets"]:

@@ -17,9 +17,13 @@ Compose "blocks" top to bottom. Components:
 
 Compose layouts deliberately rather than stacking everything in one column: group related content into cards, put KPIs in a stats row, put a chart next to its table with columns, and split long forms into columns or tabs.
 
+Layout budget: the view renders inline in the conversation column, roughly 700px wide, and "wide" cannot make it wider than that (the user can open it enlarged, but do not design for that). So prefer 2 columns over 3-4 whenever a cell holds a sentence; keep tables to about 6 columns with short cells; keep stat labels short; put long prose in text or list blocks instead of table cells or cards side by side.
+
 Interaction: when the user submits a form or clicks an action, it arrives as their next user message (forms include exact values as JSON). After rendering a form or actions, end your turn and wait; do not guess the answer.
 
-Do not use it for a short answer that reads fine as text, or to ask a single yes/no question. Use render_html instead only when the view needs custom layout, animation or behaviour these components cannot express.`;
+Do not use it for a short answer that reads fine as text, or to ask a single yes/no question. Use render_html instead only when the view needs custom layout, animation or behaviour these components cannot express.
+
+If the user asks for a dashboard, comparison, calculator, form, chart, checklist, status board or any other structured deliverable, call this tool — do not answer with a Markdown table or a described layout. One view per answer, with a one-line lead-in above the call and at most a short takeaway after it.`;
 
 function collectInteractive(blocks: readonly Block[], found: string[]): void {
     for (const block of blocks) {

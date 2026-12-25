@@ -5,7 +5,7 @@ import {
   type ModelSelectorOptionView,
   type ModelSelectorProviderGroup
 } from "@vetta-org/theme-ui/plugin-ui";
-import { useMemo, type ReactElement } from "react";
+import { useMemo, useState, type ReactElement } from "react";
 import type { ReadingAiModel } from "../../ai";
 
 interface ReadingModelSelectorProps {
@@ -77,6 +77,43 @@ export function ReadingModelSelector({
     [models, value]
   );
 
+  const [favoriteKeys, setFavoriteKeys] = useState<ReadonlySet<string>>(() => {
+    try {
+      const raw = globalThis.localStorage?.getItem("shimo-reader-favorite-models");
+      const parsed: unknown = raw ? JSON.parse(raw) : [];
+      return new Set(
+        Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : []
+      );
+    } catch {
+      return new Set();
+    }
+  });
+  const favorites = useMemo(
+    () => ({
+      keys: favoriteKeys,
+      onToggle: (key: string) => {
+        setFavoriteKeys((previous) => {
+          const next = new Set(previous);
+          if (next.has(key)) next.delete(key);
+          else next.add(key);
+          try {
+            globalThis.localStorage?.setItem("shimo-reader-favorite-models", JSON.stringify([...next]));
+          } catch {
+            // 收藏是本地偏好，存不下时只保留本次会话内的状态。
+          }
+          return next;
+        });
+      },
+      labels: {
+        tab: t("ai.favoritesHeader"),
+        empty: t("ai.noModelResults"),
+        add: t("ai.favorite"),
+        remove: t("ai.unfavorite")
+      }
+    }),
+    [favoriteKeys, t]
+  );
+
   return (
     <ModelSelectorView
       selectedModel={value ?? undefined}
@@ -97,6 +134,7 @@ export function ReadingModelSelector({
         defaultBadge: t("ai.defaultModel"),
         levelLabel: (level) => level
       }}
+      favorites={favorites}
       className="w-48"
       classNames={{
         trigger: "h-8 w-48 max-w-48 justify-between rounded-md border border-border bg-background px-2.5 py-1.5 text-xs"

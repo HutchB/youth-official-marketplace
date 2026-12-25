@@ -35,6 +35,7 @@ export function DetailPane({
     const [writing, setWriting] = useState<WriteActionType | null>(null);
 
     const kinds = handoffKinds(item, viewer);
+    const isIssue = item.kind === "issue";
     const mine = viewer !== null && item.author === viewer;
     const permission = detail?.viewerPermission ?? null;
     const isPr = item.kind === "pr";
@@ -91,7 +92,7 @@ export function DetailPane({
             </header>
 
             <div className="flex flex-wrap items-center gap-1.5 px-5 pb-3">
-                {isPr ? null : <span className="mr-0.5 text-[11px] text-muted-foreground">{t("handoff.issue.lead")}</span>}
+                {isIssue ? <span className="mr-0.5 text-[11px] text-muted-foreground">{t("handoff.issue.lead")}</span> : null}
                 {kinds.map((kind, index) => (
                     <Button
                         key={kind}
@@ -101,7 +102,7 @@ export function DetailPane({
                         onClick={() => handoff.start(kind, item, detail)}
                     >
                         <Octicon name="sparkle" />
-                        {t(isPr ? `handoff.${kind}` : `handoff.issue.${kind}`)}
+                        {t(isIssue ? `handoff.issue.${kind}` : `handoff.${kind}`)}
                     </Button>
                 ))}
                 {writeItems.length ? (

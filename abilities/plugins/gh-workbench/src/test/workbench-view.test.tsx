@@ -160,12 +160,12 @@ describe("GitHub Workbench page", () => {
     it("never opens an item in another repository's folder and guides the user instead", async () => {
         const { store, conversation, user } = setup((fake) => {
             fake.inbox.mentions = [issueNode({ number: 24, repo: "bent/transok", title: "NAT support" })];
-            fake.clones["/code/vetta"] = "openvetta/open-vetta";
+            fake.clones["/code/vetta"] = "octocat/hello-world";
         });
-        await store.setRepoPath("openvetta/open-vetta", "/code/vetta");
+        await store.setRepoPath("octocat/hello-world", "/code/vetta");
         await user.click(await screen.findByRole("button", { name: /NAT support/ }));
         const detail = await screen.findByRole("complementary", { name: en["detail.label"] });
-        await user.click(within(detail).getByRole("button", { name: en["handoff.draft-reply"] }));
+        await user.click(within(detail).getByRole("button", { name: en["handoff.issue.draft-reply"] }));
 
         const dialog = await screen.findByRole("dialog");
         expect(within(dialog).getByText(en["location.title"].replace("{{repo}}", "bent/transok"))).toBeTruthy();
@@ -174,7 +174,7 @@ describe("GitHub Workbench page", () => {
         // Pointing at the wrong clone is refused with a reason.
         await user.type(within(dialog).getByLabelText(en["location.path"]), "/code/vetta");
         await user.click(within(dialog).getByRole("button", { name: en["location.useExisting"] }));
-        expect((await within(dialog).findByRole("alert")).textContent).toContain("openvetta/open-vetta");
+        expect((await within(dialog).findByRole("alert")).textContent).toContain("octocat/hello-world");
         expect(conversation.createSession).not.toHaveBeenCalled();
     });
 
@@ -206,7 +206,7 @@ describe("GitHub Workbench page", () => {
         await store.updateSettings({ codeRoots: ["/code"] });
         await user.click(await screen.findByRole("button", { name: /NAT support/ }));
         const detail = await screen.findByRole("complementary", { name: en["detail.label"] });
-        await user.click(within(detail).getByRole("button", { name: en["handoff.draft-reply"] }));
+        await user.click(within(detail).getByRole("button", { name: en["handoff.issue.draft-reply"] }));
         await waitFor(() => expect(conversation.createSession).toHaveBeenCalledWith("/code/tools/transok"));
         expect(screen.queryByRole("dialog")).toBeNull();
     });

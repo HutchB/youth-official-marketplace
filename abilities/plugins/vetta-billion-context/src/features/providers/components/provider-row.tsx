@@ -22,11 +22,15 @@ export function ProviderRow({ provider, serviceReady, switchingTo, disabled, onC
   const state = switchingTo === undefined
     ? t(`provider.state.${routing}`)
     : t(switchingTo ? "provider.state.turningOn" : "provider.state.turningOff");
+  const initials = provider.displayName.trim().slice(0, 1).toUpperCase();
   return (
-    <li className="flex items-center gap-4 py-2.5">
+    <li className="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-[var(--bc-wash)]">
+      <span className="bc-inset flex size-8 shrink-0 items-center justify-center text-[12px] font-semibold text-muted-foreground" aria-hidden="true">
+        {initials}
+      </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-medium text-foreground">{provider.displayName}</p>
-        <p className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
+        <p className="truncate text-[13px] font-medium text-foreground">{provider.displayName}</p>
+        <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-muted-foreground">
           <StatusDot tone={TONE[routing]} working={switchingTo !== undefined} />
           <span>{state}</span>
           <span aria-hidden="true">·</span>
