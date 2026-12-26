@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"slug": "version-dll-proxy-iat-hook",
+	"title": "A loader dependency, three 10-byte stores, and a dialog rewritten from the IAT",
+	"summary": "An offline symmetric-cipher authorisation chain lands an edition as a masked integer in one field. Because the product imports a specific version module from its own directory, a same-named proxy applies three complete 10-byte stores at attach time and hooks one User32 import to rewrite the registration dialog.",
+	"signals": [
+		"version.dll",
+		"dll search order",
+		"iat hook",
+		"setdlgitemtextw",
+		"win32 edit control",
+		"blowfish",
+		"hwid",
+		"crlf",
+		"authenticode",
+		"zig",
+		"跨进程枚举"
+	],
+	"preset": "offline-sample",
+	"category": "client-auth",
+	"completeness": "worked",
+	"fieldNotes": [
+		"kb/field_journal_precedent-auth",
+		"kb/field_journal_precedent-reverse"
+	],
+	"caseDocs": [
+		"cases/version-dll-proxy-iat-hook/edition-mask-and-hotpatch",
+		"cases/version-dll-proxy-iat-hook/dialog-rewrite-and-traps"
+	],
+	"source": {
+		"library": "seep-kit 2.0",
+		"entry": "Tool/cases/项目C"
+	},
+	"docs": [
+		"README.md",
+		"scope.md",
+		"docs/method.md",
+		"docs/defense.md",
+		"docs/edition-and-dialog.md"
+	]
+}

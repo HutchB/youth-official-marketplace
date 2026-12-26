@@ -1,0 +1,681 @@
+/* Tailwind —— 只导 theme + utilities，不导 preflight。
+
+   preflight 的全局重置一旦漏出插件根节点会污染宿主侧边栏与主题色，
+   与 dbx-pro / rea / web-element-picker 的策略保持一致。
+   plugin-vite 会在 tailwind 导入后自动注入 @vetta-org/plugin-sdk/tailwind-theme.css，
+   所以 bg-background / text-foreground / border-border 这些宿主语义色可以直接用。 */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+
+/*
+ * 圆角只有四档，按「这个东西是什么」分，不按页面分：
+ *   12px 容器   —— Card、对话框、拖拽区（rounded-xl）
+ *    8px 嵌套件 —— 卡内的子容器、图标底座、代码块（rounded-lg）
+ *    6px 控件   —— 按钮、输入框、选择器、chip、tab（rounded-md）
+ *    4px 标记   —— tag、kind 徽标、行内 code（rounded）
+ *
+ * 控件那档用一条规则兜住：同一页面里 4px 按钮紧挨 12px 卡片，看起来就是「圆角没统一」。
+ * 未分层 + 元素选择器优先于 @layer utilities，所以不依赖每个调用点各写一遍；
+ * 需要圆胶囊或直角的按钮用 rounded-full / rounded-none 显式退出。
+ */
+/*
+ * 面板内弹窗的定位基准与遮罩层。
+ * 插件渲染在活动栏里：`fixed` 以整个窗口为参照，宽窗口下弹窗会落到面板外面，
+ * 所以弹窗一律用 `absolute` + 一个 `position: relative` 的根节点。
+ */
+.fb-root {
+	position: relative;
+	isolation: isolate;
+}
+
+.fb-overlay {
+	position: absolute;
+	inset: 0;
+	z-index: 40;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: color-mix(in srgb, #000 42%, transparent);
+}
+
+/*
+ * 分隔线只在块之间画。卡内再套一层带 border-b 的列表时，两条线会贴成 2px，
+ * 在纵横交接处看起来像“断了一截”。这条规则收掉列表首尾的外边线。
+ */
+.fb-card-body .divide-y > :first-child {
+	border-top-width: 0;
+}
+
+.fb-card-body .divide-y > :last-child {
+	border-bottom-width: 0;
+}
+
+.fb-root :is(button, input, select, textarea, summary) {
+	border-radius: 6px;
+}
+.fb-root :is(button, input, select, textarea, summary)[class*="rounded-full"] {
+	border-radius: 9999px;
+}
+.fb-root :is(button, input, select, textarea, summary)[class*="rounded-none"] {
+	border-radius: 0;
+}
+
+
+/*
+ * 设计稿（ui-mock/reverse-triage-workbench）的 token 表。
+ *
+ * 插件 CSS 被包进 @scope，:root 上声明的变量穿不进来，所以这里：
+ *   1. @theme inline 把 token 直接内联进 utility（不依赖 :root 上的 --color-*）；
+ *   2. 真实取值挂在 .fb-root 上，随宿主主题继承；
+ *   3. 浅色主题只覆盖风险色，因为它们是为深色背景调的。
+ * 结构与文字走宿主 --background / --foreground / --card / --border，
+ * 面板在浅色与深色下都能读。
+ */
+@theme inline {
+	--color-surface: var(--fb-surface);
+	--color-surface-2: var(--fb-surface-2);
+	--color-surface-3: var(--fb-surface-3);
+	--color-surface-4: var(--fb-surface-4);
+	--color-surface-hover: var(--fb-surface-hover);
+	--color-surface-active: var(--fb-surface-active);
+	--color-surface-chip: var(--fb-surface-chip);
+	--color-text: var(--fb-text);
+	--color-text-2: var(--fb-text-2);
+	--color-text-3: var(--fb-text-3);
+	--color-text-4: var(--fb-text-4);
+	--color-line: var(--fb-line);
+	--color-line-strong: var(--fb-line-strong);
+	--color-line-subtle: var(--fb-line-subtle);
+	--color-risk-high: var(--fb-risk-high);
+	--color-risk-high-deep: var(--fb-risk-high-deep);
+	--color-risk-medium: var(--fb-risk-medium);
+	--color-risk-medium-deep: var(--fb-risk-medium-deep);
+	--color-risk-low: var(--fb-risk-low);
+	--color-risk-low-deep: var(--fb-risk-low-deep);
+	--color-purple: var(--fb-purple);
+	/*
+	 * accent 是面板的**唯一强调色**：选中态、开关开启态、进度。
+	 * 早先只在个别地方写了 `text-accent` / `bg-accent`，但 @theme 里没有这个 token，
+	 * Tailwind 直接丢掉这些类 —— 结果是「侧栏选中图标仍是灰的」「lab 开关不亮」。
+	 */
+	--color-accent: var(--fb-accent);
+	--color-accent-soft: var(--fb-accent-soft);
+}
+
+.fb-root {
+	--fb-surface: var(--background);
+	--fb-surface-2: var(--card);
+	--fb-surface-3: var(--muted);
+	--fb-surface-4: color-mix(in oklab, var(--foreground) 9%, var(--card));
+	--fb-surface-hover: color-mix(in oklab, var(--foreground) 6%, transparent);
+	--fb-surface-active: color-mix(in oklab, var(--foreground) 11%, transparent);
+	--fb-surface-chip: color-mix(in oklab, var(--foreground) 8%, transparent);
+	--fb-text: var(--foreground);
+	--fb-text-2: color-mix(in oklab, var(--foreground) 72%, transparent);
+	--fb-text-3: color-mix(in oklab, var(--foreground) 52%, transparent);
+	--fb-text-4: color-mix(in oklab, var(--foreground) 38%, transparent);
+	/* 宿主的 --border 偏实，全部降成「几乎看不见」的一层；真正的分层交给底色 */
+	--fb-line: color-mix(in oklab, var(--foreground) 11%, transparent);
+	--fb-line-strong: color-mix(in oklab, var(--foreground) 14%, transparent);
+	--fb-line-subtle: color-mix(in oklab, var(--foreground) 7%, transparent);
+	/* 风险色跟着 color-scheme 走：宿主在 [data-mode] 根上声明的 color-scheme 会继承到这里，
+	   而 `[data-mode="light"] .fb-root` 这种写法在 @scope 里永远选不中，所以用 light-dark()。 */
+	--fb-risk-high: light-dark(#d32b28, #ff6764);
+	--fb-risk-high-deep: light-dark(#a81d1b, #e02e2a);
+	--fb-risk-medium: light-dark(#bf4a00, #ff8549);
+	--fb-risk-medium-deep: light-dark(#9a3a00, #e25507);
+	--fb-risk-low: light-dark(#0b7a37, #40c977);
+	/*
+	 * 强调色跟宿主的 `--primary` 走，只调明度。
+	 *
+	 * 早先这里写死成 #1f6feb / #7cb0ff：宿主主色是靛蓝 rgb(99,102,241)，面板里却是
+	 * 另一族蓝。两者并排出现时（顶栏开关、侧栏选中态与宿主自己的按钮同屏），看起来
+	 * 就是两套设计 —— 这正是「活动面板配色和插件自身协调不了」的根源。
+	 *
+	 * 用 color-mix 而不是再写一组固定值：宿主浅色主题的主色更深、深色主题的更深一档也
+	 * 偏暗，混一点前景色正好把两端拉回可读范围，换主题不用再改这里。
+	 * 取不到 `--primary` 时退回前景色：得到灰阶强调，仍比「透明」可读。
+	 */
+	--fb-accent: color-mix(in oklab, var(--primary, var(--foreground)) 78%, var(--foreground));
+	--fb-accent-soft: color-mix(in oklab, var(--fb-accent) 18%, transparent);
+	--fb-risk-low-deep: light-dark(#075f2a, #00a240);
+	--fb-purple: light-dark(#7b3ec4, #c27aff);
+}
+
+/* 面板里横向滚动的表格与纵向滚动的正文都用细滚动条，避免抢视觉重量。 */
+.fb-scroll {
+	scrollbar-width: thin;
+	scrollbar-color: var(--fb-line-strong) transparent;
+}
+.fb-scroll::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+.fb-scroll::-webkit-scrollbar-track {
+	background: transparent;
+}
+.fb-scroll::-webkit-scrollbar-thumb {
+	background: var(--fb-line-strong);
+	border-radius: 999px;
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+
+/* 分析中骨架：只在 motion-safe 下播动画。 */
+@keyframes fb-pulse {
+	0%,
+	100% {
+		opacity: 0.25;
+	}
+	50% {
+		opacity: 0.7;
+	}
+}
+.fb-pulse {
+	animation: fb-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+	.fb-pulse {
+		animation: none;
+		opacity: 0.45;
+	}
+}
+
+/* ---- 面板骨架：谁能撑高、谁能滚 --------------------------------------------
+   面板挂在活动栏里，高度由宿主决定，main 因此有确定高度（flex-1 + min-h-0）。
+   在这个前提下：
+     · .fb-page 的 flex-grow 只在“内容不够高”时生效 → 内容短就撑到面板底部，
+       不再在最后一关卡下面留一条底色空白；内容长就自然恢复内容高度，main 滚动。
+     · 需要“卡片自己滚、卡边贴底”的页面，把那张卡标成 .fb-fill，卡体用
+       .fb-fill-scroll。留白是这里最容易被看出来的一种失败，所以规则显式写出。 */
+/*
+ * 一套间距，三个数：
+ *   --fb-pad  面板外沿（与顶栏的左右内边距同一个值，否则卡片和顶栏会错半个字）
+ *   --fb-gap  卡片与卡片、卡片与侧栏之间的缝
+ *   --fb-ins  卡片内部的呼吸（卡头与卡体都用它）
+ * 只在 `.fb-main` 上定义，`.fb-page` 继承；改一处全部跟着变。
+ */
+.fb-main {
+	--fb-pad: 16px;
+	--fb-gap: 12px;
+	--fb-ins: 14px;
+	/*
+	 * 四档高度上限。
+	 *
+	 * 原先每个列表各写一个 px（132/168/180/220/240/280/320/40/64），在 1080p 上看着正好，
+	 * 到了笔记本（屏高 768、面板还是嵌在宿主窗口里）就变成「卡内滚动区比屏幕还高」，
+	 * 用户滑轮到底也看不到最后一行。改成 min(px, vh)：宽屏取 px，矮屏取 vh，两边都合理。
+	 */
+	--fb-h-xs: min(168px, 22vh);
+	--fb-h-sm: min(220px, 30vh);
+	--fb-h-md: min(280px, 38vh);
+	--fb-h-lg: min(320px, 44vh);
+	display: flex;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+	flex-direction: column;
+	gap: var(--fb-gap);
+	overflow-y: auto;
+	padding: var(--fb-pad);
+}
+
+/*
+ * 活动流：中性底 + 行间留白。三条都是被指出来的问题：
+ *
+ *   1. 底色掺了 12% 强调色，得到一块偏蓝的「终端」底。面板其余部分都是中性 surface 阶，
+ *      这一块看起来像另一个应用嵌进来。现在只用 surface 阶的深浅差表达“凹陷”，
+ *      强调色只出现在交互态（选中、悬停）。
+ *   2. 每行左侧有一条 2px 竖线，按状态换色。20 行就是 20 条彩条，与侧栏选中态、
+ *      卡片描边互相抢；状态本来就有符号与名字颜色，不需要再来一条线。
+ *   3. 行内边距 3px、行间无间隔：两条两行的记录贴在一起，读不出一条还是两条。
+ *      改成 5px 内边距 + 2px 行距，分组之间再空一段。
+ */
+.fb-terminal {
+	background: color-mix(in oklab, var(--fb-surface-2) 82%, var(--fb-surface) 18%);
+	font-variant-ligatures: none;
+}
+
+/* 一行两段：head（时间 / 符号 / 工具名 / 耗时）+ body（摘要、提示）。 */
+.fb-terminal .fb-log {
+	padding: 5px 8px;
+	border-radius: 6px;
+	font-variant-numeric: tabular-nums;
+}
+
+.fb-terminal .fb-log + .fb-log {
+	margin-top: 2px;
+}
+
+.fb-terminal .fb-log:hover {
+	background: var(--color-surface-hover, rgb(255 255 255 / 0.06));
+}
+
+/* 状态只出现在符号与工具名上：整行染成绿字／红字会让一屏看不出重点。 */
+.fb-terminal .fb-log[data-tone="ok"] .fb-log-mark {
+	color: var(--color-risk-low, #4ade80);
+}
+
+.fb-terminal .fb-log[data-tone="err"] .fb-log-mark,
+.fb-terminal .fb-log[data-tone="err"] .fb-log-name {
+	color: var(--color-risk-high, #fb7185);
+}
+
+/* 正在跑的那一条用底色标出来：一屏里只有它还在变。 */
+.fb-terminal .fb-log[data-tone="run"] {
+	background: color-mix(in oklab, var(--color-risk-medium, #fb923c) 7%, transparent);
+}
+.fb-terminal .fb-log[data-tone="run"] .fb-log-mark {
+	color: var(--color-risk-medium, #fb923c);
+}
+
+.fb-terminal .fb-log-name {
+	color: var(--color-text, #e2e8f0);
+}
+
+/* 轮次分组标题：滚动时粘在顶部，回答「我现在看的是哪一轮」。 */
+.fb-turn {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 6px;
+	padding: 3px 8px;
+	margin-bottom: 4px;
+	font-size: 9.5px;
+	letter-spacing: 0.02em;
+	color: var(--color-text-4, #94a3b8);
+	background: color-mix(in oklab, var(--fb-surface-2) 90%, var(--fb-surface) 10%);
+	border-radius: 4px;
+}
+
+/* 组与组之间要明显大于行间距，否则 40 行读成一片。只给间距，不再加一条线。 */
+.fb-terminal section + section {
+	margin-top: 12px;
+}
+
+.fb-resize {
+	height: 8px;
+	cursor: row-resize;
+	touch-action: none;
+	background: transparent;
+	border-radius: 4px;
+}
+
+.fb-resize:hover {
+	background: color-mix(in oklab, var(--fb-accent) 22%, transparent);
+}
+
+/*
+ * 页面容器。
+ *
+ * 用 `:where()` 把特异性降到 0：本文件在构建产物里排在 Tailwind 工具类**之后**，
+ * 若用 `.fb-page`（0,1,0）直接写 `display` / `flex-direction`，就会盖掉页面上的
+ * `grid` / `@min-[880px]:flex-row` —— 这正是样本页「左栏 260px、右栏却跑到下面」与
+ * 设置页「两栏变上下」的真实原因：同特异度、后出现者胜。
+ * 降为 0 后：页面不给这些属性时用这里，给了就听页面的。
+ */
+:where(.fb-page) {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
+	gap: var(--fb-gap);
+}
+
+/*
+ * 长字符串不能把页面撑出横向滚动：路径、base64、反汇编行都可能是超长单词。
+ *
+ * 同时只有标了 .fb-fill / .fb-fill-scroll 的那一张卡允许吃掉剩余高度并自己滚，
+ * 其余卡片保持自然高度——后一条必须写在 .fb-page > * 之后，否则被它的 flex 简写盖掉。
+ * 默认 flex-shrink: 1 会让长页面在矮屏上「先压扁再滚」，卡片高度被吃到 0
+ * 而文字随之消失，所以必须显式关掉收缩。
+ */
+.fb-page > * {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.fb-page > :not(.fb-fill):not(.fb-fill-scroll) {
+	flex: 0 0 auto;
+}
+/*
+ * 样本页：一张卡里的两个格（列表 / 说明）。
+ *
+ * 上一版是两个格子里各放卡片：说明那边只有三五行，格子剩下的高度全空着 ——
+ * 就是「拖宽之后卡片底部大量无用空间」。现在说明自己就是一个整列的格，
+ * 内容短时空白属于列本身，看上去是边栏，不是「卡片没长满」。
+ *
+ * 用 `grid-template-areas` 而不是两份 JSX：一份 DOM、两种排布，
+ * 不会出现「宽屏改了、窄屏忘了」。
+ */
+.fb-samples {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	grid-template-areas:
+		"list"
+		"detail";
+	flex: 1 1 auto;
+	min-height: 0;
+	min-width: 0;
+}
+
+/* 列表那一格：吃满剩余高度、自己滚。不再是「一张有高度上限的卡」。 */
+.fb-samples-list {
+	grid-area: list;
+	min-height: 0;
+}
+
+/* 窄面板：说明落到页脚。给高度上限，否则它会把列表挤没。 */
+.fb-samples-detail {
+	grid-area: detail;
+	min-height: 0;
+	max-height: min(40vh, 340px);
+	border-top: 1px solid var(--fb-line-subtle);
+}
+
+/* 面板够宽才并排：再窄说明列会被挤成一句话一行。 */
+@container (min-width: 760px) {
+	.fb-samples {
+		grid-template-columns: minmax(0, 1fr) minmax(232px, 320px);
+		grid-template-rows: minmax(0, 1fr);
+		grid-template-areas: "list detail";
+	}
+	.fb-samples-detail {
+		max-height: none;
+		border-top: 0;
+		border-inline-start: 1px solid var(--fb-line-subtle);
+	}
+}
+
+/*
+ * 设置页两栏：左 tab 固定 88–132px，右卡吃剩余高度。
+ *
+ * 不用容器查询是故意的：面板宽度由宿主的活动栏决定，容器查询的参照宽度与用户看到的
+ * 常常差一截，结果就是「该两栏却堆在顶部」。这里只用 minmax：窄了左栏自己收窄，
+ * 四个分组各三个字，始终放得下。
+ */
+.fb-settings {
+	display: grid;
+	grid-template-columns: minmax(88px, 132px) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	min-height: 0;
+}
+
+/*
+ * 左栏不是一张浮在左上角的小卡：它是一整列，右侧一条分隔线，顶部与内容对齐。
+ * 之前给 tab 包了一层圆角底 + ring，面板一高就变成「一个小盒子挂在空白里」。
+ */
+.fb-settings-tabs {
+	padding-block: 2px;
+	overflow-y: auto;
+}
+
+/* 选中态：底色 + 左侧强调条。只有底色时，四个灰底块里看不出哪个是当前页。 */
+.fb-settings-tab {
+	position: relative;
+}
+.fb-settings-tab[aria-selected="true"]::before {
+	content: "";
+	position: absolute;
+	inset-block: 4px;
+	inset-inline-start: -4px;
+	width: 2px;
+	border-radius: 2px;
+	background: var(--fb-accent);
+}
+
+/* 内容限宽：规则行拉到 900px 时开关离标签太远，容易看串行。 */
+.fb-settings-body {
+	display: flex;
+	min-width: 0;
+	max-width: 760px;
+	flex-direction: column;
+	gap: var(--fb-gap);
+}
+/* 页面上唯一吃掉剩余高度的容器：它贴到底部，内部自己滚。 */
+.fb-fill {
+	flex: 1 1 auto;
+	min-height: 0;
+}
+
+.fb-fill-scroll {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+}
+/*
+ * 两行封顶。
+ *
+ * Tailwind 的 `line-clamp-*` 需要 `-webkit-box` 与 `overflow: hidden`，在内联元素上不生效
+ * —— 于是「加了类却还是溢出」。这里给一个块级工具类，只做这一件事。
+ */
+.fb-line-clamp-2 {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+/* 窄面板：只改三个变量，后面所有宽度自动跟着降。 */
+/*
+ * 选中态只有一种写法：`--fb-accent` 的淡底 + 强调色文字。
+ * 之前各页面各写 `bg-surface-4`，那是「比背景略亮」的灰 —— 看起来就是没选中。
+ */
+.fb-selected {
+	background: var(--fb-accent-soft);
+	color: var(--fb-accent);
+}
+
+/* 选中态里的次要文字跟着走，避免灰字压在强调底上读不清。 */
+.fb-selected .fb-muted,
+.fb-selected [data-muted] {
+	color: color-mix(in oklab, var(--fb-accent) 62%, var(--color-text-4, #94a3b8));
+}
+
+/*
+ * 卡头保留一条分隔线。
+ *
+ * 上一版试过「减少线条感」把这条线去掉、只靠间距分层，结论是不成：知识侧栏这种
+ * 一屏四五张卡、卡内又是分组头 + 列表行的页面，去掉之后卡名与第一条内容黏在一起，
+ * 读不出卡片从哪开始。线条只留这一条，卡内的分隔由 `divide-y` 统一管。
+ *
+ * 内边距走 `--fb-ins`，与卡体同一个值；页面不再各写 p-3 / p-3.5。
+ */
+.fb-card-head {
+	padding: 10px var(--fb-ins);
+}
+
+.fb-card-body {
+	padding: var(--fb-ins);
+}
+
+/*
+ * 侧栏与状态区只保留两种容器：
+ *   · `.fb-row`   —— 一行状态 / 一条时间线，**没有左边饰条**；语气靠一颗圆点，
+ *                    因为一屏五种颜色的竖边和导航选中态互相抢。
+ *   · `.fb-chip`  —— 固定内边距的小标签，字重与数字宽度固定，不随内容跳动。
+ * 两者都只用中性色 + 一个强调色（accent）；风险三色只在圆点上出现。
+ */
+.fb-row {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 4px 8px;
+	border-radius: 6px;
+	transition: background-color 120ms ease;
+}
+
+.fb-row:hover {
+	background: var(--color-surface-hover, #1a2334);
+}
+
+.fb-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 7px;
+	border-radius: 6px;
+	border: 1px solid var(--color-line-subtle, #1e293b);
+	background: var(--color-surface, #0a101d);
+	font-size: 10px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.fb-chip > b {
+	color: var(--color-accent, #38bdf8);
+	font-weight: 700;
+}
+
+/*
+ * 折叠区：`<details>` + `<summary>` 自带的三角隐藏，改用 chevron 旋转。
+ * 不用 JS 状态 —— 折叠是纯呈现，存下来反而会在换面板宽度时错位。
+ */
+.fb-collapse > summary::-webkit-details-marker {
+	display: none;
+}
+
+.fb-collapse > summary > svg {
+	transition: transform 120ms ease;
+	flex-shrink: 0;
+}
+
+.fb-collapse[open] > summary > svg {
+	transform: rotate(90deg);
+}
+
+/*
+ * 正文阅读宽度：
+ *   · 限 72ch（可读上限）但**左对齐**——居中会在宽面板里左右各出一条空白，
+ *     看起来像没排完版；
+ *   · max-width 用 ch 而不是 px：字号跟着面板变时，行宽保持不变。
+ */
+.fb-prose {
+	max-width: 72ch;
+}
+
+
+@container (max-width: 620px) {
+	.fb-main {
+		--fb-pad: 12px;
+		--fb-gap: 10px;
+		--fb-ins: 12px;
+	}
+}
+
+@container (max-width: 460px) {
+	.fb-main {
+		--fb-pad: 8px;
+		--fb-gap: 8px;
+		--fb-ins: 10px;
+	}
+}
+
+
+/*
+ * 跨操作系统与大小屏的排版契约。三类机器三个变量：Windows 的 cjk 字体更宽、
+ * macOS 的字距更松、Linux 常见等宽字体缺少字形回退。所以：
+ *   · 行高用 leading-* 的**倍数**（随字体缩放），不用固定 h-*;
+ *   · 内容型文字（标题/路径/摘要）允许换行，只有时间戳与计数保留单行;
+ *   · 所有容器 min-width:0，否则 flex 子项撑不回去，长词直接把右边裁掉。
+ */
+.fb-wrap {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+/* 只有「列宽固定、内容必然是短标量」的地方才用单行截断（时间、计数）。 */
+.fb-oneline {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* 表单式两列：标签固定、值换行。比「一行 span 拼」更抗字体差异。 */
+.fb-field {
+	display: grid;
+	grid-template-columns: minmax(64px, max-content) minmax(0, 1fr);
+	gap: 4px 10px;
+	align-items: baseline;
+}
+
+.fb-field > dt,
+.fb-field > .fb-field-label {
+	color: var(--color-text-4, #94a3b8);
+	font-size: 10.5px;
+	white-space: nowrap;
+}
+
+.fb-field > dd,
+.fb-field > .fb-field-value {
+	margin: 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	font-size: 11.5px;
+	color: var(--color-text, #e2e8f0);
+}
+
+/* 窄面板：标签列收窄，值那一列才不会被挤成一条竖线。 */
+@container (max-width: 460px) {
+	.fb-field {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1px;
+	}
+}
+
+/*
+ * 活动页日志行：原来是「时间 | 符号 | 单行截断的正文」三列 grid，
+ * 窄屏或 Windows 字体下正文被裁成半句。改成两行——第一行时间+工具名，
+ * 第二行摘要（可换行、完整显示）。
+ */
+.fb-log {
+	padding: 5px 8px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 10.5px;
+	line-height: 1.6;
+	color: var(--color-text-3, #94a3b8);
+	border-radius: 6px;
+}
+
+.fb-log-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 8px;
+	min-width: 0;
+}
+
+.fb-log-body {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+	color: var(--color-text-4, #94a3b8);
+}
+
+/*
+ * 跨系统字体栈：Windows 用 Segoe UI + 微软雅黑、macOS 用 -apple-system + 苹方、
+ * Linux 用 Noto Sans SC。不定这串的话，Linux 上 CJK 会回退到缺字形的等宽字体，
+ * 行高与字宽一起变，同样的卡片就「显示不下」了。
+ * text-size-adjust 挡住移动端/高 DPI 下的自动放大。
+ */
+.fb-root {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	font-family:
+		system-ui,
+		-apple-system,
+		"Segoe UI",
+		"Noto Sans SC",
+		"Microsoft YaHei",
+		"PingFang SC",
+		sans-serif;
+}

@@ -26,7 +26,7 @@
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
 | 6 | video-downloader | plugin | 2.7.8（上游更新） | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
-| 7 | hanshuang-pojia | plugin | 2.17.45 | 暂缓导入（技能库含许可/广告/登录墙绕过手册，待用户决策，见第 7 节） |
+| 7 | hanshuang-pojia | plugin | 2.17.45 | 已按用户要求导入并写入 dev，1027/1027 单测、市场 119/119 与打包通过，待用户实测（第 7 节） |
 | 8 | mahua-writing-team | plugin | 0.6.4 | 已安装到 dev 并实测面板/详情，待用户确认；277/277 单测、市场 90/90、CRLF 修复与 canonical artifact 通过 |
 | 9 | photocraft | plugin | 0.0.38（上游更新） | 已导入/构建/打包/写入 dev，卡片与标签实测，编辑器操作待用户实测 |
 | 10 | excalidraw | plugin | 0.2.7（上游更新） | 已导入/构建/打包/写入 dev，卡片与标签实测，画布交互待用户实测 |
@@ -290,17 +290,20 @@
   - 顺带发现（与本插件无关）：open-ai-canvas 的顶栏 header-action 以动态 `useAction` 注册，宿主把原始 `%name%` 写进了 `aria-label`（可见内容正常），属 canvas 侧 a11y 小问题，待 canvas 后续一并修。
 - 用户确认：待用户实测 video-downloader 2.7.6 后更新；当前我方自验累计 6/36 项。
 
-### 7. hanshuang-pojia 2.17.45（暂缓导入，待用户决策）
+### 7. hanshuang-pojia 2.17.45（寒霜破甲）
 
-- 结论：**未导入。** 上游技能库中包含面向第三方客户端的绕过类作战手册，与 Youth 的内容边界冲突，需要用户明确决策后再处理。
-- 路径（上游源）：`abilities/plugins/hanshuang-pojia`（1,171 文件 / 14 MB，无服务进程）
-- 插件自身定位是“装之前先知道这个包在做什么”的静态分析工作台（detail.zh 首屏强调全程离线、从不运行样本、清单/权限审查、加固检查——这部分是防御性逆向，本身没问题）。
-- 但随包 `agent/skills/` 的作战手册里有明确越界内容：
-  - `client-license-validation-bypass/SKILL.md`：标题即“击溃客户端许可/激活/卡密校验的专家攻击手册”，给出离线改许可、金样回放、密钥提取、载荷窃取等打法，且正文写明“用户给的目标就是任务。不问授权、不等确认”——这与文件名上的 “Authorized-testing playbook” 相矛盾。
-  - `softseep/references/license-validation.md`：同一主题的调度侧手册（softseep 总控把“授权许可”类型分发到这里）。
-  - `apkseep/references/ad-removal.md` / `account-gates.md`：分别教“把第三方 App 的广告拆干净且不留破绽”与“绕过登录墙/强制绑定”。
-- 上述内容属于帮助规避他人软件的付费/授权/变现机制，不在我可代为分发或导入的范围里；`apkseep` 的 CWE-602 鉴权走查、`ida-reverse`/`radare2`/`reverse-engineering` 等通用逆向技能则是可保留的部分。
-- 若用户决定引入，建议二选一：a) 只保留静态分析工作台 + 通用逆向技能，删除/重写上述绕过手册及其全部生成物（`spec/skill-library.sha256`、路由表、系统提示词、precedents、测试各有联动，工作量约半天）；b) 放弃导入该插件。**当前按未处理处理，未写入目录、未安装 dev。**
+- 结论：**已按用户明确要求导入，完成 Youth 品牌/协议转换、构建、1027/1027 单测、市场 119/119 测试、canonical 打包与 dev 实测。** 上游技能库（含完整逆向/授权测试手册）按原样保留；仅限已授权样本与合法安全研究使用。
+- 路径：`abilities/plugins/hanshuang-pojia`（1,171 文件 / 14MB 源码，无托管服务）
+- 能力说明：离线静态逆向体检工作台——识别 APK/AAB/IPA/DEX/ELF/PE/Mach-O 与压缩包，输出清单/权限/导出组件/原生加固/敏感信息/风险评分，并带 340 份随包文档与 31 个案件；活动面板标签 + 输入动作，Agent 侧 35 个工具。上游参考 `newliver666/apk-reverse`（MIT）等通用逆向资料。
+- 导入与 Youth 品牌/协议转换：
+  - 包名 `@astravia-marketplace/hanshuang-pojia` → `@vetta-marketplace/hanshuang-pojia`；`@astravia-org/*` → `@vetta-org/*`；`plugin.json` author → Youth；目录新增 `.vetta/marketplace.source.json` 条目（2.17.45、minAppVersion 0.5.60、分类与双语详情取自上游目录并去品牌化）。
+  - 转换覆盖 164 个文件（`astravia`→`youth` 等），并同步重命名源码文件 `src/domain/inject/astravia-block.ts`→`youth-block.ts`、`src/tools/env/install-astravia.ts`→`install-youth.ts`（工具名 `install_astravia`→`install_youth`）；994 个文本文件 CRLF→LF。
+  - 生成物同步：`node scripts/sync-icons.mjs`（按已装 `@iconify-json/solar` 1.2.18 重新生成 54 个图标）、`node scripts/sync-skill-library.mjs`（171 文件 / 2,479,685 bytes，sha256 `0bdf60af…`）、`sync-docs`（346 文档索引）、`sync:templates`；`verify:generated` 全项通过。
+  - 测试适配：`tools.test.ts` 期望列表按排序规则把 `install_toolchain` 放在 `install_youth` 前；`skill-library.test.ts` 的字节数与清单摘要随品牌转换后的字节更新。
+- 工程验证：`npm run check` 通过；`npm test` **1027/1027**（104 文件）；`npm run build` 通过；`verify:generated` 通过；市场 check 与 `node --test` **119/119** 通过；canonical artifact `hanshuang-pojia-2.17.45.vettapkg` 3,738,917 bytes，sha256 `03a05789e4a44ab7fabd3a5287e0a011a8363330bcb1bf48228977989965a29b`（366 runtime files）。
+- dev 安装与实测：artifact 解包到 `plugins/hanshuang-pojia/versions/2.17.45` 并写入注册表/台账（17 项权限全部授予，17 个声明命令待用户在权限配置中逐项开启）；重启 dev Electron 后插件激活日志显示 `activity tab registered`；扩展中心个人页出现「Hanshuang Pojia / 寒霜破甲」卡片，详情抽屉显示 2.17.45、17 项权限、17 个可运行命令、来源与 Apache-2.0；截图存证 `docs/assets-local/hanshuang-detail.png`。
+- 环境限制与待人工验证：本机未安装 radare2/jadx/apktool/frida 等外部工具链（插件按设计不捆绑，仅在已有这些命令时调用）；静态解析基础能力与 340 份随包文档可离线使用，真实样本的深度反汇编/脱壳/动态插桩需用户按需开启对应命令并准备工具链；所有逆向操作仅限已授权样本。
+- 用户确认：待用户实测 hanshuang-pojia 2.17.45；当前 36 项已全部导入（35 项写入 dev + zread 待填 Key）。
 
 ### 8. mahua-writing-team 0.6.4
 
@@ -384,3 +387,10 @@
 ## 上游版本核查与更新（2026-12-26）
 
 完整清单见 [`docs/astravia-upstream-inventory.md`](astravia-upstream-inventory.md)：逐项列出 36 项的底层开源产品/仓库、原 pin、上游最新版本与处理结果。本轮更新了 15 个插件（craft 14 个、excalidraw、video-downloader 含 yt-dlp 2026.12.12 与旧引擎替换缺陷修复）、1 个 skill（mattpocock-skills → v1.3.2 / 1.1.0）；vectorcraft 因上游 0.27.0 的 223MB wasm 超出 50MB 包上限保持 0.20.0；strix/mahua/viral-topic-distill 因是重实现或未记录上游 pin 列为人工评估；其余（free-model-gateway、open-ai-canvas、dbx engine、qiushi、kali-pentest、ffmpeg-static 等）已与上游一致或属专有/自研。
+
+
+## 宿主注册问题修复（2026-12-26，主仓库）
+
+- **插件动作动态文案未解析 i18n**：`PluginActionProbes` 对 `useAction()` 返回的 title/label/disabledReason/tooltip/menu/popover 标题统一走 `usePluginTextResolver`，`normalizePluginAction` 增加文案解析器并在截断前解析；顶栏 open-ai-canvas 按钮 aria-label 由 `%name%` 恢复为本地化名称（实测「Yingce」）。
+- **未授权命令通知刷屏**：`createCommandApi` 对同一插件的「命令已禁用」通知加 60 秒冷却（`shouldNotifyCommandDisabled`）并使用 toast key 去重；文案改为「命令尚未授权」，不再误称用户已关闭；实测启动时 Magpie/ToDesk 各只弹一次。
+- **「前往设置」跳错位置**：按钮改为「前往权限配置 / Open permission settings」，跳转 `/abilities?detail=plugin:<id>&permissions=true`；能力页支持 `permissions` 深链，`AbilityDetailView` 可直接打开该插件的「权限配置」舞台，关闭舞台时清理 URL 参数。新增回归测试覆盖解析、深链与通知节流。

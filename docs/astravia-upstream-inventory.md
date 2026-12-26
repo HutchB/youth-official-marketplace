@@ -14,7 +14,7 @@
 | 4 | open-ai-canvas 0.1.103 | `ddcat-ai/open-ai-canvas` | v1.9.2 | v1.9.2（2026-12-25） | 已是最新（本轮早前从 Astravia 1.9.0 升上来） |
 | 5 | strix 1.7.5 | `usestrix/strix` | 独立 TS 重实现，README 标基线对齐上游 0.7.0 的界面/工具面，服务 runtime 0.5.0 | v1.8.1（2026-12-11） | **需人工**（重实现不是 vendored 源码，无 pin 可抬；0.7→1.8 的差异需按上游发布说明逐项移植） |
 | 6 | video-downloader **2.7.8**（service 2.7.2） | 引擎 `yt-dlp/yt-dlp` + `eugeneware/ffmpeg-static` | yt-dlp `2026.08.19`；ffmpeg-static `b6.1.1` | yt-dlp `2026.12.12`（2026-12-22）；ffmpeg-static `b6.1.1` | **已更新** yt-dlp → 2026.12.12（ffmpeg 已最新）；并修复旧引擎文件不会被新 pin 替换的缺陷 |
-| 7 | hanshuang-pojia 2.17.45 | 通用逆向技能参考 `newliver666/apk-reverse` 等（静态分析工作台自研） | 未导入 | — | 暂缓（内容边界，待用户决策） |
+| 7 | hanshuang-pojia 2.17.45 | 通用逆向技能参考 `newliver666/apk-reverse` 等（静态分析工作台自研） | 无上游版本 pin | 参考项目无 release；随包资料为上游快照 | 已按用户要求导入（含完整上游技能库，仅限授权样本） |
 | 8 | mahua-writing-team 0.6.4 | 工艺库移植自 `voocel/ainovel-cli`（Apache-2.0）+ novel-master 2.0.0；引擎/工具/UI 自研 | 未记录上游 commit | ainovel-cli v0.7.10（2026-12-10）；novel-master 2.0.0 | **需人工**（未记 pin，工艺文本升级要人工 diff；插件本体独立，无版本落后） |
 | 9 | photocraft **0.0.38** | `storytold/photocraft`（web 站点随包） | 0.22.0 | 0.24.6（2026-12-25） | **已更新** |
 | 10 | excalidraw **0.2.7** | `excalidraw/excalidraw`（源码构建 excalidraw-app） | commit `dd2f8fc`（2026-11-03） | 最新 release v0.18.1（2026-04 tag，早于 pin）；master HEAD `c2afe49b`（2026-12-22） | **已更新**至 master HEAD `c2afe49b`；构建 recipe 适配上游改用 pnpm + Windows 兼容 |

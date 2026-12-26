@@ -2736,6 +2736,53 @@
         "path": "abilities/skills/mattpocock-skills"
       },
       "alias": "Pocock 工程流"
+    },
+    {
+      "type": "plugin",
+      "slug": "hanshuang-pojia",
+      "name": "寒霜破甲",
+      "description": "Audit an APK, iOS package, ELF, PE or Mach-O file from the chat: permissions, exported components, embedded secrets, section entropy, symbol tables, function-level disassembly with a call graph, and a 0-100 risk score — plus 340 bundled field documents, manuals and full case studies the agent can search mid-investigation.",
+      "version": "2.17.45",
+      "configVersion": 2,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "binary",
+        "reverse-engineering",
+        "android",
+        "apk",
+        "security",
+        "static-analysis",
+        "elf",
+        "pe"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "寒霜破甲",
+            "description": "在对话里体检 APK、iOS 包、ELF、PE 或 Mach-O 文件：权限、导出组件、硬编码凭据、节区熵、符号表、区间反汇编与 0-100 风险评分。",
+            "tags": [
+              "二进制",
+              "逆向",
+              "安卓",
+              "APK",
+              "安全",
+              "静态分析",
+              "ELF",
+              "PE"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/hanshuang-pojia"
+      },
+      "minAppVersion": "0.5.60"
     }
   ]
 }

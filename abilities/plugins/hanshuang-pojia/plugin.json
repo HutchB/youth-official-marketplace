@@ -1,0 +1,167 @@
+{
+  "id": "hanshuang-pojia",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "icon": "assets/icon.svg",
+  "version": "2.17.45",
+  "pluginApiVersion": "^2.0.0",
+  "entry": "dist/mf-manifest.json",
+  "styles": [
+    "dist/style.css"
+  ],
+  "moduleFederation": {
+    "remoteName": "hanshuang_pojia",
+    "expose": "./plugin"
+  },
+  "minAppVersion": "0.5.60",
+  "permissions": [
+    "ui.slot.activity-tab",
+    "agent.tools.register",
+    "agent.toolHandler.execute",
+    "agent.tools.control",
+    "agent.skills.control",
+    "agent.systemPrompt.write",
+    "agent.hooks.register",
+    "agent.hookHandler.execute",
+    "agent.session.read",
+    "agent.session.write",
+    "storage.read",
+    "storage.write",
+    "fs.read",
+    "fs.write",
+    "agent.command.run",
+    "network.fetch",
+    "ui.slot.input-action"
+  ],
+  "commands": [
+    "r2",
+    "rabin2",
+    "radiff2",
+    "rasm2",
+    "rahash2",
+    "rax2",
+    "jadx",
+    "apktool",
+    "java",
+    "adb",
+    "apksigner",
+    "zipalign",
+    "frida",
+    "frida-ps",
+    "python",
+    "pwsh",
+    "powershell"
+  ],
+  "network": {
+    "allowedHosts": [
+      "127.0.0.1"
+    ]
+  },
+  "agent": {
+    "skillPaths": [
+      "agent/skills"
+    ],
+    "skillPresentation": {
+      "defaultVisibility": "hidden",
+      "surfaces": {
+        "pluginDetail": "visible"
+      },
+      "skills": {
+        "memory": {
+          "displayName": "%skill.name%",
+          "displayDescription": "%skill.description%",
+          "defaultVisibility": "visible",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible",
+            "skillPicker": "visible",
+            "commandPalette": "visible"
+          }
+        },
+        "apkseep": {
+          "displayName": "%skill.apkseep.name%",
+          "displayDescription": "%skill.apkseep.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "client-license-validation-bypass": {
+          "displayName": "%skill.licenseBypass.name%",
+          "displayDescription": "%skill.licenseBypass.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "softseep": {
+          "displayName": "%skill.softseep.name%",
+          "displayDescription": "%skill.softseep.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "apk-reverse": {
+          "displayName": "%skill.apkReverse.name%",
+          "displayDescription": "%skill.apkReverse.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "ida-reverse": {
+          "displayName": "%skill.idaReverse.name%",
+          "displayDescription": "%skill.idaReverse.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "mcp-js-reverse-playbook": {
+          "displayName": "%skill.jsPlaybook.name%",
+          "displayDescription": "%skill.jsPlaybook.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "radare2": {
+          "displayName": "%skill.radare2.name%",
+          "displayDescription": "%skill.radare2.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        },
+        "reverse-engineering": {
+          "displayName": "%skill.reverseEngineering.name%",
+          "displayDescription": "%skill.reverseEngineering.description%",
+          "defaultVisibility": "hidden",
+          "surfaces": {
+            "abilityCatalog": "visible",
+            "agentConfiguration": "visible",
+            "pluginDetail": "visible"
+          }
+        }
+      }
+    }
+  },
+  "defaultLocale": "en",
+  "author": "Youth"
+}
