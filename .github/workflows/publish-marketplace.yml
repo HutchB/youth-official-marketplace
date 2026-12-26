@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22.21.1
+      - uses: oven-sh/setup-bun@v2
       - run: node scripts/marketplace.mjs check
       - name: Build unpublished versions
         run: |
