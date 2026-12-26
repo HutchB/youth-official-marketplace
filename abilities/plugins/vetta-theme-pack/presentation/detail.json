@@ -4,10 +4,10 @@
     {
       "type": "hero",
       "eyebrow": "Appearance",
-      "title": "Nine classic palettes, one click away",
-      "description": "GitHub, Nord, Ayu, Tokyo Night, Dracula, One Dark Pro, Monokai, Gruvbox and High Contrast, ported to Youth's own tokens — each with a light and a dark side.",
+      "title": "Ten palettes, one click away",
+      "description": "GitHub, Nord, Ayu, Tokyo Night, Dracula, One Dark Pro, Monokai, Gruvbox and High Contrast, plus a Winter Christmas palette with its own scenery — each with a light and a dark side.",
       "badges": [
-        "Nine palettes",
+        "Ten palettes",
         "Light and dark",
         "No setup"
       ]
@@ -15,8 +15,14 @@
     {
       "type": "image",
       "src": "presentation/assets/hero.svg",
-      "alt": "Nine palettes",
+      "alt": "Ten palettes",
       "caption": "Pick one in Settings → Appearance → Theme colors."
+    },
+    {
+      "type": "image",
+      "src": "images/christmas-eve-dark.webp",
+      "alt": "A lit Christmas tree and a cabin in the snow under a full moon",
+      "caption": "Christmas Eve, the new-session background that goes with Winter Christmas. The chat page gets the knitted Christmas Sweater texture; both have light and dark versions."
     },
     {
       "type": "feature-grid",
@@ -27,8 +33,8 @@
           "icon": "solar:sun-2-linear"
         },
         {
-          "title": "Colors only",
-          "description": "Fonts, terminal colors, syntax highlighting and layout stay as they are.",
+          "title": "Fonts and layout untouched",
+          "description": "Terminal colors, syntax highlighting and layout stay as they are.",
           "icon": "solar:palette-linear"
         },
         {
@@ -50,15 +56,15 @@
           "description": "Settings → Appearance → Theme colors, next to the built-in themes."
         },
         {
-          "title": "Switch modes whenever",
-          "description": "Each palette keeps its identity in light and dark."
+          "title": "Dress it up for Christmas",
+          "description": "Pick Winter Christmas and the new-session page gets Christmas Eve, the chat page gets the knitted Christmas Sweater texture, and the Snow Globe appears above the composer."
         }
       ]
     },
     {
       "type": "callout",
       "tone": "info",
-      "content": "Themes change colors, corner radius and shadows only. They cannot inject CSS, replace components or touch fonts and terminal colors."
+      "content": "You can still change either background and the snow globe on their own, and restore the default look in one click. When you switch palettes, anything you left alone goes back to your earlier choice."
     },
     {
       "type": "links",

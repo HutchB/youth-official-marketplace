@@ -1,7 +1,8 @@
 # Youth Theme Pack
 
-Color themes for Youth, shipped as manifest data. The package carries no code: `plugin.json`
-declares `themes[]`, the host reads the JSON files directly, and nothing goes through `activate`.
+Color themes, backgrounds and an ornament for Youth, shipped as manifest data. The package carries no
+code: `plugin.json` declares `themes[]`, `backgrounds[]` and `ornaments[]`; the host reads the JSON files
+directly, and nothing goes through `activate`.
 
 Included palettes:
 
@@ -16,12 +17,25 @@ Included palettes:
 | `monokai` | Monokai | light + dark |
 | `gruvbox` | Gruvbox | light + dark |
 | `high-contrast` | High Contrast | light + dark |
+| `christmas` | Winter Christmas | light + dark |
+
+Winter Christmas comes with scenery. Selecting the theme also applies Christmas Eve to the new-session
+page, Christmas Sweater to the chat page, and the Snow Globe through `pairing`; users can still pick each
+one separately in Settings → Appearance:
+
+| Id | Label | Kind |
+| --- | --- | --- |
+| `christmas-eve` | Christmas Eve | cover background, light + dark |
+| `christmas-sweater` | Christmas Sweater | tiled texture, light + dark |
+| `snow-globe` | Snow Globe | ornament |
 
 ## Layout
 
 ```text
-plugin.json      # identity + themes[] (no entry, no moduleFederation)
+plugin.json      # identity + themes[] / backgrounds[] / ornaments[] (no entry, no moduleFederation)
 themes/*.json    # light / dark token subsets
+images/          # background and ornament images
+art/             # sources that render images/*.webp (not packed), see art/build.mjs
 locales/         # %plugin.name%, %plugin.description% and theme labels
 ability.json     # marketplace card and detail entry
 presentation/    # detail page (English + zh) and its banner image
@@ -52,13 +66,14 @@ Installing a local build: `npx vetta-plugin pack && npx vetta-plugin-cli add .`.
 - Colors must be hex or comma-form `rgb()` / `rgba()`. `oklch()`, `hsl()` and color names are rejected —
   the terminal and the charts parse these values themselves.
 - A theme that sets `background` but skips `panel` / `inputBarBg` leaves two visibly unchanged regions.
+- In `christmas`, `primary` is red, so `destructive` is orange to keep the two apart.
 - `id` is recorded as `<plugin id>/<theme id>` in the user's selection. Renaming an existing id drops
   that user back to the default theme, so ids are stable contract.
 
 ## Limits
 
-Fonts, terminal 16 colors, syntax highlighting, page backgrounds and any component replacement are not
-part of this format. Those live in `theme-sdk` UI themes, which load from `~/.vetta/themes` and are not
+Fonts, terminal 16 colors, syntax highlighting, animated images and any component replacement are not
+part of this format. Those live in `theme-sdk` UI themes, which load from `~/.youth/themes` and are not
 distributed through the marketplace.
 
-Only hosts that accept plugins without `entry` can install it: Youth renumbers this capability to Plugin API 2.26.0 (upstream calls it 2.20.0), so the plugin ships with the first Youth release that declares manifest `themes`.
+Only hosts that accept plugins without `entry` can install it: Youth renumbers the themes capability to Plugin API 2.26.0 (upstream calls it 2.20.0). `pairing` needs Plugin API 2.22.0 upstream (Youth superset numbering 2.34.0) and installs on Youth 0.6.54 and later; older hosts stay on 1.2.0.
