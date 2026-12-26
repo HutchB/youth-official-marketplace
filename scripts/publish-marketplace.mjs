@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { digest, files, inside, readJson, writeJson } from './static-marketplace.mjs';
-import { publicationSettings } from './marketplace.mjs';
+import { fetchWithRetry, publicationSettings } from './marketplace.mjs';
 
 export function assertExistingRelease(item, bytes) {
   if (digest(bytes) !== item.release.artifact.sha256) throw new Error(`Published bytes differ for ${item.slug}; use a new version`);
@@ -114,6 +114,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const settings = publicationSettings(root);
   publishMarketplace({ root, directory, verify: (dir, remote) => remote
     ? verifyMarketplacePublication(readJson(join(dir, 'site/.vetta/marketplace.json')), {
+      fetcher: fetchWithRetry,
       token: process.env.GITHUB_TOKEN,
       appRepository: settings.appRepository,
       candidateAppCommits: settings.candidateAppCommits,

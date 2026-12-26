@@ -24,6 +24,21 @@ export function publicationSettings(directory) {
   return settings;
 }
 
+/** GitHub-hosted runners occasionally reset Node fetch sockets; retry idempotent metadata requests. */
+export async function fetchWithRetry(input, init, attempts = 5) {
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await fetch(input, init);
+    } catch (error) {
+      lastError = error;
+      if (attempt === attempts) throw error;
+      await new Promise(resolve => setTimeout(resolve, attempt * 300));
+    }
+  }
+  throw lastError;
+}
+
 export async function verifyCandidate(directory, tooling) {
   const settings = publicationSettings(root);
   const manifest = readJson(join(directory, 'site/.vetta/marketplace.json'));
@@ -39,7 +54,7 @@ export async function verifyCandidate(directory, tooling) {
     candidateAppCommits: settings.candidateAppCommits,
     fetcher: async (url, init) => {
       const item = artifacts.get(String(url));
-      if (!item) return fetch(url, init);
+      if (!item) return fetchWithRetry(url, init);
       const bytes = readFileSync(inside(join(directory, 'artifacts'), item.filename));
       if (digest(bytes) !== item.release.artifact.sha256) throw new Error(`Candidate digest mismatch: ${item.slug}`);
       return new Response(bytes);
