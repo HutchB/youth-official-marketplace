@@ -4,10 +4,10 @@
     {
       "type": "hero",
       "eyebrow": "外观",
-      "title": "九套经典配色，选中即用",
-      "description": "GitHub、Nord、Ayu、Tokyo Night、德古拉、One Dark Pro、Monokai、Gruvbox 与高对比，已按 Youth 的设计令牌移植，每套都带浅色与深色。",
+      "title": "十套配色，选中即用",
+      "description": "GitHub、Nord、Ayu、Tokyo Night、德古拉、One Dark Pro、Monokai、Gruvbox 与高对比，再加一套自带场景的冬季圣诞，每套都带浅色与深色。",
       "badges": [
-        "九套配色",
+        "十套配色",
         "浅色与深色",
         "零配置"
       ]
@@ -15,8 +15,14 @@
     {
       "type": "image",
       "src": "presentation/assets/hero.svg",
-      "alt": "九套配色",
+      "alt": "十套配色",
       "caption": "在「设置 → 外观 → 主题颜色」里挑选。"
+    },
+    {
+      "type": "image",
+      "src": "images/christmas-eve-dark.webp",
+      "alt": "满月下的雪原，一棵亮着灯的圣诞树和一间小木屋",
+      "caption": "「平安夜」是新会话页的配套背景；对话页配的是针织「圣诞毛衣」纹理，两者都有浅色与深色版本。"
     },
     {
       "type": "feature-grid",
@@ -27,8 +33,8 @@
           "icon": "solar:sun-2-linear"
         },
         {
-          "title": "只改颜色",
-          "description": "字体、终端配色、代码高亮与布局都保持原样。",
+          "title": "不动字体和布局",
+          "description": "终端配色、代码高亮与布局都保持原样。",
           "icon": "solar:palette-linear"
         },
         {
@@ -50,15 +56,15 @@
           "description": "设置 → 外观 → 主题颜色，与内置主题并排。"
         },
         {
-          "title": "随时切明暗",
-          "description": "每套配色在浅色与深色下保持同一套色相。"
+          "title": "布置圣诞",
+          "description": "选「冬季圣诞」，新会话页换上「平安夜」，对话页换上针织「圣诞毛衣」纹理，「雪景球」也会一起出现在输入框上。"
         }
       ]
     },
     {
       "type": "callout",
       "tone": "info",
-      "content": "主题只改颜色、圆角与阴影；不能注入 CSS、替换组件，也不动字体与终端配色。"
+      "content": "两处背景和雪景球都能单独更换，改过后可以一键恢复默认搭配。换到别的配色时，没改过的会回到你原来的选择。"
     },
     {
       "type": "links",
