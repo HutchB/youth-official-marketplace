@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "qiushi-skill",
-  "version": "2.5.4",
-  "name": "qiushi-skill",
-  "description": "Arm Youth with ten playbooks to think before acting: settle the facts first, then judge the contradiction, pick the main effort and test the plan instead of guessing.",
+  "version": "2.5.5",
+  "name": "Qiushi Methodology",
+  "description": "Ten playbooks for framing, focus, iteration and review, shipped as one skill that picks the one that fits and works offline.",
   "configVersion": 1,
   "license": "MIT",
   "author": "HughYau / Youth",
@@ -42,7 +42,7 @@
       "zh": {
         "path": "detail.zh.json",
         "name": "求是方法论",
-        "description": "十份方法论规程：先弄清事实，再判断矛盾、选择主攻、检验方案，让 Youth 的长任务推进有据可依。",
+        "description": "十份方法论规程：先弄清事实，再判断矛盾、选择主攻、检验方案，让长任务推进有据可依；装一次、用到哪件读哪件。",
         "tags": [
           "方法论",
           "判断",

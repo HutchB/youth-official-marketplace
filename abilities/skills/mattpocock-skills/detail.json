@@ -3,9 +3,9 @@
   "blocks": [
     {
       "type": "hero",
-      "eyebrow": "MATT POCOCK · 39 COMPOSABLE MODULES",
+      "eyebrow": "MATT POCOCK · 38 COMPOSABLE MODULES",
       "title": "Real engineering loops, one composable package",
-      "description": "39 skill modules consolidated from mattpocock/skills — the workflows Matt Pocock uses every day to do real engineering, not vibe coding. Module names, file layout and content mirror the upstream repository exactly.",
+      "description": "38 skill modules consolidated from mattpocock/skills — the workflows Matt Pocock uses every day to do real engineering, not vibe coding. Module names, file layout and content mirror the upstream repository exactly.",
       "badges": ["TDD", "Code Review", "Diagnosis", "Specs & Tickets", "Planning", "Writing"]
     },
     {

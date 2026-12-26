@@ -3,9 +3,9 @@
   "blocks": [
     {
       "type": "hero",
-      "eyebrow": "MATT POCOCK · 39 个可组合模块",
+      "eyebrow": "MATT POCOCK · 38 个可组合模块",
       "title": "真实工程流程，一个可组合的包",
-      "description": "自 mattpocock/skills 汇聚的 39 个技能模块——Matt Pocock 每天用来做真实工程（而不是凭感觉编码）的工作流。模块名称、文件布局与内容与上游仓库逐字对齐。",
+      "description": "自 mattpocock/skills 汇聚的 38 个技能模块——Matt Pocock 每天用来做真实工程（而不是凭感觉编码）的工作流。模块名称、文件布局与内容与上游仓库逐字对齐。",
       "badges": ["TDD", "代码评审", "缺陷诊断", "规格与工单", "规划", "写作"]
     },
     {
