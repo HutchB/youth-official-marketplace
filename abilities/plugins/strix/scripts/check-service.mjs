@@ -1,12 +1,19 @@
 // Smoke-test the host-node service the way the host uses it: start the built
 // entry with node, wait on the readiness endpoint, then exercise MCP and state.
-import { spawn } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 // The service is a build artifact: `npm run build` produces dist/service/main.mjs.
-const SERVICE = join(import.meta.dirname, "..", "dist", "service", "main.mjs");
+const ROOT = join(import.meta.dirname, "..");
+const SERVICE = join(ROOT, "dist", "service", "main.mjs");
+// `npm run check` runs before `npm run build` in the marketplace publish pipeline,
+// so a clean checkout may not have the service bundle yet. Build it on demand
+// instead of making check depend on a previous local build.
+if (!existsSync(SERVICE)) {
+	execFileSync(process.execPath, [join(ROOT, "scripts", "build-service.mjs")], { cwd: ROOT, stdio: "inherit" });
+}
 const PORT = 18777;
 const BASE = `http://127.0.0.1:${PORT}`;
 
