@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "对页、母版页、串接正文",
+      "eyebrow": "版式设计",
+      "description": "页面、对页、串接文本框——上游原版 DesignCraft 出版编辑器跑在 Youth 里，打开的就是工作区里的那份文档。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "IDML"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "把第 3 页溢出的正文接到第 4 页。",
+        "assistant_reply": "第 4 页已打开，文本框接上，溢出正文流进来了。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版排版引擎",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "在项目里打开与导出",
+          "description": "打开用资源管理器选中的文件，导出经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "随时问它现在是什么样",
+          "description": "截图工具把画布当前画面存成 PNG，状态工具如实报告编辑器到底有没有启动完成。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "溢出看得见",
+          "description": "文字从一栏接到下一栏，接完截整个跨页——正文断在哪里是看得见的，不用靠那个红色小加号猜。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 DesignCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中文档再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "导出同样走工作区",
+          "description": "导出与保存走同一条桥，结果落在你选的位置。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "DesignCraft 自述处于 pre-alpha：功能会缺、文件格式会变。插件只运行钉住的那个版本，不额外实现排版功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "画框是摆上去的，正文是像手那样点进框里的。接完文字它把跨页读回来核溢出，所以“现在装得下了”是一次读数，不是一句许愿。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "DesignCraft 源码",
+          "href": "https://github.com/storytold/designcraft"
+        },
+        {
+          "label": "DesignCraft 版本发布",
+          "href": "https://github.com/storytold/designcraft/releases"
+        }
+      ]
+    }
+  ]
+}

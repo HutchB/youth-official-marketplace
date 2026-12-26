@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "出厂即 SVG 的贝塞尔路径",
+      "eyebrow": "矢量插画",
+      "description": "路径、控制柄、填充——上游原版 VectorCraft 插画应用跑在 Youth 里，打开的就是工作区里的那张图。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "SVG"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "把字标转成曲线。",
+        "assistant_reply": "用可编辑文字导出了 logo-outlined.svg，原件没动。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版插画应用",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:pen-new-square-linear"
+        },
+        {
+          "title": "在项目里打开与保存",
+          "description": "打开用资源管理器选中的文件，结果经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "随时要一张当前画面",
+          "description": "截图工具把画布当前画面存成 PNG，在对话里就能审图。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "曲线按实际大小看",
+          "description": "画路径、拖手柄、填色，然后截画布——曲线是按它最终印出来或上线的尺寸判断的。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 VectorCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中图形再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "把结果存回去",
+          "description": "输出经 Youth 写回，可以覆盖原文件，也可以另存为新文件。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "上游自带一个 MCP server 供脚本调用，本插件不启用它。标签页里请用技能中列出的 Agent 工具，它们直接与运行中的页面通信。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它画路径、拖手柄、设填充，一次一步。改完之后按这份图最终出厂的尺寸截一张画布才汇报。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "VectorCraft 源码",
+          "href": "https://github.com/storytold/vectorcraft"
+        },
+        {
+          "label": "VectorCraft 版本发布",
+          "href": "https://github.com/storytold/vectorcraft/releases"
+        }
+      ]
+    }
+  ]
+}

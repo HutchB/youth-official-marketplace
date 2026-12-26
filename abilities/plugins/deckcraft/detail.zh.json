@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "能导出 .pptx 的演示文稿",
+      "eyebrow": "演示文稿",
+      "description": "主题、版式、形状与图表——上游 DeckCraft 编辑器跑在 Youth 里，直接对着工作区里打开的演示文稿工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        ".pptx"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "套深色主题，第 4 页加营收图表。",
+        "assistant_reply": "主题已铺满全篇，第 4 页图表用文件里现成的数据。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "是幻灯片，不是画布",
+          "description": "每页都是带占位符的真实版式，文字、图片、图表落在对应框里，而不是逐像素拖拽。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "能交给别人的 .pptx",
+          "description": "演示文稿从工作区打开，也能导出回工作区成为 PowerPoint 文件，接手的人用现成工具就能打开。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "问它现在第几页",
+          "description": "截图工具把画布当前画面存成 PNG，状态工具报告编辑器是否启动完成。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "改完的那一页，直接看",
+          "description": "在占位符里改文字、加形状和图表，改完截那一页——看的是渲染出来的幻灯片，不是大纲。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 DeckCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "打开或新建",
+          "description": "「文件 → 打开」取 Youth 里选中的文件；新建从主题起步。"
+        },
+        {
+          "title": "经工作区导出 .pptx",
+          "description": "导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "DeckCraft 还很年轻：PowerPoint 的部分特性缺失、文件格式仍在变。插件跑 pinned 版本，不自己加幻灯片功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在幻灯片之间移动、在占位符里改字、拖形状，跟手做的一样。改完把那一页读回来——文字地图与平均色——所以汇报的改动是你能看着发生的。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/deckcraft"
+        }
+      ]
+    }
+  ]
+}

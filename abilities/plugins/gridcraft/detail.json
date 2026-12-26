@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "A spreadsheet that round-trips .xlsx",
+      "eyebrow": "Spreadsheets",
+      "description": "Cells, formulas, charts and pivot tables — the upstream GridCraft spreadsheet running inside Youth, on the workbook you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        ".xlsx"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Total under C, minus hidden rows.",
+        "assistant_reply": "SUBTOTAL(109) keeps filtered and hidden rows out. Saved back."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "A real calculation engine",
+          "description": "Formulas, references, number formats and error values behave the way a spreadsheet should, so a figure computed here still holds when the file goes back out.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": ".xlsx in and out",
+          "description": "Workbooks open from the workspace and export back to it, so the file keeps working in whatever tool the other people use.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Charts and pivot tables",
+          "description": "Summary views are built from the same cells the sheets contain — the picture and the numbers cannot disagree.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "The number on screen is the number saved",
+          "description": "Cells are typed into and ranges filled down, then the canvas is read back — a figure is confirmed on the sheet before the workbook is written.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 10 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick GridCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a workbook, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth."
+        },
+        {
+          "title": "Export the result back",
+          "description": "Exports travel the same bridge as saves."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "GridCraft does not cover every Excel function, and macros do not run. The plugin runs the pinned release — check a formula's result in the sheet before quoting it."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It clicks a cell, types, fills down and presses Enter. Before quoting a total it reads the sheet back, so the number in the answer is the number on the grid."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/storytold/gridcraft"
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@
         "template": "chat-thread",
         "brand_name": "Youth",
         "user_prompt": "Research recent guidance on securing remote MCP connections. Summarize the key points and include links to the original sources.",
-        "assistant_reply": "I’ll search with the tools available to your key, compare the sources I can access, and include links so you can check the claims."
+        "assistant_reply": "I’ll search with your key’s tools, compare sources and link what I used."
       }
     },
     {

@@ -1,23 +1,23 @@
 {
-	"schemaVersion": 1,
-	"type": "plugin",
-	"slug": "ppt-toolbox",
-	"version": "0.2.1",
-	"icon": "assets/icon.png",
-	"detail": {
-		"format": "blocks",
-		"path": "presentation/detail.json",
-		"fallback": "README.md",
-		"meta": [
-			{
-				"key": "repository",
-				"value": "https://github.com/HutchB/youth-official-marketplace"
-			}
-		],
-		"i18n": {
-			"zh": {
-				"path": "presentation/detail.zh.json"
-			}
-		}
-	}
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "ppt-toolbox",
+  "version": "0.4.13",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "presentation/detail.json",
+    "fallback": "README.md",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/HutchB/youth-official-marketplace"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "presentation/detail.zh.json"
+      }
+    }
+  }
 }

@@ -10,7 +10,7 @@
       "slug": "feishu",
       "name": "Feishu",
       "description": "Use the official lark-cli and its built-in skills for Feishu documents, messages, calendars, Base, tasks and more.",
-      "version": "1.0.5",
+      "version": "1.0.10",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / Lark Suite",
@@ -59,6 +59,21 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-feishu/feishu-1.0.5.vettapkg",
             "sha256": "be7386409d15982c01a4be065350e3e02536c2f4efca4dd32be969ea7d21366d"
+          }
+        },
+        {
+          "version": "1.0.10",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.ability-detail",
+            "shell.openExternal",
+            "agent.skills.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-feishu/feishu-1.0.10.vettapkg",
+            "sha256": "7354c2d83876de6fef7ebb4473e56a736d3f0051da365029c747ea44aad2cfe6"
           }
         }
       ]
@@ -172,7 +187,7 @@
       "slug": "notion",
       "name": "Notion",
       "description": "Connect a Notion workspace with browser authorization, then search, read, create and update pages directly from Youth.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "author": "Notion",
       "category": "Productivity",
@@ -211,7 +226,7 @@
       "slug": "baizhi-agent-toolkit",
       "name": "Baizhi Agent Toolkit",
       "description": "Connect your Baizhi Cloud account to use the agent tools available to your key in Youth, including web research and page extraction.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "author": "Youth / Baizhi Cloud / @ct-jaryn",
       "category": "Productivity",
@@ -250,7 +265,7 @@
       "slug": "shimo",
       "name": "Shimo",
       "description": "An immersive bilingual reading workspace for books, poetry and study notes in Youth, with Shimo reading Skills shipped inside the reader plugin.",
-      "version": "1.0.1",
+      "version": "1.0.6",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -294,7 +309,7 @@
             "source": {
               "path": "abilities/plugins/shimo"
             },
-            "version": "1.0.24",
+            "version": "1.0.31",
             "releases": [
               {
                 "version": "1.0.24",
@@ -316,6 +331,29 @@
                 "artifact": {
                   "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-shimo-reader/shimo-reader-1.0.24.vettapkg",
                   "sha256": "d8bef87b909ca5fd5214fbee68919e2e00919e14c994aec7a1032dcdfd321015"
+                }
+              },
+              {
+                "version": "1.0.31",
+                "minAppVersion": "0.5.59",
+                "pluginApiVersion": "^2.1.0",
+                "permissions": [
+                  "ui.slot.workspace-view",
+                  "ui.slot.activity-tab",
+                  "ui.slot.ability-detail",
+                  "ui.file-explorer.context-menu",
+                  "agent.skills.control",
+                  "fs.write",
+                  "storage.read",
+                  "storage.write",
+                  "ai.models.list",
+                  "ai.complete",
+                  "ai.ocr.recognize"
+                ],
+                "commands": [],
+                "artifact": {
+                  "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-shimo-reader/shimo-reader-1.0.31.vettapkg",
+                  "sha256": "3278c9b41440100d251db39a9d2711e011db02eeacb0855751baa7b3f6b85a39"
                 }
               }
             ]
@@ -445,7 +483,7 @@
       "slug": "docx",
       "name": "Word Document Toolkit",
       "description": "Create, edit, fill, reformat and convert Word documents with zero format loss via an OpenXML-level Python toolchain.",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "configVersion": 1,
       "license": "MIT",
       "category": "Documents",
@@ -476,7 +514,7 @@
       "slug": "pdf",
       "name": "PDF Toolkit",
       "description": "Read, create and review PDFs where layout matters, verifying output by rendering pages instead of trusting the text layer.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "license": "Apache-2.0",
       "category": "Documents",
@@ -506,7 +544,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "category": "Development",
       "categoryI18n": {
@@ -536,7 +574,7 @@
       "slug": "xiaohongshu",
       "name": "Xiaohongshu Accounts",
       "description": "Manage multiple Xiaohongshu accounts and run built-in MCP tasks concurrently through the account selected for each task.",
-      "version": "1.1.23",
+      "version": "1.1.30",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth / xpzouying",
@@ -583,6 +621,26 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-xiaohongshu/xiaohongshu-1.1.23.vettapkg",
             "sha256": "5dc08c5f8d11bd684009a9f74ad7ed872b3e79e3fcd685d75c6e631603d793f5"
           }
+        },
+        {
+          "version": "1.1.30",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control",
+            "ui.slot.ability-detail",
+            "ui.slot.workspace-view",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-xiaohongshu/xiaohongshu-1.1.30.vettapkg",
+            "sha256": "aeab5b03186127a81123a6a35b5f8af71798719b039f649b6925c45dfe1f32f4"
+          }
         }
       ]
     },
@@ -591,7 +649,7 @@
       "slug": "x-api-mcp",
       "name": "X API",
       "description": "Search X posts, users, trends and news through the official hosted X API MCP server.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "configVersion": 1,
       "author": "X Developer Platform",
       "category": "Social",
@@ -624,7 +682,7 @@
       "slug": "deed-page",
       "name": "deed.page",
       "description": "Publish HTML pages and small static sites that Youth builds to a public URL, then update or delete them. No account or API key needed.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "author": "Avatar 8 LLC / @f-o-x11",
       "category": "Development",
@@ -718,7 +776,7 @@
       "slug": "vetta-tihu",
       "name": "Pelican Ride",
       "description": "A bicycle-riding pelican mini game in the activity panel. Chat with the AI to change its speed, make it jump, ring the bell or switch between day, dusk, night and rain.",
-      "version": "0.3.1",
+      "version": "0.3.7",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -764,6 +822,21 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-tihu/vetta-tihu-0.3.1.vettapkg",
             "sha256": "5b15fe541f8a5a08c458b862c6ac284b42ec50c3a6b8d7bcac5feb14eee294f1"
+          }
+        },
+        {
+          "version": "0.3.7",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-tihu/vetta-tihu-0.3.7.vettapkg",
+            "sha256": "62ee3e26f0b2906e089cac32a91759863a45e8a1e64e5945d172617d9f3da298"
           }
         }
       ]
@@ -883,36 +956,34 @@
       "type": "plugin",
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
-      "description": "See every PR and issue waiting on you across your GitHub repos, then hand one to the AI with full context in one click: review, fix CI, diagnose, draft a reply or resolve an issue.",
-      "version": "0.3.1",
+      "description": "See every pull request and issue waiting on you across your repositories, then hand one to the AI in its own clone with the PR, CI and review context already filled in: review, fix CI, diagnose, draft a reply or resolve an issue.",
+      "version": "0.3.2",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer Tools",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发工具",
+        "en": "Developer Tools"
       },
       "tags": [
         "github",
         "pull request",
         "code review",
-        "issues",
-        "ci",
-        "triage"
+        "issue",
+        "ci"
       ],
       "detail": {
         "i18n": {
           "zh": {
             "name": "GitHub 工作台",
-            "description": "一页看清所有仓库里等你处理的 PR 和 Issue，一键带着完整上下文交给 AI：审查、修 CI、诊断、起草回复或直接处理 Issue。",
+            "description": "一个页面看清所有等你处理的 PR 和 Issue，点一条就在它自己的克隆里交给 AI：审查、修 CI、诊断、起草回复或直接处理 Issue。",
             "tags": [
               "GitHub",
-              "PR",
+              "拉取请求",
               "代码审查",
               "Issue",
-              "CI",
-              "分诊"
+              "CI"
             ]
           }
         }
@@ -998,6 +1069,34 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.1.vettapkg",
             "sha256": "ab2027b3b325c5ccf6f82f276dbcb40e2fb509554103bd45effd24cc16162f3a"
           }
+        },
+        {
+          "version": "0.3.2",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gh",
+            "git",
+            "find"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.2.vettapkg",
+            "sha256": "8bf2dc5955fe0cd396ad771e7de96866e54787e58b8106fcadf50181f09e9848"
+          }
         }
       ]
     },
@@ -1079,7 +1178,7 @@
       "slug": "hongguo-player",
       "name": "Hongguo Short Drama",
       "description": "Watch Hongguo short dramas in a Youth-managed vertical player: open it by chat, autoplay episodes, search and browse rankings, clean cache and manage local data.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1245,15 +1344,38 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hongguo-player/hongguo-player-0.1.5.vettapkg",
             "sha256": "b58293f0cd2d488c1727b117d5c3079bc8d493aa76be24821b289363b1593df4"
           }
+        },
+        {
+          "version": "0.1.6",
+          "minAppVersion": "0.5.73",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "agent.skills.control",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "system.processes.manage",
+            "shell.openPath",
+            "fs.read",
+            "fs.write",
+            "fs.managed",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hongguo-player/hongguo-player-0.1.6.vettapkg",
+            "sha256": "c610b069f544b4b5cbe2d2bd0335552c357935a26c570df7dd45cdc15701bf7a"
+          }
         }
       ]
     },
     {
       "type": "plugin",
       "slug": "ego",
-      "name": "Youth Ego",
+      "name": "Ego Browser",
       "description": "Let the agent use the ego browser — your own logged-in sites included — and make it the default for browser work and web app testing.",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1272,7 +1394,7 @@
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth Ego",
+            "name": "Ego 浏览器",
             "description": "让智能体使用 ego 浏览器（包括你已登录的网站），并让它成为浏览器操作与 Web 应用测试的默认选择。",
             "tags": [
               "浏览器",
@@ -1300,6 +1422,20 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ego/ego-0.1.0.vettapkg",
             "sha256": "d358784d4277a1ba90f93d19330c56111c829c262abe788577100294e40fe544"
+          }
+        },
+        {
+          "version": "0.1.2",
+          "minAppVersion": "0.5.60",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "agent.skills.control",
+            "agent.systemPrompt.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ego/ego-0.1.2.vettapkg",
+            "sha256": "226c61324ba185879d0ccf4e82011bc157bfff3269b6207a9c547a3f7dbb86d7"
           }
         }
       ]
@@ -1485,7 +1621,7 @@
       "slug": "vetta-memory",
       "name": "Youth Memory",
       "description": "Long-term memory for the AI: preferences, facts and decisions that persist across conversations, plus a daily log and a follow-up checklist, all managed on one page.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1647,15 +1783,37 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-memory/vetta-memory-0.1.5.vettapkg",
             "sha256": "1f0ea3d7fd440019eac4df9bbbe88181a60c3a21b0fa0eda77a468d48a163bfa"
           }
+        },
+        {
+          "version": "0.1.6",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.systemPrompt.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "ai.complete"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-memory/vetta-memory-0.1.6.vettapkg",
+            "sha256": "6a1b589866565308eb7eb79f2a8ee4b4fad041074e2e245955ddd4f5cf791cb6"
+          }
         }
       ]
     },
     {
       "type": "plugin",
       "slug": "vetta-generative-ui",
-      "name": "Youth Generative UI",
+      "name": "Generative UI",
       "description": "Lets the AI answer with interactive views: forms, quick replies, KPI cards, tables, Chart.js charts and layouts that match the app, plus custom HTML in a secure sandbox.",
-      "version": "0.2.1",
+      "version": "0.2.5",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1674,7 +1832,7 @@
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth 生成式UI",
+            "name": "生成式 UI",
             "description": "让 AI 用可交互的界面回答：表单、快捷回复、指标卡、表格、Chart.js 图表与布局，风格与应用一致；也能在安全沙箱中运行自定义 HTML。",
             "tags": [
               "生成式UI",
@@ -1750,15 +1908,36 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-generative-ui/vetta-generative-ui-0.2.1.vettapkg",
             "sha256": "af16bbd6c44015ffcdcd752270d6a536f60ddfaf69fc26e85ea1096683365e45"
           }
+        },
+        {
+          "version": "0.2.5",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.tool-call",
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.systemPrompt.write",
+            "agent.session.write",
+            "shell.openExternal",
+            "storage.read",
+            "storage.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-generative-ui/vetta-generative-ui-0.2.5.vettapkg",
+            "sha256": "ca049a2b888a0ff002f60a5e71c057f6e30139bed0904fd2f4d91e19360dbb3f"
+          }
         }
       ]
     },
     {
       "type": "plugin",
       "slug": "generation-speed",
-      "name": "Youth Reply HUD",
-      "description": "A heads-up line under the latest reply: live generation speed (tok/s) and the sources used this turn, with first-token latency, a speed trend, token usage and a copyable source list one click away.",
-      "version": "0.2.1",
+      "name": "Reply Enhancement",
+      "description": "A heads-up line under the latest reply: generation speed in tok/s, the token counts the provider reported and the pages this turn read, with a details panel for first-token latency, the speed trend and copyable sources.",
+      "version": "0.3.26",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1768,25 +1947,22 @@
         "en": "Productivity"
       },
       "tags": [
-        "hud",
         "speed",
-        "tokens per second",
+        "tok/s",
+        "metrics",
         "sources",
-        "citations",
-        "latency",
         "usage"
       ],
       "detail": {
         "i18n": {
           "zh": {
-            "name": "Youth 回复增强 HUD",
-            "description": "最新一轮回复下方的信息条：实时生成速度（tok/s）与本轮来源，点开可看首字延迟、速度走势、token 用量和可复制的来源清单。",
+            "name": "回复增强",
+            "description": "最新一轮回复下方的一行：生成速度（tok/s）、服务商上报的 token 用量与本轮读过的网页。点开可看首字延迟与速度走势，也能把来源整份复制走。",
             "tags": [
-              "HUD",
-              "生成速度",
+              "速度",
+              "tok/s",
+              "指标",
               "来源",
-              "引用",
-              "首字延迟",
               "用量"
             ]
           }
@@ -1827,6 +2003,22 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.2.1.vettapkg",
             "sha256": "d32e1b3f1085fef9721829c5ed990bb740fd03d5f1be1c9387cd5ff2485676bd"
           }
+        },
+        {
+          "version": "0.3.26",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.turn-card",
+            "agent.session.read",
+            "shell.openExternal",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.3.26.vettapkg",
+            "sha256": "a6f5b78712ab2d62ffb884804d391b5bf81e9fa24ac4617955a595a9cc2dc365"
+          }
         }
       ]
     },
@@ -1835,7 +2027,7 @@
       "slug": "vetta-billion-context",
       "name": "Billion Context",
       "description": "Compress long conversations for the model providers you already use in Youth, with a service that runs on your computer, so they stay within the model's context window.",
-      "version": "0.2.0",
+      "version": "0.2.10",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / ranxianglei",
@@ -1886,6 +2078,25 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-billion-context/vetta-billion-context-0.2.0.vettapkg",
             "sha256": "1ad3b4ad893597c0d57f8a6d5b7ecf2c5d2dcf317a2633c31c7ba09f98187c18"
+          }
+        },
+        {
+          "version": "0.2.10",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.19.0",
+          "permissions": [
+            "ui.slot.ability-detail",
+            "ui.slot.workspace-view",
+            "ui.slot.turn-card",
+            "models.gateway",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-billion-context/vetta-billion-context-0.2.10.vettapkg",
+            "sha256": "4b70eea4cd13369c5676b7f7493a5e5c19a84f12084672ae1dc9f6edd45e9e6d"
           }
         }
       ]
@@ -1972,8 +2183,8 @@
       "type": "plugin",
       "slug": "side-chat",
       "name": "Side Chat",
-      "description": "Ask quick questions about the current conversation in a side panel while the agent keeps working — no interruptions, no tools, your own models.",
-      "version": "0.2.1",
+      "description": "A side panel for quick questions about the conversation on screen: what the agent is doing, why it chose an approach, what is left. Answers stream in while the main agent keeps working.",
+      "version": "0.2.2",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -1983,23 +2194,21 @@
         "en": "Productivity"
       },
       "tags": [
-        "side chat",
-        "btw",
+        "chat",
+        "side-chat",
         "questions",
-        "context",
-        "conversation"
+        "context"
       ],
       "detail": {
         "i18n": {
           "zh": {
             "name": "侧聊",
-            "description": "在侧边面板里就当前对话快速提问，Agent 照常工作——不打断、不调用工具、用你自己的模型。",
+            "description": "挂在对话旁的小问答面板：问它在做什么、为什么这样改、还差哪一步。主会话继续跑，回答在面板里流式出现。",
             "tags": [
-              "侧聊",
-              "旁路提问",
               "问答",
-              "上下文",
-              "对话"
+              "侧边",
+              "提问",
+              "上下文"
             ]
           }
         }
@@ -2064,6 +2273,27 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.1.vettapkg",
             "sha256": "755b1a57c86206ce2aa4c692a57ce8909ec2ca32834a6b4319c453c274ab719a"
+          }
+        },
+        {
+          "version": "0.2.2",
+          "minAppVersion": "0.6.33",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.header-action",
+            "agent.session.read",
+            "agent.session.write",
+            "ai.complete",
+            "storage.read",
+            "storage.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.2.vettapkg",
+            "sha256": "0aaee57a744863b1c766e13c81b016d6c12c15ee3567ca52d67f3065d14c541f"
           }
         }
       ]
@@ -2418,11 +2648,11 @@
       "type": "plugin",
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
-      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering).",
-      "version": "0.2.1",
+      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering), plus the bundled PPT Master workflow (browser confirm page, SVG slides, live preview and browser SVG editor).",
+      "version": "0.4.13",
       "configVersion": 1,
       "license": "MIT",
-      "author": "rggameffl1",
+      "author": "Youth",
       "category": "Documents",
       "categoryI18n": {
         "zh": "文档",
@@ -2442,7 +2672,7 @@
         "i18n": {
           "zh": {
             "name": "PPT工具箱",
-            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx）。",
+            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx），并附 PPT Master 确认页、实时预览与浏览器 SVG 编辑器工作流。",
             "tags": [
               "演示文稿",
               "PowerPoint",
@@ -2485,9 +2715,2371 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.2.1.vettapkg",
             "sha256": "f31788c857ef35d4ccfe4b30ecd75f3fa6355215fd78b6f16a7ab21166d049c7"
           }
+        },
+        {
+          "version": "0.4.13",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.write",
+            "fs.read",
+            "fs.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.4.13.vettapkg",
+            "sha256": "523b61312ead4af6ccdfa12ca7de29c4dfc27a5473617385dbff098cc430fd1b"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "web-element-picker",
+      "name": "Web Element Picker",
+      "description": "Open any webpage inside Youth, click to pick elements, and generate structured context — CSS selectors, XPath, semantic paths, React component chains. Copy instantly or send straight to the AI for code changes.",
+      "version": "0.3.16",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "web",
+        "css",
+        "selector",
+        "browser",
+        "ui",
+        "element"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "网页元素选择器",
+            "description": "在 Youth 内置浏览器中打开任意网页，点选元素并生成结构化上下文——选择器、XPath、语义路径、React 组件链。一键复制或发送给 AI 直接改代码。",
+            "tags": [
+              "网页",
+              "CSS",
+              "选择器",
+              "浏览器",
+              "UI",
+              "元素"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/web-element-picker"
+      },
+      "releases": [
+        {
+          "version": "0.3.16",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.slot.ability-detail",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-web-element-picker/web-element-picker-0.3.16.vettapkg",
+            "sha256": "89e57adbad30aeda6b811c129491cab3e02eb83f24c4c4e1c370cec829d8ca78"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "dbx-pro",
+      "name": "dbx Database",
+      "description": "Connect to PostgreSQL, MySQL, SQLite, ClickHouse and 100+ databases. Encrypted connection manager, multi-tab SQL editor, sortable result grid, write safety confirmation and query history. Turn any query result into filterable dashboards — 11 chart types, offline single-file export — and let AI read your database through MCP.",
+      "version": "0.4.103",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "database",
+        "sql",
+        "query",
+        "dbx",
+        "postgres",
+        "mysql",
+        "dashboard",
+        "chart"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "dbx 数据库",
+            "description": "直连 PostgreSQL、MySQL、SQLite、ClickHouse 等 100+ 种数据库。连接管理（密码加密）、多标签 SQL 编辑器、可排序结果表格、写操作安全确认与查询历史；把查询结果做成可筛选的看板与大屏，11 种图表、导出为断网可用的单文件 HTML，并让 AI 通过 MCP 直接读取数据库。",
+            "tags": [
+              "数据库",
+              "SQL",
+              "查询",
+              "dbx",
+              "Postgres",
+              "MySQL",
+              "看板",
+              "图表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/dbx-pro"
+      },
+      "releases": [
+        {
+          "version": "0.4.103",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control",
+            "agent.skills.control",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.activity-tab",
+            "ui.slot.workspace-view",
+            "ui.slot.input-action",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.write",
+            "shell.openExternal",
+            "network.fetch",
+            "ai.complete"
+          ],
+          "commands": [
+            "dbx"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-dbx-pro/dbx-pro-0.4.103.vettapkg",
+            "sha256": "8cc014d8c93c973d8a3f15254edb6d58a86d362f05ea045fac13cda164b2aa4a"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "free-model-gateway",
+      "name": "Free Model Gateway",
+      "description": "Run a managed local gateway bundling the latest upstream our-free-model standalone service, sync its free-model channels into Youth and ship a one-click UI for start/stop, management, logs and risk.",
+      "version": "0.0.15",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "models",
+        "gateway",
+        "free",
+        "llm",
+        "local"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "免费模型网关",
+            "description": "运行受管的本地网关，复用上游免费模型通道并同步模型到 Youth，提供一键启停、日志与风险声明界面。",
+            "tags": [
+              "模型",
+              "网关",
+              "免费",
+              "大模型",
+              "本地"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/free-model-gateway"
+      },
+      "releases": [
+        {
+          "version": "0.0.15",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "models.manage",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-free-model-gateway/free-model-gateway-0.0.15.vettapkg",
+            "sha256": "1f5be491070d296d97216f036b53b8d403c8b1a87159d5b5b2a7ccc1323f1923"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "open-ai-canvas",
+      "name": "Open AI Canvas",
+      "description": "Run the open-source Yingce AI canvas locally on the latest upstream release (v1.9.2). Start and manage it from a dedicated workbench, bridge Youth text models into the canvas and expose canvas image/video models as a host media provider; 45 MCP tools, bundled craft skills, agents and a visible cursor cover projects, canvases, workflows and batch generation.",
+      "version": "0.1.103",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Creative",
+      "categoryI18n": {
+        "zh": "创意",
+        "en": "Creative"
+      },
+      "tags": [
+        "canvas",
+        "image-generation",
+        "video-generation",
+        "mcp",
+        "local"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "影策",
+            "description": "在本地运行开源影策 AI 画布（基于上游 v1.9.2）：独立工作台一键启动、连接模型并管理运行时；Youth 文本模型可同步进画布，画布图片/视频模型可接入 Youth，支持智能体协作与光标跟随。",
+            "tags": [
+              "画布",
+              "文生图",
+              "图生视频",
+              "MCP",
+              "技能库",
+              "本地"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/open-ai-canvas"
+      },
+      "releases": [
+        {
+          "version": "0.1.103",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.ability-detail",
+            "agent.mcp.control",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal",
+            "ai.models.list",
+            "ai.complete",
+            "media.provider.register",
+            "agent.skills.control",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "ui.slot.turn-card",
+            "ui.slot.header-action",
+            "agent.session.read",
+            "media.generate",
+            "models.manage"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-open-ai-canvas/open-ai-canvas-0.1.103.vettapkg",
+            "sha256": "52578eb0ed341d00d1c1ce5c288a912869e8ee11f3ee8899a7221afb82e7b226"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "strix",
+      "name": "Strix",
+      "description": "Run an autonomous penetration test from the conversation: Strix agents probe your code, APIs and running apps, then report exploitable findings with proof and fixes.",
+      "version": "1.7.5",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "security",
+        "penetration-testing",
+        "vulnerability",
+        "appsec",
+        "docker"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Strix",
+            "description": "在对话里跑一次自主渗透测试：Strix 智能体探测代码、API 与运行中的应用，交出带验证过程与修复建议的可利用漏洞。",
+            "tags": [
+              "安全测试",
+              "渗透测试",
+              "漏洞扫描",
+              "应用安全",
+              "Docker"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/strix"
+      },
+      "releases": [
+        {
+          "version": "1.7.5",
+          "minAppVersion": "0.5.60",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.shortcuts.register",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.skills.control",
+            "agent.mcp.control",
+            "workspace.read"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-strix/strix-1.7.5.vettapkg",
+            "sha256": "e369540510fabccb16e5d3c5c26e06309a03216a009b9b9211befdd7395e2cb1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "video-downloader",
+      "name": "Video Downloader",
+      "description": "Paste a video link and download the highest quality locally — 1000+ sites supported, with progress, a queue and a shortcut to the finished file. The engine sets itself up, so there is nothing to install.",
+      "version": "2.7.8",
+      "configVersion": 2,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "video",
+        "download",
+        "media",
+        "youtube",
+        "bilibili"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "视频下载器",
+            "description": "粘贴视频链接即可在本地下载最高画质，覆盖 1000+ 站点，支持进度、队列与直达文件夹；解析与合并组件会自动准备好，无需手动安装。",
+            "tags": [
+              "视频",
+              "下载",
+              "媒体",
+              "YouTube",
+              "Bilibili"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/video-downloader"
+      },
+      "releases": [
+        {
+          "version": "2.7.8",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control",
+            "ui.slot.ability-detail",
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "network.fetch",
+            "capture.offscreen",
+            "storage.read",
+            "storage.write",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-video-downloader/video-downloader-2.7.8.vettapkg",
+            "sha256": "379f722c10f36f9688af1a842af687c82baec9c5f703fce5bdbf1ae59a3e6675"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "mahua-writing-team",
+      "name": "Mahua Writing Team",
+      "description": "Write a novel with four agents who cannot skip steps: an architect, a writer, a seven-dimension editor and an arbiter keep the schedule deterministic.",
+      "version": "0.6.4",
+      "configVersion": 2,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Efficiency",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Efficiency"
+      },
+      "tags": [
+        "writing",
+        "novel",
+        "multi-agent",
+        "creative",
+        "story"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "麻花小说网",
+            "description": "多智能体小说工作室：确定性引擎管进度，架构师、写作、编辑与裁定四个角色负责创作。",
+            "tags": [
+              "写作",
+              "小说",
+              "多智能体",
+              "创作",
+              "网文"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/mahua-writing-team"
+      },
+      "releases": [
+        {
+          "version": "0.6.4",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.3.0",
+          "permissions": [
+            "agent.hookHandler.execute",
+            "agent.hooks.register",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.skills.control",
+            "agent.systemPrompt.write",
+            "agent.toolHandler.execute",
+            "agent.tools.register",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "ui.slot.activity-tab",
+            "ui.slot.turn-card"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-mahua-writing-team/mahua-writing-team-0.6.4.vettapkg",
+            "sha256": "a8408a0024fd082769734424a768c2ead2b2a80c6a8754507c891de7c67065a3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "photocraft",
+      "name": "Photocraft",
+      "description": "Edit images with layers, masks, type and real PSD files inside Youth — the upstream Photocraft editor with a Chinese interface by default, driven from the conversation.",
+      "version": "0.0.38",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "image-editing",
+        "photoshop",
+        "psd",
+        "layers",
+        "design"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Photocraft",
+            "description": "在 Youth 里编辑图片：图层、蒙版、文字与真实的 PSD 文件，用的是上游原版 Photocraft 编辑器；界面默认中文，也可以在对话里让它替你动手。",
+            "tags": [
+              "图片编辑",
+              "PSD",
+              "图层",
+              "设计"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/photocraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.38",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-photocraft/photocraft-0.0.38.vettapkg",
+            "sha256": "fdafeb85921688c9cba54d0e31a3b81ce124bc40005a39cd6c0f8c60a28f5401"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "designcraft",
+      "name": "DesignCraft",
+      "description": "Lay out pages, spreads and threaded text inside Youth — the upstream DesignCraft publishing editor, with IDML import and PDF, PNG and EPUB export.",
+      "version": "0.0.33",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "page-layout",
+        "desktop-publishing",
+        "indesign",
+        "idml",
+        "pdf"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DesignCraft",
+            "description": "在 Youth 里做版面：页面、对页、串接文本框，用的是上游原版 DesignCraft 出版编辑器，可导入 IDML，导出 PDF、PNG 与 EPUB。",
+            "tags": [
+              "排版",
+              "出版",
+              "IDML",
+              "PDF"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/designcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.33",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-designcraft/designcraft-0.0.33.vettapkg",
+            "sha256": "325b5f67b0d4f231e2ee0a9be68956d7b376611d641e6facb24a1e52f67c29e7"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "effectcraft",
+      "name": "EffectCraft",
+      "description": "Build motion-graphics compositions inside Youth — the upstream EffectCraft compositor with keyframes, 3D camera and lights, 308 effects and a render queue.",
+      "version": "0.0.34",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "motion-graphics",
+        "vfx",
+        "compositing",
+        "animation",
+        "after-effects"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "EffectCraft",
+            "description": "在 Youth 里做动态图形：关键帧、3D 相机与灯光、308 个效果、渲染队列，用的是上游原版 EffectCraft 合成器。",
+            "tags": [
+              "动态图形",
+              "视觉特效",
+              "合成",
+              "动画"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/effectcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.34",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-effectcraft/effectcraft-0.0.34.vettapkg",
+            "sha256": "b6e50144bf1b495de4574bb3ca7d7c3c70a275905909a70b6c5f552c0c2a3ccc"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "filmcraft",
+      "name": "FilmCraft",
+      "description": "Cut video on a real timeline inside Youth — the upstream FilmCraft non-linear editor with colour, sound and a WebGL fallback for machines without WebGPU.",
+      "version": "0.0.33",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "video-editing",
+        "nle",
+        "timeline",
+        "color",
+        "audio"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "FilmCraft",
+            "description": "在 Youth 里剪片子：真实时间线、调色与声音，用的是上游原版 FilmCraft 剪辑器，没有 WebGPU 的机器会自动退回 WebGL。",
+            "tags": [
+              "视频剪辑",
+              "时间线",
+              "调色",
+              "声音"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/filmcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.33",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-filmcraft/filmcraft-0.0.33.vettapkg",
+            "sha256": "1255ca1924578fb74b2f0c9e91f50208595aefa104c5967dace713e4b18edb1d"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "lightcraft",
+      "name": "LightCraft",
+      "description": "Browse a photo library and develop raw files inside Youth — the upstream LightCraft catalog and darkroom, with camera raw and DNG support.",
+      "version": "0.0.33",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "photo-library",
+        "raw",
+        "lightroom",
+        "develop",
+        "photography"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "LightCraft",
+            "description": "在 Youth 里管理照片库、显影 RAW：上游原版 LightCraft 的目录与暗房，支持相机 RAW 与 DNG。",
+            "tags": [
+              "照片库",
+              "RAW",
+              "显影",
+              "摄影"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/lightcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.33",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-lightcraft/lightcraft-0.0.33.vettapkg",
+            "sha256": "d2a33f0d55ed797c3f85c5aa699df6cb99c5085cbf8776ac90c4048cace0c8e1"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "pdfcraft",
+      "name": "PDFCraft",
+      "description": "Read and rearrange PDFs inside Youth — the upstream PDFCraft workbench for merging, splitting, rotating and securing documents, with no account and no telemetry.",
+      "version": "0.0.34",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "pdf",
+        "reader",
+        "merge",
+        "split",
+        "encryption"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "PDFCraft",
+            "description": "在 Youth 里读 PDF、重排页面：上游原版 PDFCraft 工作台，可合并、拆分、旋转与加密，不需要账号，也不上报数据。",
+            "tags": [
+              "PDF",
+              "阅读器",
+              "合并",
+              "拆分",
+              "加密"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/pdfcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.34",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-pdfcraft/pdfcraft-0.0.34.vettapkg",
+            "sha256": "9a7ce070e1c667baa3c41b892285c8e892b577739938ee5801568c5a522abd56"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "vectorcraft",
+      "name": "VectorCraft",
+      "description": "Draw and edit vectors inside Youth — the upstream VectorCraft illustration app with bezier paths, fills and SVG output.",
+      "version": "0.0.34",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "vector",
+        "illustration",
+        "svg",
+        "bezier",
+        "design"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "VectorCraft",
+            "description": "在 Youth 里画矢量、改路径：上游原版 VectorCraft 插画应用，贝塞尔曲线、填充与 SVG 输出。",
+            "tags": [
+              "矢量",
+              "插画",
+              "SVG",
+              "贝塞尔"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vectorcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.34",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vectorcraft/vectorcraft-0.0.34.vettapkg",
+            "sha256": "01aed3b47e33181bbbbc6e89c0d9d6c22c686ee1a415104b6d1c6fa31e7cac06"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "cadcraft",
+      "name": "CADCraft",
+      "description": "Draft and edit drawings inside Youth — the upstream CADCraft editor, with a real command line, object snaps, layers, dimensions, hatches, blocks, and DXF and DWG files.",
+      "version": "0.0.28",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "cad",
+        "drawing",
+        "dxf",
+        "dwg",
+        "drafting"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "CADCraft",
+            "description": "在 Youth 里画图、改图——上游 CADCraft 编辑器，带真正的命令行、对象捕捉、图层、标注、填充、块，以及 DXF 与 DWG 文件。",
+            "tags": [
+              "制图",
+              "DXF",
+              "DWG",
+              "标注",
+              "图层"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/cadcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.28",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-cadcraft/cadcraft-0.0.28.vettapkg",
+            "sha256": "59c540eac9bc9a2eabbc0c513b71942fee05ecce292ec09fe3098fa9cef15b78"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "deckcraft",
+      "name": "DeckCraft",
+      "description": "Build slide decks inside Youth — the upstream DeckCraft editor, with themes, layouts, shapes, charts, transitions and PowerPoint export.",
+      "version": "0.0.28",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "slides",
+        "presentation",
+        "pptx",
+        "deck",
+        "charts"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DeckCraft",
+            "description": "在 Youth 里做演示文稿——上游 DeckCraft 编辑器，带主题、版式、形状、图表、转场动画与 PowerPoint 导出。",
+            "tags": [
+              "演示文稿",
+              "幻灯片",
+              "PPTX",
+              "图表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/deckcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.28",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-deckcraft/deckcraft-0.0.28.vettapkg",
+            "sha256": "fdc693718ad0f31a385468b005c89fb7e4b60207614e481116c8393d3dd2bd5c"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "figcraft",
+      "name": "FigCraft",
+      "description": "Design interfaces and prototypes inside Youth — the upstream FigCraft editor, with frames, auto layout, components and variants, variables and click-through prototypes.",
+      "version": "0.0.29",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "ui-design",
+        "prototype",
+        "components",
+        "design-system",
+        "figma"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "FigCraft",
+            "description": "在 Youth 里做界面设计与原型——上游 FigCraft 编辑器，带画框、自动布局、组件与变体、变量与可点击原型。",
+            "tags": [
+              "界面设计",
+              "原型",
+              "组件",
+              "设计系统"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/figcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.29",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-figcraft/figcraft-0.0.29.vettapkg",
+            "sha256": "45be7ebefd2f16421a956356f2b25c53321860bc83e8d2e7cd08f3a67f507521"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "gridcraft",
+      "name": "GridCraft",
+      "description": "Work through spreadsheets inside Youth — the upstream GridCraft editor, with formulas, number formats, charts, pivot tables and .xlsx round-tripping.",
+      "version": "0.0.30",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "spreadsheet",
+        "xlsx",
+        "formula",
+        "pivot-table",
+        "charts"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "GridCraft",
+            "description": "在 Youth 里处理表格——上游 GridCraft 编辑器，带公式、数字格式、图表、透视表与 .xlsx 往返。",
+            "tags": [
+              "电子表格",
+              "XLSX",
+              "公式",
+              "透视表"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/gridcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.30",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gridcraft/gridcraft-0.0.30.vettapkg",
+            "sha256": "2f918e2edf53a153e042f4d1dcfe8377557c576360fbc917048b3c0ee47ba29f"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "wordcraft",
+      "name": "WordCraft",
+      "description": "Write and revise documents inside Youth — the upstream WordCraft editor, with a ribbon, styles, tables, tracked changes and .docx round-tripping.",
+      "version": "0.0.30",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Documents",
+      "categoryI18n": {
+        "zh": "文档",
+        "en": "Documents"
+      },
+      "tags": [
+        "word-processor",
+        "docx",
+        "documents",
+        "track-changes",
+        "styles"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "WordCraft",
+            "description": "在 Youth 里写文档、改文档——上游 WordCraft 编辑器，带功能区、样式、表格、修订与 .docx 往返。",
+            "tags": [
+              "文字处理",
+              "DOCX",
+              "文档",
+              "修订"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/wordcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.30",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-wordcraft/wordcraft-0.0.30.vettapkg",
+            "sha256": "ea1ecafe79b50fb981e9581632cbbbc5f4baed6921ac0f61057c6fea74c0fa35"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "texturecraft",
+      "name": "TextureCraft",
+      "description": "Paint 3D textures inside Youth — the upstream TextureCraft editor, with layered PBR painting, bakes and smart materials.",
+      "version": "0.0.29",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "texture",
+        "pbr",
+        "3d",
+        "painting",
+        "bake"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "TextureCraft",
+            "description": "在 Youth 里画 3D 贴图——上游 TextureCraft 编辑器，带分层 PBR 绘制、烘焙与智能材质。",
+            "tags": [
+              "贴图",
+              "PBR",
+              "3D 绘制",
+              "烘焙"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/texturecraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.29",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-texturecraft/texturecraft-0.0.29.vettapkg",
+            "sha256": "9222f90d7d832e40c2046a6b778a039ba624e8a90ecd249cc76d38bb0e34c1e0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "materialcraft",
+      "name": "MaterialCraft",
+      "description": "Build procedural materials node by node inside Youth — the upstream MaterialCraft editor, from a first graph to a reusable material.",
+      "version": "0.0.29",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Media",
+      "categoryI18n": {
+        "zh": "媒体",
+        "en": "Media"
+      },
+      "tags": [
+        "material",
+        "procedural",
+        "node-graph",
+        "shader",
+        "3d"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "MaterialCraft",
+            "description": "在 Youth 里用节点搭程序化材质——上游 MaterialCraft 编辑器，从第一张节点图到可复用材质。",
+            "tags": [
+              "材质",
+              "程序化",
+              "节点图",
+              "着色"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/materialcraft"
+      },
+      "releases": [
+        {
+          "version": "0.0.29",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-materialcraft/materialcraft-0.0.29.vettapkg",
+            "sha256": "54d4a165073f36d984b841266854fcf92ddcf9457f0040a557d037d339f92e29"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "craft-anything",
+      "name": "Craft Anything",
+      "description": "Take apart any website, app or game and rebuild it — Craft Anything studies the original and drives an AI agent through the reconstruction.",
+      "version": "0.0.31",
+      "configVersion": 1,
+      "license": "MIT OR Apache-2.0",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "reverse-engineering",
+        "rebuild",
+        "study",
+        "agent",
+        "ui"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Craft Anything",
+            "description": "拆解任意网站、应用或游戏并重建——Craft Anything 先研究原物，再驱动 AI 智能体按步骤复刻。",
+            "tags": [
+              "拆解复刻",
+              "研究原物",
+              "智能体",
+              "界面"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/craft-anything"
+      },
+      "releases": [
+        {
+          "version": "0.0.31",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-craft-anything/craft-anything-0.0.31.vettapkg",
+            "sha256": "6ed8d789814e66e83c6b25cb08af972c447f35b3942df352eef2e274226b3a05"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "excalidraw",
+      "name": "Excalidraw",
+      "description": "Sketch diagrams, wireframes and flowcharts on an infinite hand-drawn canvas inside Youth — the upstream Excalidraw editor, driven from the conversation.",
+      "version": "0.2.7",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Diagrams",
+      "categoryI18n": {
+        "zh": "图表",
+        "en": "Diagrams"
+      },
+      "tags": [
+        "diagram",
+        "flowchart",
+        "wireframe",
+        "whiteboard",
+        "sketch"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Excalidraw",
+            "description": "在 Youth 里画手绘图：流程图、线框图、架构草图，用的是上游原版 Excalidraw 画布，也可以直接在对话里让它替你画。",
+            "tags": [
+              "图表",
+              "流程图",
+              "线框图",
+              "白板",
+              "手绘"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/excalidraw"
+      },
+      "releases": [
+        {
+          "version": "0.2.7",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-excalidraw/excalidraw-0.2.7.vettapkg",
+            "sha256": "d276b72824f41fbe4d80283cd88edc5c5d1e7207367f28932c1cc6291b3d487a"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "boardmix",
+      "name": "Boardmix Whiteboard",
+      "description": "Boardmix's own whiteboard inside a side panel: sign in once and work on your boards without leaving the conversation, while the agent can open the panel and take you to the workspace, a new board or an AI entry.",
+      "version": "0.1.1",
+      "configVersion": 1,
+      "license": "Proprietary",
+      "author": "Youth",
+      "category": "Diagrams",
+      "categoryI18n": {
+        "zh": "图表",
+        "en": "Diagrams"
+      },
+      "tags": [
+        "whiteboard",
+        "boardmix",
+        "brainstorm",
+        "mindmap",
+        "flowchart"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Boardmix 白板",
+            "description": "把 boardmix 自己的白板放进侧边面板：登录一次，就能在对话里直接画，Agent 还能帮你打开面板并切到工作台、新建白板或 AI 入口。",
+            "tags": [
+              "白板",
+              "boardmix",
+              "脑暴",
+              "思维导图",
+              "流程图"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/boardmix"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.tool-call",
+            "ui.slot.input-action",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "fs.read",
+            "fs.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-boardmix/boardmix-0.1.1.vettapkg",
+            "sha256": "24108a290b638c41bc69526311da64428d2746e5f0ce85ad4d0fab37fb0e5c31"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "magpie",
+      "name": "Magpie",
+      "description": "Connect the magpie gateway on this computer to Youth, browse its real model catalog and publish those models into the model picker when you choose to. If magpie is not installed yet, the panel installs and starts it.",
+      "version": "0.4.5",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "models",
+        "gateway",
+        "local",
+        "openai-compatible",
+        "llm"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Magpie 网关",
+            "description": "把本机的 magpie 网关接进 Youth：查看真实模型目录，并在你愿意时把这些模型发布到模型选择器。本机还没装 magpie 时，面板可以代你装上并拉起。",
+            "tags": [
+              "模型",
+              "网关",
+              "本地",
+              "OpenAI 兼容",
+              "大模型"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/magpie"
+      },
+      "releases": [
+        {
+          "version": "0.4.5",
+          "minAppVersion": "0.5.73",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "models.manage",
+            "network.fetch",
+            "storage.read",
+            "storage.write",
+            "shell.openExternal",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.command.run",
+            "agent.command.spawn"
+          ],
+          "commands": [
+            "sh",
+            "powershell"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-magpie/magpie-0.4.5.vettapkg",
+            "sha256": "7c0f05bc58e2503ffac4a4d7cc782d988a5971a898cfe96472d4ec990bf185d2"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "todesk",
+      "name": "ToDesk Remote",
+      "description": "Connect this computer to another one by its ToDesk device code, from the panel or from the conversation. The agent reads the code, opens sessions and can keep this machine reachable — no ToDesk setting to find first.",
+      "version": "0.4.21",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "remote",
+        "todesk",
+        "remote-desktop",
+        "device-code",
+        "unattended"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "ToDesk 远程控制",
+            "description": "用 ToDesk 设备码把本机连到另一台电脑，面板或对话里都能发起。Agent 能读设备码、发起会话、让这台机器保持可连——不需要先去 ToDesk 里找任何设置。",
+            "tags": [
+              "远程",
+              "ToDesk",
+              "远程桌面",
+              "设备码",
+              "无人值守",
+              "MCP"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/todesk"
+      },
+      "releases": [
+        {
+          "version": "0.4.21",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.slot.ability-detail",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "shell.openExternal",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.command.run",
+            "agent.systemPrompt.write"
+          ],
+          "commands": [
+            "ToDesk.exe"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-todesk/todesk-0.4.21.vettapkg",
+            "sha256": "18e8578aa220cdf634d1f3cce28c4cd0c8e418a0fa5a6d0e31179fdf87e129ee"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "logocreator",
+      "name": "LogoCreator",
+      "description": "A logo canvas in Youth with two production lines: a local vector engine for print-ready marks, and the host's own image providers for anything the engine cannot draw. Raster results appear inline in the conversation with open-in-canvas, copy and edit-this-image.",
+      "version": "0.18.1",
+      "configVersion": 1,
+      "author": "Youth",
+      "category": "Design",
+      "categoryI18n": {
+        "zh": "设计",
+        "en": "Design"
+      },
+      "tags": [
+        "logo",
+        "branding",
+        "svg",
+        "vector",
+        "design",
+        "brand-kit"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "logo设计",
+            "description": "Youth 里的标志画布，两条产线：本地矢量引擎出可印刷的图形，宿主自带的图像服务出引擎画不了的形象。图像结果直接出现在对话里，可就地打开画布、复制，或作为『改这张』的目标。",
+            "tags": [
+              "标志",
+              "品牌",
+              "SVG",
+              "矢量",
+              "设计",
+              "品牌套件"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/logocreator"
+      },
+      "releases": [
+        {
+          "version": "0.18.1",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.slot.message",
+            "agent.systemPrompt.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "media.generate",
+            "ui.file-explorer.context-menu",
+            "ui.file-explorer.decorations"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-logocreator/logocreator-0.18.1.vettapkg",
+            "sha256": "46782bc0b9f575e375c31a9f8b55b5a36a9c3c4f64623d046035208219be458f"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "gitlab-workbench",
+      "name": "GitLab Workbench",
+      "description": "See the merge requests waiting on you across your GitLab instances, then hand one to the AI in its own clone with the pipeline, review and branch context already filled in.",
+      "version": "0.28.3",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Developer Tools",
+      "categoryI18n": {
+        "zh": "开发工具",
+        "en": "Developer Tools"
+      },
+      "tags": [
+        "gitlab",
+        "merge request",
+        "pipeline",
+        "code review",
+        "ci"
+      ],
+      "source": {
+        "path": "abilities/plugins/gitlab-workbench"
+      },
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "GitLab 工作台",
+            "description": "一个收件箱看清所有 GitLab 实例里等你处理的合并请求与流水线，点一条就在它自己的克隆里交给 AI。",
+            "tags": [
+              "GitLab",
+              "合并请求",
+              "流水线",
+              "代码审查",
+              "CI"
+            ]
+          }
+        }
+      },
+      "releases": [
+        {
+          "version": "0.28.3",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "ui.slot.header-action",
+            "ui.slot.tool-call",
+            "ui.slot.turn-card",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.session.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "glab",
+            "git",
+            "where",
+            "which",
+            "cmd",
+            "sh"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gitlab-workbench/gitlab-workbench-0.28.3.vettapkg",
+            "sha256": "8213208e00b49bb70576cbb6296205c628c48beba84e75fd719e5f916eadf48f"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "viral-topic-distill",
+      "name": "爆款选题",
+      "description": "搜集 YouTube、TikTok、Reddit、X、小红书、抖音的爆款，生成带数据依据的选题、AI 洞察与封面；粘贴任意爆款链接即可生成可编辑图文与视频复刻方案，并复用宿主已配置的国内外模型，无需插件 Key。",
+      "version": "0.2.84",
+      "configVersion": 1,
+      "license": "MIT AND LicenseRef-Popost",
+      "author": "Youth",
+      "category": "Content Creation",
+      "categoryI18n": {
+        "zh": "内容创作",
+        "en": "Content Creation"
+      },
+      "tags": [
+        "爆款",
+        "选题",
+        "复刻",
+        "短视频",
+        "图文",
+        "YouTube",
+        "TikTok",
+        "小红书",
+        "抖音",
+        "viral",
+        "topics",
+        "remake"
+      ],
+      "source": {
+        "path": "abilities/plugins/viral-topic-distill"
+      },
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "爆款选题",
+            "description": "搜集各平台爆款，一键出带数据依据的选题、AI 洞察与封面；粘贴任意爆款链接即可拆解并生成可编辑图文和视频复刻方案。全部 AI 生成复用宿主已配置的国内外模型，不需要额外 Key。",
+            "tags": [
+              "爆款",
+              "选题",
+              "复刻",
+              "图文",
+              "视频",
+              "YouTube",
+              "TikTok",
+              "小红书",
+              "抖音"
+            ]
+          },
+          "en": {
+            "name": "Viral Topic Workbench",
+            "description": "Collect viral posts across YouTube, TikTok, Reddit, X, Xiaohongshu and Douyin, generate evidence-based topics, AI insights and covers, and turn any viral link into an editable image post or video remake plan using host-configured models with no plugin API key.",
+            "tags": [
+              "viral",
+              "topics",
+              "remake",
+              "image-post",
+              "video",
+              "YouTube",
+              "TikTok",
+              "Xiaohongshu",
+              "Douyin"
+            ]
+          }
+        }
+      },
+      "releases": [
+        {
+          "version": "0.2.84",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.tools.control",
+            "agent.skills.control",
+            "agent.session.write",
+            "agent.session.read",
+            "ai.complete",
+            "media.generate",
+            "network.fetch",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "shell.openExternal",
+            "browser.read",
+            "agent.command.run",
+            "browser.interact",
+            "browser.profile.persist"
+          ],
+          "commands": [
+            "ffmpeg",
+            "osascript"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-viral-topic-distill/viral-topic-distill-0.2.84.vettapkg",
+            "sha256": "9ae32652100087dfc785b1aea33877486aa8dc08e7994d8fe9ee066cb5df1ab3"
+          }
+        }
+      ]
+    },
+    {
+      "type": "mcp",
+      "slug": "zread",
+      "name": "Zread",
+      "description": "Ask about any public GitHub repository and get answers grounded in its own docs, structure and source files.",
+      "version": "1.0.2",
+      "configVersion": 1,
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "zread",
+        "github",
+        "code-search",
+        "repository-docs",
+        "remote-mcp"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Zread 仓库阅读",
+            "description": "就任意公开 GitHub 仓库提问，答案取自该仓库自己的文档、目录结构与源码文件。",
+            "tags": [
+              "Zread",
+              "GitHub",
+              "代码检索",
+              "仓库文档",
+              "远端 MCP"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/mcp/zread"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "tailored-resume-generator",
+      "name": "Resume Tailoring",
+      "description": "Rewrite a resume against one specific job posting: reorder real experience, mirror the posting's keywords for ATS parsing, quantify what can be quantified, and name the gaps worth closing.",
+      "version": "1.0.4",
+      "configVersion": 1,
+      "license": "Unspecified",
+      "author": "Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "resume",
+        "job",
+        "career",
+        "ats",
+        "writing"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "简历定制",
+            "description": "针对一个具体岗位改写简历：重排真实经历、对齐招聘方关键词以通过筛选系统、把能量化的成果量化，并说明还差什么。",
+            "tags": [
+              "简历",
+              "求职",
+              "转行",
+              "ATS",
+              "面试"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/tailored-resume-generator"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "codebase-migration-refactor",
+      "name": "Codebase Migration and Refactoring",
+      "description": "Run a large migration or multi-file refactor through a tracked pipeline — measure the blast radius, apply AST codemods, ship one reviewable batch at a time, and audit the dead config and leftover shims afterwards.",
+      "version": "1.0.8",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "refactor",
+        "migration",
+        "codemod",
+        "upgrade",
+        "monorepo"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "代码库迁移与重构",
+            "description": "把动辄上百个文件的框架升级或重构，按批次推进：一条精确变换规则、AST 改造、逐批交付并在验证通过后才继续，最后清掉迁移留下的死配置与临时兼容层。",
+            "tags": [
+              "重构",
+              "迁移",
+              "代码改造",
+              "框架升级",
+              "单体仓库"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/codebase-migration-refactor"
+      },
+      "alias": "代码库迁移重构"
+    },
+    {
+      "type": "skill",
+      "slug": "kali-linux",
+      "name": "Kali Linux",
+      "description": "Run Kali Linux tooling on this machine without a VM: the skill provisions a per-OS Kali runtime (WSL2 on Windows, the official rolling container on macOS and Linux), drives every command through one audited CLI, and ships 16 scenario playbooks with 270 per-tool references covering recon, web and API testing, Active Directory, passwords, wireless, cloud-native, forensics and reporting. The driver does not classify targets or filter commands; scope and destructive operations are decided in conversation, and every command is logged.",
+      "version": "0.1.6",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "kali",
+        "linux",
+        "security",
+        "pentest",
+        "nmap",
+        "wsl",
+        "docker",
+        "playbook",
+        "methodology"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Kali Linux",
+            "description": "不用虚拟机就能在本机跑 Kali 工具：技能按系统自动部署 Kali（Windows 用 WSL2，macOS 与 Linux 用官方滚动容器），每条命令都走同一个带审计的命令行，并自带 16 份场景 playbook 与 270 份单工具参考，覆盖信息收集、Web 与 API 测试、活动目录、口令、无线、云原生、取证与报告。驱动不分类目标、也不过滤命令：范围与破坏性操作在对话中定，每条命令都留痕。",
+            "tags": [
+              "Kali",
+              "Linux",
+              "安全",
+              "渗透测试",
+              "nmap",
+              "WSL",
+              "Docker",
+              "场景手册",
+              "方法论"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/kali-linux"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "qiushi-skill",
+      "name": "Qiushi Methodology",
+      "description": "Ten playbooks for framing, focus, iteration and review, shipped as one skill that picks the one that fits and works offline.",
+      "version": "2.5.5",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "HughYau / Youth",
+      "category": "Productivity",
+      "categoryI18n": {
+        "zh": "效率",
+        "en": "Productivity"
+      },
+      "tags": [
+        "methodology",
+        "reasoning",
+        "planning",
+        "review",
+        "workflow"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "求是方法论",
+            "description": "十份方法论规程：先弄清事实，再判断矛盾、选择主攻、检验方案，让长任务推进有据可依；装一次、用到哪件读哪件。",
+            "tags": [
+              "方法论",
+              "判断",
+              "规划",
+              "复盘",
+              "工作流"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/qiushi-skill"
+      }
+    },
+    {
+      "type": "skill",
+      "slug": "mattpocock-skills",
+      "name": "Matt Pocock Engineering Workflows",
+      "description": "Run real-engineering loops with Matt Pocock's composable skill modules: TDD, code review, bug diagnosis, specs and tickets, triage, PRs, prototyping, research, grilling interviews, handoffs and more — 38 modules in one package.",
+      "version": "1.1.1",
+      "configVersion": 1,
+      "license": "MIT",
+      "author": "Matt Pocock",
+      "category": "Development",
+      "categoryI18n": {
+        "zh": "开发",
+        "en": "Development"
+      },
+      "tags": [
+        "engineering",
+        "tdd",
+        "code-review",
+        "debugging",
+        "planning",
+        "writing"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Pocock 工程流",
+            "description": "用 Matt Pocock 的可组合工程技能模块跑真实的工程流程：TDD、代码评审、缺陷诊断、规格与工单、问题分诊、PR 撰写、原型验证、调研、拷问式评审、会话交接等——一个包内含 38 个功能模块。",
+            "tags": [
+              "工程实践",
+              "TDD",
+              "代码评审",
+              "调试",
+              "规划",
+              "写作"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/skills/mattpocock-skills"
+      },
+      "alias": "Pocock 工程流"
+    },
+    {
+      "type": "plugin",
+      "slug": "hanshuang-pojia",
+      "name": "寒霜破甲",
+      "description": "Audit an APK, iOS package, ELF, PE or Mach-O file from the chat: permissions, exported components, embedded secrets, section entropy, symbol tables, function-level disassembly with a call graph, and a 0-100 risk score — plus 340 bundled field documents, manuals and full case studies the agent can search mid-investigation.",
+      "version": "2.17.45",
+      "configVersion": 2,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Security",
+      "categoryI18n": {
+        "zh": "安全",
+        "en": "Security"
+      },
+      "tags": [
+        "binary",
+        "reverse-engineering",
+        "android",
+        "apk",
+        "security",
+        "static-analysis",
+        "elf",
+        "pe"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "寒霜破甲",
+            "description": "在对话里体检 APK、iOS 包、ELF、PE 或 Mach-O 文件：权限、导出组件、硬编码凭据、节区熵、符号表、区间反汇编与 0-100 风险评分。",
+            "tags": [
+              "二进制",
+              "逆向",
+              "安卓",
+              "APK",
+              "安全",
+              "静态分析",
+              "ELF",
+              "PE"
+            ]
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/hanshuang-pojia"
+      },
+      "releases": [
+        {
+          "version": "2.17.45",
+          "minAppVersion": "0.5.60",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.tools.control",
+            "agent.skills.control",
+            "agent.systemPrompt.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "agent.command.run",
+            "network.fetch",
+            "ui.slot.input-action"
+          ],
+          "commands": [
+            "r2",
+            "rabin2",
+            "radiff2",
+            "rasm2",
+            "rahash2",
+            "rax2",
+            "jadx",
+            "apktool",
+            "java",
+            "adb",
+            "apksigner",
+            "zipalign",
+            "frida",
+            "frida-ps",
+            "python",
+            "pwsh",
+            "powershell"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hanshuang-pojia/hanshuang-pojia-2.17.45.vettapkg",
+            "sha256": "d93dd25a22251a50fd0202ea6d4b8b11f9dc1f0c235a1c5faaebcb2c33edb7f7"
+          }
         }
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.25-1"
+  "marketplaceVersion": "2026.12.26-1"
 }

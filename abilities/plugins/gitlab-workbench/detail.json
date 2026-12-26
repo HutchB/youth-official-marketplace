@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "GITLAB WORKBENCH",
+      "title": "Your merge requests, your pipelines, one line away from the AI",
+      "description": "Every review request and failed pipeline from all your GitLab instances in one inbox. Pick one and it opens in that project's own clone, with the merge request, the failing job and the branch already in context.",
+      "badges": [
+        "Self-hosted and gitlab.com",
+        "Uses your glab login",
+        "Pipeline aware",
+        "No token stored"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "Review group/web!128 — offline mode. Author @lin, 6 files, pipeline #9042 red.",
+        "assistant_reply": "Checked out. Job e2e fails: the service worker caches /login."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "In the conversation, not just in a panel",
+      "items": [
+        {
+          "icon": "solar:chat-square-code-linear",
+          "title": "Answers, not JSON",
+          "description": "Ask what needs you and the reply carries a list you can read: project!number, title, why it is waiting."
+        },
+        {
+          "icon": "solar:layers-minimalistic-linear",
+          "title": "A project summary under the reply",
+          "description": "In a cloned project, one line says how many merge requests are open, how many are yours, and the latest pipeline state."
+        },
+        {
+          "icon": "solar:document-add-linear",
+          "title": "Full-screen preview",
+          "description": "A merge request opens with its real diff, pipeline and comments — the width a review actually needs."
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "What you get",
+      "items": [
+        {
+          "value": "∞",
+          "label": "instances",
+          "description": "gitlab.com and any self-hosted host, each with its own login"
+        },
+        {
+          "value": "6",
+          "label": "pipeline actions",
+          "description": "Read stages and jobs, tail a failed log, retry or cancel"
+        },
+        {
+          "value": "0",
+          "label": "tokens stored",
+          "description": "Credentials stay in the glab CLI on your machine"
+        }
+      ]
+    },
+    {
+      "type": "feature-grid",
+      "title": "Inbox that matches how GitLab thinks",
+      "items": [
+        {
+          "icon": "solar:inbox-linear",
+          "title": "Built on GitLab to-dos",
+          "description": "Review requests, assignments, mentions and failed builds are GitLab's own to-do list, not a search we invented. One request per instance, merged into one inbox."
+        },
+        {
+          "icon": "solar:layers-minimalistic-linear",
+          "title": "One row per merge request",
+          "description": "Three reminders on the same MR collapse into one row with a reminder count, so the list answers \"what do I do next\" instead of repeating itself."
+        },
+        {
+          "icon": "solar:globe-linear",
+          "title": "Groups and instances kept apart",
+          "description": "group/subgroup/project paths are read in full, and identical paths on two instances stay two different projects."
+        }
+      ]
+    },
+    {
+      "type": "feature-grid",
+      "title": "Pipelines, not just a red dot",
+      "items": [
+        {
+          "icon": "solar:play-circle-linear",
+          "title": "Stage timeline",
+          "description": "See which stage stopped the pipeline and how long each job took, instead of guessing from one status word."
+        },
+        {
+          "icon": "solar:document-text-linear",
+          "title": "Failed job tail",
+          "description": "Read the end of the failing job's log in place, which is usually where the actual error is."
+        },
+        {
+          "icon": "solar:refresh-circle-linear",
+          "title": "Retry and cancel",
+          "description": "Retry a job or the whole pipeline, or cancel a stuck one, after seeing the exact command that will run."
+        },
+        {
+          "icon": "solar:chart-2-linear",
+          "title": "Status that does not lie",
+          "description": "Manual and skipped jobs are not painted green: a pipeline nobody ran has not verified anything, and the panel says so."
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Get started",
+      "items": [
+        {
+          "title": "Install the GitLab CLI",
+          "description": "Install glab and run glab auth login --hostname <your host>, once per instance. The plugin never sees the token."
+        },
+        {
+          "title": "Add your instances",
+          "description": "List gitlab.com, or your self-hosted host, in the plugin settings. Each one is probed for a working login."
+        },
+        {
+          "title": "Ask, or click",
+          "description": "Open the GitLab page for the inbox, or the activity tab inside a cloned project for its merge requests and pipelines. Hand any item to the AI and it starts in that clone."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Approval rules are a GitLab Premium feature. On Free and self-hosted without Premium the panel shows approved or not approved rather than inventing a required-approver count. Global search also depends on the instance, so lists are scoped to the group or project you are looking at."
+    },
+    {
+      "type": "links",
+      "title": "Learn more",
+      "items": [
+        {
+          "label": "GitLab REST API reference",
+          "href": "https://docs.gitlab.com/api/rest/"
+        },
+        {
+          "label": "GitLab CLI (glab) install guide",
+          "href": "https://gitlab.com/gitlab-org/cli#installation"
+        },
+        {
+          "label": "Create a personal access token",
+          "href": "https://docs.gitlab.com/user/profile/personal_access_tokens/"
+        },
+        {
+          "label": "Merge request approvals API",
+          "href": "https://docs.gitlab.com/api/merge_request_approvals/"
+        },
+        {
+          "label": "Pipelines and jobs API",
+          "href": "https://docs.gitlab.com/api/pipelines/"
+        },
+        {
+          "label": "Self-managed GitLab: OAuth and OIDC setup",
+          "href": "https://docs.gitlab.com/administration/auth/oidc/"
+        },
+        {
+          "label": "How this plugin finds your clone and instance",
+          "href": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+        }
+      ]
+    }
+  ]
+}

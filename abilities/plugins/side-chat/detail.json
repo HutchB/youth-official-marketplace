@@ -5,7 +5,7 @@
       "type": "hero",
       "eyebrow": "ASK ON THE SIDE",
       "title": "Ask about the work without stopping it",
-      "description": "Side Chat sits in the activity panel next to your conversation. Ask what the agent is doing, why it chose an approach or what is left, and get a quick answer while the agent keeps working.",
+      "description": "Side Chat sits in the activity panel next to your conversation. Ask what the agent is doing, why it chose an approach, or what is left — and get a quick answer while the agent keeps working.",
       "layout": "stacked",
       "badges": [
         "Never interrupts",
@@ -16,88 +16,60 @@
     {
       "type": "showcase",
       "showcase": {
-        "template": "workbench",
+        "template": "chat-over-canvas",
         "canvas": "code",
         "user_prompt": "Why did it switch to a streaming parser?",
-        "assistant_reply": "From what the agent said: the old parser loaded the whole file into memory, so it moved to reading line by line. It hasn't run the large-file test yet."
-      }
-    },
-    {
-      "type": "comparison",
-      "title": "A question mid-task, two ways",
-      "left": {
-        "title": "Ask the main agent",
-        "tone": "neutral",
-        "items": [
-          "Stop the run or wait in the queue",
-          "The detour stays in the main transcript",
-          "The agent has to pick the thread back up"
-        ]
-      },
-      "right": {
-        "title": "Ask in Side Chat",
-        "tone": "accent",
-        "items": [
-          "The agent keeps working",
-          "Answers stay in their own thread",
-          "Send an answer to the main input box only when you want to"
-        ]
+        "assistant_reply": "It said the old parser loaded the whole file, so it now reads line by line."
       }
     },
     {
       "type": "feature-grid",
-      "title": "What you get",
+      "title": "What it can do",
       "items": [
         {
-          "title": "Reads the conversation",
-          "description": "Uses the text of the current conversation, including which tools the agent used, so answers stay on topic.",
-          "icon": "solar:document-text-linear"
+          "icon": "solar:chat-round-dots-linear",
+          "title": "Reads this conversation",
+          "description": "Your messages, the agent's replies, and the names of tools it used."
         },
         {
-          "title": "Answers as they stream",
-          "description": "Replies appear as they are written, with tidy Markdown and highlighted code.",
-          "icon": "solar:chat-round-dots-linear"
+          "icon": "solar:shield-check-linear",
+          "title": "Stays out of the way",
+          "description": "No tools, no file access, no changes. It answers from the transcript only."
         },
         {
-          "title": "Back to the main chat",
-          "description": "One click puts an answer in the main input box for you to edit and send.",
-          "icon": "solar:square-share-line-linear"
+          "icon": "solar:tuning-2-linear",
+          "title": "Pick depth and model",
+          "description": "Read the last 3, 10 or 30 turns, or the whole conversation, with the model you choose."
         },
         {
-          "title": "Your model, your depth",
-          "description": "Pick any model you have set up, and read the last 3, 10 or 30 turns or the whole conversation.",
-          "icon": "solar:tuning-2-linear"
-        },
-        {
-          "title": "One thread per conversation",
-          "description": "Side questions are kept per conversation and are still there after a restart.",
-          "icon": "solar:history-linear"
+          "icon": "solar:square-share-line-linear",
+          "title": "Hand answers back",
+          "description": "One click puts a useful answer into the main input box for you to send."
         }
       ]
     },
     {
       "type": "steps",
-      "title": "Get started",
+      "title": "Getting started",
       "items": [
         {
-          "title": "Install and enable",
-          "description": "Install Side Chat and allow the permissions it asks for."
-        },
-        {
           "title": "Open the panel",
-          "description": "In a conversation, add Side Chat from the + in the activity panel, or use its button in the page header."
+          "description": "Use the chat button in the header, or add the Side Chat tab from the panel menu."
         },
         {
-          "title": "Ask away",
-          "description": "Type a question or pick a suggestion. The main agent carries on."
+          "title": "Ask something",
+          "description": "Type a question or pick a suggestion such as “What is the agent doing right now?”"
+        },
+        {
+          "title": "Keep working",
+          "description": "The main agent is never interrupted; replies appear in the panel as it runs."
         }
       ]
     },
     {
       "type": "callout",
       "tone": "info",
-      "title": "Good to know",
-      "content": "Side Chat sees what was said in the conversation, not tool results, file contents or command output, and it does not run tools. If an answer depends on something it can't see, it says so. Each question is a request to the model you chose and uses that model's quota."
+      "content": "It cannot see tool inputs or outputs, file contents or command results, and it cannot run anything. If an answer depends on those, it will say so."
     }
   ]
 }

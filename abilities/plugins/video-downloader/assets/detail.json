@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Video Downloader",
+      "title": "Save the video you are watching, at the quality you pick",
+      "description": "Paste a link from a supported site, compare the available renditions with their file sizes, and keep the file in a folder you choose.",
+      "badges": [
+        "45 platforms, checked",
+        "Local engine",
+        "No account needed"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "Download this in 1080p: b23.tv/Kq7dYh",
+        "assistant_reply": "4 renditions; 1080p is 42.6 MB, audio split, merged by ffmpeg."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "Quality before bytes",
+          "description": "Every rendition is listed with its container and file size, so you choose knowingly instead of guessing from a label.",
+          "icon": "solar:slider-vertical-linear"
+        },
+        {
+          "title": "A queue you can steer",
+          "description": "Progress, speed and remaining time per task, with cancel, retry and reveal-in-folder actions.",
+          "icon": "solar:list-check-linear"
+        },
+        {
+          "title": "Audio-only renditions",
+          "description": "Sites that expose audio streams can be saved as sound files, which is handy for music and talks.",
+          "icon": "solar:music-note-2-linear"
+        },
+        {
+          "title": "Files stay local",
+          "description": "The engine runs on your machine and writes straight to your download folder; nothing is uploaded.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Play before you save",
+          "description": "A resolved link plays inside the panel, fullscreen included, through a local proxy that carries the platform headers for you."
+        },
+        {
+          "title": "Hand the facts to the agent",
+          "description": "One click passes title, site, quality and address into the conversation, so you can ask for what the panel does not do."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Adapters extend coverage without shipping site scripts — this plugin includes none. You import a JSON adapter yourself; it runs in an offscreen page at the address you point it at and returns one playable address, which the same local engine saves. Adapters can be turned off entirely and are never fetched from the network."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Open it from the composer or the tab bar",
+          "description": "Click Download under the composer, pick the Video Downloader tab, or use the sidebar view. The pinned local engine is prepared on first use."
+        },
+        {
+          "title": "Paste a link and analyze",
+          "description": "Paste a link or a whole share message: the link inside it is extracted and checked against the field, then the page is resolved into a title and a list of renditions."
+        },
+        {
+          "title": "Press play to check",
+          "description": "The player confirms it is the right video and the right rendition before anything is written."
+        },
+        {
+          "title": "Pick a rendition and download",
+          "description": "Progress appears in the queue; finished files are moved to your download folder."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "High-resolution renditions on many sites ship video and audio separately and are merged with ffmpeg. The plugin downloads that build itself, so nothing needs to be installed by hand. Sites that require a signed-in session can be unlocked with a site cookie in settings; sites that sign their own API requests reject outside clients, and the panel tells you which of the two happened. If a site refuses that engine, the panel offers a retry with a second engine (yt-dlp), which also accepts a cookies.txt exported from your browser. Some sites — Douyin among them — check a signed-in browser session and cannot be resolved anonymously by either engine."
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "Preview tells you the truth before you download. The plugin asks the platform for the first two bytes of a segment before it plays; if the answer is a refusal it names the status instead of leaving a black frame, and it says so when a stream is encrypted (SAMPLE-AES / skd) rather than pretending a picture will appear. Member-only renditions are decided on the platform's servers, so a trial clip or a paid stream may resolve to an address that plays nothing here — the panel reports that instead of working around it."
+    },
+    {
+      "type": "links",
+      "items": [
+        {
+          "label": "Supported sites",
+          "href": "https://github.com/iawia002/lux/blob/master/README.md"
+        },
+        {
+          "label": "ffmpeg licence",
+          "href": "https://ffmpeg.org/legal.html"
+        }
+      ]
+    }
+  ]
+}

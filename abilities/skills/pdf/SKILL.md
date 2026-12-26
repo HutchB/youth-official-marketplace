@@ -1,7 +1,11 @@
 ---
 name: "pdf"
 description: "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`, `pdfplumber`, and `pypdf` for generation and extraction."
-version: 1.0.1
+version: 1.0.2
+metadata:
+  vetta:
+    presentation:
+      icon: assets/icon.png
 ---
 
 

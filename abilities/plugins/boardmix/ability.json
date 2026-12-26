@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "boardmix",
+  "version": "0.1.1",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    },
+    "meta": [
+      {
+        "key": "homepage",
+        "value": "https://boardmix.cn/"
+      },
+      {
+        "key": "license",
+        "value": "Proprietary"
+      }
+    ]
+  }
+}

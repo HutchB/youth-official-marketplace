@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Paint on the model, bake the map",
+      "eyebrow": "3D texturing",
+      "description": "Layered PBR painting, bakes and smart materials — the upstream TextureCraft editor running inside Youth, on the mesh you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "PBR"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "Paint edge wear, bake roughness.",
+        "assistant_reply": "Wear painted across UV seams; 2K roughness baked beside it."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "Paint on the model, not on a flat image",
+          "description": "Strokes land where the brush touches the surface, across UV seams, so a texture is authored on the thing it belongs to.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "Channels and bakes",
+          "description": "Base colour, roughness, metalness and the rest are separate channels that can be baked out to images and handed to a renderer.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Smart materials you can trust",
+          "description": "A smart material brings its own channels and masks, so a look is reused instead of repainted from scratch.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "Wear that lands where it looks right",
+          "description": "Strokes are painted straight onto the model, the channel is switched and the viewport is captured, so wear is placed by eye on the surface rather than on a flat map.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 9 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick TextureCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a mesh, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth."
+        },
+        {
+          "title": "Bake and export back",
+          "description": "Bakes and exports travel the same bridge as saves."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "TextureCraft is an early release: brush engines and bake coverage are still growing. The plugin runs the pinned release and adds no painting features of its own."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It paints strokes on the model and switches channels the way a hand would. Each pass ends with a capture of the viewport, so wear is reported from what the surface looks like rather than from a brush preset."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/storytold/texturecraft"
+        }
+      ]
+    }
+  ]
+}

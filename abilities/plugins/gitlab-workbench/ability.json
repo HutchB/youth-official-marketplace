@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "gitlab-workbench",
+  "version": "0.28.3",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+      },
+      {
+        "key": "docs",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "name": "GitLab 工作台",
+        "description": "一个收件箱看清所有 GitLab 实例里等你处理的合并请求与流水线，点一条就在它自己的克隆里交给 AI。",
+        "tags": [
+          "GitLab",
+          "合并请求",
+          "流水线",
+          "代码审查",
+          "CI"
+        ],
+        "path": "detail.zh.json",
+        "meta": [
+          {
+            "label": "文档",
+            "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+          }
+        ]
+      }
+    }
+  }
+}

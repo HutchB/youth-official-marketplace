@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "拆开一个应用，再把它拼回去",
+      "eyebrow": "拆解与复刻",
+      "description": "选一个目标，先看清它是怎么搭起来的，再一步步重建——上游 Craft Anything 工作台跑在 Youth 里。",
+      "badges": [
+        "No fork",
+        "Local",
+        "Agent-driven"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "按我们的风格重做这个页面。",
+        "assistant_reply": "先摸清三种状态，再逐阶段重做，每步留了截图。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "先研究，再动手",
+          "description": "工作从原物真实行为出发——布局、状态、交互——而不是只看一张截图去猜。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "智能体跟得上的计划",
+          "description": "重建被拆成有进度可见的步骤，可以暂停、评审、继续，而不是一镜到底。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "每一步都留下画面",
+          "description": "截图工具记下工作台在每个阶段显示的内容，重建过程因此可被评审。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "每一步都留了张图",
+          "description": "每个阶段结束都截一张，出问题时能定位到具体哪一步，而不是整份重做要么全收要么全扔。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 Craft Anything：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "说清目标与范围",
+          "description": "一个网址、一个应用，或工作区里的文件——并且说清要复刻到哪一步为止。"
+        },
+        {
+          "title": "按步骤推进并逐步核对",
+          "description": "进度在工作台里可见；智能体每个阶段都截图核对，而不是假定成功。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "复刻别人的产品会碰到插件回答不了的问题：只复刻你有权复刻的东西。插件跑 pinned 版本，不自己加研究功能。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "每个阶段都是普通输入加一次截图，然后和上一阶段比。复刻走偏时是在走偏的那一步被抓到，不是到最后才发现。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/craft-anything"
+        }
+      ]
+    }
+  ]
+}

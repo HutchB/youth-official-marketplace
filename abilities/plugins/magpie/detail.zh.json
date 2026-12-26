@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "本机网关",
+      "title": "把本机 magpie 接进 Youth，一键装好并起起来",
+      "description": "面板读官方发布 feed、核对公布的 SHA-256、按平台装到用户目录，再以插件子进程的方式拉起网关——Windows 用 PowerShell 装到 %LOCALAPPDATA%，macOS / Linux 用 sh 装到 ~/.local/bin。不用开终端，也不要管理员。",
+      "badges": [
+        "零终端",
+        "官方校验和",
+        "随宿主退出"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "canvas": "generic",
+        "brand_name": "magpie",
+        "user_prompt": "把本机 magpie 打开，让它提供的模型出现在模型选择器里。",
+        "assistant_reply": "网关已在 8788 端口起来，37 个模型可以直接在模型选择器里选。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "一键装并启动",
+          "description": "面板自己找执行面：Windows 用 powershell，macOS / Linux 用 sh；找不到就把两条都试过什么写出来，而不是笼统说「不支持」。",
+          "icon": "solar:play-circle-bold"
+        },
+        {
+          "title": "校验和说了算",
+          "description": "下载地址只认厂商域名，字节一律按 feed 公布的 SHA-256 核对（PowerShell 用 Get-FileHash，POSIX 用 shasum/sha256sum），对不上不落地。",
+          "icon": "solar:shield-check-bold"
+        },
+        {
+          "title": "跟随宿主主题",
+          "description": "所有表面只用宿主的主题令牌（card / border / muted / primary），亮色、暗色与主题包切换都不需要改代码。",
+          "icon": "solar:pallete-2-bold"
+        },
+        {
+          "title": "目录写进 Youth",
+          "description": "点一次「发布到 Youth」，网关当前的模型目录就变成宿主里的一个提供方；摘掉时只删自己写的那份。",
+          "icon": "solar:database-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "看状态",
+          "description": "面板一打开就探 /api/version，并读回本机二进制在不在。"
+        },
+        {
+          "title": "装并启动",
+          "description": "没有二进制时按钮变成「安装并启动」；有就直接起 serve，端口与面板地址对齐。"
+        },
+        {
+          "title": "发布模型",
+          "description": "网关答了之后，点一次把模型目录写进宿主，随后就能在模型选择器里看到。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "网关是插件拉起的子进程，随 Youth 退出而停止；要开机常驻，装好后在终端运行 magpie daemon install。"
+    }
+  ]
+}

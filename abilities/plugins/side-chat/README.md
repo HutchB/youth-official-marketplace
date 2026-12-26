@@ -30,7 +30,7 @@ If storage is not granted, threads are kept for the current session only.
 
 ## Requirements
 
-Youth Desktop 0.6.33 or later. Replies use the host's chat Markdown renderer (`Markdown` from `@vetta-org/theme-ui/plugin-ui`), which earlier versions do not provide.
+Youth Desktop 0.6.46 or later. Replies use the host's chat Markdown renderer (`Markdown` from `@vetta-org/theme-ui/plugin-ui`), which earlier versions do not provide.
 
 ## Development
 

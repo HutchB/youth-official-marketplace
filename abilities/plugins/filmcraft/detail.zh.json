@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "侧边栏里的时间线",
+      "eyebrow": "视频剪辑",
+      "description": "时间线、素材、调色与声音——上游原版 FilmCraft 剪辑器跑在 Youth 里，打开的就是工作区里的那个工程。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "可退 WebGL"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "剪到 20 秒，开场调暖。",
+        "assistant_reply": "时间线剪到 20 秒，开场调暖，工程已存，还没渲染。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版剪辑器",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:clapperboard-edit-linear"
+        },
+        {
+          "title": "在项目里打开与输出",
+          "description": "打开用资源管理器选中的文件，编辑器交回的字节经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "不行就换后端重试",
+          "description": "WebGPU 不可用时，标签页会带上游自己的 WebGL 参数重载，再不行才退软件渲染，最后才报失败。",
+          "icon": "solar:refresh-square-linear"
+        },
+        {
+          "title": "先看镜头，再花时间渲染",
+          "description": "在时间线上修剪片段、挪播放头再截那一帧——剪辑点是在真实画面上判断的，不用渲完才发现剪错了。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 FilmCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中工程再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "输出同样走工作区",
+          "description": "输出走与保存相同的桥，落在你选的位置。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "上游从 WebGPU 降级到 WebGL 时会自己带参数重载；标签页能扛住这次重载，并在状态条里说明当前用的是哪个后端。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在时间线上修剪、挪播放头，跟你自己剪一样。剪完先把新的入点那一帧截下来才汇报——不用渲一遍才知道剪得对不对。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "FilmCraft 源码",
+          "href": "https://github.com/storytold/filmcraft"
+        },
+        {
+          "label": "FilmCraft 版本发布",
+          "href": "https://github.com/storytold/filmcraft/releases"
+        }
+      ]
+    }
+  ]
+}

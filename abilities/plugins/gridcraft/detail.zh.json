@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "能往返 .xlsx 的表格",
+      "eyebrow": "电子表格",
+      "description": "单元格、公式、图表与透视表——上游 GridCraft 表格编辑器跑在 Youth 里，直接对着工作区里打开的工作簿工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        ".xlsx"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "C 列加合计，隐藏的行不算。",
+        "assistant_reply": "用了 SUBTOTAL(109)，筛选和隐藏行都不计，已存回。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "真正的计算引擎",
+          "description": "公式、引用、数字格式与错误值都按表格的方式工作，这里算出来的数在文件导出后依然成立。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": ".xlsx 进、.xlsx 出",
+          "description": "工作簿从工作区打开、也导出回工作区，别人手里的工具照样能继续用。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "图表与透视表",
+          "description": "汇总视图建立在表格里同一批单元格上——图和数不会对不上。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "屏幕上那个数，就是存下去的数",
+          "description": "往单元格里打字、把区域往下填充，然后把画布读回来核一遍——数字是在表上确认过的，才写回工作簿。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 GridCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中工作簿再打开",
+          "description": "编辑器里的「文件 → 打开」取 Youth 里选中的文件。"
+        },
+        {
+          "title": "把结果导出回去",
+          "description": "导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "GridCraft 不覆盖全部 Excel 函数，宏不会执行。插件跑 pinned 版本——引用公式结果前先在表里核对。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它点单元格、打字、往下填充、按回车。报合计之前会把表读回来，所以答案里的数就是表格上的数。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/gridcraft"
+        }
+      ]
+    }
+  ]
+}

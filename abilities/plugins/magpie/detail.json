@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "Local gateway",
+      "title": "Wire your local magpie into Youth, installed and started in one click",
+      "description": "The panel reads the vendor's release feed, verifies the published SHA-256, installs into your user directory per platform, then starts the gateway as a plugin child process — PowerShell into %LOCALAPPDATA% on Windows, sh into ~/.local/bin on macOS and Linux. No terminal, no administrator rights.",
+      "badges": [
+        "No terminal",
+        "Verified digest",
+        "Dies with the host"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "canvas": "generic",
+        "brand_name": "magpie",
+        "user_prompt": "Start my local magpie gateway and use its models in this app.",
+        "assistant_reply": "Gateway is up on 8788 and 37 models are now selectable in the model picker."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "Install and start, one button",
+          "description": "The panel finds an execution surface itself: powershell on Windows, sh on macOS/Linux. When neither runs, it reports what it tried instead of claiming the platform is unsupported.",
+          "icon": "solar:play-circle-bold"
+        },
+        {
+          "title": "The digest decides",
+          "description": "Download hosts are restricted to the vendor's, and bytes are verified against the feed's SHA-256 (Get-FileHash on Windows, shasum/sha256sum elsewhere). A mismatch never lands.",
+          "icon": "solar:shield-check-bold"
+        },
+        {
+          "title": "Follows the host theme",
+          "description": "Every surface uses host theme tokens (card / border / muted / primary), so light, dark and theme packs need no code changes.",
+          "icon": "solar:pallete-2-bold"
+        },
+        {
+          "title": "Models land in Youth",
+          "description": "One click publishes the gateway's current catalogue as a host provider; disconnecting removes only the entry this plugin wrote.",
+          "icon": "solar:database-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Read the state",
+          "description": "Opening the panel probes /api/version and reads back whether a binary exists."
+        },
+        {
+          "title": "Install and start",
+          "description": "Without a binary the button becomes Install and start; with one it runs serve on the same port the panel probes."
+        },
+        {
+          "title": "Publish models",
+          "description": "Once the gateway answers, one click writes its catalogue into the host model registry."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "The gateway is a child process of this plugin and stops with Youth. For a boot-time daemon, run magpie daemon install once after installing."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Materials assembled from nodes",
+      "eyebrow": "Procedural materials",
+      "description": "A node graph that resolves to a material — the upstream MaterialCraft editor running inside Youth, on the graph you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "Nodes"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "Drive roughness from a noise node.",
+        "assistant_reply": "Noise drives roughness so highlights break up. Saved steel-v2."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "One graph, every channel",
+          "description": "Colour, roughness, metalness and height come from the same graph, so the channels stay consistent when a parameter moves.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "Reusable, not one-off",
+          "description": "A material is a graph you keep: the same nodes drive another object instead of being rebuilt by hand.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Preview as evidence",
+          "description": "A capture tool shows the preview after each change, which is the only way to know a node actually did what its name promised.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "The preview after each change",
+          "description": "Nodes are added, sockets wired and parameters moved one at a time, with a capture after each — a graph is checked against the surface it produces.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 5 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick MaterialCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a graph or start one",
+          "description": "File → Open takes the file selected in Youth; a new graph starts empty."
+        },
+        {
+          "title": "Export the material back",
+          "description": "Exports travel the same bridge as saves."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "MaterialCraft is at 0.1: the node library is small and changes between releases. The plugin runs the pinned release and adds no nodes of its own."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It adds nodes, drags wires and moves sliders one change at a time. Each change ends with a capture of the preview, so the claim is about the surface the graph produces, not about the graph."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/storytold/materialcraft"
+        }
+      ]
+    }
+  ]
+}

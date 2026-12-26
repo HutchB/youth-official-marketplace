@@ -2,49 +2,70 @@
   "schemaVersion": 1,
   "blocks": [
     {
-      "type": "hero",
-      "eyebrow": "Youth Ego",
-      "title": "智能体真正能用的浏览器",
-      "description": "Ego 是一款人和智能体共用的 Chromium 浏览器。装上本插件后,只要任务需要真实浏览器——你已登录的网站、渲染后的页面、表单与截图——Youth 就会优先用它。",
-      "badges": ["沿用你已登录的网站", "浏览器任务的默认选择", "Web 应用测试"]
-    },
-    {
       "type": "showcase",
       "showcase": {
         "template": "chat-thread",
+        "user_prompt": "帮我在 X 上关注 @ego_agent，再读一下它最近的三条帖子。",
+        "assistant_reply": "已完成——我用你的登录态进入，关注了 @ego_agent，最近三条也读出来了。",
         "canvas": "generic",
-        "user_prompt": "我改了结算表单,用 ego 打开开发服务,确认它还能正常用。",
-        "assistant_reply": "已在 ego 中打开 localhost:3000,用测试卡走完一遍结算。已验证:金额随选择更新;邮箱为空时显示校验错误。有问题:修正错误卡号后「支付」按钮仍是禁用状态,截图见附件。未测试:3-D Secure 步骤。"
+        "brand_name": "ego-browser",
+        "brand_icon_url": "assets/composer-icon.png"
       }
     },
     {
       "type": "feature-grid",
+      "title": "与你自己的浏览器共享的网页自动化",
       "items": [
-        { "title": "浏览器任务的默认选择", "description": "任务需要真实浏览器时,Youth 先用 ego,实在不行才退回别的方式。", "icon": "solar:global-linear" },
-        { "title": "沿用你已登录的网站", "description": "智能体直接使用你现有的登录状态,不用向你要密码。", "icon": "solar:user-check-rounded-linear" },
-        { "title": "填写、点击、截图", "description": "打开页面、填表单、走流程、截图,并从渲染后的页面里提取数据。", "icon": "solar:cursor-square-linear" },
-        { "title": "测试你的 Web 应用", "description": "指向本地开发服务或测试环境,让它像用户一样走一遍流程。", "icon": "solar:bug-minimalistic-linear" }
+        {
+          "title": "继承你的真实登录态",
+          "description": "Agent 在独立空间里用你现有的 Cookie 与会话工作，你在哪里登录过它就能在哪里登录。优先于其他网页工具。",
+          "icon": "solar:shield-user-bold"
+        },
+        {
+          "title": "不再抢浏览器控制权",
+          "description": "Agent 在自己的任务空间运行，你照常浏览；多个任务可并行而不触碰你的标签页。",
+          "icon": "solar:play-circle-bold"
+        },
+        {
+          "title": "更快、更省 Token",
+          "description": "能力以页内 JavaScript 函数暴露，Agent 可一次输出完成多步任务，而不是多次命令行往返。",
+          "icon": "solar:bolt-bold"
+        }
       ]
     },
     {
       "type": "steps",
+      "title": "开始使用",
       "items": [
-        { "title": "安装 ego lite", "description": "从 lite.ego.app 下载并完成首次启动设置;若尚未安装,智能体会带你完成。" },
-        { "title": "安装本插件", "description": "无需任何配置。" },
-        { "title": "直接提需求", "description": "在对话里描述网站或流程即可。" }
+        {
+          "title": "安装 ego lite",
+          "description": "安装 ego lite 浏览器并完成首次引导，让 ego-browser 命令进入 PATH。"
+        },
+        {
+          "title": "确认命令可用",
+          "description": "运行 `ego-browser skill`，阅读与你已装版本匹配的使用指南。"
+        },
+        {
+          "title": "交给 Agent 一个浏览器任务",
+          "description": "提出访问某网站、填表、截图或自动化某个流程即可。"
+        }
       ]
     },
     {
       "type": "callout",
       "tone": "warning",
-      "content": "Ego 运行在你真实的、已登录的浏览器资料中。建议先从只读检查开始;涉及提交、付款、删除的操作,请提前要求智能体先向你确认。"
+      "title": "依赖 ego lite 应用",
+      "content": "此技能驱动外部的 ego lite 浏览器，必须先安装并完成引导（macOS：scripts/install.sh；Windows：scripts/install.ps1；其他平台：ego lite 官网）。在此之前浏览器任务无法连接。"
     },
     {
-      "type": "links",
-      "title": "Ego 浏览器",
-      "items": [
-        { "label": "Ego lite — https://lite.ego.app/", "href": "https://lite.ego.app/" }
-      ]
+      "type": "callout",
+      "tone": "info",
+      "title": "数据留在本地",
+      "content": "你的 Cookie、缓存与配置文件都留在本机。技能只记录注册信息，凡是会影响整个浏览器配置、清理 Cookie 或交还控制权的操作都会先征询你。"
+    },
+    {
+      "type": "markdown",
+      "content": "## 可以提什么\n\n任何浏览器任务——访问页面、搜索网络、填写并提交表单、登录、截图或整页快照、抽取结构化数据、下载文件，或在多个页面间自动化较长的工作流。\n\n需要某个具体能力时，查看内置指南中的完整 API。"
     }
   ]
 }

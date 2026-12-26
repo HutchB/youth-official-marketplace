@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-over-canvas",
+				"canvas": "generic",
+				"user_prompt": "把本地免费模型服务跑起来，模型加到模型列表里。",
+				"assistant_reply": "服务器已启动、健康检查通过，免费模型已同步到模型列表，选一个就能开始对话。"
+			}
+		},
+		{
+			"type": "feature-grid",
+			"title": "装完即用，一套界面管起来",
+			"items": [
+				{
+					"title": "运行时随包分发",
+					"description": "上游 standalone 服务器整树打进插件包，由宿主用托管 Node 拉起，端口与数据目录自动注入，无需克隆仓库或配环境。",
+					"icon": "solar:box-linear"
+				},
+				{
+					"title": "一键启停",
+					"description": "激活即自动安装并启动，随插件禁用与应用退出自动清理；支持手动启停、重启与日志查看。",
+					"icon": "solar:play-circle-linear"
+				},
+				{
+					"title": "模型自动入列",
+					"description": "就绪后读取服务自生成的密钥、拉取 /v1/models 并写入宿主模型注册表，OpenAI 兼容端点即插即用。",
+					"icon": "solar:widget-5-linear"
+				},
+				{
+					"title": "风险自知",
+					"description": "页面内置风险声明：上游复用厂商免费通道可能违反其条款，一切后果由使用者自行承担。",
+					"icon": "solar:danger-triangle-linear"
+				}
+			]
+		}
+	]
+}

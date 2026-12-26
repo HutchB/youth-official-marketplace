@@ -1,0 +1,73 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "hero",
+			"eyebrow": "安全测试",
+			"title": "在对话里驱动 Strix，在标签页里看现场",
+			"description": "Sandbox、内置工具链、技能库与问题台账都由插件自带的本地服务提供，模型通过 strix_* 工具直接调用；面板是同一份现场的窗口，宿主对话跑到哪它就显示到哪。不需要第二份 API Key。",
+			"badges": [
+				"自主智能体",
+				"验证过程",
+				"SARIF 导出"
+			]
+		},
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-thread",
+				"canvas": "generic",
+				"brand_name": "Strix",
+				"user_prompt": "对 staging.example.com 做渗透测试，找到的问题要能复现。",
+				"assistant_reply": "沙箱已起，记录一个严重越权，附带可直接重放的 PoC 请求。"
+			}
+		},
+		{
+			"type": "feature-grid",
+			"items": [
+				{
+					"title": "工具就在对话里",
+					"description": "strix_environment、strix_sandbox_start、strix_exec、strix_file_finding、strix_report 等 40 个工具由插件自带服务提供，模型按取证顺序自己调用。",
+					"icon": "solar:plug-circle-bold"
+				},
+				{
+					"title": "真正的工具链",
+					"description": "nmap、nuclei、ffuf、sqlmap、subfinder、Katana、Caido、agent-browser、trivy、gitleaks、trufflehog，跑在同一个沙箱里。",
+					"icon": "solar:shield-keyhole-bold"
+				},
+				{
+					"title": "Strix 自己的技能",
+					"description": "随插件附带 13 份工具手册，装了 strix-agent 时直接读它完整的技能库，开测前按目标加载。",
+					"icon": "solar:document-text-bold"
+				},
+				{
+					"title": "你的模型，不用新密钥",
+					"description": "面板跟随宿主对话使用的模型：用你在 Youth 里已经选好的模型与额度。",
+					"icon": "solar:cpu-bolt-bold"
+				}
+			]
+		},
+		{
+			"type": "steps",
+			"items": [
+				{
+					"title": "点胶囊，在对话里说目标",
+					"description": "输入框里的 Strix 胶囊把工具挂到这一轮；目标、范围、指令写进同一条消息即可，不需要背技能名。"
+				},
+				{
+					"title": "打开标签页，看同一份现场",
+					"description": "面板读的是同一个沙箱与问题台账；宿主对话一开始跑，它就离开启动页跟上去。"
+				},
+				{
+					"title": "看过程，读结论",
+					"description": "命令在沙箱里执行并出现在轨迹里；确认的问题进入「问题」，附证据与修复。"
+				}
+			]
+		},
+		{
+			"type": "callout",
+			"tone": "warning",
+			"content": "只扫描你有权测试的系统。Strix 会对目标发出真实的攻击流量。"
+		}
+	]
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "合成、关键帧与渲染队列",
+      "eyebrow": "动态图形",
+      "description": "合成、关键帧与渲染队列——上游原版 EffectCraft 合成器跑在 Youth 里，打开的就是工作区里的那个工程。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "WebGPU"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "logo 用 12 帧淡入。",
+        "assistant_reply": "第 0 和第 12 帧打了关键帧，预览已排队，截的是第 6 帧。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版合成器",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:video-frame-play-horizontal-linear"
+        },
+        {
+          "title": "在项目里打开与渲染",
+          "description": "打开用资源管理器选中的文件，渲染结果经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "随时要一帧看看",
+          "description": "截图工具把画布当前画面存成 PNG，在对话里就能核对合成效果。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "在最关键的那一帧上验收",
+          "description": "在时间线上打关键帧，把播放头拖到某一帧再截那一帧——动效是在决定成败的那一帧上看的。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载；也不需要装 GPU 驱动、Node 或桌面应用。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 EffectCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中工程再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "渲染后经工作区保存",
+          "description": "渲染结果走与保存相同的桥，落在你选的位置。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "这个构建走 WebGPU 渲染。没有适配器时编辑器无法启动，面板会报出启动失败，不会退回软件渲染重试。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它拖时间线、打关键帧、点渲染，一次一步。它说改过的那一帧会先被截下来，所以动效是照着画面汇报的，不是照着关键帧列表。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "EffectCraft 源码",
+          "href": "https://github.com/storytold/effectcraft"
+        },
+        {
+          "label": "EffectCraft 版本发布",
+          "href": "https://github.com/storytold/effectcraft/releases"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "type": "skill",
+  "slug": "kali-linux",
+  "version": "0.1.6",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "fallback": "README.md",
+    "meta": [
+      {
+        "key": "homepage",
+        "value": "https://www.kali.org/"
+      },
+      {
+        "key": "docs",
+        "value": "https://www.kali.org/docs/"
+      },
+      {
+        "key": "repository",
+        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+      },
+      {
+        "key": "license",
+        "value": "MIT"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json",
+        "name": "Kali Linux",
+        "description": "不用虚拟机就能在本机跑 Kali 工具：技能按系统自动部署 Kali（Windows 用 WSL2，macOS 与 Linux 用官方滚动容器），每条命令都走同一个带审计的命令行，并自带 16 份场景 playbook 与 270 份单工具参考，覆盖信息收集、Web 与 API 测试、活动目录、口令、无线、云原生、取证与报告。驱动不分类目标、也不过滤命令：范围与破坏性操作在对话中定，每条命令都留痕。",
+        "tags": [
+          "Kali",
+          "Linux",
+          "安全",
+          "渗透测试",
+          "nmap",
+          "WSL",
+          "Docker",
+          "场景手册",
+          "方法论"
+        ]
+      }
+    }
+  },
+  "name": "Kali Linux",
+  "description": "Run Kali Linux tooling on this machine without a VM: the skill provisions a per-OS Kali runtime (WSL2 on Windows, the official rolling container on macOS and Linux), drives every command through one audited CLI, and ships 16 scenario playbooks with 270 per-tool references covering recon, web and API testing, Active Directory, passwords, wireless, cloud-native, forensics and reporting. The driver does not classify targets or filter commands; scope and destructive operations are decided in conversation, and every command is logged."
+}

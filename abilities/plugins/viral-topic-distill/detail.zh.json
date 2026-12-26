@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "eyebrow": "爆款选题 + 复刻同款",
+      "title": "用真实爆款数据找到下一个选题，再把爆款复制成你的版本",
+      "description": "搜集 YouTube、TikTok、Reddit、X、小红书、抖音、B 站、微信视频号上的公开爆款，蒸馏对标频道，生成 10 个带依据的选题与封面；粘贴任意爆款链接即可得到拆解、保留/换掉清单、逐镜头方案与可编辑复刻指令。所有 AI 生成都使用 Youth 里已经配置好的文本与图片/视频模型，不需要额外填写插件 Key。",
+      "badges": [
+        "无需插件 Key",
+        "复用宿主国内外模型",
+        "选题工作台 + 复刻同款",
+        "活动栏 Tab + 整页工作台"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "搜集 AI 视频赛道，出 10 个选题，再把这条 TikTok 链接复刻成我的主题。",
+        "assistant_reply": "已搜集 60+ 条内容并出 10 个带依据选题，复刻方案与镜头清单也已生成。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "items": [
+        {
+          "title": "爆款选题",
+          "description": "左侧填关键词、对标频道、Reddit 社区和更多平台；右侧看平台爆款卡片、频道蒸馏、评论区需求、选题清单与封面。",
+          "icon": "solar:chart-2-linear"
+        },
+        {
+          "title": "带依据的选题",
+          "description": "选题从搜集到的数据推出，每条都标出来源与数字，点「看依据」直接跳回对应素材。",
+          "icon": "solar:lightbulb-bolt-linear"
+        },
+        {
+          "title": "粘贴链接复刻同款",
+          "description": "支持抖音、视频号、小红书、X、TikTok、YouTube、B 站等链接：解析封面/文案/数据，选 Popost 模板，生成拆解、逐镜头方案和可编辑指令。",
+          "icon": "solar:scissors-linear"
+        },
+        {
+          "title": "Popost 模板库",
+          "description": "内置 Popost 199 个社区视觉模板与 5 个通用结构，可搜索、按平台筛选并一键套用到复刻。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "封面、分镜图与视频",
+          "description": "为选题生成封面、为单镜生成分镜图、用宿主已配置的图片/视频模型生成成片素材。",
+          "icon": "solar:gallery-wide-linear"
+        },
+        {
+          "title": "历史记录、收藏与备份",
+          "description": "搜集记录、收藏选题、复刻记录与设置都会保存，支持 JSON 导出/导入备份。",
+          "icon": "solar:history-linear"
+        },
+        {
+          "title": "可编辑图文画布",
+          "description": "内置多页图文编辑器：文字/图片块拖拽缩放、内联改字、字重字号配色对齐、图层顺序、页面增删复制排序、模板原版 HTML 预览；导出 PNG/JPG/HTML/PDF/ZIP 与工程 JSON。",
+          "icon": "solar:pen-new-square-linear"
+        },
+        {
+          "title": "视频成片工作台",
+          "description": "逐镜头编辑画面提示词、运镜、台词、字幕、声音和时长；逐镜生成图片/视频、全部生成、SRT 字幕、分镜脚本、时间线 JSON、素材包 ZIP 与浏览器内合成 WebM 预览。",
+          "icon": "solar:clapperboard-linear"
+        },
+        {
+          "title": "赛道洞察与频道蒸馏",
+          "description": "自动计算对标频道短视频/长视频播放中位数、标题高频词与开头样本，按提问/抱怨/求推荐/想要更多归类评论区，并用宿主文本模型生成带数据依据的赛道洞察与选题。",
+          "icon": "solar:chart-square-linear"
+        },
+        {
+          "title": "完整 Popost 模板规范",
+          "description": "204 个模板全部带完整模板规范与预览图，5 个通用模板可直接预览官方原版 HTML 版式，并可一键生成可编辑图文或套用到复刻方案。",
+          "icon": "solar:documents-minimalistic-linear"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "打开工作台",
+          "description": "在活动面板打开「爆款选题」Tab。"
+        },
+        {
+          "title": "搜集与蒸馏",
+          "description": "填关键词、对标频道或 Reddit 社区，点「开始搜集」，再点「出选题」。"
+        },
+        {
+          "title": "复刻爆款",
+          "description": "在「复刻」Tab 粘贴链接，解析原帖，选择目标平台和模板，生成方案与素材，或把指令交给 AI 继续做。"
+        },
+        {
+          "title": "在画布里精修并导出",
+          "description": "从选题/模板/复刻方案生成可编辑图文，改文字、换图、用宿主模型生成配图，再导出 PNG/JPG/HTML/PDF/ZIP；视频按镜头生成素材并导出字幕、分镜与时间线。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "不需要 Monid 或 Popost 的 API Key：文本推理走宿主文本模型，图片/视频走宿主已配置的媒体模型。部分平台网页需要登录或会拦截自动访问，抓取不到时会在调用记录里明示并跳过，不会编造数据。"
+    }
+  ]
+}

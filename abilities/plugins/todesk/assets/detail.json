@@ -1,0 +1,84 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "hero",
+			"eyebrow": "ToDesk Remote",
+			"title": "Your computers, reachable from each other",
+			"description": "One panel for both directions: this machine as something you can log in to from a phone or another computer, and your other computers as places you can drive from here.",
+			"badges": ["Both directions", "Code + password", "5 agent tools"]
+		},
+		{
+			"type": "showcase",
+			"showcase": {
+				"template": "chat-thread",
+				"user_prompt": "Connect to my home desktop: 123 456 789",
+				"assistant_reply": "Session handed to ToDesk — accept it in its window."
+			}
+		},
+		{
+			"type": "feature-grid",
+			"items": [
+				{
+					"title": "Code and password, one row",
+					"description": "Type the far side's 9-digit code and its temporary password, press connect. ToDesk opens the session in its own window.",
+					"icon": "solar:login-3-linear"
+				},
+				{
+					"title": "This machine's code, in the clear",
+					"description": "The code you read out loud is shown plainly, copyable, and re-readable after the client restarts. Only passwords are masked.",
+					"icon": "solar:hashtag-square-linear"
+				},
+				{
+					"title": "Stays reachable",
+					"description": "Start-with-Windows is a switch here, and the panel says what unattended access still needs from ToDesk itself.",
+					"icon": "solar:power-linear"
+				},
+				{
+					"title": "Hang up properly",
+					"description": "Disconnect runs ToDesk's own -exit, so the session does not linger; the panel then reports the client as gone instead of \"connected\".",
+					"icon": "solar:phone-off-linear"
+				},
+				{
+					"title": "Per-capability consent",
+					"description": "Five agent tools, each with its own switch in diagnostics — plus the host's command grant underneath.",
+					"icon": "solar:shield-keyhole-linear"
+				},
+				{
+					"title": "Says where the picture is",
+					"description": "The remote desktop renders in ToDesk's window. The panel starts the session and never pretends to mirror it.",
+					"icon": "solar:monitor-linear"
+				}
+			]
+		},
+		{
+			"type": "steps",
+			"items": [
+				{
+					"title": "Install ToDesk and sign in here",
+					"description": "The plugin drives the copy you already use; it does not ship or install ToDesk."
+				},
+				{
+					"title": "Grant ToDesk.exe once",
+					"description": "The host asks per command: allow it in Settings → Plugins → ToDesk → commands, or in the install approval."
+				},
+				{
+					"title": "Connect with code + password",
+					"description": "Read both off the far machine. The password is the temporary one ToDesk shows there."
+				}
+			]
+		},
+		{
+			"type": "callout",
+			"tone": "warning",
+			"content": "The picture and the mouse live in ToDesk's own window. This plugin can start and end a session, not draw it."
+		},
+		{
+			"type": "links",
+			"items": [
+				{ "label": "ToDesk download", "href": "https://www.todesk.com/download.html" },
+				{ "label": "Command-line reference", "href": "https://www.todesk.com/helpcenter/solo-213.html" }
+			]
+		}
+	]
+}

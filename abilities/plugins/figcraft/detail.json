@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Frames, components, variables",
+      "eyebrow": "Interface design",
+      "description": "Frames, auto layout, components and variables — the upstream FigCraft editor running inside Youth, on the file you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "Prototypes"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "Auto layout the pricing card.",
+        "assistant_reply": "Card on auto layout; three other instances picked it up."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "Frames and auto layout",
+          "description": "Layout is a property of the frame, so a list stays a list when its text changes — the same model the file expects, not absolute pixels.",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "Components and variables",
+          "description": "Components, variants and variables let one change reach every instance, which is what keeps a design file from drifting into fifteen near-copies.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Prototypes you can point at",
+          "description": "A capture tool shows what the canvas is displaying and a status tool reports whether the editor finished starting, so a prototype is checked, not described.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "Spacing judged on the real render",
+          "description": "Frames are created, switched to auto layout and captured — the gap between two elements is read off the rendered screen, not derived from a number in a panel.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 10 MB of editor files arrive on first open and are reused offline after that."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick FigCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select the design file, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth."
+        },
+        {
+          "title": "Export back through the workspace",
+          "description": "Exports travel the same bridge as saves."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "FigCraft is pre-1.0: the file format and some editing behaviour are still moving. The plugin runs the pinned release and adds no design features of its own."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Frames are selected, auto layout is toggled and text is edited in place. Each change ends with a capture of the screen, so a spacing claim comes from the render and not from a value in a panel."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Upstream repository",
+          "href": "https://github.com/storytold/figcraft"
+        }
+      ]
+    }
+  ]
+}

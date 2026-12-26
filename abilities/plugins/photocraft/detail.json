@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "A layers editor in the side panel",
+      "eyebrow": "Image editing",
+      "description": "Layers, masks, type and real PSD files — the upstream Photocraft editor running inside Youth, on your own machine, with the file you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "PSD"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Pull highlights, export 1600 px.",
+        "assistant_reply": "Curves added, highlight end down. cover-1600.jpg beside it."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real editor, unmodified",
+          "description": "The tab runs the official Photocraft web build byte for byte into the tab's iframe. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:gallery-wide-linear"
+        },
+        {
+          "title": "Open and save inside your project",
+          "description": "Opening uses the file you selected in the Explorer, and saving writes back through Youth — so the bytes land in your workspace instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Speak to it in the conversation",
+          "description": "Open the editor, read the canvas, run a batch of pointer and key steps, then read the canvas again to check — five tools the Agent calls, each one answered by the running page.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "A retouch you can see before it saves",
+          "description": "Layers are selected, adjustments opened, the brush used — and the canvas is captured between steps, so the retouch is judged on the picture rather than on a description of it.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "Add it from the marketplace. The editor ships inside the plugin, so there is nothing to fetch."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick Photocraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select an image in the Explorer, then open it",
+          "description": "Inside the editor, File → Open takes the file you selected instead of showing a dialog."
+        },
+        {
+          "title": "Save back with File → Save",
+          "description": "The working copy is written to the same path. Export… asks where to save instead."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "Photocraft has no way to tell the panel whether a document has unsaved edits, so reloading the tab asks nothing. The editor's own title bar is the only unsaved marker."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "The agent does not run a script inside the editor: it moves the pointer, presses the tools and types the numbers a hand would, one step at a time. After a retouch it reads the canvas back — its text map and its average colour — before saying the background changed."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "Photocraft on GitHub",
+          "href": "https://github.com/storytold/photocraft"
+        },
+        {
+          "label": "Photocraft releases",
+          "href": "https://github.com/storytold/photocraft/releases"
+        }
+      ]
+    }
+  ]
+}

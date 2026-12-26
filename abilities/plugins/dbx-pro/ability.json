@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "dbx-pro",
+  "version": "0.4.103",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    },
+    "meta": [
+      {
+        "key": "license",
+        "value": "Apache-2.0"
+      }
+    ]
+  }
+}

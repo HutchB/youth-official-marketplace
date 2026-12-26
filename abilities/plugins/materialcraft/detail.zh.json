@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "用节点拼出材质",
+      "eyebrow": "程序化材质",
+      "description": "一张解析成材质的节点图——上游 MaterialCraft 编辑器跑在 Youth 里，直接对着工作区里打开的图工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        "Nodes"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "design",
+        "user_prompt": "用噪波驱动粗糙度。",
+        "assistant_reply": "噪波接到粗糙度，高光碎开了，另存为 steel-v2。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "一张图，所有通道",
+          "description": "颜色、粗糙度、金属度与高度出自同一张图，参数一动各通道仍然自洽。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": "可复用，不是一次性的",
+          "description": "材质是一张留得住的图：同一批节点接到另一个物体上，而不是手抄一遍。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "预览就是证据",
+          "description": "截图工具在每次改动后显示预览，这是唯一能确认节点真的做了它名字所说事情的办法。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "每改一处，看一眼预览",
+          "description": "加节点、连线、挪参数，一次只动一处，每次动完截一张——图对不对是看它出来的表面，不看节点名。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 MaterialCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "打开或新建图",
+          "description": "「文件 → 打开」取 Youth 里选中的文件；新建从空图开始。"
+        },
+        {
+          "title": "把材质导出回去",
+          "description": "导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "MaterialCraft 还在 0.1：节点库很小，版本之间会变。插件跑 pinned 版本，不自己加节点。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它加节点、拉连线、挪滑块，一次只动一处。每次动完截一张预览，所以结论说的是节点图出来的表面，不是节点图本身。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/materialcraft"
+        }
+      ]
+    }
+  ]
+}

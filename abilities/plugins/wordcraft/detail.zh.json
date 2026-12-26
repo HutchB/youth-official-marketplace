@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "带修订的长文档",
+      "eyebrow": "文字处理",
+      "description": "功能区、样式、表格与修订——上游 WordCraft 编辑器跑在 Youth 里，直接对着工作区里打开的文档工作。",
+      "badges": [
+        "No fork",
+        "Local",
+        ".docx"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "只接受日期那几处修订。",
+        "assistant_reply": "修订已开，日期改动接受，其余还等你过。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "它能给你什么",
+      "items": [
+        {
+          "title": "格式由样式承担",
+          "description": "标题、正文与题注都来自具名样式，换个人改也不会散架。",
+          "icon": "solar:layers-minimalistic-linear"
+        },
+        {
+          "title": ".docx 进、.docx 出",
+          "description": "文档从工作区打开、也导出回工作区成为 .docx，也就是别人实际在改的那个格式。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "修订而不是暗改",
+          "description": "改动可以留成修订而不是静默生效，评审就变成对着可见标记的讨论。",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "修订留着，页面截下来",
+          "description": "在文档里打字、套用命名样式、开关修订，然后截这一页——改动是以看得见的标记交给你，不是一句“改好了”。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "装好插件",
+          "description": "编辑器随插件一起安装，装完就能打开，不需要再下载。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 WordCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中文档再打开",
+          "description": "编辑器里的「文件 → 打开」取 Youth 里选中的文件。"
+        },
+        {
+          "title": "经工作区导出",
+          "description": "导出走与保存相同的通道。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "WordCraft 覆盖它已建模的文档模型——邮件合并、文献管理等长文特性还没有。插件跑 pinned 版本。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在光标处打字、从功能区套样式、开关修订。改完先截这一页再汇报，所以你拿到的是标记本身，不是对标记的总结。"
+    },
+    {
+      "type": "links",
+      "title": "它从哪来",
+      "items": [
+        {
+          "label": "上游仓库",
+          "href": "https://github.com/storytold/wordcraft"
+        }
+      ]
+    }
+  ]
+}

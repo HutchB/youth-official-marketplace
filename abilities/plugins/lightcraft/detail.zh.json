@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "RAW 目录与暗房",
+      "eyebrow": "照片库",
+      "description": "一个目录加一间暗房——上游原版 LightCraft 显影器跑在 Youth 里，打开的就是工作区里的那些照片。",
+      "badges": [
+        "不改上游",
+        "本地运行",
+        "RAW"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "挑出最锐的 12 张标成保留。",
+        "assistant_reply": "12 张已标记，白平衡一次套上，没有删任何一张。"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "你能得到什么",
+      "items": [
+        {
+          "title": "原版暗房",
+          "description": "标签页里跑的就是上游官方 web 构建（逐字节），上游 wasm 与 JavaScript 不打补丁，我们只在其外围加了两个薄文件。",
+          "icon": "solar:camera-linear"
+        },
+        {
+          "title": "在项目里打开与导出",
+          "description": "打开用资源管理器选中的文件，导出经 Youth 写回，不落到下载文件夹。",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "整族里站点体积最大的一支",
+          "description": "站点约 70 MB：编辑器、RAW 处理链和一套中文字体。它随插件一起安装，所以打开就是现成的，没有要等的东西。",
+          "icon": "solar:database-linear"
+        },
+        {
+          "title": "一张调好，套到选中的那一批",
+          "description": "先在一张上把参数调出来，再套给所有标了保留的帧，然后截图——暗房看到的样子就是导出的样子。",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "怎么开始",
+      "items": [
+        {
+          "title": "安装插件",
+          "description": "不需要再装桌面应用、相机编码包或注册账号。"
+        },
+        {
+          "title": "在输入栏里打开它",
+          "description": "在输入框里打 / 或点左下角第一个按钮，从插件列表里选 LightCraft：标签页会一起打开，输入栏里出现它的开关。关掉开关只是不再把编辑器状态带进这一轮，正在编辑的文档不会被关掉。"
+        },
+        {
+          "title": "选中照片再打开",
+          "description": "在编辑器里按「文件 → 打开」，用的是 Youth 里选中的文件，而不是系统对话框。"
+        },
+        {
+          "title": "导出同样走工作区",
+          "description": "显影结果走与保存相同的桥，落在你选的位置。"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "这是整族里最大的一个构建（约 70 MB 的 wasm 与字体）。它随插件一起装好，打开即用；唯一会感觉到的是这么大的 wasm 首次装载慢一点。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "界面语言：编辑器自身的界面只有英文（上游没有提供别的语言）。标签外壳与本页说明跟随 Youth 的语言。"
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "它在网格里标帧、开暗房、拖滑块。每改一次显影参数就截那一帧，所以“更暖一点”是你眼睛能看到的东西。"
+    },
+    {
+      "type": "links",
+      "title": "出处",
+      "items": [
+        {
+          "label": "LightCraft 源码",
+          "href": "https://github.com/storytold/lightcraft"
+        },
+        {
+          "label": "LightCraft 版本发布",
+          "href": "https://github.com/storytold/lightcraft/releases"
+        }
+      ]
+    }
+  ]
+}

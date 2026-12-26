@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "hero",
+      "title": "Compositing, keyframes, render queue",
+      "eyebrow": "Motion graphics",
+      "description": "Compositions, keyframes and a render queue — the upstream EffectCraft compositor running inside Youth, on your own machine, with the project you opened in the workspace.",
+      "badges": [
+        "No fork",
+        "Local",
+        "WebGPU"
+      ]
+    },
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-over-canvas",
+        "canvas": "generic",
+        "user_prompt": "Fade the logo in 12 frames.",
+        "assistant_reply": "Keys at 0 and 12, preview render queued. Capture is frame 6."
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "What it gives you",
+      "items": [
+        {
+          "title": "The real compositor",
+          "description": "The tab runs the official EffectCraft web build byte for byte. Upstream's wasm and JavaScript are not patched; only two thin files of ours are added around them.",
+          "icon": "solar:video-frame-play-horizontal-linear"
+        },
+        {
+          "title": "Open and render through the workspace",
+          "description": "Opening uses the file selected in the Explorer, and rendered output is written back through Youth instead of a downloads folder.",
+          "icon": "solar:folder-with-files-linear"
+        },
+        {
+          "title": "Ask for a frame",
+          "description": "A capture tool saves a PNG of what the canvas shows right now, so a composition can be checked from the conversation.",
+          "icon": "solar:chat-round-linear"
+        },
+        {
+          "title": "Checked at the frame that matters",
+          "description": "Keys are set on the timeline, the playhead is moved to a specific frame and that frame is captured — motion is reviewed at the moment that decides it.",
+          "icon": "solar:cursor-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "How to start",
+      "items": [
+        {
+          "title": "Install the plugin",
+          "description": "About 22 MB of editor files arrive on first open and are reused offline after that — no GPU driver, Node or native app to install."
+        },
+        {
+          "title": "Open it from the composer",
+          "description": "Press / or the first button left of the composer and pick EffectCraft from the plugin list. Its tab opens with it, and a toggle appears in the input bar. Turning the toggle off drops that context — it does not close the document you are editing."
+        },
+        {
+          "title": "Select a project, then open it",
+          "description": "File → Open inside the editor takes the file selected in Youth rather than a system dialog."
+        },
+        {
+          "title": "Render, then save through the workspace",
+          "description": "Rendered output travels the same bridge as a save, so it lands where you chose."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "content": "This build renders through WebGPU. Without an adapter the editor cannot start, and the panel reports the boot failure — it does not retry in software."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "Interface language: the editor itself is English only — upstream ships no other language. The tab shell and this page follow your Youth language."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "content": "It scrubs the timeline, sets keys and presses render, one step at a time. The frame it claims to have changed is captured first, so motion is reported from a picture rather than from the keyframe list."
+    },
+    {
+      "type": "links",
+      "title": "Where it comes from",
+      "items": [
+        {
+          "label": "EffectCraft on GitHub",
+          "href": "https://github.com/storytold/effectcraft"
+        },
+        {
+          "label": "EffectCraft releases",
+          "href": "https://github.com/storytold/effectcraft/releases"
+        }
+      ]
+    }
+  ]
+}

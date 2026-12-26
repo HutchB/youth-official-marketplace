@@ -1,0 +1,11 @@
+<svg width="416" height="384" viewBox="304 320 416 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- 侧栏 / 标签卡用的单色标记：透明底 + 不透明图形，viewBox 紧贴图形包围盒。
+       两个约束都来自宿主：导航图标是 CSS `mask-image`（取不透明度，带底色的 icon.svg
+       做 mask 会变成实心方块），而 mask-size 是 `contain`——viewBox 若留着 1024×1024
+       的空白，图形只会占侧栏图标的四成，看起来就是「图标偏小、不协调」。
+       图形范围：path 坐标 x 6..58 / y 8..56，经 translate(256) scale(8) 后为
+       x 304..720 / y 320..704，即这里的 viewBox。两端各留 0，由 mask-size 负责缩放。 -->
+  <g transform="translate(256 256) scale(8)" fill="#ffffff">
+    <path d="M6 8H36V16H14V36H28V44H6V8ZM58 20H36V28H50V48H28V56H58V20ZM24 27H40V37H24V27Z"/>
+  </g>
+</svg>

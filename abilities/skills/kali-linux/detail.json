@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "blocks": [
+    {
+      "type": "showcase",
+      "showcase": {
+        "template": "chat-thread",
+        "user_prompt": "My staging box is 10.20.0.14 — which ports are open?",
+        "assistant_reply": "Kali is up locally: 22, 80, 8080 open; 8080 answers as Jenkins. Want nikto next?",
+        "canvas": "generic",
+        "brand_name": "Kali Linux",
+        "brand_icon_url": "assets/composer-icon.png"
+      }
+    },
+    {
+      "type": "feature-grid",
+      "title": "A Kali box the agent can actually drive",
+      "items": [
+        {
+          "title": "Installs itself when missing",
+          "description": "No Kali on the desktop? The skill provisions one for the host OS: the kali-linux WSL2 distribution on Windows, the official kalilinux/kali-rolling container on macOS and Linux. Re-runs never duplicate the install.",
+          "icon": "solar:download-minimalistic-bold"
+        },
+        {
+          "title": "One CLI instead of a VM you babysit",
+          "description": "status, doctor, run, ensure, stop. Tools are installed on demand through apt, so the environment grows with the task instead of pulling a 4 GB metapackage up front.",
+          "icon": "solar:terminal-square-bold"
+        },
+        {
+          "title": "Guardrails that refuse to guess",
+          "description": "Commands aimed at public addresses, or patterns that can wipe a system, are blocked unless you opt in explicitly. Every execution is appended to an audit log you can read.",
+          "icon": "solar:shield-warning-bold"
+        },
+        {
+          "title": "Hands the evidence to the document skills",
+          "description": "Raw output stays raw. Reports go out through the docx, pdf and xlsx skills, browser-side behaviour is reproduced with ego-browser, and Chinese-language public reporting is checked with zhihu-search — Kali does not reinvent any of them.",
+          "icon": "solar:document-add-bold"
+        },
+        {
+          "title": "Sixteen playbooks instead of a tool list",
+          "description": "Each scenario — internal network, external surface, web, API, Active Directory, passwords, wireless, cloud, mobile, RFID/NFC, VoIP/ICS, post-exploitation, forensics, source audit, protocols, reporting — has a phase-by-phase workflow with stopping points and risk gates, backed by 270 per-tool references.",
+          "icon": "solar:map-bold"
+        }
+      ]
+    },
+    {
+      "type": "steps",
+      "title": "Get started",
+      "items": [
+        {
+          "title": "Ask for a Kali runtime",
+          "description": "The skill checks for an existing Kali (container, WSL distribution, or a native install) and runs its per-OS installer when nothing is found."
+        },
+        {
+          "title": "Confirm it is ready",
+          "description": "status prints backend, image and Kali version. It is the one check worth reading before the first scan."
+        },
+        {
+          "title": "Name the target and the goal",
+          "description": "Give an address you own plus what you want to learn, for example: scan this host and tell me which services are outdated."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "tone": "warning",
+      "title": "Only point it at systems you are allowed to test",
+      "content": "Kali tooling sends real traffic at real hosts. This driver does not classify targets or block dangerous commands — it provisions the runtime, runs what it is told, and writes every command to an audit log. Scope and destructive operations are settled in the conversation with the agent beforehand. Penetration testing without written permission is illegal in most jurisdictions, and nothing in the tooling will stop it for you."
+    },
+    {
+      "type": "callout",
+      "tone": "info",
+      "title": "Contained by default",
+      "content": "The container backend mounts only the current working directory (as /work) and a private apt cache. It cannot read the rest of your home directory, and the Kali environment itself stays on the machine — nothing is uploaded."
+    },
+    {
+      "type": "markdown",
+      "content": "## What you can ask\n\nReconnaissance, web and API testing, Active Directory, credential auditing against a lab you own, wireless, cloud-native and Kubernetes assessment, mobile apps, RFID/NFC, VoIP/ICS, reverse engineering, forensics, post-exploitation, source and dependency audit — 16 scenario playbooks cover all of it, with 14 category guides and 270 tool references underneath.\n\nThe playbook decides the phases; the category guide picks the tool; the tool document has the parameters. Work in that order and read only the layer you are on.\n\nInteractive tools such as msfconsole or sqlmap are driven in batch form (`-x` resource scripts, `--batch`), because the agent runs commands non-interactively. Tools that need physical hardware — wireless cards, USB devices — are out of reach of the container backend; use a VM or a native install for those and point the skill at it."
+    }
+  ]
+}
