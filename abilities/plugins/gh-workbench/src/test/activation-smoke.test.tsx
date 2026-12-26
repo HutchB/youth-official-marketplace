@@ -32,6 +32,7 @@ function translate(key: string, params?: Record<string, string | number>): strin
 
 interface Registered {
 	workspaceViews: Array<Record<string, unknown>>;
+	abilityDetailSlots: Array<Record<string, unknown>>;
 	activityTabs: Array<Record<string, unknown>>;
 	globalSlots: Array<Record<string, unknown>>;
 	tools: Array<Record<string, unknown>>;
@@ -72,6 +73,11 @@ function createContext(registered: Registered) {
 				registered.workspaceViews.push(contribution);
 				return disposable;
 			},
+			registerAbilityDetailSlot: (contribution: Record<string, unknown>) => {
+				calls.push("ui.registerAbilityDetailSlot");
+				registered.abilityDetailSlots.push(contribution);
+				return disposable;
+			},
 			registerActivityTab: (contribution: Record<string, unknown>) => {
 				calls.push("ui.registerActivityTab");
 				registered.activityTabs.push(contribution);
@@ -98,7 +104,7 @@ function createContext(registered: Registered) {
 }
 
 function freshRegistered(): Registered {
-	return { workspaceViews: [], activityTabs: [], globalSlots: [], tools: [], tabVisibility: [], badges: [] };
+	return { workspaceViews: [], abilityDetailSlots: [], activityTabs: [], globalSlots: [], tools: [], tabVisibility: [], badges: [] };
 }
 
 afterEach(() => {
@@ -122,6 +128,9 @@ describe("activation", () => {
 		// 侧栏导航由宿主渲染，图标必须回落到 plugin.json#icon（品牌位图），
 		// 不能是 iconify class——插件 CSS 是 scoped 的，管不到宿主侧栏。
 		expect("icon" in registered.workspaceViews[0]).toBe(false);
+		expect(registered.abilityDetailSlots).toEqual([
+			expect.objectContaining({ id: "gh-workbench-workbench-entry", abilityId: "gh-workbench" }),
+		]);
 		expect(registered.activityTabs).toHaveLength(1);
 		expect(registered.activityTabs[0]).toMatchObject({
 			id: "repo",

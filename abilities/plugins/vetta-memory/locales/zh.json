@@ -103,5 +103,9 @@
   "error.delete": "无法删除",
   "error.restore": "无法恢复",
   "error.copy": "无法复制到剪贴板",
-  "error.models": "无法加载模型列表"
+  "error.models": "无法加载模型列表",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「Youth 记忆」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

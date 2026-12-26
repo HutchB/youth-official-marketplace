@@ -224,5 +224,9 @@
   "top.exportStale": "内容已改动，请重新导出后再打开",
   "view.draftStoreFailed": "读取规划页失败",
   "library.pages": "{{count}} 页",
-  "library.drafts": "{{count}} 页待成稿"
+  "library.drafts": "{{count}} 页待成稿",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「PPT工具箱」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

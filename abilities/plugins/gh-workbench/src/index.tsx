@@ -1,5 +1,6 @@
 import { definePlugin } from "@vetta-org/plugin-sdk";
 import { logger } from "@vetta-org/plugin-sdk/logger";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { GhClient } from "./domain/gh-client";
 import { WorkbenchStore, type TextStorage } from "./domain/workbench-store";
 import { CurrentRepoPanel } from "./features/current-repo/components/current-repo-panel";
@@ -118,6 +119,15 @@ export default definePlugin({
 				 */
 				component: () => <WorkbenchView deps={deps} />,
 			}),
+			...(ctx.permissions.has("ui.slot.ability-detail")
+				? [
+						ctx.ui.registerAbilityDetailSlot({
+							id: "gh-workbench-workbench-entry",
+							abilityId: "gh-workbench",
+							component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+						}),
+					]
+				: []),
 			ctx.ui.registerActivityTab({
 				id: "repo",
 				label: "%tab.repo.label%",

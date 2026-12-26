@@ -2,7 +2,7 @@
   "id": "free-model-gateway",
   "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.0.14",
+  "version": "0.0.15",
   "defaultLocale": "zh",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
@@ -15,6 +15,7 @@
   ],
   "permissions": [
     "ui.slot.workspace-view",
+    "ui.slot.ability-detail",
     "models.manage",
     "storage.read",
     "storage.write",

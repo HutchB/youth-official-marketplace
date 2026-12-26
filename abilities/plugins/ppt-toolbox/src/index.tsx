@@ -1,4 +1,5 @@
 import { definePlugin } from "@vetta-org/plugin-sdk";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { PptToolboxView } from "./features/ppt-toolbox/components/ppt-toolbox-view";
 import {
 	clearPptToolboxRuntime,
@@ -58,6 +59,16 @@ export default definePlugin({
 				component: PptToolboxView,
 			}),
 		);
+
+		if (ctx.permissions.has("ui.slot.ability-detail")) {
+			disposables.push(
+				ctx.ui.registerAbilityDetailSlot({
+					id: "ppt-toolbox-workbench-entry",
+					abilityId: "ppt-toolbox",
+					component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(PPT_TOOLBOX_VIEW_ID)),
+				}),
+			);
+		}
 
 		return () => {
 			disposables.forEach((disposable) => {

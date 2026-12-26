@@ -44,6 +44,7 @@ describe("plugin identity", () => {
             "ui.slot.header-action",
             "ui.slot.tool-call",
             "ui.slot.turn-card",
+            "ui.slot.ability-detail",
             "agent.command.run",
             "agent.session.write",
             "agent.session.read",

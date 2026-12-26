@@ -1,5 +1,6 @@
 import { definePlugin } from "@vetta-org/plugin-sdk";
 import type { JSX } from "react";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { GatewayController, VIEW_ID } from "./controller";
 import { GatewayView } from "./components/GatewayView";
 import "./style.css";
@@ -45,11 +46,20 @@ export default definePlugin({
 			},
 		});
 
+		const abilityEntry = ctx.permissions.has("ui.slot.ability-detail")
+			? ctx.ui.registerAbilityDetailSlot({
+					id: "free-model-gateway-workbench-entry",
+					abilityId: "free-model-gateway",
+					component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+				})
+			: null;
+
 		// 挂载即回填状态；autoStart 默认开启，激活后自动安装/拉起服务并同步模型。
 		void controller.ensureLoaded();
 
 		// 逐 activation 清理：宿主停用本 activation 时调用，只释放本 controller。
 		return () => {
+			abilityEntry?.dispose();
 			void controller.dispose();
 			if (activeController === controller) activeController = null;
 		};

@@ -1,6 +1,7 @@
 import type { PluginContext } from "@vetta-org/plugin-sdk";
 import { type ComponentType, createElement } from "react";
 import type { ConsoleDeps } from "./runtime-contract";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { registerTodeskPrompt } from "./prompt/todesk-prompt";
 import { registerTodeskTools } from "./tools/register-tools";
 
@@ -34,6 +35,14 @@ export function registerTodeskPlugin(
 		description: "%view.description%",
 		component: element,
 	});
+
+	const abilityEntry = ctx.permissions.has("ui.slot.ability-detail")
+		? ctx.ui.registerAbilityDetailSlot({
+				id: "todesk-workbench-entry",
+				abilityId: "todesk",
+				component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+			})
+		: null;
 
 	const tab = ctx.ui.registerActivityTab({
 		id: TAB_ID,
@@ -70,6 +79,7 @@ export function registerTodeskPlugin(
 
 	return {
 		dispose: () => {
+			abilityEntry?.dispose();
 			prompt.dispose();
 			tools.dispose();
 			action.dispose();

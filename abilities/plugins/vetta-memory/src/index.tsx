@@ -1,4 +1,5 @@
 import { definePlugin } from "@vetta-org/plugin-sdk";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { MemoryServices } from "./domain/memory-services";
 import { MemoryManagerView } from "./features/memory-manager/components/memory-manager-view";
 import { registerHooks } from "./hooks/register-hooks";
@@ -29,6 +30,15 @@ export default definePlugin({
                 icon: "icon-[solar--brain-linear]",
                 component: () => <MemoryManagerView deps={deps} />,
             }),
+            ...(ctx.permissions.has("ui.slot.ability-detail")
+                ? [
+                      ctx.ui.registerAbilityDetailSlot({
+                          id: "vetta-memory-workbench-entry",
+                          abilityId: "vetta-memory",
+                          component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView("memory")),
+                      }),
+                  ]
+                : []),
         ];
         return () => {
             for (const disposable of disposables) disposable.dispose();

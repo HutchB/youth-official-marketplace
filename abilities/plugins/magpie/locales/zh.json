@@ -98,5 +98,9 @@
   "models.partial": "网关还有更多模型没有一次返回（has_more），当前这份 {{shown}} 条不是全部。",
   "models.unparsed": "网关返回了 {{raw}} 条记录，但没有一条能识别成模型。",
   "models.unparsedHint": "这是解析问题，不是你没有配置：把上面那个条数反馈给插件作者。",
-  "status.publishedMinimal": "已发布，但只写了模型标识：宿主第一次拒了完整字段（{{reason}}）。"
+  "status.publishedMinimal": "已发布，但只写了模型标识：宿主第一次拒了完整字段（{{reason}}）。",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「Magpie 网关」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

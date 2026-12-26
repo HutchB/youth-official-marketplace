@@ -2,7 +2,7 @@
   "id": "shimo-reader",
   "name": "%name%",
   "icon": "assets/nav-icon.png",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "pluginApiVersion": "^2.1.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -15,6 +15,7 @@
   "permissions": [
     "ui.slot.workspace-view",
     "ui.slot.activity-tab",
+    "ui.slot.ability-detail",
     "ui.file-explorer.context-menu",
     "agent.skills.control",
     "fs.write",

@@ -37,6 +37,7 @@ describe("插件清单与 Skill 展示", () => {
 	it("只申请所需权限，且不在清单中注入常驻系统提示", () => {
 		expect(manifest.permissions).toEqual([
 			"ui.slot.workspace-view",
+			"ui.slot.ability-detail",
 			"agent.tools.register",
 			"agent.toolHandler.execute",
 			"agent.skills.control",

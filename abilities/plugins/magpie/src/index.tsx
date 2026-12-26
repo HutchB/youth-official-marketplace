@@ -2,6 +2,7 @@ import { definePlugin } from "@vetta-org/plugin-sdk";
 import type { JSX } from "react";
 import { GatewayController } from "./controller";
 import { GatewayView } from "./features/gateway-view/components/gateway-view";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { VIEW_ID } from "./plugin-ids";
 import { registerMagpieTools } from "./tools/magpie-tools";
 import { MAGPIE_NAV_ICON } from "./brand-icon";
@@ -50,6 +51,14 @@ export default definePlugin({
 			},
 		});
 
+		const abilityEntry = ctx.permissions.has("ui.slot.ability-detail")
+			? ctx.ui.registerAbilityDetailSlot({
+					id: "magpie-workbench-entry",
+					abilityId: "magpie",
+					component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+				})
+			: null;
+
 		const tools = registerMagpieTools(ctx, controller);
 
 		// 挂载即读设置并探一次网关；用户不需要先点「重新检测」。
@@ -57,6 +66,7 @@ export default definePlugin({
 
 		// 逐 activation 清理：宿主停用本 activation 时调用，只释放本 controller。
 		return () => {
+			abilityEntry?.dispose();
 			tools.dispose();
 			void controller.dispose();
 			if (activeController === controller) activeController = null;

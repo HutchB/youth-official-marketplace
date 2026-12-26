@@ -115,5 +115,9 @@
   "diag.tools.readiness": "这台机器是否连得进来，以及依赖它之前要修什么。",
   "readiness.item.posture-unknown": "读不到客户端设置，访问开关是未知的——这一条只覆盖进程与设备列表。",
   "devices.unavailable": "读不到客户端保存的设备——打开一次 ToDesk，然后复查。",
-  "readiness.item.stale-session": "有已存设备仍标记为「已连接」——没关掉的会话会一直占着通道。"
+  "readiness.item.stale-session": "有已存设备仍标记为「已连接」——没关掉的会话会一直占着通道。",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「ToDesk」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

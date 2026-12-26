@@ -148,5 +148,9 @@
   "status.exported": "Export complete",
   "status.imported": "A private copy was added to Shimo",
   "status.opening": "Opening…",
-  "status.saved": "Saved"
+  "status.saved": "Saved",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"Shimo\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

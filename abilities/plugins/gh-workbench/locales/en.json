@@ -357,5 +357,9 @@
   "write.reopen.title": "Reopen {{ref}}",
   "write.reopen.description": "Opens it again so work can continue.",
   "write.reopen.confirm": "Reopen",
-  "write.reopen.done": "Reopened"
+  "write.reopen.done": "Reopened",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"GitHub\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

@@ -357,5 +357,9 @@
   "write.reopen.title": "重新打开 {{ref}}",
   "write.reopen.description": "重新打开，以便继续处理。",
   "write.reopen.confirm": "重新打开",
-  "write.reopen.done": "已重新打开"
+  "write.reopen.done": "已重新打开",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「GitHub」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

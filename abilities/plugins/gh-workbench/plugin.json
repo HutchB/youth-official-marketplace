@@ -1,7 +1,7 @@
 {
   "id": "gh-workbench",
   "name": "%name%",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "pluginApiVersion": "^2.4.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -15,6 +15,7 @@
     "ui.slot.workspace-view",
     "ui.slot.activity-tab",
     "ui.slot.global",
+    "ui.slot.ability-detail",
     "agent.command.run",
     "agent.session.write",
     "agent.tools.register",

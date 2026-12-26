@@ -556,5 +556,9 @@
   "write.title.retry-job": "重试这个 job",
   "write.title.retry-pipeline": "重试这条流水线",
   "write.title.unapprove": "撤销你的批准",
-  "error.handoff": "无法把提示词放进会话输入框"
+  "error.handoff": "无法把提示词放进会话输入框",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「GitLab」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

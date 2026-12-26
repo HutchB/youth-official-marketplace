@@ -1,6 +1,7 @@
 import { definePlugin, type PluginContext } from "@vetta-org/plugin-sdk";
 import "./styles.css";
 import type { JSX } from "react";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { HongguoPanel } from "./panel.js";
 import { createHongguoController, HongguoError, type HongguoController } from "./controller.js";
 
@@ -13,6 +14,7 @@ const SCENARIOS = ["conversation", "project", "im-claw", "cli"] as const;
 	let pluginIconUrl: string | null = null;
 /** activate 时构造失败的真实原因；工具触发时优先呈现它而不是笼统的「尚未就绪」。 */
 let controllerInitError: string | null = null;
+let abilityEntry: { dispose: () => void } | null = null;
 
 export default definePlugin({
 	activate(ctx) {
@@ -49,10 +51,21 @@ export default definePlugin({
 			},
 		});
 
+		abilityEntry?.dispose();
+		abilityEntry = ctx.permissions.has("ui.slot.ability-detail")
+			? ctx.ui.registerAbilityDetailSlot({
+					id: "hongguo-player-workbench-entry",
+					abilityId: "hongguo-player",
+					component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+				})
+			: null;
+
 		registerAgentTools(ctx);
 	},
 	deactivate() {
 		// 播放器是用户桌面应用，不随插件停用强杀；由用户或工具按需停止。
+		abilityEntry?.dispose();
+		abilityEntry = null;
 		controller = null;
 	},
 });

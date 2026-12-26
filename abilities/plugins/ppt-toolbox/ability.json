@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "ppt-toolbox",
-  "version": "0.4.12",
+  "version": "0.4.13",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

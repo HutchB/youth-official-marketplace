@@ -148,5 +148,9 @@
   "status.exported": "导出完成",
   "status.imported": "资料已复制到拾墨",
   "status.opening": "正在打开…",
-  "status.saved": "已保存"
+  "status.saved": "已保存",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「拾墨」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

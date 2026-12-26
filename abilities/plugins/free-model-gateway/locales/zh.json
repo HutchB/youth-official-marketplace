@@ -36,5 +36,9 @@
   "error.toast": "Free Model Gateway 操作失败",
   "disclaimer.title": "风险声明",
   "disclaimer.body": "上游通过模拟厂商 IDE 客户端复用其免费推理通道，可能违反相关服务的使用条款，存在账号或通道被限制的风险；部分通道有额度限制。本插件只是本地服务与模型同步的管理界面，不提供、不担保任何通道。继续使用即表示你已理解并自行承担相应风险。",
-  "models.displayName": "Free Model（本地网关）"
+  "models.displayName": "Free Model（本地网关）",
+  "abilityEntry.title": "打开工作台",
+  "abilityEntry.description": "入口位于左侧菜单「免费模型网关」；也可以直接点右侧按钮打开工作台，无需离开当前详情页。",
+  "abilityEntry.action": "打开工作台",
+  "abilityEntry.disabled": "启用插件后可打开"
 }

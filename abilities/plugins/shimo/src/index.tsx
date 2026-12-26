@@ -1,5 +1,6 @@
 import { definePlugin, type PluginContext } from "@vetta-org/plugin-sdk";
 import { lazy, Suspense, type ComponentType, type ReactElement } from "react";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { ShimoRepository } from "./repository";
 import type { ShimoRuntime, ShimoRuntimeEvent } from "./runtime";
 import "./style.css";
@@ -56,6 +57,13 @@ export default definePlugin({
       component: workspaceComponent(runtime),
       sidebar: true
     });
+    const abilityEntry = context.permissions.has("ui.slot.ability-detail")
+      ? context.ui.registerAbilityDetailSlot({
+          id: "shimo-reader-workbench-entry",
+          abilityId: "shimo-reader",
+          component: createAbilityWorkbenchEntry(() => context.ui.openWorkspaceView(WORKSPACE_VIEW_ID))
+        })
+      : null;
     const activityTab = context.ui.registerActivityTab({
       id: "reader-context",
       label: "%name%",
@@ -73,6 +81,7 @@ export default definePlugin({
     });
 
     return () => {
+      abilityEntry?.dispose();
       openAction.dispose();
       activityTab.dispose();
       workspaceView.dispose();

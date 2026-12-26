@@ -103,5 +103,9 @@
   "error.delete": "Could not delete",
   "error.restore": "Could not restore",
   "error.copy": "Could not copy to the clipboard",
-  "error.models": "Could not load the model list"
+  "error.models": "Could not load the model list",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"Youth Memory\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

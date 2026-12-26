@@ -2,7 +2,7 @@
   "id": "magpie",
   "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "defaultLocale": "zh",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
@@ -15,6 +15,7 @@
   ],
   "permissions": [
     "ui.slot.workspace-view",
+    "ui.slot.ability-detail",
     "models.manage",
     "network.fetch",
     "storage.read",

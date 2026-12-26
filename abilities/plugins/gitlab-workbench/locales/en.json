@@ -556,5 +556,9 @@
   "write.title.retry-job": "Retry this job",
   "write.title.retry-pipeline": "Retry this pipeline",
   "write.title.unapprove": "Revoke your approval",
-  "error.handoff": "Could not put the prompt into the conversation"
+  "error.handoff": "Could not put the prompt into the conversation",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"GitLab\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

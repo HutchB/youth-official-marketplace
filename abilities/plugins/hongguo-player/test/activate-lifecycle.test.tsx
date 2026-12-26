@@ -30,6 +30,7 @@ function fakeContext() {
 	const openedPaths: string[] = [];
 	const deletedPaths: string[] = [];
 	const managedSizes = new Map<string, number>();
+	const detailSlots: Record<string, unknown>[] = [];
 	let runningImage: string | null = null;
 	const ctx = {
 		processes: {
@@ -49,6 +50,10 @@ function fakeContext() {
 				openedPaths.push(path);
 			},
 			registerWorkspaceView: () => ({ dispose: () => {} }),
+			registerAbilityDetailSlot: (slot: Record<string, unknown>) => {
+				detailSlots.push(slot);
+				return { dispose: () => {} };
+			},
 		},
 		env: {
 			platform: "win32" as const,
@@ -87,6 +92,7 @@ function fakeContext() {
 				},
 			}),
 		},
+		permissions: { has: () => true },
 		plugin: { id: "hongguo-player", version: "0.1.0", rootPath: PLUGIN_ROOT },
 		// 新宿主走 ctx.plugin.rootPath；official 保留为空实现，验证不再依赖官方 API。
 		official: {
@@ -111,6 +117,7 @@ function fakeContext() {
 		openedPaths,
 		deletedPaths,
 		managedSizes,
+		detailSlots,
 		setRunning: (image: string | null) => {
 			runningImage = image;
 		},
@@ -121,9 +128,12 @@ const DATA_DIR = `${APP_DATA}\\hgplayer`;
 
 describe("hongguo-player activation", () => {
 	it("tools are usable immediately after activate (controller ready, no 'not ready' purgatory)", async () => {
-		const { ctx, tools } = fakeContext();
+		const { ctx, tools, detailSlots } = fakeContext();
 		(plugin as { activate: (ctx: PluginContext) => void }).activate(ctx);
 
+		expect(detailSlots).toEqual([
+			expect.objectContaining({ id: "hongguo-player-workbench-entry", abilityId: "hongguo-player" }),
+		]);
 		const status = tools.find((tool) => tool.id === "hongguo-status");
 		expect(status).toBeTruthy();
 		const result = await status.handler({ session: { cwd: "C:\\proj" } });

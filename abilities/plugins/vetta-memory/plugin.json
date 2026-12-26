@@ -1,7 +1,7 @@
 {
   "id": "vetta-memory",
   "name": "%name%",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -13,6 +13,7 @@
   ],
   "permissions": [
     "ui.slot.workspace-view",
+    "ui.slot.ability-detail",
     "storage.read",
     "storage.write",
     "agent.tools.register",

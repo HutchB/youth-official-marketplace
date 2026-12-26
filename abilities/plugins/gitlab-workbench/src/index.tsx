@@ -1,5 +1,6 @@
 import { definePlugin } from "@vetta-org/plugin-sdk";
 import { logger } from "@vetta-org/plugin-sdk/logger";
+import { createAbilityWorkbenchEntry } from "./ability-entry";
 import { GlabClient } from "./domain/glab-client";
 import { DEFAULT_HOST } from "./domain/instance";
 import { planHandoff } from "./domain/handoff-target";
@@ -214,6 +215,15 @@ export default definePlugin({
                 description: "%view.description%",
                 component: () => <WorkbenchView deps={deps} />,
             }),
+            ...(ctx.permissions.has("ui.slot.ability-detail")
+                ? [
+                      ctx.ui.registerAbilityDetailSlot({
+                          id: "gitlab-workbench-workbench-entry",
+                          abilityId: "gitlab-workbench",
+                          component: createAbilityWorkbenchEntry(() => ctx.ui.openWorkspaceView(VIEW_ID)),
+                      }),
+                  ]
+                : []),
             ctx.ui.registerActivityTab({
                 id: "project",
                 label: "%tab.project.label%",

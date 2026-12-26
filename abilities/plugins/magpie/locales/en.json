@@ -98,5 +98,9 @@
   "models.partial": "The gateway has more models than it returned in one page (has_more); these {{shown}} are not the whole catalog.",
   "models.unparsed": "The gateway returned {{raw}} entries, but none of them parsed into a model.",
   "models.unparsedHint": "That is a parsing problem, not your configuration: report the count above to the plugin author.",
-  "status.publishedMinimal": "Published, but only the model identifiers: the host rejected the full fields first ({{reason}})."
+  "status.publishedMinimal": "Published, but only the model identifiers: the host rejected the full fields first ({{reason}}).",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"Magpie gateway\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

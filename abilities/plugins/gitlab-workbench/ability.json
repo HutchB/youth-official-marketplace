@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "gitlab-workbench",
-  "version": "0.28.2",
+  "version": "0.28.3",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

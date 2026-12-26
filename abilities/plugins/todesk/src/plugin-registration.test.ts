@@ -18,10 +18,16 @@ function fakeCtx(options: { settings?: Record<string, unknown>; failRun?: boolea
 	const opened: string[] = [];
 	const prompts: { id: string }[] = [];
 	const tabs: Record<string, unknown>[] = [];
+	const detailSlots: Record<string, unknown>[] = [];
 	let settingsValue: Record<string, unknown> = settings;
 
 	const ctx = {
+		permissions: { has: () => true },
 		ui: {
+			registerAbilityDetailSlot: (contribution: Record<string, unknown>) => {
+				detailSlots.push(contribution);
+				return { dispose: () => undefined };
+			},
 			registerWorkspaceView: (contribution: Record<string, unknown>) => {
 				views.push(contribution);
 				return { dispose: () => undefined };
@@ -70,7 +76,7 @@ function fakeCtx(options: { settings?: Record<string, unknown>; failRun?: boolea
 		notify: () => undefined,
 	};
 
-	return { ctx, deps, registered, runs, views, tabs, actions, opened, prompts, settings: () => settingsValue };
+	return { ctx, deps, registered, runs, views, tabs, actions, opened, prompts, detailSlots, settings: () => settingsValue };
 }
 
 const AnyComponent = () => null;
@@ -83,10 +89,13 @@ function toolOf(registered: { id: string }[], id: string) {
 
 describe("plugin registration", () => {
 	it("registers the sidebar page, a dormant panel tab, and a composer button", () => {
-		const { ctx, deps, views, tabs, actions, opened } = fakeCtx();
+		const { ctx, deps, views, tabs, actions, opened, detailSlots } = fakeCtx();
 		registerTodeskPlugin(ctx as never, deps, AnyComponent);
 
 		expect(views.map((view) => view.id)).toEqual([VIEW_ID]);
+		expect(detailSlots).toEqual([
+			expect.objectContaining({ id: "todesk-workbench-entry", abilityId: "todesk" }),
+		]);
 		// Off by default: activation must not mount the console into every conversation.
 		expect(tabs[0]).toMatchObject({ id: TAB_ID, initiallyVisible: false });
 

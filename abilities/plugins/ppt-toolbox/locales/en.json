@@ -224,5 +224,9 @@
   "top.exportStale": "Content changed — re-export before opening it",
   "view.draftStoreFailed": "Could not read the planned page store",
   "library.pages": "{{count}} slides",
-  "library.drafts": "{{count}} planned"
+  "library.drafts": "{{count}} planned",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"PPT Toolkit\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }

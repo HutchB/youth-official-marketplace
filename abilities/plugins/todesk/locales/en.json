@@ -115,5 +115,9 @@
   "diag.tools.readiness": "Whether this machine is reachable, and what to fix before relying on it.",
   "readiness.item.posture-unknown": "The client's settings could not be read, so the access flags are unknown.",
   "devices.unavailable": "Could not read the client's saved devices — open ToDesk once, then recheck.",
-  "readiness.item.stale-session": "A saved device is still marked as connected — a session left open keeps occupying a channel (faq 90)."
+  "readiness.item.stale-session": "A saved device is still marked as connected — a session left open keeps occupying a channel (faq 90).",
+  "abilityEntry.title": "Open the workbench",
+  "abilityEntry.description": "The entry is in the left sidebar under \"ToDesk\". Use the button to open it directly without leaving this page.",
+  "abilityEntry.action": "Open workbench",
+  "abilityEntry.disabled": "Enable the plugin to open"
 }
