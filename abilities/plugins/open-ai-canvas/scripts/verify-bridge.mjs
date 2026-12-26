@@ -54,6 +54,10 @@ async function waitFor(predicate, label, timeoutMs = TIMEOUT_MS) {
 }
 
 /** 起 shim：清单里没有本机平台，准备阶段立刻失败，代理照样监听。 */
+// 清单声明一个与本机不匹配的平台，确保在任何 CI/开发机上都停在「平台无运行时」，
+// 而不是在 Linux runner 上尝试下载不存在的载荷。
+const UNAVAILABLE_PLATFORM =
+  `${process.platform}-${process.arch}` === "linux-x64" ? "win32-x64" : "linux-x64";
 async function startShim() {
   const dir = mkdtempSync(join(tmpdir(), "verify-bridge-"));
   const dataDir = join(dir, "data");
@@ -67,8 +71,8 @@ async function startShim() {
         payloadVersion: "verify-bridge",
         upstream: { repository: "ddcat-ai/open-ai-canvas", tag: "v0.0.0", commit: "0".repeat(40) },
         platforms: {
-          "linux-x64": {
-            payload: { file: "payload-verify-bridge-linux-x64.zip", sha256: "0".repeat(64), bytes: 1 },
+          [UNAVAILABLE_PLATFORM]: {
+            payload: { file: `payload-verify-bridge-${UNAVAILABLE_PLATFORM}.zip`, sha256: "0".repeat(64), bytes: 1 },
           },
         },
       },

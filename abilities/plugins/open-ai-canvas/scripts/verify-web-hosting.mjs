@@ -11,7 +11,7 @@
  * - `VETTA_SERVICE_RUNTIME_DIR` 指向一个临时目录，里面放假的 `web-dist/` 与一个
  *   真的监听端口的 `yingce-backend`，于是 `resolveRuntimeDir()` 直接命中「包内自带运行时」，
  *   不下载 200 MB 载荷；
- * - `CANVAS_PAYLOAD_MANIFEST` 指向只声明 linux-x64 的清单，Agent 载荷因此确定缺席，
+ * - `CANVAS_PAYLOAD_MANIFEST` 指向与本机不匹配平台的清单，Agent 载荷因此确定缺席，
  *   不会去碰网络。
  *
  * 覆盖：首页、带 hash 的资源、SPA 深链、缺失脚本的真实 404、/api 透传、目录逃逸、
@@ -81,6 +81,10 @@ server.listen(port, "127.0.0.1", () => {
 });
 `;
 
+// 清单声明一个与本机不匹配的平台，确保在任何 CI/开发机上都停在「平台无运行时」，
+// 而不是在 Linux runner 上尝试下载不存在的载荷。
+const UNAVAILABLE_PLATFORM =
+  `${process.platform}-${process.arch}` === "linux-x64" ? "win32-x64" : "linux-x64";
 function writeManifest(dir) {
   const manifestPath = join(dir, "payload-manifest.json");
   writeFileSync(
@@ -91,8 +95,8 @@ function writeManifest(dir) {
         payloadVersion: "verify-web-hosting",
         upstream: { repository: "ddcat-ai/open-ai-canvas", tag: "v0.0.0", commit: "0".repeat(40) },
         platforms: {
-          "linux-x64": {
-            payload: { file: "payload-verify-web-hosting-linux-x64.zip", sha256: "0".repeat(64), bytes: 1 },
+          [UNAVAILABLE_PLATFORM]: {
+            payload: { file: `payload-verify-web-hosting-${UNAVAILABLE_PLATFORM}.zip`, sha256: "0".repeat(64), bytes: 1 },
           },
         },
       },

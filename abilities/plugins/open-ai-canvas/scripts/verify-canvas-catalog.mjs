@@ -2,7 +2,7 @@
 /**
  * 验证  的两半：桥的新路由，与目录/任务的归一化。
  *
- * 第一半起真的 `server/boot.mjs`。清单只声明 linux-x64，所以它确定地停在
+ * 第一半起真的 `server/boot.mjs`。清单声明与本机不匹配的平台，所以它确定地停在
  * 「平台无运行时」；`rawCanvasApi` 因此永远拿不到 Go 后端，能断言的正是真实失败码
  * （`canvas-login-required` / `canvas-unreachable` / `bridge-bad-request`）。这不是
  * 妥协——这几条正是画布没启动时用户会看到的东西。
@@ -56,6 +56,10 @@ async function waitFor(predicate, label, timeoutMs = TIMEOUT_MS) {
 }
 
 /** 起 shim：清单里没有本机平台，准备阶段立刻失败，HTTP 代理照样监听。 */
+// 清单声明一个与本机不匹配的平台，确保在任何 CI/开发机上都停在「平台无运行时」，
+// 而不是在 Linux runner 上尝试下载不存在的载荷。
+const UNAVAILABLE_PLATFORM =
+  `${process.platform}-${process.arch}` === "linux-x64" ? "win32-x64" : "linux-x64";
 async function startShim() {
   const dir = mkdtempSync(join(tmpdir(), "verify-canvas-catalog-"));
   const dataDir = join(dir, "data");
@@ -69,8 +73,8 @@ async function startShim() {
         payloadVersion: "verify-canvas-catalog",
         upstream: { repository: "ddcat-ai/open-ai-canvas", tag: "v0.0.0", commit: "0".repeat(40) },
         platforms: {
-          "linux-x64": {
-            payload: { file: "payload-verify-linux-x64.zip", sha256: "0".repeat(64), bytes: 1 },
+          [UNAVAILABLE_PLATFORM]: {
+            payload: { file: `payload-verify-${UNAVAILABLE_PLATFORM}.zip`, sha256: "0".repeat(64), bytes: 1 },
           },
         },
       },
