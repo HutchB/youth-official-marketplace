@@ -22,7 +22,7 @@
 | --- | --- | --- | --- | --- |
 | 1 | web-element-picker | plugin | 0.3.16 | 已验证（用户确认） |
 | 2 | dbx-pro | plugin | 0.4.103（本地修复+UI 对齐原型/自绘弹窗） | 已验证（用户确认）；模块页签/密度与字号/弹窗与下拉限高/窄面板响应式/原生 confirm 与原生控件清理已打包并写入 dev 注册表；斜杠技能修复主仓库提交 22c4f0730 |
-| 3 | free-model-gateway | plugin | 0.0.14 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev |
+| 3 | free-model-gateway | plugin | 0.0.15 | 已验证（用户确认 0.0.13；0.0.14 升级通过运行时/迁移冒烟与 dev 实测）；已按上游 v3.2.6 升级并写入 dev；0.0.15 详情页新增工作台入口（中英文实测） |
 | 4 | open-ai-canvas | plugin | 0.1.103 | 已验证（用户确认 2026-12-26）；底层按上游 v1.9.2 升级、工作台改版、能力详情入口、总览停止/重启控制与闪烁修复完成，103/103 单测与市场打包通过 |
 | 5 | strix | plugin | 1.7.5 | 已安装到 dev，待用户实测确认；品牌/协议转换、496/496 单测、服务冒烟与 CORS/运行期资源打包修复通过 |
 | 6 | video-downloader | plugin | 2.7.8（上游更新） | 已安装到 dev 并实测（含真实 1080P 下载），待用户确认；186/186 单测、市场 89/89、Windows 打包修复与 canonical artifact 通过 |
@@ -45,16 +45,16 @@
 | 23 | materialcraft | plugin | 0.0.29（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
 | 24 | craft-anything | plugin | 0.0.31（上游更新） | 同 craft 家族批量验证（见第 9–24 节） |
 | 25 | boardmix | plugin | 0.1.1 | 已导入并写入 dev（95/95 单测），登录后使用待用户实测 |
-| 26 | magpie | plugin | 0.4.4 | 已导入并写入 dev（147 通过/4 跳过），需本机 magpie 进程的用例待用户实测 |
-| 27 | todesk | plugin | 0.4.20 | 已导入并写入 dev（100/100 单测），真实远控待用户实测 |
+| 26 | magpie | plugin | 0.4.5 | 已导入并写入 dev（147 通过/4 跳过），详情页新增工作台入口（中英文实测）；需本机 magpie 进程的用例待用户实测 |
+| 27 | todesk | plugin | 0.4.21 | 已导入并写入 dev（100/100 单测），详情页新增工作台入口（中英文实测）；真实远控待用户实测 |
 | 28 | logocreator | plugin | 0.18.1 | 已导入并修复 showcase 文案预算与 catalog 路径（289/289），AI 生图线待用户实测 |
-| 29 | gitlab-workbench | plugin | 0.28.2 | 已导入并写入 dev（214/214）；命令未授权 toast 噪音与真实实例连接待用户处理 |
+| 29 | gitlab-workbench | plugin | 0.28.3 | 已导入并写入 dev（214/214），详情页新增工作台入口（中英文实测）；命令未授权 toast 噪音与真实实例连接待用户处理 |
 | 30 | viral-topic-distill | plugin | 0.2.84 | 已导入并降级 shell.open-external-app 权限对齐 SDK（160/160），抓取流程待用户实测 |
-| 31 | tailored-resume-generator | skill | 1.0.3 | 已导入并写入 dev 技能清单，效果待用户会话试用 |
-| 32 | codebase-migration-refactor | skill | 1.0.7 | 已导入并写入 dev 技能清单，效果待用户会话试用 |
-| 33 | kali-linux | skill | 0.1.5 | 已导入并写入 dev 技能清单（授权目标前提下使用） |
-| 34 | qiushi-skill | skill | 2.5.4 | 已导入并写入 dev 技能清单 |
-| 35 | mattpocock-skills | skill | 1.1.0（上游更新） | 已导入并写入 dev 技能清单 |
+| 31 | tailored-resume-generator | skill | 1.0.4 | 已导入并写入 dev 技能清单；名称/简介随宿主语言显示（简历定制 / Resume Tailoring），效果待用户会话试用 |
+| 32 | codebase-migration-refactor | skill | 1.0.8 | 已导入并写入 dev 技能清单；名称/简介随宿主语言显示（代码库迁移与重构 / Codebase Migration and Refactoring），效果待用户会话试用 |
+| 33 | kali-linux | skill | 0.1.6 | 已导入并写入 dev 技能清单；标题保留专名 Kali Linux，简介随宿主语言切换（授权目标前提下使用） |
+| 34 | qiushi-skill | skill | 2.5.5 | 已导入并写入 dev 技能清单；名称/简介随宿主语言显示（求是方法论 / Qiushi Methodology） |
+| 35 | mattpocock-skills | skill | 1.1.1（上游更新 + 双语元数据） | 已导入并写入 dev 技能清单；名称/简介随宿主语言显示（Pocock 工程流 / Matt Pocock Engineering Workflows） |
 | 36 | zread | mcp | 1.0.2 | 已导入并登记目录；连接需用户粘贴 Z.ai API Key（凭据阻塞，见第 36 节） |
 
 ## 详细记录
@@ -169,7 +169,7 @@
     - 产物 `.marketplace-build/artifacts/dbx-pro-0.4.103.vettapkg`，sha256 `4ad53adbeb40e132081e0e7d5df0626e8e522280837e0daa9585f2d91eba599c`。安装说明：dev Desktop 仍未运行，已将 0.4.103 解包到 `~/.youth-dev/plugins/dbx-pro/versions/0.4.103` 并同步 `plugins-manifest.json` 与 `abilities.json`；重新启动 dev 实例即可加载。
     - 用户确认：2026-12-25 实测 dbx-pro 0.4.103 通过（「这个插件没有问题了」）；当前累计已验证 2/36 项（web-element-picker、dbx-pro），其余 34 项待逐项验证。
 
-### 3. free-model-gateway 0.0.14（上游 v3.2.6）
+### 3. free-model-gateway 0.0.15（上游 v3.2.6）
 
 - 结论：**0.0.13 已由用户确认；本轮按上游最新 release 升级到 0.0.14 并写入 dev，代码/测试/构建/迁移冒烟/dev 实测通过，随本轮验证记录提交。**
 - 路径：`abilities/plugins/free-model-gateway`
@@ -190,6 +190,7 @@
   - 进程路径确认：`~/.youth-dev/plugin-services/free-model-gateway/ofm-gateway/runtime/versions/3.2.6/server/boot.mjs`；`/health` 返回版本 `3.2.6`；带本地密钥 `/v1/models` 返回 25 个模型。
   - 0.0.13 历史记录：此前已完成 Astravia→Youth 品牌/包名/权限/协议转换，`npm test` 44/44、market test 86/86 通过，用户确认 0.0.13 可用。
 - 用户确认：0.0.13 已确认；0.0.14 升级已完成运行时/迁移冒烟与 dev 实测，随本轮 open-ai-canvas 验证记录一并提交。
+- 详情页工作台入口（0.0.15）：`ui.slot.ability-detail` 注册 `free-model-gateway-workbench-entry`，按钮调用 `ctx.ui.openWorkspaceView("gateway")`；中英文实测详情卡片按钮均可打开 `#/workspace/free-model-gateway/gateway`。
 
 ### 4. open-ai-canvas 0.1.103（上游 v1.9.2）
 
@@ -342,13 +343,17 @@
 
 - 结论：**已导入并验证。** Boardmix 官方白板嵌入侧板，登录态在 Boardmix 侧；`npm test` **95/95**，构建/打包/市场测试通过，dev 卡片与标签池实测通过。需要用户登录 Boardmix 后才能画，自动化未做登录。
 
-### 26. magpie 0.4.4
+### 26. magpie 0.4.5
 
 - 结论：**已导入并验证。** 把本机 magpie 网关接进 Youth（读模型目录、发布为 Youth 模型）；`npm test` **147 通过 / 4 跳过**（跳过项为需要本机 magpie 进程的集成用例），其余全链路通过；dev 卡片实测通过。本机未运行 magpie，连接后的模型同步留待用户实测。
 
-### 27. todesk 0.4.20
+- 详情页工作台入口（0.4.5）：注册 `magpie-workbench-entry`，点击打开 `#/workspace/magpie/gateway`；中英文实测通过。
+
+### 27. todesk 0.4.21
 
 - 结论：**已导入并验证。** ToDesk 设备码远程连接面板；`npm test` **100/100**，全链路通过；dev 卡片实测通过（面板显示“ToDesk 远程控制”）。真实远控需要第二台设备与 ToDesk 网络，未自动验证。
+
+- 详情页工作台入口（0.4.21）：注册 `todesk-workbench-entry`，点击打开 `#/workspace/todesk/console`；中英文实测通过。
 
 ### 28. logocreator 0.18.1
 
@@ -357,11 +362,13 @@
   - `src/test/manifest.test.ts` 读 `.youth/marketplace.source.json`（品牌转换把上游 `.astravia` 改成了 `.youth`），本仓目录是 `.vetta`，已改为 `.vetta/marketplace.source.json`。
 - dev 卡片实测通过。矢量引擎离线可用；AI 生图线需要宿主模型，未自动验证。
 
-### 29. gitlab-workbench 0.28.2
+### 29. gitlab-workbench 0.28.3
 
 - 结论：**已导入并验证。** 跨 GitLab 实例的 MR 工作台；`npm test` **214/214**，全链路通过；dev 卡片与标签池实测通过。
 - 已知问题：激活即探测 `glab`/`git`，命令权限未授予时连续弹“命令已禁用”toast（见第 9–24 节噪音说明），建议后续在插件内静默降级——属上游行为，未在本轮改动。
 - 连接真实 GitLab 实例需要用户令牌，未自动验证。
+
+- 详情页工作台入口（0.28.3）：注册 `gitlab-workbench-workbench-entry`，点击打开 `#/workspace/gitlab-workbench/gitlab`；中英文实测通过；同时新增 `ui.slot.ability-detail` 权限并通过 214/214 单测。
 
 ### 30. viral-topic-distill 0.2.84
 
@@ -370,18 +377,47 @@
   - 另：上游源码 127 个 CRLF 文件统一 LF，修复 frontmatter/正文解析类误报。
 - dev 卡片实测通过。选题抓取需要平台网络与模型额度，未自动验证。
 
-### 31–35. Skill 五件（tailored-resume-generator 1.0.3、codebase-migration-refactor 1.0.7、kali-linux 0.1.5、qiushi-skill 2.5.4、mattpocock-skills 1.0.9）
+### 31–35. Skill 五件（tailored-resume-generator 1.0.4、codebase-migration-refactor 1.0.8、kali-linux 0.1.6、qiushi-skill 2.5.5、mattpocock-skills 1.1.1）
 
 - 结论：**全部导入、转换、登记目录并写入 dev 技能清单。**
 - 转换：包内 Astravia 残留清零（brand 扫描通过）；catalog 新增 5 条 skill 条目（名称/双语描述/分类取自上游并去品牌化，author Youth）。dev 侧解包到 `~/.youth-dev/skills/<slug>` 并写 `skills-manifest.json` + `abilities.json`（`skill:<slug>`）。
 - kali-linux（安全）说明：该技能是官方 Kali Linux 运行时的按需供给器（Windows 走 WSL2 发行版、macOS/Linux 走 kalilinux/kali-rolling 容器），自带 16 个场景手册与 270 条工具参考，明确“范围与破坏性操作由对话与用户决定、全部命令进审计日志”。保留导入；使用时仍应只针对已授权目标。
 - 验证口径：skill 无可运行单测；验证 = frontmatter/路由结构完整（上游自带 README 与 references 相互引用在目录测试里核对）、市场 118/118、dev 技能清单落位。重启 dev Electron 后，扩展中心个人页「技能」计数 30，五个新技能（Resume Tailoring / Codebase Migration and Refactoring / Kali Linux / Qiushi Methodology / Matt Pocock Engineering Workflows）全部可见（截图 `docs/assets-local/dev-personal-abilities.png`）；触发效果需在真实会话里由用户试用（例如让 Agent 用 tailored-resume-generator 改一份简历）。
+- 双语标题与简介（2026-12-26）：五份技能的 `ability.json` 补齐英文规范名与 `detail.i18n.zh`（简历定制、代码库迁移与重构、Kali Linux、求是方法论、Pocock 工程流）及中文简介；mattpocock 详情/技能库同步 39→38；版本各升一个 patch（1.0.4 / 1.0.8 / 0.1.6 / 2.5.5 / 1.1.1）以满足市场同版本技能不重发规则。宿主 `withLocalAbilityPresentation` 对已安装技能读取包内 `detail.i18n[locale]` 覆盖标题与简介（仅取当前语言译文，缺失则保留原条目显示名，避免 docx/xlsx/pdf 等 slug 级名称被覆盖），`useAbilitiesModel` 传入 `i18n.language`；中文模式实测显示「简历定制 / 代码库迁移与重构 / 求是方法论 / Kali Linux / Pocock 工程流」及中文简介，英文模式显示英文标题与简介。回归测试见 `local-ability-presentation.test.ts`。
 
 ### 36. zread 1.0.2（MCP）
 
 - 结论：**已导入并登记目录；连接验证被凭据阻塞。**
 - 形态：远程 HTTP MCP（`https://api.z.ai/api/mcp/zread/mcp`），单一必需参数 `Authorization`（`Bearer {value}`，secret 标记，helpUrl 指向 Z.ai 控制台），`browserAuth:false`。目录条目 type=mcp、分类 Development、author Youth；`node scripts/marketplace.mjs check` 与市场测试通过。
 - 未做真实连接：需要用户的 Z.ai API Key（GLM Coding Plan），自动化不得读取或代填凭据；用户在“扩展中心 → MCP → Zread”里粘贴 Key 后即可让 Agent 查询任意公开 GitHub 仓库。
+
+
+## 能力详情工作台入口与技能双语展示（2026-12-26，市场仓库 + 主仓库）
+
+### 左侧菜单插件的能力详情「打开工作台」入口
+
+为所有注册 `ui.slot.workspace-view` 的插件统一在能力详情页补充入口（`ui.slot.ability-detail`，卡片标题/说明/按钮由插件 `locales/en.json` / `locales/zh.json` 提供，跟随宿主语言；未安装或停用时按钮禁用）。入口与左侧菜单的 workspace-view 指向同一页面，用户从扩展中心详情可直接跳转，无需记住左侧入口名称。共更新 9 个插件并分别升 patch 版本、打包 canonical artifact 写入 dev：
+
+| 插件 | 新版本 | 详情入口 id | 打开的工作区路由 |
+| --- | --- | --- | --- |
+| magpie | 0.4.5 | magpie-workbench-entry | `#/workspace/magpie/gateway` |
+| todesk | 0.4.21 | todesk-workbench-entry | `#/workspace/todesk/console` |
+| free-model-gateway | 0.0.15 | free-model-gateway-workbench-entry | `#/workspace/free-model-gateway/gateway` |
+| gitlab-workbench | 0.28.3 | gitlab-workbench-workbench-entry | `#/workspace/gitlab-workbench/gitlab` |
+| shimo-reader | 1.0.31 | shimo-reader-workbench-entry | `#/workspace/shimo-reader/reader` |
+| gh-workbench | 0.3.2 | gh-workbench-workbench-entry | `#/workspace/gh-workbench/workbench` |
+| ppt-toolbox | 0.4.13 | ppt-toolbox-workbench-entry | `#/workspace/ppt-toolbox/deckboard` |
+| hongguo-player | 0.1.6 | hongguo-player-workbench-entry | `#/workspace/hongguo-player/console` |
+| vetta-memory | 0.1.6 | vetta-memory-workbench-entry | `#/workspace/vetta-memory/memory` |
+
+- 实现：每个插件新增 `src/ability-entry.tsx`，由 `activate` 注册 detail slot（`shimo` 的 bundle member 版本、`package.json`/`package-lock.json` 同步到 1.0.31；`hongguo-player` 模块级保存 disposable 并在 `deactivate` 释放；`gh/gitlab/vetta-memory/ppt` 在现有 disposables 中条件注册）。
+- 验证：9 个插件 `tsc`、单元测试（magpie 147+4 skipped、todesk 100、free-model-gateway 44、gitlab 214、shimo 42、gh 83、ppt 51、hongguo 25、vetta-memory 58）与构建全部通过；市场 `check` 通过，`node --test tests/*.test.mjs` 119/119；canonical artifact 全部重打包并写入 dev。重启 dev Electron 后，扩展中心详情页逐个点击入口：中英文各 9/9 均显示正确标签且跳转到对应工作区路由；截图存证（ignored）`docs/assets-local/ability-workbench-entry-zh.png`。
+
+### 已安装技能名称/简介跟随宿主语言
+
+- 问题：新导入的 5 个技能在中文界面显示中文简介但标题为英文；本地技能名称来自 `skills-manifest.json` 的单语言 alias，不随宿主语言切换。
+- 修复：五个技能包 `ability.json` 补齐英文规范名 + 中文 `detail.i18n.zh` 名称/简介，并同步 `SKILL.md`、目录与 dev 包版本（patch 升级，保证市场发布能识别变更）；宿主 `withLocalAbilityPresentation` 以 `detail.i18n[locale]` 覆盖已安装技能的 title/description，未命中译文时保持原显示名；`useAbilitiesModel` 依赖 `i18n.language`。
+- 验证：宿主 `check:quick`、`test:impact`（37 文件 264 测试）通过；桌面 `tsc --noEmit` 无本次相关错误（仅历史 release/win-unpacked 预存报错）；dev 切换中文实测个人页显示「简历定制 / 代码库迁移与重构 / 求是方法论 / Kali Linux / Pocock 工程流」与中文简介，切回英文显示英文名/简介；截图 `docs/assets-local/skills-localized-zh.png`。
 
 
 ## 上游版本核查与更新（2026-12-26）

@@ -10,7 +10,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 1 | web-element-picker 0.3.16 | 自研（Youth/Astravia 原创，React/Vite 插件；仅声明 Apache-2.0） | — | 无开源仓库 | 不适用 |
 | 2 | dbx-pro 0.4.103 | 引擎 dbx-mcp：`maomaochong-ai/dbx`（插件 UI/BFF 自研） | dbx-mcp `0.4.106`（`runtime-lock.json` 钉二进制 sha256） | tag `dbx-mcp-astravia-v0.4.106`（2026-10-04） | 已是最新 |
-| 3 | free-model-gateway 0.0.14 | `Ebony-Vinyl/dsh-our-free-model` | v3.2.6 | v3.2.6（2026-12-25） | 已是最新（本轮早前从 Astravia 0.0.13 升上来） |
+| 3 | free-model-gateway 0.0.15 | `Ebony-Vinyl/dsh-our-free-model` | v3.2.6 | v3.2.6（2026-12-25） | 已是最新（本轮早前从 Astravia 0.0.13 升上来） |
 | 4 | open-ai-canvas 0.1.103 | `ddcat-ai/open-ai-canvas` | v1.9.2 | v1.9.2（2026-12-25） | 已是最新（本轮早前从 Astravia 1.9.0 升上来） |
 | 5 | strix 1.7.5 | `usestrix/strix` | 独立 TS 重实现，README 标基线对齐上游 0.7.0 的界面/工具面，服务 runtime 0.5.0 | v1.8.1（2026-12-11） | **需人工**（重实现不是 vendored 源码，无 pin 可抬；0.7→1.8 的差异需按上游发布说明逐项移植） |
 | 6 | video-downloader **2.7.8**（service 2.7.2） | 引擎 `yt-dlp/yt-dlp` + `eugeneware/ffmpeg-static` | yt-dlp `2026.08.19`；ffmpeg-static `b6.1.1` | yt-dlp `2026.12.12`（2026-12-22）；ffmpeg-static `b6.1.1` | **已更新** yt-dlp → 2026.12.12（ffmpeg 已最新）；并修复旧引擎文件不会被新 pin 替换的缺陷 |
@@ -33,16 +33,16 @@
 | 23 | materialcraft **0.0.29** | `storytold/materialcraft` | 0.1.0 | 0.5.0 | **已更新** |
 | 24 | craft-anything **0.0.31** | `storytold/craft-anything` | 0.3.0 | 0.7.0 | **已更新** |
 | 25 | boardmix 0.1.1 | Boardmix 专有白板（boardmix.cn）嵌入 | — | 专有服务，无开源版本 | 不适用 |
-| 26 | magpie 0.4.4 | 对接本机网关 `yetone/magpie`（MIT；插件运行时按 release feed 安装官方 CLI 并校验 sha256，不内嵌固定版本） | 无固定 pin | v0.1.7672（2026-12-25） | 不适用（跟随网关 release feed） |
-| 27 | todesk 0.4.20 | ToDesk 专有远控（插件代码 MIT） | — | 专有服务 | 不适用 |
+| 26 | magpie 0.4.5 | 对接本机网关 `yetone/magpie`（MIT；插件运行时按 release feed 安装官方 CLI 并校验 sha256，不内嵌固定版本） | 无固定 pin | v0.1.7672（2026-12-25） | 不适用（跟随网关 release feed） |
+| 27 | todesk 0.4.21 | ToDesk 专有远控（插件代码 MIT） | — | 专有服务 | 不适用 |
 | 28 | logocreator 0.18.1 | 参考 `Nutlope/logocreator`（非 fork、不共用源码，仅图标取自上游）；本地矢量引擎自研 | 无 pin | 上游无 release（最近 push 2026-10-23） | 不适用（独立实现） |
-| 29 | gitlab-workbench 0.28.2 | 自研面板，依赖 GitLab REST API + 可选 `glab` CLI | 无 pin | 外部 API/CLI | 不适用 |
+| 29 | gitlab-workbench 0.28.3 | 自研面板，依赖 GitLab REST API + 可选 `glab` CLI | 无 pin | 外部 API/CLI | 不适用 |
 | 30 | viral-topic-distill 0.2.84 | skill/模板改写自 Popost（CLIPCAT AI LTD，Popost License）+ 数据源 `lonely-dance-lab/viral-topic-distill`（MIT） | 未记录上游 pin | Popost v4.6.34（2026-12-24）；数据源 HEAD `819fabae`（2026-12-24） | **需人工**（无 pin/同步脚本，上游有更新但需人工移植） |
-| 31 | tailored-resume-generator 1.0.3 | 来自本地技能集合（无仓库/许可声明，NOTICE 已注明） | 无 | 无可查上游 | 不适用 |
-| 32 | codebase-migration-refactor 1.0.7 | 同上（本地技能集合，自行采用 MIT） | 无 | 无可查上游 | 不适用 |
-| 33 | kali-linux 0.1.5 | 文档库派生自 `x-glacier/kali-pentest`（Apache-2.0）+ 官方 Kali Linux 镜像 | `43138c5` | `43138c5e`（2026-06-25，仍为 HEAD） | 已是最新（镜像随 kali-rolling 滚动） |
-| 34 | qiushi-skill 2.5.4 | `HughYau/qiushi-skill`（MIT） | commit `5ace7173`（v2.0.0） | HEAD `d25b9a46`（5 commits ahead）；release tag v1.4.0 | 内容已是最新：5 个 commits 仅改 README/站点并删除 docs 配图，`skills/` 方法论正文零变化，保持现 pin |
-| 35 | mattpocock-skills **1.1.0** | `mattpocock/skills`（MIT） | commit `4ae2317`（2026-10-31） | tag v1.3.2 `d1478fcb`（2026-12-23） | **已更新**：同步 6 个变化文件、移除上游已删的 software-factory 模块（39→38），更新路由/详情/台账 |
+| 31 | tailored-resume-generator 1.0.4 | 来自本地技能集合（无仓库/许可声明，NOTICE 已注明） | 无 | 无可查上游 | 不适用 |
+| 32 | codebase-migration-refactor 1.0.8 | 同上（本地技能集合，自行采用 MIT） | 无 | 无可查上游 | 不适用 |
+| 33 | kali-linux 0.1.6 | 文档库派生自 `x-glacier/kali-pentest`（Apache-2.0）+ 官方 Kali Linux 镜像 | `43138c5` | `43138c5e`（2026-06-25，仍为 HEAD） | 已是最新（镜像随 kali-rolling 滚动） |
+| 34 | qiushi-skill 2.5.5 | `HughYau/qiushi-skill`（MIT） | commit `5ace7173`（v2.0.0） | HEAD `d25b9a46`（5 commits ahead）；release tag v1.4.0 | 内容已是最新：5 个 commits 仅改 README/站点并删除 docs 配图，`skills/` 方法论正文零变化，保持现 pin |
+| 35 | mattpocock-skills **1.1.1** | `mattpocock/skills`（MIT） | commit `4ae2317`（2026-10-31） | tag v1.3.2 `d1478fcb`（2026-12-23） | **已更新**：同步 6 个变化文件、移除上游已删的 software-factory 模块（39→38），更新路由/详情/台账 |
 | 36 | zread 1.0.2 | Z.ai 托管 MCP（zread.ai） | config 1.0.2 | 托管服务，无开源版本 | 不适用（需用户 Z.ai API Key） |
 
 ## 二、本次更新的落盘与验证
@@ -54,7 +54,8 @@
   - dev 实测：runtime 2.7.2 启动后自动把 `data/bin/yt-dlp.exe` 从 2026.08.19（17.8MB）换为 2026.12.12（23.6MB），`/health` 返回 `version:"2.7.2"`、`ytdlp.version:"2026.12.12"`，`yt-dlp.exe --version` 实测一致。
 - **craft 家族更新细节**：逐个按上游最新 release 更新 `payload/manifest.json`（release/commit/asset/sha256，digest 取 GitHub release asset digest，并在 `build-craft-web.mjs` 中再次对上游 `SHA256SUMS.txt` 校验），重下 web、重建 Vite、重打 canonical artifact；插件 wrapper patch 版本 +1，目录/ability 同步。除 vectorcraft 外包体 11–48MB 均 < 50MB。
 - **excalidraw 更新细节**：上游已从 yarn 切到 pnpm（`packageManager: pnpm@11.28.12`），旧 recipe 在 Windows 因 `npx`/`pnpm` 提升策略失败；recipe 改为按 lockfile 选 pnpm/yarn、用 Node 直接跑 `vite.js`、兼容 pnpm 非提升依赖路径；`recipeVersion` 2→3；从 `c2afe49b` 重建 20.5MB 站点并打包（16.7MB），dev 标签页实测加载选中。
-- **mattpocock-skills 更新细节**：`references/` 同步上游 v1.3.2（6 个文件差异；`in-progress/software-factory` 上游已删除，本包移除并同步路由表 39→38），版本 1.0.9→1.1.0，dev 目录与 `skills-manifest.json` 同步。
+- **mattpocock-skills 更新细节**：`references/` 同步上游 v1.3.2（6 个文件差异；`in-progress/software-factory` 上游已删除，本包移除并同步路由表 39→38），版本 1.0.9→1.1.0；2026-12-26 技能双语元数据更新再升 1.1.1，dev 目录与 `skills-manifest.json` 同步。
+- **双语元数据与详情入口 patch**：5 个技能补齐 `detail.i18n.zh` 并各升一个 patch（1.0.4 / 1.0.8 / 0.1.6 / 2.5.5 / 1.1.1）；8 个注册 workspace-view 的插件加详情页「打开工作台」入口并升 patch（magpie 0.4.5、todesk 0.4.21、free-model-gateway 0.0.15、gitlab-workbench 0.28.3、shimo-reader 1.0.31、gh-workbench 0.3.2、ppt-toolbox 0.4.13、hongguo-player 0.1.6、vetta-memory 0.1.6，共 9 个，详见验证记录新增章节）。
 - **仓库整理**：历次提交把 craft/excalidraw 的 `web/` 构建产物误纳入 git（274 文件 248MB）；本次按上游“web/ 不入库、构建时下载校验”的约定全部取消跟踪并依赖 `.gitignore`，后续提交不再携带站点字节。
 - 市场 `node scripts/marketplace.mjs check` 与 `node --test tests/*.test.mjs` 全部通过（118/118）。
 
