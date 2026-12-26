@@ -102,7 +102,13 @@ async function call(baseUrl, path, { method = "POST", body, token: authToken = T
 	return { status: response.status, ...(await response.json()) };
 }
 
-describe("dbx-pro engine bridge (headless E2E)", () => {
+// dbx-pro 只随包分发 darwin-arm64 / darwin-x64 / win32-x64 的 dbx-mcp 二进制；
+// Linux CI 没有可执行的引擎，跳过需要真实子进程的 E2E 套件，避免把平台缺失当成产品失败。
+const ENGINE_PLATFORM_SUPPORTED = ["darwin-arm64", "darwin-x64", "win32-x64"].includes(
+	`${process.platform}-${process.arch}`,
+);
+
+describe("dbx-pro engine bridge (headless E2E)", { skip: !ENGINE_PLATFORM_SUPPORTED }, () => {
 	let engine;
 	let dataDir;
 
