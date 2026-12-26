@@ -39,8 +39,10 @@ describe("the packaged service", () => {
   });
 
   it("injects the browser dashboard theme after the vendor stylesheet without touching its logic", () => {
-    const theme = readFileSync(resolve(root, "service/web-ui-theme.css"), "utf8");
-    const enhance = readFileSync(resolve(root, "service/web-ui-enhance.js"), "utf8");
+    // Working trees on Windows may check these out as CRLF while the archive is
+    // built from normalized LF text; compare in the archive's normalized form.
+    const theme = readFileSync(resolve(root, "service/web-ui-theme.css"), "utf8").replace(/\r\n/g, "\n");
+    const enhance = readFileSync(resolve(root, "service/web-ui-enhance.js"), "utf8").replace(/\r\n/g, "\n");
     expect(theme).toContain("Browser dashboard visual layer");
     expect(theme).not.toMatch(/[`]|\$\{/u);
     expect(enhance).not.toMatch(/[`\\]|\$\{|<\/script/iu);

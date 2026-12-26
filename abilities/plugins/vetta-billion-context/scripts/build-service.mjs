@@ -53,7 +53,9 @@ const WEB_STYLE_MARKER = "<style>${WEB_STYLES}</style>";
 const WEB_CLIENT_MARKER = "<script>${WEB_CLIENT}</script>";
 
 function injectWebTheme(entries) {
-  const css = readFileSync(webThemePath, "utf8");
+  // Normalize line endings so the archive built on Windows matches the LF checkout
+  // used by Linux CI and by the package contract test.
+  const css = readFileSync(webThemePath, "utf8").replace(/\r\n/g, "\n");
   if (css.includes("`") || css.includes("${")) {
     throw new Error("service/web-ui-theme.css must not contain backticks or ${ because it is spliced into a template literal");
   }
@@ -73,7 +75,7 @@ function injectWebTheme(entries) {
 }
 
 function injectWebEnhance(entries) {
-  const js = readFileSync(webEnhancePath, "utf8");
+  const js = readFileSync(webEnhancePath, "utf8").replace(/\r\n/g, "\n");
   if (js.includes("`") || js.includes("${") || js.includes("\\") || /<\/script/iu.test(js)) {
     throw new Error("service/web-ui-enhance.js must not contain backticks, ${, backslashes or </script because it is spliced into a template literal");
   }
