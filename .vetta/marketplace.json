@@ -3817,73 +3817,6 @@
     },
     {
       "type": "plugin",
-      "slug": "deckcraft",
-      "name": "DeckCraft",
-      "description": "Build slide decks inside Youth — the upstream DeckCraft editor, with themes, layouts, shapes, charts, transitions and PowerPoint export.",
-      "version": "0.0.28",
-      "configVersion": 1,
-      "license": "MIT OR Apache-2.0",
-      "author": "Youth",
-      "category": "Office & Business",
-      "categoryI18n": {
-        "zh": "办公与业务",
-        "en": "Office & Business"
-      },
-      "tags": [
-        "slides",
-        "presentation",
-        "pptx",
-        "deck",
-        "charts"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "DeckCraft",
-            "description": "在 Youth 里做演示文稿——上游 DeckCraft 编辑器，带主题、版式、形状、图表、转场动画与 PowerPoint 导出。",
-            "tags": [
-              "演示文稿",
-              "幻灯片",
-              "PPTX",
-              "图表"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/deckcraft"
-      },
-      "releases": [
-        {
-          "version": "0.0.28",
-          "minAppVersion": "0.5.59",
-          "pluginApiVersion": "^2.4.0",
-          "permissions": [
-            "ui.slot.activity-tab",
-            "fs.read",
-            "fs.write",
-            "storage.read",
-            "storage.write",
-            "workspace.read",
-            "agent.tools.register",
-            "agent.toolHandler.execute",
-            "agent.skills.control",
-            "ui.shortcuts.register",
-            "ui.slot.input-action",
-            "ui.slot.tool-call",
-            "agent.session.read",
-            "agent.session.write"
-          ],
-          "commands": [],
-          "artifact": {
-            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-deckcraft/deckcraft-0.0.28.vettapkg",
-            "sha256": "fdc693718ad0f31a385468b005c89fb7e4b60207614e481116c8393d3dd2bd5c"
-          }
-        }
-      ]
-    },
-    {
-      "type": "plugin",
       "slug": "figcraft",
       "name": "FigCraft",
       "description": "Design interfaces and prototypes inside Youth — the upstream FigCraft editor, with frames, auto layout, components and variants, variables and click-through prototypes.",
@@ -5149,5 +5082,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.28-3"
+  "marketplaceVersion": "2026.12.28-4"
 }
