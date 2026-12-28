@@ -1897,46 +1897,6 @@
     },
     {
       "type": "plugin",
-      "slug": "deckcraft",
-      "name": "DeckCraft",
-      "description": "Build slide decks inside Youth — the upstream DeckCraft editor, with themes, layouts, shapes, charts, transitions and PowerPoint export.",
-      "version": "0.0.28",
-      "configVersion": 1,
-      "license": "MIT OR Apache-2.0",
-      "author": "Youth",
-      "category": "Office & Business",
-      "categoryI18n": {
-        "zh": "办公与业务",
-        "en": "Office & Business"
-      },
-      "tags": [
-        "slides",
-        "presentation",
-        "pptx",
-        "deck",
-        "charts"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "DeckCraft",
-            "description": "在 Youth 里做演示文稿——上游 DeckCraft 编辑器，带主题、版式、形状、图表、转场动画与 PowerPoint 导出。",
-            "tags": [
-              "演示文稿",
-              "幻灯片",
-              "PPTX",
-              "图表"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/deckcraft"
-      },
-      "minAppVersion": "0.5.59"
-    },
-    {
-      "type": "plugin",
       "slug": "figcraft",
       "name": "FigCraft",
       "description": "Design interfaces and prototypes inside Youth — the upstream FigCraft editor, with frames, auto layout, components and variants, variables and click-through prototypes.",
