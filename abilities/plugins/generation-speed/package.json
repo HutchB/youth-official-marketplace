@@ -1,6 +1,6 @@
 {
   "name": "@vetta-marketplace/generation-speed",
-  "version": "0.3.26",
+  "version": "0.3.27",
   "private": true,
   "type": "module",
   "scripts": {

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "generation-speed",
-  "version": "0.3.26",
+  "version": "0.3.27",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -20,7 +20,7 @@
     "i18n": {
       "zh": {
         "name": "回复增强",
-        "description": "最新一轮回复下方的一行：生成速度、token 用量与本轮读过的网页。",
+        "description": "输入框上方的紧凑胶囊：生成速度、本轮 token 数与读过的网页，点开看详情。",
         "tags": [
           "速度",
           "tok/s",

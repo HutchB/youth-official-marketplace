@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { formatDuration, formatSpeed, formatTokens } from "../shared/formatters/metric-format";
-import { isSnapshotStale, STALE_BEFORE_FIRST_TOKEN_MS, STALE_STREAMING_MS, toSpeedReadout } from "../domain/speed-readout";
+import {
+	formatCompactTokens,
+	formatDuration,
+	formatSpeed,
+	formatTokens,
+} from "../shared/formatters/metric-format";
+import {
+	isSnapshotStale,
+	STALE_BEFORE_FIRST_TOKEN_MS,
+	STALE_STREAMING_MS,
+	toSpeedReadout,
+} from "../domain/speed-readout";
 import { makeCall, makeSnapshot, makeTurn } from "./metrics-fixtures";
 
 describe("toSpeedReadout", () => {
@@ -53,6 +63,7 @@ describe("toSpeedReadout", () => {
 		expect(toSpeedReadout(makeSnapshot({ call: null }))?.state).toBe("empty");
 	});
 });
+
 
 describe("isSnapshotStale", () => {
 	const streaming = (firstTokenAt: number | null) =>
@@ -113,5 +124,14 @@ describe("formatters", () => {
 		expect(formatDuration(null)).toBe("—");
 		expect(formatTokens(1500)).toBe("1,500");
 		expect(formatTokens(12_345, true)).toBe("≈12.3k");
+	});
+
+	it("formats compact token counts for the status capsule", () => {
+		expect(formatCompactTokens(900, true)).toBe("≈900");
+		expect(formatCompactTokens(1384, true)).toBe("≈1.4k");
+		expect(formatCompactTokens(9999, false)).toBe("10.0k");
+		expect(formatCompactTokens(12_345, true)).toBe("≈12.3k");
+		expect(formatCompactTokens(128_000, false)).toBe("128k");
+		expect(formatCompactTokens(null, true)).toBe("—");
 	});
 });

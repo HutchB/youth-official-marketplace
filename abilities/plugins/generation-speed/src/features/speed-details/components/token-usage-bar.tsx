@@ -1,7 +1,7 @@
 import type { GenerationTokenUsage } from "@vetta-org/plugin-sdk";
 import { formatTokens } from "../../../shared/formatters/metric-format";
 
-/** 颜色写成内联值：对话框在插件样式作用域之外。 */
+/** 颜色写成内联值：浮层在插件样式作用域之外。 */
 const SEGMENTS = [
 	{ key: "input", color: "#0ea5e9" },
 	{ key: "cacheRead", color: "#10b981" },

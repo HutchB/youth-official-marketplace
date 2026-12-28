@@ -1,6 +1,6 @@
 {
 	"plugin.name": "Reply Enhancement",
-	"plugin.description": "A heads-up line under the latest reply: generation speed in tok/s, the token counts the provider reported and the pages this turn read, with details one click away.",
+	"plugin.description": "A compact capsule above the input: live generation speed in tok/s and this turn's tokens. Click for the speed trend, provider token counts and the pages this turn read.",
 	"readout.waiting": "Waiting…",
 	"readout.stale": "No live reading",
 	"readout.ended": "Turn ended",
@@ -20,9 +20,7 @@
 	"metric.cacheRead": "Cache read",
 	"metric.cacheWrite": "Cache write",
 	"metric.model": "Model",
-	"card.firstToken": "first token {{value}}",
-	"card.output": "{{value}} output tokens",
-	"card.calls": "{{value}} model calls",
+	"capsule.tokens": "{{value}} tok",
 	"card.openDetails": "View generation details",
 	"details.title": "Reply details",
 	"details.liveSpeed": "Live speed · last 2 seconds",
@@ -40,12 +38,10 @@
 	"details.speedEmpty": "No generation in this conversation yet.",
 	"tab.speed": "Speed",
 	"tab.sources": "Sources {{count}}",
-	"sources.showAll": "All {{count}} sources",
 	"sources.empty": "This reply has no linked or fetched pages.",
 	"sources.summary": "{{count}} sources from the latest reply",
 	"sources.copyMarkdown": "Copy as Markdown",
 	"sources.copied": "Copied",
 	"sources.originReply": "Cited",
-	"sources.originFetched": "Opened by tool",
-	"sources.collapsed": "{{site}} and {{count}} sources in total"
+	"sources.originFetched": "Opened by tool"
 }

@@ -4,11 +4,11 @@
 		{
 			"type": "hero",
 			"eyebrow": "Reply Enhancement",
-			"title": "A quiet line under every reply: how fast it wrote, and what it read",
-			"description": "Under the latest reply, one line shows the generation speed in tok/s and the sources behind the answer. Click a site icon to open it in your browser, or open the details for latency, a speed trend, the token counts the provider reported and a copyable source list.",
+			"title": "A compact capsule above the input: how fast it writes, and what it read",
+			"description": "Sitting with the status capsules above the input, one compact badge shows the generation speed in tok/s and this turn's tokens. Click it for a floating panel with the live trend, latency, provider token counts and a copyable source list; sources and site icons stay in that panel instead of crowding the capsule.",
 			"badges": [
 				"Live tok/s",
-				"Site icons",
+				"Compact status capsule",
 				"Copyable sources",
 				"Nothing to configure"
 			]
@@ -19,7 +19,7 @@
 				"template": "chat-over-canvas",
 				"canvas": "generic",
 				"user_prompt": "Which container queries are safe in production?",
-				"assistant_reply": "≈118 tok/s · first token 0.8 s · 3 sources · caniuse"
+				"assistant_reply": "≈118 tok/s · 1.4k tok · 3 sources in details"
 			}
 		},
 		{
@@ -29,17 +29,17 @@
 				{
 					"icon": "solar:speedometer-max-linear",
 					"title": "Live while it writes",
-					"description": "See the speed of the last two seconds and what the model is doing: waiting for the first token, writing the reply, writing tool arguments or running tools."
+					"description": "One narrow capsule beside todos and subagents: smoothed speed from the last two seconds and the turn's token count. The phase stays in the tooltip and details, so the capsule never widens or jumps."
 				},
 				{
 					"icon": "solar:flag-linear",
 					"title": "Settles when it's done",
-					"description": "When the turn ends the line switches to the turn average, with tool execution time taken out of the denominator."
+					"description": "When the turn ends the capsule switches to the turn average and output tokens, with tool execution time taken out of the denominator."
 				},
 				{
 					"icon": "solar:chart-2-linear",
-					"title": "Details in one click",
-					"description": "A steady side-by-side panel: live trend, first-token latency, call and turn averages, generation time and how many model calls the turn took."
+					"title": "Details above the capsule",
+					"description": "Click to open a floating panel above the input: live trend, first-token latency, call and turn averages, generation time and how many model calls the turn took."
 				},
 				{
 					"icon": "solar:shield-check-linear",
@@ -54,18 +54,18 @@
 			"items": [
 				{
 					"icon": "solar:link-round-linear",
-					"title": "Up to three, spelled out",
-					"description": "Few sources: show each site with its own icon and domain. More than three: stack the icons and summarise as “caniuse.com and 4 sources”."
+					"title": "Inside the panel, not the capsule",
+					"description": "Sources stay out of the collapsed capsule so it shares the status row with todos, commands and subagents without crowding it. Open the details to see every cited link and page a tool fetched."
 				},
 				{
 					"icon": "solar:square-arrow-right-up-linear",
 					"title": "Opens where you expect",
-					"description": "Click a site icon and the page opens in your default browser, not in a side panel."
+					"description": "Click a source and the page opens in your default browser, not in a side panel."
 				},
 				{
 					"icon": "solar:copy-linear",
 					"title": "Copy as Markdown",
-					"description": "The details list every source with its title and whether the reply cited it or a tool opened it — copy all of them as a numbered Markdown list."
+					"description": "The sources tab lists every source with its title and whether the reply cited it or a tool opened it — copy all of them as a numbered Markdown list."
 				},
 				{
 					"icon": "solar:shield-keyhole-linear",
@@ -106,15 +106,15 @@
 			"items": [
 				{
 					"title": "Install Reply Enhancement",
-					"description": "Nothing to configure and no account to connect. It appears under the latest reply in regular and project conversations."
+					"description": "Nothing to configure and no account to connect. Its capsule appears in the status row above the input in regular and project conversations."
 				},
 				{
 					"title": "Chat as usual",
-					"description": "The speed line fills in while the model writes and settles when the turn ends; sites it read show up next to it."
+					"description": "The capsule fills in while the model writes and settles when the turn ends, staying as narrow as the other status capsules."
 				},
 				{
 					"title": "Click what you need",
-					"description": "A site icon opens that page; the line itself opens the details with the trend and the full source list."
+					"description": "The capsule opens the floating details above the input; switch to the Sources tab to open a page or copy the whole list."
 				}
 			]
 		},

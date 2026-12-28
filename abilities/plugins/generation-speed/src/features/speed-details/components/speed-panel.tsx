@@ -1,18 +1,19 @@
 import { useTranslation, type GenerationMetricsSnapshot } from "@vetta-org/plugin-sdk";
 import { toSpeedReadout } from "../../../domain/speed-readout";
 import { formatDuration, formatSpeed, formatTokens } from "../../../shared/formatters/metric-format";
+import { useSmoothedSpeed } from "../../turn-summary/hooks/use-smoothed-speed";
 import type { SpeedSample } from "../../turn-summary/hooks/use-speed-history";
 import { SpeedSparkline } from "./speed-sparkline";
 import { StatTile } from "./stat-tile";
 import { TokenUsageBar } from "./token-usage-bar";
 
-const LEFT_COLUMN_WIDTH = 250;
-const SPARKLINE_HEIGHT = 120;
+const LEFT_COLUMN_WIDTH = 216;
+const SPARKLINE_HEIGHT = 100;
 
 /**
- * 详情对话框的「速度」页：左侧大号速度与走势，右侧指标与 token 构成。
+ * 详情浮层的「速度」页：左侧大号速度与走势，右侧指标与 token 构成。
  * 所有区块始终占位（没有数据显示「—」或占位文字），数据变化只改文字不改布局。
- * 对话框挂在 body 上：只用宿主全局样式已有的类名，尺寸与颜色写成内联值。
+ * 浮层挂在 body 上：只用宿主全局样式已有的类名，尺寸与颜色写成内联值。
  */
 export function SpeedPanel({
 	snapshot,
@@ -25,6 +26,8 @@ export function SpeedPanel({
 }) {
 	const { t } = useTranslation();
 	const readout = toSpeedReadout(snapshot);
+	const live = readout?.state === "live" && !stale;
+	const smoothedLive = useSmoothedSpeed(live ? (readout?.tokensPerSecond ?? null) : null, live);
 	const { call, turn } = snapshot;
 	if (!readout || !call) {
 		return (
@@ -34,12 +37,11 @@ export function SpeedPanel({
 		);
 	}
 
-	const live = readout.state === "live" && !stale;
 	const running = turn?.status === "running" && !stale;
-	// 大号速度：生成中看最近 2 秒（始终估算），轮次结束后看整轮平均，其余看本次调用平均。
+	// 大号速度：生成中看最近 2 秒（始终估算，按 500ms 平滑），轮次结束后看整轮平均，其余看本次调用平均。
 	// 停更时同样退到结算值：详情页在会话结束后应当显示最终数字，而不是一片横杠。
 	const hero = live
-		? { value: readout.tokensPerSecond, approximate: true, caption: t("details.liveSpeed") }
+		? { value: smoothedLive, approximate: true, caption: t("details.liveSpeed") }
 		: turn && !running
 			? { value: turn.tokensPerSecond, approximate: turn.estimated, caption: t("details.turnAverage") }
 			: stale
@@ -63,8 +65,8 @@ export function SpeedPanel({
 
 	return (
 		<div
-			className="h-full min-h-0 gap-6 overflow-hidden"
-			style={{ display: "grid", gridTemplateColumns: `${LEFT_COLUMN_WIDTH}px minmax(0, 1fr)` }}
+			className="h-full min-h-0 overflow-hidden"
+			style={{ display: "grid", gridTemplateColumns: `${LEFT_COLUMN_WIDTH}px minmax(0, 1fr)`, columnGap: 16 }}
 		>
 			<section className="flex min-w-0 flex-col gap-3">
 				<div className="flex flex-col gap-1">

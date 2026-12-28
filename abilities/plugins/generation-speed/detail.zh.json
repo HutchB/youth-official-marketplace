@@ -4,11 +4,11 @@
 		{
 			"type": "hero",
 			"eyebrow": "回复增强",
-			"title": "每条回复下面一行：它写得多快，又读了什么",
-			"description": "最新一轮回复下方只占一行：生成速度（tok/s）和这一轮回答用到的来源。点站点图标在浏览器里打开，点这一行看首字延迟、速度走势，也能把来源整份复制走。",
+			"title": "输入框上方的一枚紧凑胶囊：它写得多快，又读了什么",
+			"description": "和待办、子代理等状态胶囊并排放在输入框上方：一枚紧凑胶囊只显示生成速度（tok/s）与本轮 token 数。点开在上方展开浮层，看实时走势、首字延迟、服务商上报的 token 用量和可复制的来源列表；来源与站点图标收在浮层里，不挤占胶囊宽度。",
 			"badges": [
 				"实时 tok/s",
-				"站点图标",
+				"紧凑状态胶囊",
 				"来源可复制",
 				"装完即用"
 			]
@@ -19,7 +19,7 @@
 				"template": "chat-over-canvas",
 				"canvas": "generic",
 				"user_prompt": "容器查询现在能在生产环境用了吗？",
-				"assistant_reply": "118 tok/s · 首字 0.8 s · 3 个来源 · caniuse"
+				"assistant_reply": "≈118 tok/s · 1.4k token · 3 个来源见详情"
 			}
 		},
 		{
@@ -29,17 +29,17 @@
 				{
 					"icon": "solar:speedometer-max-linear",
 					"title": "边写边算",
-					"description": "看得到最近两秒的速度，也知道模型此刻在做什么：等首字、写回复、写工具参数，还是在跑工具。"
+					"description": "和待办、子代理并排的一枚窄胶囊：平滑后的最近两秒速度与本轮 token 数。阶段说明收在悬停提示和详情里，胶囊不会忽宽忽窄。"
 				},
 				{
 					"icon": "solar:flag-linear",
 					"title": "结束时结算",
-					"description": "一轮结束后换成整轮平均速度，工具执行的时间不计入分母。"
+					"description": "一轮结束后胶囊换成整轮平均速度与输出 token 数，工具执行的时间不计入分母。"
 				},
 				{
 					"icon": "solar:chart-2-linear",
-					"title": "点开就是详情",
-					"description": "固定尺寸的左右两栏：实时走势、首字延迟、本次与本轮平均、生成耗时，以及这一轮调了几次模型。"
+					"title": "详情在上方展开",
+					"description": "点一下在输入框上方展开浮层：实时走势、首字延迟、本次与本轮平均、生成耗时，以及这一轮调了几次模型。"
 				},
 				{
 					"icon": "solar:shield-check-linear",
@@ -54,18 +54,18 @@
 			"items": [
 				{
 					"icon": "solar:link-round-linear",
-					"title": "三个以内逐个列",
-					"description": "来源少时，每个站点带自己的图标和域名；超过三个就叠起图标，写成「caniuse.com 等 4 个来源」。"
+					"title": "收进详情浮层，不占胶囊",
+					"description": "来源不放进收起态胶囊，让它和待办、命令面板、子代理共用一行也不拥挤。打开详情就能看到回复引用的链接和工具打开过的网页。"
 				},
 				{
 					"icon": "solar:square-arrow-right-up-linear",
 					"title": "在你期待的地方打开",
-					"description": "点站点图标，用系统默认浏览器打开那个页面，不塞进侧边栏。"
+					"description": "点来源条目，用系统默认浏览器打开那个页面，不塞进侧边栏。"
 				},
 				{
 					"icon": "solar:copy-linear",
 					"title": "复制成 Markdown",
-					"description": "详情里列出每个来源的标题，并标明是回复引用的还是工具打开的，可一键复制成编号列表。"
+					"description": "来源页签列出每个来源的标题，并标明是回复引用的还是工具打开的，可一键复制成编号列表。"
 				},
 				{
 					"icon": "solar:shield-keyhole-linear",
@@ -106,15 +106,15 @@
 			"items": [
 				{
 					"title": "从能力市场安装回复增强",
-					"description": "不用配置，也不用连账号。普通会话与项目会话里，它出现在最新一轮回复下方。"
+					"description": "不用配置，也不用连账号。普通会话与项目会话里，它的胶囊出现在输入框上方的状态胶囊行。"
 				},
 				{
 					"title": "照常对话",
-					"description": "模型生成时速度就填进来，一轮结束自动结算；这一轮读过的站点会跟在后面。"
+					"description": "模型生成时胶囊填进速度与 token 数，一轮结束自动结算，宽度和其它状态胶囊一样克制。"
 				},
 				{
 					"title": "点你需要的那处",
-					"description": "点站点图标打开页面；点这一行打开详情，看走势和全部来源。"
+					"description": "点胶囊在上方展开详情；切到来源页签即可打开页面或整份复制。"
 				}
 			]
 		},
