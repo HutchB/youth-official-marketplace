@@ -160,11 +160,13 @@ describe("reply HUD card: compact status capsule", () => {
 		});
 		render(<TurnSpeedCard />);
 		expect(screen.getByText("≈123 tok/s")).toBeTruthy();
-		expect(screen.getByText("≈1.3k tok")).toBeTruthy();
-		// 收起态保持窄：阶段、首字和明细都只在标题/浮层里，不额外占胶囊宽度。
+		expect(screen.getByText("≈1.3k")).toBeTruthy();
+		// 收起态保持窄：阶段、首字和明细都只在标题/浮层里，token 单位也不重复占宽。
 		expect(screen.queryByText("Writing")).toBeNull();
 		expect(screen.queryByText("Writing the reply")).toBeNull();
-		expect(capsule().textContent).toBe("≈123 tok/s≈1.3k tok");
+		expect(capsule().textContent).toBe("≈123 tok/s≈1.3k");
+		expect(capsule().children.length).toBe(3);
+		expect(capsule().title).toContain("≈1.3k tok");
 		expect(capsule().title).toContain("Writing the reply");
 		expect(capsule().title).toContain("View generation details");
 	});
@@ -260,6 +262,8 @@ describe("reply HUD card: compact status capsule", () => {
 		});
 		render(<TurnSpeedCard />);
 		expect(capsule().textContent).toBe("—");
+		// 尚未产出 token 时不渲染 token 槽位，避免在等待首字时预留一段空白宽度。
+		expect(capsule().children.length).toBe(2);
 		expect(capsule().title).toContain("No live reading");
 		expect(capsule().textContent).not.toContain("Waiting");
 	});
@@ -349,7 +353,8 @@ describe("reply HUD card: compact status capsule", () => {
 
 		expect(screen.queryByText("No live reading")).toBeNull();
 		expect(screen.getByText("88.0 tok/s")).toBeTruthy();
-		expect(screen.getByText("118 tok")).toBeTruthy();
+		expect(screen.getByText("118")).toBeTruthy();
+		expect(capsule().title).toContain("118 tok");
 
 		const dialog = await openDetails();
 		expect(dialog.textContent).toContain("Turn ended");
@@ -361,7 +366,7 @@ describe("reply HUD card: compact status capsule", () => {
 		snapshot = makeSnapshot({ turn: makeTurn() });
 		render(<TurnSpeedCard />);
 		expect(screen.getByText("113 tok/s")).toBeTruthy();
-		expect(screen.getByText("900 tok")).toBeTruthy();
+		expect(screen.getByText("900")).toBeTruthy();
 		expect(capsule().title).toContain("Turn completed");
 		expect(screen.queryByText("Idle")).toBeNull();
 	});
@@ -534,7 +539,7 @@ describe("reply HUD card: sources in the details popover", () => {
 			args: { url: "https://solidjs.com" },
 		});
 		render(<TurnSpeedCard />);
-		expect(capsule().textContent).toBe("120 tok/s480 tok");
+		expect(capsule().textContent).toBe("120 tok/s480");
 
 		const dialog = await openDetails();
 		await userEvent.click(screen.getByRole("tab", { name: "Sources 5" }));

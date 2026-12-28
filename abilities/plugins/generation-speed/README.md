@@ -55,8 +55,10 @@ the width, and the y-axis has a floor of 10 tok/s so a nearly idle window still 
 
 The capsule itself is quieter than the raw 250 ms stream: while generating, the live speed is
 smoothed and committed at most every 500 ms (`src/domain/speed-smoothing.ts`), the speed and token
-slots keep fixed minimum widths, and the collapsed capsule shows only the speed icon, speed and a
-compact token count (`≈1.4k tok`). Phase text lives in the tooltip and popover, not in the capsule.
+slots keep compact minimum widths, and the collapsed capsule shows only the speed icon, speed and a
+compact token count (`≈1.4k`; the `tok`/`token` unit stays in the tooltip and popover). The token
+slot is omitted until the turn has output tokens, so a waiting capsule does not reserve empty width.
+Phase text lives in the tooltip and popover, not in the capsule.
 The sources subscription is mounted only while the details popover is open, so while text streams
 the capsule does not re-render or rescan links on every conversation update. The popover still shows
 every sample in the trend chart and exact settled values when the turn ends.

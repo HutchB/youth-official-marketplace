@@ -974,7 +974,7 @@
       "slug": "generation-speed",
       "name": "Reply Enhancement",
       "description": "A compact capsule above the input: live generation speed in tok/s and this turn's tokens, with a floating details panel for the speed trend, provider token counts and the pages this turn read.",
-      "version": "0.3.27",
+      "version": "0.3.28",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",

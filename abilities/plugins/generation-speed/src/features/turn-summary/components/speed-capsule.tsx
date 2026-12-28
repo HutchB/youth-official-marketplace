@@ -11,7 +11,9 @@ import { SpeedIcon } from "./speed-icon";
  *
  * 这一行还会并排显示待办、子代理、命令面板和变更胶囊，所以收起态只保留两个数字：
  * 不放阶段文案、分隔条、来源和首字延迟（这些都在点击后的上方浮层里）。
- * 数字位固定最小宽度，生成中每 500ms 更新一次也不会把胶囊左右撑动。
+ * token 数在收起态只显示紧凑数值，`tok`/`token` 单位留在悬停提示与详情里，避免重复单位撑宽胶囊。
+ * 速度与 token 位保留紧凑的最小宽度，生成中每 500ms 更新一次也不会把胶囊左右撑动；
+ * 没有 token 时不渲染那一格，等待首字阶段也不会预留空白。
  */
 export function SpeedCapsule({
 	snapshot,
@@ -46,7 +48,8 @@ export function SpeedCapsule({
 						: formatSpeed(readout.tokensPerSecond, readout.approximate);
 	const tokenValue = turn ? turn.outputTokens : call.outputTokens;
 	const tokenApproximate = turn ? turn.estimated : call.estimated;
-	const tokenText = tokenValue > 0 ? t("capsule.tokens", { value: formatCompactTokens(tokenValue, tokenApproximate) }) : "";
+	const compactTokens = tokenValue > 0 ? formatCompactTokens(tokenValue, tokenApproximate) : "";
+	const tokenText = compactTokens ? t("capsule.tokens", { value: compactTokens }) : "";
 	const statusText =
 		turn && turn.status !== "running"
 			? t(`turnStatus.${turn.status}`)
@@ -65,20 +68,22 @@ export function SpeedCapsule({
 				size="sm"
 				title={title}
 				data-speed-capsule=""
-				className="h-7 min-w-0 shrink-0 gap-1 rounded-full border-border bg-popover px-2 text-[11px] font-medium text-foreground shadow-sm hover:bg-muted/40 aria-expanded:bg-muted/40"
+				className="h-7 min-w-0 shrink-0 gap-1 rounded-full border-border bg-popover px-1.5 text-[11px] font-medium text-foreground shadow-sm hover:bg-muted/40 aria-expanded:bg-muted/40"
 			>
 				<span
 					aria-hidden="true"
-					className={`flex size-4 shrink-0 items-center justify-center ${live ? "text-sky-500" : "text-muted-foreground"}`}
+					className={`flex size-3.5 shrink-0 items-center justify-center ${live ? "text-sky-500" : "text-muted-foreground"}`}
 				>
 					<SpeedIcon live={live} />
 				</span>
-				<span className="inline-block min-w-16 shrink-0 text-left leading-none font-medium whitespace-nowrap tabular-nums">
+				<span className="inline-block min-w-[3.25rem] shrink-0 text-left leading-none font-medium whitespace-nowrap tabular-nums">
 					{speed}
 				</span>
-				<span className="inline-block min-w-10 shrink-0 text-left leading-none whitespace-nowrap text-muted-foreground tabular-nums">
-					{tokenText}
-				</span>
+				{compactTokens ? (
+					<span className="inline-block min-w-8 shrink-0 text-left leading-none whitespace-nowrap text-muted-foreground tabular-nums">
+						{compactTokens}
+					</span>
+				) : null}
 			</Button>
 		</PopoverTrigger>
 	);
