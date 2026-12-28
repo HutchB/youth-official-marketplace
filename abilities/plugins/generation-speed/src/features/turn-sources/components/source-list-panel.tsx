@@ -2,10 +2,11 @@ import { useTranslation } from "@vetta-org/plugin-sdk";
 import { Button } from "@vetta-org/ui";
 import { useState } from "react";
 import { domainOf, type TurnSource } from "../../../domain/turn-sources";
+import { SiteFavicon } from "../../../shared/components/site-favicon";
 import { copySourcesAsMarkdown, openSource } from "../services/open-source";
 
 /**
- * 详情对话框的「来源」页：编号列表，点击在浏览器打开，可一键复制为 Markdown。
+ * 详情浮层的「来源」页：编号列表，点击在浏览器打开，可一键复制为 Markdown。
  */
 export function SourceListPanel({ sources }: { sources: readonly TurnSource[] }) {
 	const { t } = useTranslation();
@@ -38,8 +39,9 @@ export function SourceListPanel({ sources }: { sources: readonly TurnSource[] })
 							onClick={() => openSource(source.url)}
 							className="flex w-full min-w-0 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left transition-colors hover:bg-accent/40"
 						>
-							<span className="w-5 shrink-0 text-xs tabular-nums text-muted-foreground">{index + 1}</span>
-							<span className="flex min-w-0 flex-1 flex-col">
+<span className="w-5 shrink-0 text-xs tabular-nums text-muted-foreground">{index + 1}</span>
+								<SiteFavicon domain={domainOf(source.url)} className="ring-0" />
+								<span className="flex min-w-0 flex-1 flex-col">
 								<span className="truncate text-sm font-medium text-foreground">
 									{source.title ?? domainOf(source.url)}
 								</span>

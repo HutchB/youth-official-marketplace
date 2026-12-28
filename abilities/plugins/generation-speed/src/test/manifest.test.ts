@@ -18,6 +18,7 @@ describe("plugin identity", () => {
 	it("declares the host API version the metrics hook needs", () => {
 		// `useGenerationMetrics` 是 Plugin API 2.12.0 的导出：写低一档的旧宿主会整个加载失败，
 		// 写高一档又会让旧宿主拒装，所以钉在用到的那一档。
+		// turn card 的 `placement` 是旧宿主会忽略的可选字段（回落到 footer），不需要再抬高门槛。
 		expect(manifest.pluginApiVersion).toBe("^2.12.0");
 	});
 
@@ -60,8 +61,8 @@ describe("locales", () => {
 		for (const key of [
 			"plugin.name",
 			"plugin.description",
+			"capsule.tokens",
 			"card.openDetails",
-			"sources.collapsed",
 		]) {
 			expect(en[key], key).toBeTruthy();
 			expect(zh[key], key).toBeTruthy();

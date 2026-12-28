@@ -1,12 +1,18 @@
 # Reply Enhancement
 
-One line under the latest reply: how fast it is writing (tok/s) and which pages this turn read.
-Click the line for a details panel with the live trend, first-token latency, call and turn averages,
-token counts and a copyable source list. Click a site icon to open that page in your browser.
+A compact capsule in the status row above the input: how fast the model is writing (tok/s) and this
+turn's token count, sharing the row with todos, commands and subagents. Click it to open a floating
+details popover above the input with the live trend, first-token latency, call and turn averages,
+token counts and a copyable source list. Sources stay inside that popover so the collapsed capsule
+never widens.
 
 No account, no key, no configuration. The plugin asks for four permissions and nothing else:
-`ui.slot.turn-card` (the footer card), `agent.session.read` (conversation events and the generation
-metrics), `shell.openExternal` (opening a source) and `network.fetch` (site icons).
+`ui.slot.turn-card` (the composer status capsule), `agent.session.read` (conversation events and the
+generation metrics), `shell.openExternal` (opening a source) and `network.fetch` (site icons).
+
+The capsule is registered with the optional `placement: "composer-status"` turn-card field. A host
+that predates that field ignores it and falls back to the message-list footer; the manifest stays at
+`pluginApiVersion: ^2.12.0`, the tier `useGenerationMetrics` needs.
 
 ## Where the numbers come from
 
@@ -36,9 +42,9 @@ needed by plugins that do not read the conversation), so no extra permission is 
 Two rules the display follows, straight from the host's documented semantics:
 
 - **Never show 0 where there is no value.** `supported: false` (no active conversation, team
-  conversations) hides the row instead of printing zeros; a missing number is `—`.
+  conversations) hides the capsule instead of printing zeros; a missing number is `—`.
 - **Mark what is estimated.** Anything derived from streamed text while a call runs is rendered with
-  `≈`, and the hero figure in the dialog switches back to the exact value the moment `estimated`
+  `≈`, and the hero figure in the popover switches back to the exact value the moment `estimated`
   clears.
 
 The trend chart is sampled from `call.recentTokensPerSecond` on each host push (about every 250 ms
@@ -47,19 +53,30 @@ while generating, including when the model stalls, which is what makes a stall v
 uses the observed span (capped to a 30 s window) so a 5-second reply is not squeezed into one sixth of
 the width, and the y-axis has a floor of 10 tok/s so a nearly idle window still has a readable scale.
 
-`src/features/turn-summary/hooks/use-speed-history.ts` samples; `src/features/speed-details/` renders.
-`src/domain/` holds only what is host-agnostic: the readout state machine and link extraction.
+The capsule itself is quieter than the raw 250 ms stream: while generating, the live speed is
+smoothed and committed at most every 500 ms (`src/domain/speed-smoothing.ts`), the speed and token
+slots keep fixed minimum widths, and the collapsed capsule shows only the speed icon, speed and a
+compact token count (`≈1.4k tok`). Phase text lives in the tooltip and popover, not in the capsule.
+The sources subscription is mounted only while the details popover is open, so while text streams
+the capsule does not re-render or rescan links on every conversation update. The popover still shows
+every sample in the trend chart and exact settled values when the turn ends.
 
-## When the line does not appear
+`src/features/turn-summary/hooks/use-speed-history.ts` samples; `src/features/speed-details/` renders
+the speed tab; `src/features/hud-details/` is the floating popover shell. `src/domain/` holds only
+what is host-agnostic: the readout state machine and link extraction.
+
+## When the capsule does not appear
 
 Check in this order:
 
-1. The renderer console for `[generation-speed] conversation events unavailable` — the sources row
-   needs `agent.session.read`; the speed row does not depend on it.
-2. Whether an element with `data-vetta-plugin-turn-card` exists below the message list. Absent
-   means the host did not mount the card (`ui.slot.turn-card` not granted, or a view that disables it).
+1. The renderer console for `[generation-speed] conversation events unavailable` — the sources tab
+   needs `agent.session.read`; the speed capsule does not depend on it.
+2. Whether an element with `data-vetta-plugin-turn-card` / `data-speed-capsule` exists in the status
+   row above the input. Absent means the host did not mount the card (`ui.slot.turn-card` not granted,
+   or a view that disables it); on hosts without `placement` support the capsule falls back to the
+   message-list footer instead.
 3. Whether `useGenerationMetrics()` returns `supported: true`. Team conversations and conversations
-   with no active session return `false` by design, and the row stays hidden.
+   with no active session return `false` by design, and the capsule stays hidden.
 4. Whether `call` is `null`: before the first model call of a conversation there is nothing to show.
 
 Speed never reads your prompts: it is derived from the text the model streams back. Sources come from
@@ -69,15 +86,16 @@ links in that reply plus URLs the turn's tools opened.
 
 ```text
 src/
-  index.tsx                          activation: turn card + conversation events (sources only)
+  index.tsx                          activation: composer-status turn card + conversation events (sources only)
   domain/
     speed-readout.ts                 snapshot → one readout state
+    speed-smoothing.ts               500 ms smoothed live speed
     turn-sources.ts                  link extraction and merge
   features/
-    turn-summary/                    the HUD line and its speed history
-    speed-details/                   the dialog's speed tab
-    turn-sources/                    source chips, list, favicon resolver
-    hud-details/                     the dialog shell (host UI kit)
+    turn-summary/                    the compact capsule and its speed history
+    speed-details/                   the popover's speed tab
+    turn-sources/                    sources list, favicon resolver
+    hud-details/                     the floating popover shell (host UI kit)
   shared/                            formatters, site favicon
 ```
 

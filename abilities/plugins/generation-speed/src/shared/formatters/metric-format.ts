@@ -19,3 +19,23 @@ export function formatTokens(tokens: number | null, approximate = false): string
 	const text = tokens >= 10_000 ? `${(tokens / 1000).toFixed(1)}k` : Math.round(tokens).toLocaleString("en-US");
 	return `${approximate ? "≈" : ""}${text}`;
 }
+
+/**
+ * 状态胶囊用的紧凑 token 数：一千起就换成 k，尽量只占 3–4 个字符。
+ * 胶囊与待办、子代理等共用一行，不能像详情页那样铺开。
+ */
+export function formatCompactTokens(tokens: number | null, approximate = false): string {
+	if (tokens === null || !Number.isFinite(tokens)) return "—";
+	const rounded = Math.max(0, Math.round(tokens));
+	let text: string;
+	if (rounded < 1000) {
+		text = String(rounded);
+	} else if (rounded >= 100_000) {
+		text = `${Math.round(rounded / 1000)}k`;
+	} else if (rounded >= 10_000) {
+		text = `${(rounded / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+	} else {
+		text = `${(rounded / 1000).toFixed(1)}k`;
+	}
+	return `${approximate ? "≈" : ""}${text}`;
+}

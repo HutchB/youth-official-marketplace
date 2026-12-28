@@ -1,5 +1,5 @@
 import type { GenerationMetricsSnapshot } from "@vetta-org/plugin-sdk";
-import { useEffect, useReducer } from "react";
+import { useEffect } from "react";
 
 export interface SpeedSample {
 	/** 宿主采样时刻（ms）。 */
@@ -51,23 +51,29 @@ export function clearSpeedHistory(): void {
  *
  * 只在卡片挂载期间采样，不做持久化；样本按 `sessionId:turnId` 保留，轮次结束后仍能画出
  * 这一轮的走势（宿主在结束时会清掉自己的近期样本，插件侧必须自己留一份）。
+ *
+ * 本次快照的样本直接并入返回值，落盘写在 effect 里；这样不必再为了把新样本刷上屏
+ * 触发一次额外渲染（宿主每 250ms 推快照时，组件本来就已重渲）。
  */
 export function useSpeedHistory(snapshot: GenerationMetricsSnapshot): readonly SpeedSample[] {
 	const key = `${snapshot.sessionId ?? ""}:${snapshot.turn?.turnId ?? ""}`;
-	const [, bump] = useReducer((count: number) => count + 1, 0);
 
 	const call = snapshot.call;
 	// 只记宿主真给出的瞬时速度；`null` 表示不在生成相位，不打点。0 是真的停顿，照记。
 	const value = call?.recentTokensPerSecond ?? null;
 	const at = snapshot.sampledAt;
+	const stored = samplesByTurn.get(key) ?? [];
+	const samples =
+		value !== null && stored.at(-1)?.at !== at
+			? [...stored, { at, value }].slice(-SPEED_HISTORY_LIMIT)
+			: stored;
 
 	useEffect(() => {
 		if (value === null) return;
 		const current = samplesByTurn.get(key) ?? [];
 		if (current.at(-1)?.at === at) return;
 		remember(key, [...current, { at, value }].slice(-SPEED_HISTORY_LIMIT));
-		bump();
 	}, [key, value, at]);
 
-	return samplesByTurn.get(key) ?? [];
+	return samples;
 }

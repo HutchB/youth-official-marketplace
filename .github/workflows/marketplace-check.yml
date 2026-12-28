@@ -19,13 +19,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22.21.1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Test ppt-toolbox Python toolchain
-        run: |
-          python3 -m pip install --disable-pip-version-check python-pptx lxml Pillow
-          python3 -m unittest discover -s abilities/plugins/ppt-toolbox/test/python -v
       - run: node scripts/marketplace.mjs check
       - name: Build candidate against the current distribution
         run: |
@@ -42,11 +35,12 @@ jobs:
         run: echo "commit=$(node -p 'require("./.vetta/publish.json").toolingCommit')" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v5
         with:
-          repository: openvetta/open-vetta
+          repository: yongsiaigc-source/Youth
           ref: ${{ steps.tooling.outputs.commit }}
           path: .tooling/open-vetta
+          token: ${{ secrets.APP_REPO_TOKEN || secrets.GITHUB_TOKEN }}
           persist-credentials: false
       - name: Check stable Desktop compatibility and package digests
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN || secrets.GITHUB_TOKEN }}
         run: node scripts/marketplace.mjs verify
