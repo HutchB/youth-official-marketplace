@@ -16,10 +16,16 @@ function translate(key: string, params?: Record<string, string | number>): strin
 const conversation: { current: ConversationState } = {
 	current: { id: "run-1", cwd: "/code/app", sessionPath: "/sessions/a.jsonl", model: null, isStreaming: true },
 };
+const activityTab: {
+	current: { cwd: string; active: boolean; pendingQuestion?: string; consumePendingQuestion?: () => void };
+} = {
+	current: { cwd: "/code/app", active: true },
+};
 
 vi.mock("@vetta-org/plugin-sdk", () => ({
 	useTranslation: () => ({ locale: "en", t: translate }),
 	useActiveConversation: () => conversation.current,
+	useActivityTab: () => activityTab.current,
 	ModelPicker: ({ ariaLabel }: { ariaLabel?: string }) => <button type="button" aria-label={ariaLabel} />,
 }));
 
@@ -204,6 +210,27 @@ describe("SideChatPanel", () => {
 			expect(screen.queryByRole("textbox")).toBeNull();
 		} finally {
 			conversation.current = previous;
+		}
+	});
+
+	it("auto-sends a pending question handed over by the host and consumes it once", async () => {
+		const previous = activityTab.current;
+		const consumePendingQuestion = vi.fn(() => {
+			activityTab.current = { cwd: "/code/app", active: true };
+		});
+		activityTab.current = {
+			cwd: "/code/app",
+			active: true,
+			pendingQuestion: "What changed in the parser?",
+			consumePendingQuestion,
+		};
+		try {
+			const { host } = await setup(async () => reply("Only the streaming path."));
+			await waitFor(() => expect(host.stream).toHaveBeenCalled());
+			expect(consumePendingQuestion).toHaveBeenCalledTimes(1);
+			expect(host.stream.mock.calls[0]?.[0]?.prompt).toContain("What changed in the parser?");
+		} finally {
+			activityTab.current = previous;
 		}
 	});
 });

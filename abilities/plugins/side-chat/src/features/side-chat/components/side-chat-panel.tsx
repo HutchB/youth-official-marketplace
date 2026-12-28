@@ -1,6 +1,6 @@
-import { useActiveConversation, useTranslation } from "@vetta-org/plugin-sdk";
+import { useActiveConversation, useActivityTab, useTranslation } from "@vetta-org/plugin-sdk";
 import { Spin } from "@vetta-org/ui";
-import type { ReactElement } from "react";
+import { useEffect, type ReactElement } from "react";
 import { FadeScrollArea } from "../../../shared/components/fade-scroll-area";
 import { SolarIcon } from "../../../shared/components/solar-icon";
 import type { SideChatDeps } from "../../../shared/state/side-chat-deps";
@@ -20,12 +20,23 @@ const COMPOSER_FALLBACK_HEIGHT = 108;
 export function SideChatPanel({ deps }: { deps: SideChatDeps }): ReactElement {
 	const { t } = useTranslation();
 	const { store } = deps;
+	const activityTab = useActivityTab() as ReturnType<typeof useActivityTab> & {
+		pendingQuestion?: string;
+		consumePendingQuestion?: () => void;
+	};
+	const { active, pendingQuestion, consumePendingQuestion } = activityTab;
 	const state = useSideChatState(store);
 	const [composerRef, composerHeight] = useElementHeight<HTMLDivElement>(COMPOSER_FALLBACK_HEIGHT);
 	const conversation = useActiveConversation();
 	// sessionPath survives restarts; the runtime id is the fallback for brand-new sessions.
 	const key = conversation.sessionPath ?? conversation.id;
 	const mainRunning = conversation.isStreaming;
+
+	useEffect(() => {
+		if (!active || state.pending.has(key ?? "") || !pendingQuestion?.trim()) return;
+		consumePendingQuestion?.();
+		store.send(key ?? "", pendingQuestion, mainRunning);
+	}, [active, consumePendingQuestion, key, mainRunning, pendingQuestion, state.pending, store]);
 
 	if (!state.loaded) {
 		return (
