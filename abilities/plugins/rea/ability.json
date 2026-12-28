@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth / REA",
-  "category": "Development",
+  "category": "Security & Reverse Engineering",
   "categoryI18n": {
-    "zh": "开发",
-    "en": "Development"
+    "zh": "安全与逆向",
+    "en": "Security & Reverse Engineering"
   },
   "tags": [
     "reverse-engineering",

@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Research",
+  "category": "Web & Social",
   "categoryI18n": {
-    "zh": "研究",
-    "en": "Research"
+    "zh": "网络与社交",
+    "en": "Web & Social"
   },
   "tags": [
     "web-search",

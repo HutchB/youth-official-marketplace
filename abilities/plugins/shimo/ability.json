@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Education",
+  "category": "Content & Writing",
   "categoryI18n": {
-    "zh": "学习",
-    "en": "Education"
+    "zh": "内容与写作",
+    "en": "Content & Writing"
   },
   "tags": [
     "reading",

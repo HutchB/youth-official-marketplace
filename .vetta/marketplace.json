@@ -14,10 +14,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / Lark Suite",
-      "category": "Productivity",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "feishu",
@@ -87,10 +87,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / Router For Me",
-      "category": "Development",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "models",
@@ -190,10 +190,10 @@
       "version": "1.0.1",
       "configVersion": 1,
       "author": "Notion",
-      "category": "Productivity",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "notion",
@@ -229,10 +229,10 @@
       "version": "1.0.2",
       "configVersion": 1,
       "author": "Youth / Baizhi Cloud / @ct-jaryn",
-      "category": "Productivity",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "baizhi",
@@ -269,10 +269,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Education",
+      "category": "Content & Writing",
       "categoryI18n": {
-        "zh": "学习",
-        "en": "Education"
+        "zh": "内容与写作",
+        "en": "Content & Writing"
       },
       "tags": [
         "reading",
@@ -377,10 +377,10 @@
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Cloudflare / Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "cloudflare",
@@ -455,10 +455,10 @@
       "version": "2.0.2",
       "configVersion": 1,
       "license": "MIT",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "spreadsheet",
@@ -486,10 +486,10 @@
       "version": "2.0.2",
       "configVersion": 1,
       "license": "MIT",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "word",
@@ -517,10 +517,10 @@
       "version": "1.0.2",
       "configVersion": 1,
       "license": "Apache-2.0",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "pdf",
@@ -546,10 +546,10 @@
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
       "version": "1.0.2",
       "configVersion": 1,
-      "category": "Development",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "remotion",
@@ -578,10 +578,10 @@
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth / xpzouying",
-      "category": "Social",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "社交",
-        "en": "Social"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "xiaohongshu",
@@ -652,10 +652,10 @@
       "version": "1.0.1",
       "configVersion": 1,
       "author": "X Developer Platform",
-      "category": "Social",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "社交",
-        "en": "Social"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "x",
@@ -685,10 +685,10 @@
       "version": "1.0.2",
       "configVersion": 1,
       "author": "Avatar 8 LLC / @f-o-x11",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "deed-page",
@@ -724,10 +724,10 @@
       "version": "1.0.1",
       "configVersion": 1,
       "author": "Youth / Klarkxy",
-      "category": "Social",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "社交",
-        "en": "Social"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "zhihu",
@@ -782,7 +782,7 @@
       "author": "Youth",
       "category": "Entertainment",
       "categoryI18n": {
-        "zh": "娱乐",
+        "zh": "休闲娱乐",
         "en": "Entertainment"
       },
       "tags": [
@@ -850,10 +850,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "ios",
@@ -961,10 +961,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Developer Tools",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发工具",
-        "en": "Developer Tools"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "github",
@@ -1109,10 +1109,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / REA",
-      "category": "Development",
+      "category": "Security & Reverse Engineering",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "安全与逆向",
+        "en": "Security & Reverse Engineering"
       },
       "tags": [
         "reverse-engineering",
@@ -1184,7 +1184,7 @@
       "author": "Youth",
       "category": "Entertainment",
       "categoryI18n": {
-        "zh": "娱乐",
+        "zh": "休闲娱乐",
         "en": "Entertainment"
       },
       "tags": [
@@ -1379,10 +1379,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Browser",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "浏览器",
-        "en": "Browser"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "browser",
@@ -1449,10 +1449,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Research",
+      "category": "Web & Social",
       "categoryI18n": {
-        "zh": "研究",
-        "en": "Research"
+        "zh": "网络与社交",
+        "en": "Web & Social"
       },
       "tags": [
         "web-search",
@@ -1625,10 +1625,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "memory",
@@ -1817,10 +1817,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "generative ui",
@@ -1941,10 +1941,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "speed",
@@ -2031,10 +2031,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth / ranxianglei",
-      "category": "Development",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "context",
@@ -2110,10 +2110,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Appearance",
+      "category": "System & Utilities",
       "categoryI18n": {
-        "zh": "外观",
-        "en": "Appearance"
+        "zh": "系统工具",
+        "en": "System & Utilities"
       },
       "tags": [
         "theme",
@@ -2199,14 +2199,14 @@
       "slug": "side-chat",
       "name": "Side Chat",
       "description": "A side panel for quick questions about the conversation on screen: what the agent is doing, why it chose an approach, what is left. Answers stream in while the main agent keeps working.",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "chat",
@@ -2310,6 +2310,27 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.2.vettapkg",
             "sha256": "0aaee57a744863b1c766e13c81b016d6c12c15ee3567ca52d67f3065d14c541f"
           }
+        },
+        {
+          "version": "0.2.3",
+          "minAppVersion": "0.6.33",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.header-action",
+            "agent.session.read",
+            "agent.session.write",
+            "ai.complete",
+            "storage.read",
+            "storage.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-side-chat/side-chat-0.2.3.vettapkg",
+            "sha256": "7eb480ca93d40005e4a1cc4c02cec53127bfb2dc674baad46ba373c25709e002"
+          }
         }
       ]
     },
@@ -2322,10 +2343,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "mes",
@@ -2629,10 +2650,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Support",
+      "category": "System & Utilities",
       "categoryI18n": {
-        "zh": "支持",
-        "en": "Support"
+        "zh": "系统工具",
+        "en": "System & Utilities"
       },
       "tags": [
         "bug",
@@ -2668,10 +2689,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "presentation",
@@ -2762,10 +2783,10 @@
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "web",
@@ -2826,10 +2847,10 @@
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "database",
@@ -2905,10 +2926,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "models",
@@ -2965,10 +2986,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Creative",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "创意",
-        "en": "Creative"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "canvas",
@@ -3038,10 +3059,10 @@
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth",
-      "category": "Security",
+      "category": "Security & Reverse Engineering",
       "categoryI18n": {
-        "zh": "安全",
-        "en": "Security"
+        "zh": "安全与逆向",
+        "en": "Security & Reverse Engineering"
       },
       "tags": [
         "security",
@@ -3100,10 +3121,10 @@
       "configVersion": 2,
       "license": "MIT",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "video",
@@ -3165,10 +3186,10 @@
       "configVersion": 2,
       "license": "MIT",
       "author": "Youth",
-      "category": "Efficiency",
+      "category": "Content & Writing",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Efficiency"
+        "zh": "内容与写作",
+        "en": "Content & Writing"
       },
       "tags": [
         "writing",
@@ -3233,10 +3254,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "image-editing",
@@ -3300,10 +3321,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "page-layout",
@@ -3367,10 +3388,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "motion-graphics",
@@ -3434,10 +3455,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "video-editing",
@@ -3501,10 +3522,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "photo-library",
@@ -3568,10 +3589,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "pdf",
@@ -3636,10 +3657,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "vector",
@@ -3703,10 +3724,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "cad",
@@ -3771,10 +3792,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "slides",
@@ -3838,10 +3859,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "ui-design",
@@ -3905,10 +3926,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "spreadsheet",
@@ -3972,10 +3993,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Documents",
+      "category": "Office & Business",
       "categoryI18n": {
-        "zh": "文档",
-        "en": "Documents"
+        "zh": "办公与业务",
+        "en": "Office & Business"
       },
       "tags": [
         "word-processor",
@@ -4039,10 +4060,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "texture",
@@ -4106,10 +4127,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Media",
+      "category": "Media & 3D",
       "categoryI18n": {
-        "zh": "媒体",
-        "en": "Media"
+        "zh": "影音与 3D",
+        "en": "Media & 3D"
       },
       "tags": [
         "material",
@@ -4173,10 +4194,10 @@
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
-      "category": "Development",
+      "category": "Security & Reverse Engineering",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "安全与逆向",
+        "en": "Security & Reverse Engineering"
       },
       "tags": [
         "reverse-engineering",
@@ -4240,10 +4261,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Diagrams",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "图表",
-        "en": "Diagrams"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "diagram",
@@ -4303,10 +4324,10 @@
       "configVersion": 1,
       "license": "Proprietary",
       "author": "Youth",
-      "category": "Diagrams",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "图表",
-        "en": "Diagrams"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "whiteboard",
@@ -4370,10 +4391,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "AI & Models",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "AI 与模型",
+        "en": "AI & Models"
       },
       "tags": [
         "models",
@@ -4438,10 +4459,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "System & Utilities",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "系统工具",
+        "en": "System & Utilities"
       },
       "tags": [
         "remote",
@@ -4507,10 +4528,10 @@
       "version": "0.18.1",
       "configVersion": 1,
       "author": "Youth",
-      "category": "Design",
+      "category": "Design & Creative",
       "categoryI18n": {
-        "zh": "设计",
-        "en": "Design"
+        "zh": "设计与创意",
+        "en": "Design & Creative"
       },
       "tags": [
         "logo",
@@ -4579,10 +4600,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Developer Tools",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发工具",
-        "en": "Developer Tools"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "gitlab",
@@ -4656,10 +4677,10 @@
       "configVersion": 1,
       "license": "MIT AND LicenseRef-Popost",
       "author": "Youth",
-      "category": "Content Creation",
+      "category": "Content & Writing",
       "categoryI18n": {
-        "zh": "内容创作",
-        "en": "Content Creation"
+        "zh": "内容与写作",
+        "en": "Content & Writing"
       },
       "tags": [
         "爆款",
@@ -4757,10 +4778,10 @@
       "version": "1.0.2",
       "configVersion": 1,
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "zread",
@@ -4797,10 +4818,10 @@
       "configVersion": 1,
       "license": "Unspecified",
       "author": "Youth",
-      "category": "Productivity",
+      "category": "Productivity & Growth",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "效率与成长",
+        "en": "Productivity & Growth"
       },
       "tags": [
         "resume",
@@ -4837,10 +4858,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "refactor",
@@ -4878,10 +4899,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
-      "category": "Security",
+      "category": "Security & Reverse Engineering",
       "categoryI18n": {
-        "zh": "安全",
-        "en": "Security"
+        "zh": "安全与逆向",
+        "en": "Security & Reverse Engineering"
       },
       "tags": [
         "kali",
@@ -4926,10 +4947,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "HughYau / Youth",
-      "category": "Productivity",
+      "category": "Productivity & Growth",
       "categoryI18n": {
-        "zh": "效率",
-        "en": "Productivity"
+        "zh": "效率与成长",
+        "en": "Productivity & Growth"
       },
       "tags": [
         "methodology",
@@ -4966,10 +4987,10 @@
       "configVersion": 1,
       "license": "MIT",
       "author": "Matt Pocock",
-      "category": "Development",
+      "category": "Developer & Data",
       "categoryI18n": {
-        "zh": "开发",
-        "en": "Development"
+        "zh": "开发与数据",
+        "en": "Developer & Data"
       },
       "tags": [
         "engineering",
@@ -5009,10 +5030,10 @@
       "configVersion": 2,
       "license": "Apache-2.0",
       "author": "Youth",
-      "category": "Security",
+      "category": "Security & Reverse Engineering",
       "categoryI18n": {
-        "zh": "安全",
-        "en": "Security"
+        "zh": "安全与逆向",
+        "en": "Security & Reverse Engineering"
       },
       "tags": [
         "binary",
@@ -5096,5 +5117,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.26-2"
+  "marketplaceVersion": "2026.12.28-1"
 }
