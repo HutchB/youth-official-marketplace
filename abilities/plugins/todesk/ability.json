@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Productivity",
+  "category": "System & Utilities",
   "categoryI18n": {
-    "zh": "效率",
-    "en": "Productivity"
+    "zh": "系统工具",
+    "en": "System & Utilities"
   },
   "tags": [
     "remote",

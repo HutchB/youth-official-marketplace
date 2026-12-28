@@ -37,10 +37,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Support",
+  "category": "System & Utilities",
   "categoryI18n": {
-    "zh": "支持",
-    "en": "Support"
+    "zh": "系统工具",
+    "en": "System & Utilities"
   },
   "tags": [
     "bug",

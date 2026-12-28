@@ -8,10 +8,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Matt Pocock",
-  "category": "Development",
+  "category": "Developer & Data",
   "categoryI18n": {
-    "zh": "开发",
-    "en": "Development"
+    "zh": "开发与数据",
+    "en": "Developer & Data"
   },
   "tags": [
     "engineering",

@@ -7,10 +7,10 @@
   "version": "1.0.4",
   "license": "Unspecified",
   "author": "Youth",
-  "category": "Productivity",
+  "category": "Productivity & Growth",
   "categoryI18n": {
-    "zh": "效率",
-    "en": "Productivity"
+    "zh": "效率与成长",
+    "en": "Productivity & Growth"
   },
   "tags": [
     "resume",

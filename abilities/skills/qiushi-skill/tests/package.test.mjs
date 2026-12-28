@@ -100,9 +100,9 @@ test("ability.json 身份与展示字段自洽", () => {
   assert.match(ability.version, /^\d+\.\d+\.\d+$/);
   assert.ok(ability.icon, "缺少卡片图标");
   assert.ok(has(ability.icon), `图标文件不存在：${ability.icon}`);
-  assert.equal(ability.category, "Productivity");
-  assert.equal(ability.categoryI18n.zh, "效率");
-  assert.equal(ability.categoryI18n.en, "Productivity");
+  assert.equal(ability.category, "Productivity & Growth");
+  assert.equal(ability.categoryI18n.zh, "效率与成长");
+  assert.equal(ability.categoryI18n.en, "Productivity & Growth");
 });
 
 test("展示名称不带能力类型后缀", () => {

@@ -136,6 +136,21 @@ abilities/<type>/<slug>/assets/
 - `detail.i18n.<locale>` 用来放多语言的 `name` / `description`，目录页直接用
 - `category` 是稳定分组标识，`categoryI18n` 是可选的语言键到显示名的字符串映射。官方能力必须补齐 `zh` / `en`，
   同一分类的译名保持一致；不要把 `category` 改成当前语言的译名。旧客户端忽略该可选字段，无须提高 `minAppVersion`。
+  官方目录只允许以下 11 个分类，新增分类需同步更新 `tests/marketplace.test.mjs` 的分类白名单：
+
+  | `category` | `categoryI18n.zh` | 适用内容 |
+  | --- | --- | --- |
+  | `AI & Models` | AI 与模型 | 模型网关、上下文、记忆与对话增强 |
+  | `Developer & Data` | 开发与数据 | Git 工作台、数据库、云开发、工程方法与仓库阅读 |
+  | `Office & Business` | 办公与业务 | 文档、演示、表格、协作工具与业务系统 |
+  | `Design & Creative` | 设计与创意 | 界面、矢量、图像、CAD、白板与 AI 画布 |
+  | `Media & 3D` | 影音与 3D | 剪辑、动效、摄影、3D 材质与媒体工具 |
+  | `Web & Social` | 网络与社交 | 网页访问、浏览器、社交平台与内容调研 |
+  | `Security & Reverse Engineering` | 安全与逆向 | 安全测试、二进制检查与逆向拆解 |
+  | `Content & Writing` | 内容与写作 | 小说、选题与阅读 |
+  | `Productivity & Growth` | 效率与成长 | 思考方法、工作方法与求职简历 |
+  | `System & Utilities` | 系统工具 | 远程控制、主题外观与问题反馈 |
+  | `Entertainment` | 休闲娱乐 | 短剧与轻松小游戏 |
 - **`type: "mcp"` 的条目禁止出现 `config` 键**（安装配置只能放在包里的 `mcp.json`）；写了会直接报 `MCP configuration must be stored in source.path/mcp.json`
 
 ## 各类型包规范

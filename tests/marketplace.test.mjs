@@ -96,6 +96,31 @@ test("categorized entries have consistent Chinese and English group labels", () 
   }
 });
 
+const OFFICIAL_CATEGORY_TAXONOMY = new Map([
+  ["AI & Models", { zh: "AI 与模型", en: "AI & Models" }],
+  ["Developer & Data", { zh: "开发与数据", en: "Developer & Data" }],
+  ["Office & Business", { zh: "办公与业务", en: "Office & Business" }],
+  ["Design & Creative", { zh: "设计与创意", en: "Design & Creative" }],
+  ["Media & 3D", { zh: "影音与 3D", en: "Media & 3D" }],
+  ["Web & Social", { zh: "网络与社交", en: "Web & Social" }],
+  ["Security & Reverse Engineering", { zh: "安全与逆向", en: "Security & Reverse Engineering" }],
+  ["Content & Writing", { zh: "内容与写作", en: "Content & Writing" }],
+  ["Productivity & Growth", { zh: "效率与成长", en: "Productivity & Growth" }],
+  ["System & Utilities", { zh: "系统工具", en: "System & Utilities" }],
+  ["Entertainment", { zh: "休闲娱乐", en: "Entertainment" }],
+]);
+
+test("official abilities use the complete Youth category taxonomy", () => {
+  const used = new Set();
+  for (const ability of catalog.abilities) {
+    const expected = OFFICIAL_CATEGORY_TAXONOMY.get(ability.category);
+    assert.ok(expected, `${ability.slug} uses unknown category ${ability.category}`);
+    assert.deepEqual(ability.categoryI18n, expected, ability.slug);
+    used.add(ability.category);
+  }
+  assert.deepEqual([...used].sort(), [...OFFICIAL_CATEGORY_TAXONOMY.keys()].sort());
+});
+
 for (const ability of bySlug.values()) {
   test(`${ability.slug}: package identity and bilingual presentation resources match the catalog`, () => {
     const directory = packageFile(root, ability.source.path);
@@ -466,7 +491,7 @@ test("Cloudflare is one listed bundle with five independently installable member
     const ability = bySlug.get(member.slug);
     assert.equal(ability.version, memberVersions.get(member.slug));
     assert.equal(ability.configVersion, 1);
-    assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
+    assert.deepEqual(ability.categoryI18n, { zh: "开发与数据", en: "Developer & Data" });
   }
 });
 
@@ -619,7 +644,7 @@ test("Billion Context runs a pinned, self-contained proxy and credits its author
   const ability = bySlug.get("vetta-billion-context");
   assert.equal(ability?.type, "plugin");
   assert.equal(ability.minAppVersion, "0.6.38");
-  assert.deepEqual(ability.categoryI18n, { zh: "开发", en: "Development" });
+  assert.deepEqual(ability.categoryI18n, { zh: "AI 与模型", en: "AI & Models" });
   assert.ok(ability.detail.i18n.zh.name.trim() && ability.detail.i18n.zh.description.trim());
   const directory = packageFile(root, ability.source.path);
   const plugin = readJson(packageFile(directory, "plugin.json"));
@@ -664,7 +689,7 @@ test("only the Zhihu bundle is independently listed; both members retain bilingu
     assert.equal(member.configVersion, 1);
     assert.ok(member.name.trim());
     assert.ok(member.detail.i18n.zh.name.trim());
-    assert.deepEqual(member.categoryI18n, { zh: "社交", en: "Social" });
+    assert.deepEqual(member.categoryI18n, { zh: "网络与社交", en: "Web & Social" });
   }
 });
 

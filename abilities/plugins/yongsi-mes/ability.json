@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Productivity",
+  "category": "Office & Business",
   "categoryI18n": {
-    "zh": "效率",
-    "en": "Productivity"
+    "zh": "办公与业务",
+    "en": "Office & Business"
   },
   "tags": [
     "mes",

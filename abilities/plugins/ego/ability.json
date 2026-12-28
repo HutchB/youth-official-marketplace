@@ -9,10 +9,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "Youth",
-  "category": "Browser",
+  "category": "Web & Social",
   "categoryI18n": {
-    "zh": "浏览器",
-    "en": "Browser"
+    "zh": "网络与社交",
+    "en": "Web & Social"
   },
   "tags": [
     "browser",

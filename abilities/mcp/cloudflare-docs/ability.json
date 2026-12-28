@@ -8,8 +8,8 @@
   "configVersion": 1,
   "license": "Apache-2.0",
   "author": "Cloudflare",
-  "category": "Development",
-  "categoryI18n": { "zh": "开发", "en": "Development" },
+  "category": "Developer & Data",
+  "categoryI18n": { "zh": "开发与数据", "en": "Developer & Data" },
   "tags": ["cloudflare", "documentation", "reference", "workers", "search"],
   "icon": "assets/icon.svg",
   "detail": {

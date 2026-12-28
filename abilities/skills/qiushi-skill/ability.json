@@ -8,10 +8,10 @@
   "configVersion": 1,
   "license": "MIT",
   "author": "HughYau / Youth",
-  "category": "Productivity",
+  "category": "Productivity & Growth",
   "categoryI18n": {
-    "zh": "效率",
-    "en": "Productivity"
+    "zh": "效率与成长",
+    "en": "Productivity & Growth"
   },
   "tags": [
     "methodology",
