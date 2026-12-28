@@ -42,5 +42,5 @@ jobs:
           persist-credentials: false
       - name: Check stable Desktop compatibility and package digests
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.APP_REPO_TOKEN || secrets.GITHUB_TOKEN }}
         run: node scripts/marketplace.mjs verify
