@@ -1937,7 +1937,7 @@
       "slug": "generation-speed",
       "name": "Reply Enhancement",
       "description": "A compact capsule above the input: live generation speed in tok/s and this turn's tokens, with a floating details panel for the speed trend, provider token counts and the pages this turn read.",
-      "version": "0.3.27",
+      "version": "0.3.28",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2034,6 +2034,22 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.3.27.vettapkg",
             "sha256": "b86566a5c8884021b77f5efa6e6d93081d94f8f38db12268a312a3692ba32196"
+          }
+        },
+        {
+          "version": "0.3.28",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.12.0",
+          "permissions": [
+            "ui.slot.turn-card",
+            "agent.session.read",
+            "shell.openExternal",
+            "network.fetch"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-generation-speed/generation-speed-0.3.28.vettapkg",
+            "sha256": "9b990d4a45ccbaaba3573ab579deaca64c8b8f35ba697049e3a8bedaca42aac3"
           }
         }
       ]
@@ -5133,5 +5149,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.28-2"
+  "marketplaceVersion": "2026.12.28-3"
 }
