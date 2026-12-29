@@ -2305,7 +2305,7 @@
       "slug": "logocreator",
       "name": "LogoCreator",
       "description": "A logo canvas in Youth with two production lines: a local vector engine for print-ready marks, and the host's own image providers for anything the engine cannot draw. Raster results appear inline in the conversation with open-in-canvas, copy and edit-this-image.",
-      "version": "0.18.1",
+      "version": "0.18.2",
       "configVersion": 1,
       "author": "Youth",
       "category": "Design & Creative",

@@ -9,7 +9,9 @@
  * Kept short and routing-only: the procedure belongs in the skill, and a long block
  * inflates every request in every conversation, whether logos are involved or not.
  */
-export const ROUTER_BLOCK_ID = "logocreator:router";
+// 宿主只允许插件写 `plugin.<pluginId>.*` 命名空间的 block，带 `agent.systemPrompt.write`
+// 权限的插件没有 fullControl，使用别的格式会被宿主拒绝并跳过整个 provider。
+export const ROUTER_BLOCK_ID = "plugin.logocreator.router";
 
 export function routerPrompt(): string {
 	return [
