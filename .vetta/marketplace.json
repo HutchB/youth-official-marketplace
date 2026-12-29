@@ -4490,7 +4490,7 @@
       "slug": "logocreator",
       "name": "LogoCreator",
       "description": "A logo canvas in Youth with two production lines: a local vector engine for print-ready marks, and the host's own image providers for anything the engine cannot draw. Raster results appear inline in the conversation with open-in-canvas, copy and edit-this-image.",
-      "version": "0.18.1",
+      "version": "0.18.2",
       "configVersion": 1,
       "author": "Youth",
       "category": "Design & Creative",
@@ -4552,6 +4552,34 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-logocreator/logocreator-0.18.1.vettapkg",
             "sha256": "46782bc0b9f575e375c31a9f8b55b5a36a9c3c4f64623d046035208219be458f"
+          }
+        },
+        {
+          "version": "0.18.2",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.slot.message",
+            "agent.systemPrompt.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "media.generate",
+            "ui.file-explorer.context-menu",
+            "ui.file-explorer.decorations"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-logocreator/logocreator-0.18.2.vettapkg",
+            "sha256": "c29639147306dd20d3010619dc53bab2cf2d72bc2d1cbe0c6a25257bb3d8c9e8"
           }
         }
       ]
@@ -5082,5 +5110,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.28-4"
+  "marketplaceVersion": "2026.12.29-1"
 }
