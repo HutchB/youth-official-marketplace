@@ -2716,8 +2716,8 @@
       "type": "plugin",
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
-      "description": "Create, edit, animate and visually verify PowerPoint presentations (.pptx) with a Python toolchain (python-pptx + OOXML + LibreOffice rendering), plus the bundled PPT Master workflow (browser confirm page, SVG slides, live preview and browser SVG editor).",
-      "version": "0.4.13",
+      "description": "Create editable PowerPoint presentations (.pptx) in one continuous pass with the PPT Master pipeline — the agent adopts a recommended design, authors SVG slides, opens a live browser preview and exports the deck; an optional browser design review and workspace view are included too.",
+      "version": "0.4.14",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2740,7 +2740,7 @@
         "i18n": {
           "zh": {
             "name": "PPT工具箱",
-            "description": "用 Python 工具链创建、编辑、加动画并渲染验收 PowerPoint 演示文稿（.pptx），并附 PPT Master 确认页、实时预览与浏览器 SVG 编辑器工作流。",
+            "description": "一条线生成可编辑 PowerPoint 演示文稿（.pptx）：PPT Master 流水线按推荐设计自动选定方案、编写 SVG 幻灯片、实时预览并导出，并附可选的设计确认页、工作区视图与浏览器 SVG 编辑器。",
             "tags": [
               "演示文稿",
               "PowerPoint",
@@ -2802,6 +2802,26 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.4.13.vettapkg",
             "sha256": "523b61312ead4af6ccdfa12ca7de29c4dfc27a5473617385dbff098cc430fd1b"
+          }
+        },
+        {
+          "version": "0.4.14",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.write",
+            "fs.read",
+            "fs.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.4.14.vettapkg",
+            "sha256": "f2addab682d0561938565a405df5aaf5ba85ba56d4eb028506560bdb59634535"
           }
         }
       ]
@@ -5110,5 +5130,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.29-1"
+  "marketplaceVersion": "2026.12.29-2"
 }

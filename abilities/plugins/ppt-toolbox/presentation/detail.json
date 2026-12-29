@@ -3,11 +3,11 @@
   "blocks": [
     {
       "type": "hero",
-      "eyebrow": "PPT Master pipeline + workspace view",
-      "title": "Confirm the design first, then review, edit and refine every deck in the workspace view",
-      "description": "PPT Toolkit runs the PPT Master workflow inside Youth: a browser confirmation page lets you approve or change the design before any slide is written, a live preview follows as SVG slides appear, and the workspace view brings together project progress, service URLs, the confirmed design, slides, editable speaker notes and exported PPTX.",
+      "eyebrow": "PPT Master pipeline + live preview",
+      "title": "Describe the deck, get an editable PPTX in one continuous pass",
+      "description": "PPT Toolkit runs the PPT Master workflow inside Youth. By default the agent adopts a recommended design and goes straight through: SVG slide authoring, a live browser preview, and an editable .pptx export. If you want to review the plan first, ask it to confirm the design before generating — the optional browser design-review page lets you confirm or change decisions up front.",
       "badges": [
-        "Confirm the design in the browser before generation",
+        "Default: recommended design, no intermediate confirmations",
         "Live preview URL reported in chat",
         "Edit speaker notes in the workspace view",
         "Continue revisions and export editable .pptx"
@@ -18,9 +18,9 @@
       "title": "How the pipeline runs",
       "items": [
         {
-          "value": "3",
-          "label": "confirmation stages",
-          "description": "Audience and canvas, slide plan, then production options — all chosen on the browser page before slides exist."
+          "value": "1",
+          "label": "continuous pass",
+          "description": "The agent settles the design plan with recommended defaults and starts authoring right away — no approval gates by default."
         },
         {
           "value": "Live",
@@ -45,7 +45,7 @@
         "template": "chat-over-canvas",
         "canvas": "docs",
         "user_prompt": "Make a 6-page Q4 review deck with a chart and speaker notes.",
-        "assistant_reply": "Project created. Confirm design: http://127.0.0.1:5050, then preview slides."
+        "assistant_reply": "Creating the deck with the recommended consulting style. Live preview: http://127.0.0.1:5050 — tell me if you want changes; say \"confirm the design first\" if you want to review the plan before generation."
       }
     },
     {
@@ -53,23 +53,23 @@
       "title": "What you can do",
       "items": [
         {
-          "title": "Confirm before anything is generated",
-          "description": "The agent always reports the browser confirmation page URL. You pick audience, core message, page count, visual style and palette there, and slides are only written after you confirm.",
+          "title": "Start right away with a recommended design",
+          "description": "The agent chooses audience, narrative, style, palette, layout and production options from your request plus safe defaults, then reports the adopted plan — no questionnaire or multi-step confirmation unless you ask for one.",
           "icon": "solar:checklist-linear"
         },
         {
           "title": "Reach the browser service from the workspace view",
-          "description": "While the confirmation page or live preview is running, the project page shows a live banner with the exact URL and an Open in new window link, so you never copy an address from chat.",
+          "description": "While the live preview is running (or the optional design-review page when you asked for it), the project page shows a live banner with the exact URL and an Open in new window link, so you never copy an address from chat.",
           "icon": "solar:monitor-linear"
         },
         {
           "title": "Review and edit in place",
-          "description": "See the confirmed design summary and palette, flip through slides and edit speaker notes directly. Continue editing fills the chat composer with a revision request for the agent.",
+          "description": "See the design summary and palette, flip through slides and edit speaker notes directly. Continue editing fills the chat composer with a revision request for the agent.",
           "icon": "solar:gallery-wide-linear"
         },
         {
           "title": "Follow the project through to PPTX",
-          "description": "A five-step progress bar shows where the deck stands; exported PPTX files list size and time and open directly in the file previewer as the view refreshes.",
+          "description": "A progress bar shows where the deck stands; exported PPTX files list size and time and open directly in the file previewer as the view refreshes.",
           "icon": "solar:file-check-linear"
         }
       ]
@@ -84,22 +84,22 @@
         },
         {
           "title": "Ask for a presentation",
-          "description": "Describe the deck in chat. The agent creates a PPT Master project, starts the confirmation page and includes its URL in the reply."
+          "description": "Describe the deck in chat. The agent settles a design plan, authors SVG slides and starts the live preview — all in one pass."
         },
         {
-          "title": "Confirm or modify the design",
-          "description": "Open the URL, adjust audience, content, style, palette and production options, and submit. The agent then writes SVG slides and reports the live preview URL."
+          "title": "Watch and refine",
+          "description": "Open the live preview URL to watch slides appear, edit speaker notes here or ask the agent in chat to revise anything. Want to review the design before generation instead? Say \"confirm the design first\" and it opens the optional design-review page."
         },
         {
-          "title": "Review, edit and export",
-          "description": "Review slides and edit speaker notes in the workspace view, or choose Continue editing to request changes in chat; open the exported .pptx when it appears."
+          "title": "Export and open",
+          "description": "When the deck looks right, the agent exports .pptx; open it directly from the exports list."
         }
       ]
     },
     {
       "type": "callout",
       "tone": "info",
-      "content": "The browser confirmation page and preview run as local services on 127.0.0.1; the port starts at 5050 and advances when busy. Python dependencies for export and validation can be installed by the bundled scripts on first use."
+      "content": "The live preview (and the optional design-review page) run as local services on 127.0.0.1; the port starts at 5050 and advances when busy. Python dependencies for export and validation can be installed by the bundled scripts on first use."
     },
     {
       "type": "links",
