@@ -40,10 +40,12 @@ export function mergeLists<T>({ file, mine, myTombstones, idOf, rankOf }: MergeI
 	const byId = new Map<string, T>();
 	const rank = rankOf ?? (() => 0);
 
-	for (const item of [...file.items, ...mine]) {
+	// 先遍历 mine 再遍历 file：同 rank（同毫秒创建）时稳定排序保留 mine 的 newest-first 顺序，
+	// 避免新记录被 file 的旧顺序挤到截断线之后；同 id 同 rank 仍保留 mine 的修改。
+	for (const item of [...mine, ...file.items]) {
 		const id = idOf(item);
 		const existing = byId.get(id);
-		if (!existing || rank(item) >= rank(existing)) byId.set(id, item);
+		if (!existing || rank(item) > rank(existing)) byId.set(id, item);
 	}
 
 	const items = [...byId.values()]

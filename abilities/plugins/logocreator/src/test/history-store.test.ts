@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PluginStorageApi } from "@vetta-org/plugin-sdk";
 import { HistoryStore, HISTORY_LIMIT, displayLabel } from "../domain/history-store";
 import { normalizeSpec } from "../domain/spec";
@@ -39,6 +39,10 @@ function fakeStorage(seed: Record<string, string> = {}): PluginStorageApi & { fi
 
 const spec = (name: string) => normalizeSpec({ brandName: name, style: "minimal" });
 
+afterEach(() => {
+	vi.restoreAllMocks();
+});
+
 describe("history store", () => {
 	it("starts empty and stores what it is given", async () => {
 		const storage = fakeStorage();
@@ -74,6 +78,8 @@ describe("history store", () => {
 	});
 
 	it("caps the list without losing the newest", async () => {
+		// 同一毫秒内连续创建也必须保留最新记录，不能依赖真实时钟推进。
+		vi.spyOn(Date, "now").mockReturnValue(1_700_000_000_000);
 		const store = new HistoryStore(fakeStorage());
 		await store.hydrate();
 		for (let i = 0; i < HISTORY_LIMIT + 5; i += 1) {
