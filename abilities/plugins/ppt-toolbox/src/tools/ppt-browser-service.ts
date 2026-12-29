@@ -16,7 +16,7 @@ export function createPptBrowserServiceTool() {
 		name: "ppt_browser_service",
 		label: "Report PPT browser service",
 		description:
-			"Report the browser confirmation / live-preview service launched for a PPT Master project. Call this immediately after starting the confirm_ui or svg_editor service with --daemon (and again if the port changes). The result carries `url` and a `userMessage` you MUST include in your reply to the user, in the user's language, so they can open the page, confirm or modify the design before slides are generated. Do not run blocking terminal waits (--wait / --wait-only): after reporting the URL, call ppt_wait_confirmation so the conversation stays waiting for the user to submit each confirmation stage.",
+			"Report the browser live-preview / opt-in design-review service launched for a PPT Master project. Call this immediately after starting the svg_editor live preview with --daemon (and again if the port changes). The result carries `url` and a `userMessage` you MUST include in your reply to the user, in the user's language. In the default flow, report the live-preview URL so the user can watch slides appear and ask for changes in chat — keep generating and do not wait for a reply. The confirmation page (`confirm_ui`) is opt-in only when the user explicitly asked to review the design before generation: report its URL and then call `ppt_wait_confirmation`. Never run blocking terminal waits (--wait / --wait-only).",
 		scope_use: PPT_TOOL_SCOPE_USE,
 		parameters: {
 			type: "object",
@@ -72,8 +72,8 @@ export function createPptBrowserServiceTool() {
 			const stageText = project.confirm.activeStage ? ` (stage ${project.confirm.activeStage})` : "";
 			const userMessage =
 				service.kind === "confirm"
-					? `PPT 确认页面：${service.url}${stageText}。请在该页面中确认或修改设计方案，确认后我会继续生成幻灯片。`
-					: `PPT 实时预览：${service.url}。你可以边看边提出修改，确认后我会继续生成并导出 PPTX。`;
+					? `PPT 设计确认页面：${service.url}${stageText}。请在该页面中确认或修改设计方案，确认后我会继续生成幻灯片。`
+					: `PPT 实时预览：${service.url}。你可以边看边在对话里提出修改，我会继续生成并导出 PPTX。`;
 
 			return {
 				ok: true as const,
@@ -86,7 +86,7 @@ export function createPptBrowserServiceTool() {
 				awaitingStage,
 				userMessage,
 				instructions:
-					"Include the exact URL above in your reply to the user, in the user's language, and tell them what they can confirm or modify there. Do not omit the URL. Never run blocking terminal waits such as --wait or --wait-only (the Youth terminal host interrupts long-blocking commands). Launch services non-blocking with --daemon. When this is the confirmation service, call ppt_wait_confirmation right after writing the URL so the conversation waits for the user's submission and continues automatically.",
+					"Include the exact URL above in your reply to the user, in the user's language. For a live preview, tell the user they can watch slides and request changes in chat, then keep generating without waiting for a reply. For the opt-in confirmation page (only when the user explicitly asked to review the design before generation), tell them what they can confirm or modify there and call ppt_wait_confirmation right after writing the URL so the conversation waits for their submission. Do not omit the URL. Never run blocking terminal waits such as --wait or --wait-only (the Youth terminal host interrupts long-blocking commands). Launch services non-blocking with --daemon.",
 			};
 		},
 	};

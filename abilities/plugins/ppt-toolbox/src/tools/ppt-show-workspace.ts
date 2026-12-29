@@ -16,7 +16,7 @@ export function createPptShowWorkspaceTool() {
 		name: "ppt_show_workspace",
 		label: "Show PPT in workspace view",
 		description:
-			"Open the PPT Toolkit workspace view and focus a PPT Master project so the user sees its stage, confirmation choices, slides and exports. Call after creating a project, after the browser confirmation completes, and after generating or exporting slides.",
+			"Open the PPT Toolkit workspace view and focus a PPT Master project so the user sees its stage, design summary, slides and exports. Call after creating a project, after the design decisions are settled, and after generating or exporting slides.",
 		scope_use: PPT_TOOL_SCOPE_USE,
 		parameters: {
 			type: "object",

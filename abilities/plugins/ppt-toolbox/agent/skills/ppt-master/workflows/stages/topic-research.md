@@ -1,12 +1,12 @@
 ---
-description: Generate Step 1 intake stage that fills externally verifiable factual gaps before Strategist confirmation.
+description: Generate Step 1 intake stage that fills externally verifiable factual gaps before the Strategist design decision pass.
 ---
 
 # Topic Research Stage
 
 > Strategist-owned factual preparation inside [`generate-pptx`](../generate-pptx.md) Step 1. Run immediately for topic-only input, or after supplied material is converted and read when it leaves planning-critical factual gaps. Output is a research supplement plus stable fact provenance for Step 2 import.
 
-This stage supplies facts needed to plan the requested deck. It does not select, download, or generate images; image selection belongs to the final Strategist plan, and AI / web / slice acquisition runs in Generate Step 5 after final confirmation.
+This stage supplies facts needed to plan the requested deck. It does not select, download, or generate images; image selection belongs to the final Strategist plan, and AI / web / slice acquisition runs in Generate Step 5 after the design decision set is settled.
 
 ## When to Run
 
@@ -25,7 +25,7 @@ This stage supplies facts needed to plan the requested deck. It does not select,
 
 ## Step 1: Define the gap brief
 
-⛔ **BLOCKING**: confirm only missing scope or research-boundary decisions as one bundled clarifier. Skip when the request and supplied material already make them clear.
+⛔ **BLOCKING**: ask only for genuinely missing scope or research-boundary decisions as one bundled clarifier. Skip when the request and supplied material already make them clear — most requests go straight to research with the defaults below.
 
 | Item | Default if unspecified |
 |---|---|
@@ -35,10 +35,10 @@ This stage supplies facts needed to plan the requested deck. It does not select,
 | Research gaps | Only facts needed to support the requested outcome |
 | External-source boundary | External factual enrichment allowed; supplied facts remain authoritative inputs |
 | Output language | Match user input |
-| Target audience / communication intent | Use what is already explicit; leave final confirmation to the main Strategist stage |
+| Target audience / communication intent | Use what is already explicit; leave the main Strategist decision pass to infer the rest |
 | Research stem (`<research_slug>`) | `<topic_slug>_research`; choose another unused snake_case stem rather than overwrite an existing file |
 
-Do not repeat the full main-pipeline confirmation here. Generate Step 4 still confirms the complete communication contract and deck solution after the factual inputs are ready.
+Do not repeat the main-pipeline design questions here. Generate Step 4 settles the complete communication contract and deck solution after the factual inputs are ready.
 
 ---
 
@@ -111,12 +111,12 @@ Import the research supplement and provenance alongside any user-supplied source
 python3 ${SKILL_DIR}/scripts/project_manager.py import-sources projects/<project_name> [<source_paths...>] projects/<research_slug>.md projects/<research_slug>.facts.json
 ```
 
-The Research Brief remains evidence-facing context, not a locked presentation contract. Strategist reads all imported source material, then confirms the complete contract and decides the content, page roster, and image resource plan. Generate Step 5 acquires only the selected image rows after that confirmation.
+The Research Brief remains evidence-facing context, not a locked presentation contract. Strategist reads all imported source material, then settles the complete contract and decides the content, page roster, and image resource plan. Generate Step 5 acquires only the settled image rows after that decision set.
 
 ```markdown
 ## ✅ Topic Research Complete
 - [x] Research supplement: `projects/<research_slug>.md` (N declared gaps covered)
 - [x] Fact provenance: `projects/<research_slug>.facts.json` (N external facts)
-- [x] No images acquired before Strategist confirmation
+- [x] No images acquired before the Strategist decision set
 - [ ] **Next**: return to [`generate-pptx`](../generate-pptx.md) Step 1, then import all source artifacts in Step 2
 ```

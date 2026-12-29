@@ -389,6 +389,13 @@ function infoFromSnapshot(snapshot: RootSnapshot): PptProjectInfo {
 			? { visualStyle: lockFacts.visualStyle ?? designFacts.visualStyle }
 			: {}),
 		...(lockFacts.mode ?? designFacts.mode ? { mode: lockFacts.mode ?? designFacts.mode } : {}),
+		...(lockFacts.coreMessage ?? designFacts.coreMessage
+			? { coreMessage: lockFacts.coreMessage ?? designFacts.coreMessage }
+			: {}),
+		...(lockFacts.audience ?? designFacts.audience
+			? { audience: lockFacts.audience ?? designFacts.audience }
+			: {}),
+		...(designFacts.pageCount ? { pageCount: designFacts.pageCount } : {}),
 		hasDesignSpec: snapshot.designSpec !== undefined,
 		hasSpecLock: snapshot.specLock !== undefined,
 		slideDir: snapshot.slideDir,

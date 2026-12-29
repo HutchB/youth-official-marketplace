@@ -88,6 +88,9 @@ export interface PptProjectInfo {
 	canvas?: string;
 	visualStyle?: string;
 	mode?: string;
+	coreMessage?: string;
+	audience?: string;
+	pageCount?: string;
 	hasDesignSpec: boolean;
 	hasSpecLock: boolean;
 	slideDir: "svg_output" | "svg_final" | "slides" | null;

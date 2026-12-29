@@ -1,29 +1,29 @@
 # PPT Toolkit（PPT工具箱）
 
-在 Youth 里运行 PPT Master 流水线的插件：先在浏览器确认设计方案，再生成 SVG 幻灯片并实时预览，最后导出可编辑 PPTX；工作区视图集中展示每个项目的进度、浏览器服务地址、设计摘要、幻灯片与导出文件。
+在 Youth 里运行 PPT Master 流水线的插件：默认按推荐设计直接一条线生成演示文稿——自动选定方案、编写 SVG 幻灯片、实时预览，最后导出可编辑 PPTX；设计确认页面仅在用户明确要求先确认设计时开启。工作区视图集中展示每个项目的进度、浏览器服务地址、设计摘要、幻灯片与导出文件。
 
 ## 随包能力
 
-- **`ppt-master` Skill**（`agent/skills/ppt-master/`）：默认入口与完整设计优先工作流——浏览器三阶段确认页（`scripts/confirm_ui/server.py`）、视觉系统与模板、SVG 幻灯片、实时预览（`scripts/svg_editor/server.py`）、动画与导出可编辑 PPTX。
+- **`ppt-master` Skill**（`agent/skills/ppt-master/`）：默认入口与完整设计优先工作流——默认自主采用推荐设计决策（无需中间确认）、可选的设计确认页（`scripts/confirm_ui/server.py`）、视觉系统与模板、SVG 幻灯片、实时预览（`scripts/svg_editor/server.py`）、动画与导出可编辑 PPTX。
 - **`ppt-authoring` Skill**（`agent/skills/ppt-authoring/`）：底层 python-pptx/OOXML 工具链与速查文档（doctor、读取、解包/打包、渲染与构建辅助）；默认隐藏，由 `ppt-master` 按需加载。切换/对象动画与交付结构校验统一由 `ppt-master` 的 `scripts/pptx_motion_patch.py` 和 `scripts/pptx_delivery_check.py` 提供。
 
 ## 宿主工具
 
 | 工具 | 用途 |
 | --- | --- |
-| `ppt_browser_service` | 读取项目正在运行的确认页 / 实时预览锁文件，返回精确 URL 与可直接发给用户的提示文案（浏览器由服务自身打开） |
-| `ppt_wait_confirmation` | 在插件工具内等待确认页当前阶段提交（轮询 `confirm_ui/result.json`），保持当前回合等待并在确认后继续，不占用终端 |
-| `ppt_project_status` | 查看项目的阶段、确认摘要、浏览器服务、幻灯片与导出文件 |
+| `ppt_browser_service` | 读取项目正在运行的实时预览 / 确认页锁文件，返回精确 URL 与可直接发给用户的提示文案（浏览器由服务自身打开） |
+| `ppt_wait_confirmation` | 仅可选设计确认流程使用：在插件工具内等待确认页当前阶段提交（轮询 `confirm_ui/result.json`），保持当前回合等待并在确认后继续，不占用终端 |
+| `ppt_project_status` | 查看项目的阶段、设计摘要、浏览器服务、幻灯片与导出文件 |
 | `ppt_show_workspace` | 打开工作区视图并聚焦到指定项目 |
 
-`ppt-master` 技能文档与工具说明约束 Agent：用 `--daemon` 非阻塞启动确认页或实时预览后调用 `ppt_browser_service`，在对话回复里给出确切地址，然后调用 `ppt_wait_confirmation` 等待确认页提交；**不要在终端运行 `--wait` / `--wait-only` 阻塞等待**（宿主会中断长时间阻塞的终端会话）。工具在插件 handler 内轮询 `confirm_ui/result.json`，确认后在同一回合继续。创建项目、完成确认与导出后调用 `ppt_show_workspace`。
+`ppt-master` 技能文档与工具说明约束 Agent：默认流水线不启动确认页、不写确认文件、不阻塞等待，直接按推荐设计一路生成；用 `--daemon` 非阻塞启动实时预览后调用 `ppt_browser_service`，在对话回复里给出确切地址（**不要在终端运行 `--wait` / `--wait-only` 阻塞等待**，宿主会中断长时间阻塞的终端会话）。仅当用户明确要求先确认设计时，才用 `--daemon` 启动确认页、在回复地址后调用 `ppt_wait_confirmation`，工具在插件 handler 内轮询 `confirm_ui/result.json`，确认后在同一回合继续。创建项目、确定设计与导出后调用 `ppt_show_workspace`。
 
 ## 工作区视图
 
 `src/features/ppt-toolbox/` 实现工作区视图（view id：`deckboard`）：
 
 - 左侧项目列表：扫描当前会话目录下的 PPT Master 项目（`projects/*`、`design_spec.md` / `spec_lock.md` 标记），跳过随包技能模板与 schema，显示阶段与运行中的服务指示。
-- 项目页：顶栏阶段步骤与提示、导出文件列表（首屏优先展示最终 PPTX）、幻灯片预览与已确认设计摘要、底部浏览器服务横幅（实时地址 + 新窗口打开链接）；不展示项目路径，随宿主明暗主题切换。
+- 项目页：顶栏阶段步骤与提示、导出文件列表（首屏优先展示最终 PPTX）、幻灯片预览与设计摘要（自动选定或确认结果）、底部浏览器服务横幅（实时地址 + 新窗口打开链接）；不展示项目路径，随宿主明暗主题切换。
 - 二次编辑：演讲者备注可在预览区直接修改并写回项目原有备注格式；顶栏「继续编辑」把修改提示填入对话输入栏，让 Agent 继续调整幻灯片与导出。
 - 自动刷新：监听目录变化、刷新事件与 10 秒轮询（页面隐藏时暂停）；导出文件可直接用宿主预览器打开。
 

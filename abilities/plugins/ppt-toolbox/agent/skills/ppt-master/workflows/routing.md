@@ -22,7 +22,7 @@ route selection. After selection, the route authority owns execution.
 | Ambiguous existing-deck request | Ask one discriminator question only when needed: regenerate visible slides, fill native slide shells with new content, or preserve slides and add native behavior? |
 | Explicit user override | Honor explicit route instructions only when the route preconditions are satisfied |
 
-**Forbidden — route-choice menus**: Do not present multiple implementation paths when the request already matches one row in §2. Ordinary design choices remain at the selected route's existing confirmation gate.
+**Forbidden — route-choice menus**: Do not present multiple implementation paths when the request already matches one row in §2. Ordinary design choices use the route's default autonomous selection; only an explicit user request for design review opens the optional confirmation surface.
 
 ---
 

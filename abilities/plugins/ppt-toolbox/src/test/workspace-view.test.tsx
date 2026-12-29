@@ -116,6 +116,32 @@ afterEach(() => {
 });
 
 describe("PPT Toolkit workspace view", () => {
+	it("shows the adopted design summary and stage steps when no confirmation flow ran", async () => {
+		const autoRoot = "/workspace/projects/auto-deck";
+		setPptToolboxRuntime({
+			fs: memoryFs({
+				[`${autoRoot}/design_spec.md`]: `# Auto Deck\n\n| Field | Value |\n| --- | --- |\n| Project Name | Auto Deck |\n| Canvas Format | 16:9 |\n| Target Audience | Product team |\n| Core Message / Ask / Action | Ship the new onboarding |\n`,
+				[`${autoRoot}/spec_lock.md`]: "## Canvas\n- format: 16:9\n\n## Mode\n- mode: narrative\n\n## visual_style\n- visual_style: swiss-grid\n",
+				[`${autoRoot}/svg_output/01-cover.svg`]: `<svg viewBox="0 0 1280 720"><title>Cover</title></svg>`,
+				[`${autoRoot}/notes/01-cover.md`]: "Welcome.",
+			}),
+			notify,
+			openWorkspaceView,
+			previewFile,
+			sendPrompt,
+			locale: "en",
+			t: (key) => key,
+		});
+		render(<PptToolboxView />);
+		await screen.findByRole("textbox", { name: en["slides.notes"] });
+		fireEvent.click(screen.getByRole("button", { name: en["summary.tab"] }));
+		expect(await screen.findByText(en["confirm.auto"])).toBeTruthy();
+		expect(screen.getByText("Ship the new onboarding")).toBeTruthy();
+		expect(screen.getByText("Product team")).toBeTruthy();
+		expect(screen.queryByText(en["confirm.pending"])).toBeNull();
+		expect(screen.queryByText(en["stage.confirming"])).toBeNull();
+	});
+
 	it("shows the project, live browser service, slide and speaker notes", async () => {
 		render(<PptToolboxView />);
 		expect(await screen.findAllByText("Q4 Business Review")).not.toHaveLength(0);

@@ -247,6 +247,8 @@ describe("project scanning", () => {
 		expect(project.exports[0]?.name).toBe("q4-review_20261221.pptx");
 		expect(project.canvas).toBe("16:9");
 		expect(project.visualStyle).toBe("swiss-grid");
+		expect(project.coreMessage).toBe("Growth is durable");
+		expect(project.audience).toBe("Executive team");
 
 		const detail = await readPptProjectDetail(fs, cwd, project.root);
 		expect(detail.slides.map((slide) => slide.title)).toEqual(["Q4 Review Cover", "Revenue chart"]);

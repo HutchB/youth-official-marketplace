@@ -6,7 +6,7 @@ description: Optional main-pipeline stage for reviewing and revising the complet
 
 > **Opt-in Generate-PPTX stage**. Default writes `design_spec.md` + `spec_lock.md` and proceeds. With explicit refinement, produce and audit the complete Design Spec, then **stop before the lock** for unrestricted user review/revision.
 
-This stage is **conditional**, same shape as the split-mode choice: it never fires on its own and the default path is unchanged. The Strategist confirmation stage settles design directions up front as abstract recommendations; this pass lets the user revise the **concrete spec** the Strategist produced from them. It is most valuable for a zero-background user, who can judge a finished spec far better than the up-front recommendations — and the spec's content outline (`§IX`) is usually what they most want to adjust.
+This stage is **conditional**, same shape as the split-mode choice: it never fires on its own and the default path is unchanged. The Strategist decision pass settles design directions up front as abstract recommendations; this pass lets the user revise the **concrete spec** the Strategist produced from them. It is most valuable for a zero-background user, who can judge a finished spec far better than the up-front recommendations — and the spec's content outline (`§IX`) is usually what they most want to adjust.
 
 ## When to Run
 
@@ -18,9 +18,9 @@ The user **explicitly asks** to refine / review / revise the spec before generat
 | "let me revise the spec, then continue" | "send me the spec to confirm, I'll edit it" |
 | Any request to inspect/iterate the design spec before generation | "draft the full plan, I want to adjust it, then generate" |
 
-**Default is OFF.** Strategist surfaces this option as one short opt-in line inside the Strategist confirmation stage (see [`generate-pptx`](../generate-pptx.md) Step 4). No request → the spec is written in one go and the pipeline auto-proceeds as usual; this stage never starts.
+**Default is OFF.** The default autonomous flow does not solicit it. In opt-in design review, the confirm page records the `refine_spec` toggle; in chat review the Strategist may surface one short opt-in line. No request → the spec is written in one go and the pipeline auto-proceeds as usual; this stage never starts.
 
-**Prerequisite**: the Strategist confirmation stage is settled (mode + visual style + the rest). This pass revises the spec produced from that stage; it does not re-open the confirmation stage itself.
+**Prerequisite**: the Strategist decision set is settled (mode + visual style + the rest). This pass revises the spec produced from that decision set; it does not re-open the decision stage itself.
 
 ---
 
@@ -47,9 +47,9 @@ The user may revise **any part of the spec** and request any number of changes p
 - *Icon / image*: one consistent icon character throughout; images that serve the content (hero / atmosphere used on purpose) rather than decorate.
 - *Page rhythm*: do `anchor` / `dense` / `breathing` track the narrative, or is everything flatly dense.
 
-These overlap with what the confirmed `mode`, visual style, and §6.1 already shape — treat them as discussion angles to surface what is worth talking about, not permission for the Strategist to redo a decision without the user's explicit revision.
+These overlap with what the settled `mode`, visual style, and §6.1 already shape — treat them as discussion angles to surface what is worth talking about, not permission for the Strategist to redo a decision without the user's explicit revision.
 
-**Revise one Design Spec only**: Apply each user-requested round incrementally to `design_spec.md`; affected decisions supersede earlier values, while unaffected confirmed decisions and cross-section coherence remain intact. Do not regenerate the document for a local change or touch lock anchors. Iterate until explicit approval.
+**Revise one Design Spec only**: Apply each user-requested round incrementally to `design_spec.md`; affected decisions supersede earlier values, while unaffected settled decisions and cross-section coherence remain intact. Do not regenerate the document for a local change or touch lock anchors. Iterate until explicit approval.
 
 **Re-run the route/template preflight after reuse revisions.** For changed reuse/prototype decisions, repeat [`strategist-template.md`](../../references/strategist-template.md) preflight before approval. `style` later locks flat; `mirror` / `layout` require a complete structured contract. Update only human-facing Design Spec decisions during review; Gate 2 derives structure mappings. Legacy prototypes remain unselectable.
 
@@ -57,6 +57,6 @@ These overlap with what the confirmed `mode`, visual style, and §6.1 already sh
 
 ## Step 3: Approve and author the lock
 
-After explicit approval, return to [`generate-pptx`](../generate-pptx.md) Step 4 Gate 2. Author or resynchronize `spec_lock.md` once from the approved Design Spec plus current context, validate, then continue to Step 5 or Step 6. Do not reopen `result.json`.
+After explicit approval, return to [`generate-pptx`](../generate-pptx.md) Step 4 Gate 2. Author or resynchronize `spec_lock.md` once from the approved Design Spec plus current context, validate, then continue to Step 5 or Step 6. Do not reopen `result.json` (opt-in review only).
 
 > Note: this stage does NOT duplicate Strategist content. It inserts a review-and-revise checkpoint between Design Spec Gate 1 and lock Gate 2. [`strategist.md`](../../references/strategist.md) and [`generate-pptx`](../generate-pptx.md) remain authoritative for artifact content and route sequencing.

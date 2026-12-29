@@ -13,7 +13,7 @@ export function createPptProjectStatusTool() {
 		name: "ppt_project_status",
 		label: "PPT project status",
 		description:
-			"Inspect PPT Master projects in the current workspace: stage (brief/confirming/designing/authoring/exported), confirmation summary, running browser service URLs, slide list, pending page drafts, unexported-change and unfinished-renumber flags, and exported PPTX files. Call after creating or changing a PPT project, or before starting the confirm/preview browser service, so you know exactly what exists.",
+			"Inspect PPT Master projects in the current workspace: stage (brief/confirming/designing/authoring/exported), design/confirmation summary, running browser service URLs, slide list, pending page drafts, unexported-change and unfinished-renumber flags, and exported PPTX files. Call after creating or changing a PPT project, or before starting the opt-in confirm/preview browser service, so you know exactly what exists.",
 		scope_use: PPT_TOOL_SCOPE_USE,
 		parameters: {
 			type: "object",

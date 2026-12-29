@@ -18,25 +18,37 @@ const STAGE_ORDER: PptProjectStage[] = ["draft", "confirming", "designing", "aut
 
 export function SummaryPanel({ project, locale, t, onOpenExport }: SummaryPanelProps) {
 	const summary = project.confirm.summary;
-	const pending = project.confirm.phase !== "confirmed";
-	const stageIndex = STAGE_ORDER.indexOf(project.stage);
+	const awaitingReview = project.confirm.phase.startsWith("awaiting");
+	const pending = awaitingReview;
+	const stages =
+		project.confirm.phase === "none" ? STAGE_ORDER.filter((stage) => stage !== "confirming") : STAGE_ORDER;
+	const stageIndex = Math.max(0, stages.indexOf(project.stage));
+	const autoSelected =
+		project.confirm.phase === "none" &&
+		(project.hasDesignSpec || project.hasSpecLock || project.slides.length > 0 || project.exports.length > 0);
 	const exports = [...project.exports].sort((a, b) => b.modifiedAt - a.modifiedAt);
 	const service = project.services.confirm ?? project.services.preview;
 
 	const specs: Array<{ icon: string; labelKey: string; value?: string }> = [
 		{ icon: "monitor", labelKey: "confirm.canvas", value: summary?.canvas ?? project.canvas },
-		{ icon: "files", labelKey: "confirm.pageCount", value: summary?.pageCount },
+		{ icon: "files", labelKey: "confirm.pageCount", value: summary?.pageCount ?? project.pageCount },
 		{ icon: "layout-template", labelKey: "confirm.mode", value: summary?.mode ?? project.mode },
 		{ icon: "palette", labelKey: "confirm.visualStyle", value: summary?.visualStyle ?? project.visualStyle },
 		{ icon: "book-open", labelKey: "confirm.readingMode", value: summary?.readingMode },
-		{ icon: "users", labelKey: "confirm.audience", value: summary?.audience },
+		{ icon: "users", labelKey: "confirm.audience", value: summary?.audience ?? project.audience },
 		{ icon: "type", labelKey: "confirm.typography", value: summary?.typography },
 		{ icon: "image", labelKey: "confirm.imageUsage", value: summary?.imageUsage?.join(" · ") },
 	].filter((row) => Boolean(row.value));
 	const palette = summary?.palette ?? [];
-	const coreMessage = summary?.coreMessage;
+	const coreMessage = summary?.coreMessage ?? project.coreMessage;
 
-	const phaseLabel = project.confirm.phase === "confirmed" ? t("confirm.confirmed") : t(CONFIRM_PHASE_LABEL_KEYS[project.confirm.phase]);
+	const phaseLabel =
+		project.confirm.phase === "confirmed"
+			? t("confirm.confirmed")
+			: autoSelected
+				? t("confirm.auto")
+				: t(CONFIRM_PHASE_LABEL_KEYS[project.confirm.phase]);
+	const settled = project.confirm.phase === "confirmed" || autoSelected;
 
 	return (
 		<div className="flex min-h-0 flex-1 flex-col">
@@ -45,7 +57,7 @@ export function SummaryPanel({ project, locale, t, onOpenExport }: SummaryPanelP
 					<div className="flex items-center gap-2">
 						<span className="icon-[lucide--bookmark-check] text-[15px] text-success" aria-hidden="true" />
 						<h3 className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreground">{t("confirm.title")}</h3>
-						<span className={`shrink-0 font-mono text-[10.5px] ${project.confirm.phase === "confirmed" ? "text-success" : "text-warning"}`}>
+						<span className={`shrink-0 font-mono text-[10.5px] ${settled ? "text-success" : "text-warning"}`}>
 							{phaseLabel}
 						</span>
 					</div>
@@ -74,9 +86,9 @@ export function SummaryPanel({ project, locale, t, onOpenExport }: SummaryPanelP
 						</dl>
 					) : null}
 
-					{!summary ? (
+					{!summary && !coreMessage && specs.length === 0 ? (
 						<p className="mt-3 text-[11.5px] leading-relaxed text-faint">
-							{pending ? t("confirm.pending") : t("summary.emptyDesign")}
+							{pending ? t("confirm.pending") : t("confirm.empty")}
 						</p>
 					) : null}
 				</section>
@@ -113,12 +125,12 @@ export function SummaryPanel({ project, locale, t, onOpenExport }: SummaryPanelP
 					<div className="flex items-center gap-2">
 						<span className="icon-[lucide--list-checks] text-[15px] text-faint" aria-hidden="true" />
 						<h3 className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-foreground">{t("summary.stages")}</h3>
-						<span className="shrink-0 font-mono text-[10.5px] text-primary">
-							{stageIndex + 1} / {STAGE_ORDER.length}
-						</span>
-					</div>
-					<ol className="mt-3 flex items-start justify-between gap-1">
-						{STAGE_ORDER.map((stage, itemIndex) => {
+<span className="shrink-0 font-mono text-[10.5px] text-primary">
+						{stageIndex + 1} / {stages.length}
+					</span>
+				</div>
+				<ol className="mt-3 flex items-start justify-between gap-1">
+					{stages.map((stage, itemIndex) => {
 							const done = itemIndex <= stageIndex;
 							const current = itemIndex === stageIndex;
 							return (

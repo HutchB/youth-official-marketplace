@@ -29,7 +29,7 @@ export function createPptWaitConfirmationTool() {
 		name: "ppt_wait_confirmation",
 		label: "Wait for PPT browser confirmation",
 		description:
-			"Keep the Youth conversation waiting while the user reviews and submits the current stage in the PPT confirmation page. Call this right after ppt_browser_service has returned the page URL and you have written that URL in your reply. The plugin polls confirm_ui/result.json inside the tool handler — no terminal command is involved — and returns when the awaited stage is confirmed or the timeout expires. Never wait in the terminal with --wait or --wait-only.",
+			"Opt-in design review only: keep the Youth conversation waiting while the user reviews and submits the current stage in the PPT confirmation page. Call this only when the user explicitly asked to review or confirm the design before generation, and right after `ppt_browser_service` has returned the page URL and you have written that URL in your reply. Do not call it in the default autonomous flow — default generation never launches the confirmation page or waits for a confirmation. The plugin polls confirm_ui/result.json inside the tool handler — no terminal command is involved — and returns when the awaited stage is confirmed or the timeout expires. Never wait in the terminal with --wait or --wait-only.",
 		scope_use: PPT_TOOL_SCOPE_USE,
 		parameters: {
 			type: "object",
