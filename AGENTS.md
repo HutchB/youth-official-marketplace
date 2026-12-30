@@ -70,7 +70,7 @@ SDK 手册随 `@vetta-org/plugin-sdk` 装进各插件自己的 `node_modules`，
 > `generation-speed` 因生成指标类型单独钉 `@vetta-org/plugin-sdk@^0.3.17` 与
 > `@vetta-org/ui@^0.1.2` 外，其余 10 个插件统一钉 `@vetta-org/plugin-sdk@^0.3.14`、
 > `@vetta-org/plugin-cli@^0.1.7`、`@vetta-org/plugin-vite@^0.2.4`，用到 UI 组件的再按需加
-> `@vetta-org/ui@^0.1.1`（shimo、web-access 另加 `@vetta-org/theme-ui@^0.1.2`），手册随包装好，
+> `@vetta-org/ui@^0.1.1`（side-chat、web-access 另加 `@vetta-org/theme-ui@^0.1.2`），手册随包装好，
 > `docs` 可直接用。升级 SDK 后用
 > `npx vetta-plugin-cli docs --check-latest` 核对手册是否落后；落后就按它打印的命令升级再重读。
 > `hongguo-player` 的 0.4.0 提供 plugin API 2.11 类型，npm 尚未发布；二开仓库不拥有
@@ -347,7 +347,7 @@ bundle 只是一个可勾选安装的集合，自己没有可执行内容：
 - 命令、固定版本、协议和高级排查留在独立技术文档，通过帮助链接按需访问；不要把技术 README 设为详情的静默 fallback。
 - 简化不能变成虚假承诺：尚需用户安装的依赖、提供的凭据、费用/额度及重要权限边界，应在开始使用前简明告知，
   不宣称尚未实现的自动安装或免配置。示例回复用于说明预期流程，不冒充实际查询结果。
-- 默认英文与中文覆盖保持同等内容；卡片简介也描述使用价值。知乎三项的 `detail.json` / `detail.zh.json` 可作为案例，
+- 默认英文与中文覆盖保持同等内容；卡片简介也描述使用价值。Cloudflare 各项的 `detail.json` / `detail.zh.json` 可作为案例，
   `README.md` / `README.zh.md` 负责高级接入说明。更新后运行内容测试及 Desktop 真实解析器校验。
 
 ### 包描述文件
@@ -379,7 +379,7 @@ bundle 只是一个可勾选安装的集合，自己没有可执行内容：
 - `detail.fallback`：主 detail 解析失败时的兜底文件，通常写 `README.md`。**注意它会掩盖错误** —— 详情页看起来正常但内容退化成了 README，本地自检时要留意
 - `meta[].key` 只能是 `homepage` / `repository` / `docs` / `license`；也可以不给 key 而给 `label` 自定义标题
 - 图标 `icon` 三选一：`solar:` 开头的 Iconify 名、`https://` 链接、包内相对图片路径。包内图片扩展名限 `.avif .gif .ico .jpeg .jpg .png .svg .webp`
-- **卡片图标不得随意设置。** 这是目录页的产品识别，不是装饰。有官方品牌或应用图标的能力必须用官方位图（通常提交为 `assets/icon.png`），来源应是官网、应用商店或官方品牌资源；禁止拿 Solar / Iconify 里「看起来有点像」的图形凑数，也不要自行绘制或生成近似商标。没有独立品牌标识的工具型能力才选用 Solar，且图形必须能代表该能力本身。飞书、小红书、知乎、X 等条目是前者的案例。
+- **卡片图标不得随意设置。** 这是目录页的产品识别，不是装饰。有官方品牌或应用图标的能力必须用官方位图（通常提交为 `assets/icon.png`），来源应是官网、应用商店或官方品牌资源；禁止拿 Solar / Iconify 里「看起来有点像」的图形凑数，也不要自行绘制或生成近似商标。没有独立品牌标识的工具型能力才选用 Solar，且图形必须能代表该能力本身。飞书、Notion、Cloudflare 等条目是前者的案例。
 
 `detail.json`（`format: "blocks"` 时）：
 

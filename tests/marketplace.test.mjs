@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
-import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { isAbsolute, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
@@ -234,52 +234,6 @@ test("Feishu provides the official CLI lifecycle without adding an Action, MCP s
     assert.match(text, /QR|二维码/u);
     assert.match(text, /Secret/u);
   }
-});
-
-test("Shimo ships its reader Skills inside the plugin package", () => {
-  const ability = bySlug.get("shimo-reader");
-  assert.equal(ability?.type, "plugin");
-  const directory = packageFile(root, ability.source.path);
-  const packageJson = readJson(packageFile(directory, "package.json"));
-  assert.equal(packageJson.devDependencies["@vetta-org/ui"], "^0.1.1");
-  const plugin = readJson(packageFile(directory, "plugin.json"));
-  assert.ok(plugin.permissions.includes("agent.skills.control"));
-  assert.ok(plugin.permissions.includes("ai.models.list"));
-  assert.ok(plugin.permissions.includes("ai.complete"));
-  assert.equal(plugin.permissions.includes("agent.session.read"), false);
-  assert.equal(plugin.permissions.includes("agent.session.write"), false);
-  assert.deepEqual(plugin.styles, ["dist/style.css"]);
-  if (builtThisRun("shimo-reader")) packageFile(directory, "dist/style.css");
-  assert.equal(readJson(packageFile(directory, "locales/en.json")).name, "Shimo");
-  assert.equal(readJson(packageFile(directory, "locales/zh.json")).name, "拾墨");
-    assert.deepEqual(plugin.agent?.skillPaths, [
-      "agent/skills/shimo-reading-coach",
-      "agent/skills/shimo-poetry-analysis",
-      "agent/skills/shimo-reading-records",
-    ]);
-    packageFile(directory, "src/reader/useReaderController.ts");
-    packageFile(directory, "src/reader/components/NoteComposer.tsx");
-    packageFile(directory, "src/reader/components/PdfReader.tsx");
-    const readerSources = readdirSync(packageFile(directory, "src/reader/components"))
-      .filter((name) => name.endsWith(".tsx") && !name.endsWith(".test.tsx"))
-      .map((name) => readFileSync(packageFile(directory, `src/reader/components/${name}`), "utf8"))
-      .join("\n");
-    assert.doesNotMatch(readerSources, /window\.prompt/u);
-    assert.match(readerSources, /from "@vetta-org\/ui"/u);
-    // Native filter buttons have an explicit type and keyboard semantics; text inputs use the UI package.
-    assert.doesNotMatch(readerSources, /<(?:input|select)\b/u);
-    assert.equal(existsSync(resolve(directory, "src/reader/components/icons.tsx")), false);
-
-  const skillContracts = [
-    ["agent/skills/shimo-reading-coach/SKILL.md", /selected reading model/u],
-    ["agent/skills/shimo-poetry-analysis/SKILL.md", /Pinyin belongs above/u],
-    ["agent/skills/shimo-reading-records/SKILL.md", /material title/u],
-  ];
-  for (const [path, marker] of skillContracts) {
-    assert.match(readFileSync(packageFile(directory, path), "utf8"), marker);
-  }
-  const bundle = bySlug.get("shimo");
-  assert.deepEqual(bundle.config.members.map((member) => member.slug), ["shimo-reader", "pdf"]);
 });
 
 test("CLIProxyAPI keeps service-specific behavior in the marketplace plugin and pins a five-platform runtime set", () => {
@@ -608,61 +562,6 @@ for (const slug of [
   });
 }
 
-test("Zhihu research combines its guide with a pinned, credential-parameterized search server", () => {
-  const bundle = bySlug.get("zhihu-research");
-  assert.equal(bundle?.type, "bundle");
-  assert.deepEqual(bundle.config.members, [
-    { type: "skill", slug: "zhihu-search", source: { path: "abilities/skills/zhihu-search" } },
-    { type: "mcp", slug: "zhihu-search-mcp", source: { path: "abilities/mcp/zhihu-search-mcp" } },
-  ]);
-  const ability = bySlug.get("zhihu-search-mcp");
-  const mcp = readJson(packageFile(root, `${ability.source.path}/mcp.json`));
-  assert.deepEqual(mcp.server, {
-    type: "stdio",
-    command: "uvx",
-    args: ["--from", "zhihu-search==2.0.0", "zhihu-search", "serve", "--tools", "compact"],
-  });
-  assert.deepEqual(mcp.parameters, [{
-    key: "ZHIHU_ACCESS_SECRET",
-    label: "Zhihu Access Secret",
-    required: true,
-    secret: true,
-    helpUrl: "https://developer.zhihu.com/",
-  }]);
-  assert.equal(mcp.browserAuth, false);
-  assert.equal("runtime" in mcp, false);
-});
-
-test("Xiaohongshu plugin owns its managed service, account UI and service-backed MCP", () => {
-  const ability = bySlug.get("xiaohongshu");
-  assert.ok(ability);
-  assert.equal(ability.type, "plugin");
-  assert.equal(ability.configVersion, 1);
-  const plugin = readJson(packageFile(root, `${ability.source.path}/plugin.json`));
-  assert.equal(plugin.id, "xiaohongshu");
-  assert.equal(plugin.providers.services[0].runtime.kind, "host-node");
-  assert.equal(plugin.providers.services[0].runtime.entry, "service/dist/main.js");
-  assert.deepEqual(plugin.providers.services[0].process, {
-    args: [],
-    env: {
-      VETTA_SERVICE_PORT: "${VETTA_SERVICE_PORT}",
-      VETTA_SERVICE_DATA_DIR: "${VETTA_SERVICE_DATA_DIR}",
-      XHS_HEADLESS: "false",
-    },
-  });
-  assert.ok(existsSync(packageFile(root, `${ability.source.path}/service/src/main.ts`)));
-  assert.deepEqual(plugin.agent.mcpServers.xiaohongshu, {
-    type: "service",
-    serviceId: "xhs",
-    path: "/mcp",
-    displayName: "Xiaohongshu tools",
-    description: "Use a selected Xiaohongshu account for search, note and interaction operations; omit account_id to use the active account.",
-  });
-  const qrSource = readFileSync(packageFile(root, `${ability.source.path}/src/features/account-connection/services/qr-code.ts`), "utf8");
-  assert.match(qrSource, /from "qrcode"/);
-  assert.doesNotMatch(qrSource, /createQrCode/);
-});
-
 test("Billion Context runs a pinned, self-contained proxy and credits its author on every user-facing surface", () => {
   const ability = bySlug.get("vetta-billion-context");
   assert.equal(ability?.type, "plugin");
@@ -702,72 +601,6 @@ test("Billion Context runs a pinned, self-contained proxy and credits its author
   assert.match(constants, /https:\/\/github\.com\/ranxianglei\/billion-context"/u);
   assert.match(constants, /https:\/\/github\.com\/ranxianglei\/acp-kernel"/u);
 });
-test("only the Zhihu bundle is independently listed; both members retain bilingual metadata and stable identities", () => {
-  const listed = new Set(catalog.abilities.map((ability) => ability.slug));
-  assert.equal(listed.has("zhihu-research"), true);
-  for (const slug of ["zhihu-search", "zhihu-search-mcp"]) {
-    assert.equal(listed.has(slug), false);
-    const member = bySlug.get(slug);
-    assert.equal(member.version, "2.0.1");
-    assert.equal(member.configVersion, 1);
-    assert.ok(member.name.trim());
-    assert.ok(member.detail.i18n.zh.name.trim());
-    assert.deepEqual(member.categoryI18n, { zh: "网络与社交", en: "Web & Social" });
-  }
-});
-
-test("Zhihu guide pins CLI fallback, references local setup and preserves upstream provenance", () => {
-  const ability = bySlug.get("zhihu-search");
-  assert.equal(ability?.type, "skill");
-  const directory = packageFile(root, ability.source.path);
-  const skill = readFileSync(packageFile(directory, "SKILL.md"), "utf8");
-  assert.match(skill, /zhihu-search-mcp/u);
-  assert.match(skill, /uvx --from zhihu-search==2\.0\.0 zhihu-search search/u);
-  assert.doesNotMatch(skill, /uvx (?!--from zhihu-search==2\.0\.0 zhihu-search)/u);
-  assert.match(skill, /Never read Youth.*credentials/u);
-  const setup = readFileSync(packageFile(directory, "references/setup.md"), "utf8");
-  assert.doesNotMatch(setup, /npx |install-skill|codex mcp|dsh plugin/u);
-  assert.match(setup, /not shared with.*CLI/u);
-  const license = readFileSync(packageFile(directory, "LICENSE"), "utf8");
-  assert.match(license, /Star And Thank Author License/u);
-  assert.match(license, /Copyright © 2026 Klarkxy/u);
-  const provenance = readJson(packageFile(directory, "upstream.json"));
-  assert.equal(provenance.repository, "https://github.com/klarkxy/zhihu-search");
-  assert.match(provenance.revision, /^[a-f0-9]{40}$/u);
-  for (const path of Object.keys(provenance.files)) packageFile(directory, path);
-  assert.ok(dirname(directory).endsWith("skills"));
-});
-
-for (const slug of ["zhihu-research", "zhihu-search", "zhihu-search-mcp"]) {
-  test(`${slug}: Youth product details separate the user journey from integration instructions in both languages`, () => {
-    const ability = bySlug.get(slug);
-    const directory = packageFile(root, ability.source.path);
-    const presentation = readJson(packageFile(directory, "ability.json"));
-    const detail = presentation.detail;
-    for (const source of [detail, detail.i18n.zh]) {
-      assert.equal(source.format ?? detail.format, "blocks");
-      assert.doesNotMatch(source.path, /README/iu);
-      assert.equal(source.fallback, undefined, "Do not silently fall back to the technical README");
-      const { blocks } = readJson(packageFile(directory, source.path));
-      assert.ok(blocks.some((block) => block.type === "hero"));
-      assert.ok(blocks.some((block) => block.type === "showcase"));
-      const steps = blocks.find((block) => block.type === "steps");
-      assert.ok(steps?.items.length > 0 && steps.items.length <= 3);
-      const text = JSON.stringify(blocks);
-      assert.match(text, /Youth/u);
-      assert.doesNotMatch(text, /uvx|--from|stdio|ZHIHU_ACCESS_SECRET|PyPI|SHA-256|configVersion/u);
-      const links = blocks.filter((block) => block.type === "links").flatMap((block) => block.items);
-      assert.ok(links.some((link) => link.href.includes("youth-official-marketplace") && link.href.includes("README")));
-      if (slug !== "zhihu-search") {
-        assert.match(text, /\buv\b/u, "Do not hide the current runtime prerequisite");
-        assert.match(text, /Access Secret/u, "Name the credential the installation dialog asks for");
-        assert.ok(links.some((link) => link.href === "https://developer.zhihu.com/"));
-        assert.ok(links.some((link) => link.href === "https://docs.astral.sh/uv/getting-started/installation/"));
-      }
-    }
-  });
-}
-
 test("REA refuses to repackage upstream and keeps the conversation as its only surface", () => {
   const ability = bySlug.get("rea");
   assert.equal(ability?.type, "plugin");
