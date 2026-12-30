@@ -1,8 +1,8 @@
 {
   "id": "dbx-pro",
-  "name": "dbx",
+  "name": "%plugin.name%",
   "icon": "assets/icon.png",
-  "version": "0.4.103",
+  "version": "0.4.104",
   "pluginApiVersion": "^2.0.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -122,7 +122,7 @@
         "type": "service",
         "serviceId": "dbx-engine",
         "path": "/mcp",
-        "displayName": "dbx数据库",
+        "displayName": "dbx 数据库工作台",
         "description": "100+ 数据库连接与查询能力，支持列出连接、执行 SQL、查看表结构、获取 schema 上下文，用于 AI 数据分析、报表生成、表结构查询等数据库相关协作场景。"
       }
     }

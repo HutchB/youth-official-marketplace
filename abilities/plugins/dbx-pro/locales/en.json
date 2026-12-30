@@ -1,9 +1,9 @@
 {
-  "plugin.name": "dbx Database",
-  "plugin.description": "dbx-mcp powered database workbench: connection tree on the left, multi-tab SQL editor + result grid in the middle, table details on the right. Full DDL/DML support.",
+  "plugin.name": "dbx Database Workbench",
+  "plugin.description": "A standalone database workbench (no DBX client required): connection tree on the left, multi-tab SQL editor + result grid in the middle, table details on the right. Full DDL/DML support.",
   "tab.label": "Database",
   "tab.tooltip": "dbx Database Workbench",
-  "connection.title": "dbx Database",
+  "connection.title": "dbx Database Workbench",
   "workspace.title": "Database Workbench",
   "connection.add": "Add Connection",
   "connection.sync": "Sync DBX Connections",

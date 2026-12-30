@@ -1,9 +1,9 @@
 {
-  "plugin.name": "dbx数据库",
-  "plugin.description": "基于 dbx-mcp 的数据库工作台：左侧连接树（数据库/表/列懒加载）、中间多 Tab SQL 编辑器 + 结果网格、右侧表详情，支持建表删表等完整 DDL/DML 操作。",
+  "plugin.name": "dbx 数据库工作台",
+  "plugin.description": "独立的数据库工作台（无需安装 DBX 客户端）：左侧连接树（数据库/表/列懒加载）、中间多 Tab SQL 编辑器 + 结果网格、右侧表详情，支持建表删表等完整 DDL/DML 操作。",
   "tab.label": "数据库",
-  "tab.tooltip": "dbx数据库工作台",
-  "connection.title": "dbx数据库",
+  "tab.tooltip": "dbx 数据库工作台",
+  "connection.title": "dbx 数据库工作台",
   "workspace.title": "数据库工作台",
   "connection.add": "添加连接",
   "connection.sync": "同步 DBX 连接",
