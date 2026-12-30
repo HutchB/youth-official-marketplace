@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Winter sweater tile (open with #dark or #light)</title>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script>
+// Source of images/winter-sweater-{dark,light}.webp. Rendered by art/build.mjs.
+// A Fair Isle chart: one character is one stitch. Every band repeats within COLS, so the tile is seamless.
+const COLS = 56, SW = 12, SH = 10; // stitch size in image px; the manifest shows it at half size
+const night = location.hash !== "#light";
+const YARN = night
+	? { r: "#10244a", g: "#0b1830", c: "#8fb2e6", y: "#c9dcf7", e: "#3f74b8", w: "#5f93d6" }
+	: { r: "#e3edfa", g: "#f1f5fb", c: "#7fa6dc", y: "#5b8fd4", e: "#93b6e2", w: "#b3cdee" };
+
+const TREE = [ // a fir with snow on its boughs
+	".....y.....", "....yyy....", "....eee....", "...yyeyy...", "...eeeee...", "..yyeeeyy..", "...eeeee...",
+	"..yyeeeyy..", "..eeeeeee..", ".yyeeeeeyy.", "..eeeeeee..", ".yyeeeeeyy.", ".eeeeeeeee.", "yyeeeeeeeyy",
+	".....w.....", ".....w.....",
+];
+const FLAKE = ["...c...", ".c.c.c.", "..ccc..", "ccc.ccc", "..ccc..", ".c.c.c.", "...c..."];
+const DIAMOND = ["..w..", ".www.", "wwyww", ".www.", "..w.."];
+const DOT = [".c.", "ccc", ".c."];
+const STAR = Array.from({ length: 17 }, (_, y) => Array.from({ length: 17 }, (_, x) => {
+	const u = Math.abs(x - 8), v = Math.abs(y - 8), m = Math.max(u, v), n = Math.min(u, v);
+	if (m === 0) return "y";
+	return n >= 1 && n < m && n <= 4 && m <= n + 4 ? "c" : ".";
+}).join(""));
+
+const chart = [];
+const band = (ground, height, ...stamps) => {
+	const rows = Array.from({ length: height }, () => Array(COLS).fill(ground));
+	for (const [art, x, y] of stamps) {
+		art.forEach((row, dy) => [...row].forEach((s, dx) => {
+			if (s !== ".") rows[y + dy][(x + dx) % COLS] = s;
+		}));
+	}
+	chart.push(...rows);
+};
+const line = (fn) => chart.push(Array.from({ length: COLS }, (_, x) => fn(x)));
+const border = (ground, a, b, next) => {
+	line(() => ground);
+	line((x) => (x % 2 ? a : ground));
+	line(() => a);
+	for (const k of [0, 1, 2, 3]) line((x) => (Math.abs((x % 8) - 4) === 4 - k ? b : Math.abs((x % 8) - 4) < 4 - k ? ground : next));
+	line(() => a);
+	line((x) => (x % 2 ? next : a));
+	line(() => next);
+};
+band("r", 23, [TREE, 3, 4], [FLAKE, 18, 8], [TREE, 31, 4], [FLAKE, 46, 8], [DOT, 15, 2], [DOT, 26, 17], [DOT, 43, 2], [DOT, 54, 17]);
+border("r", "c", "y", "g");
+band("g", 19, [STAR, 1, 1], [DIAMOND, 21, 7], [STAR, 29, 1], [DIAMOND, 49, 7]);
+border("g", "c", "y", "r");
+
+const canvas = document.getElementById("c");
+canvas.width = COLS * SW;
+canvas.height = chart.length * SH;
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = night ? "#060e1f" : "#cfdff3";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+const leaf = (x, y, side) => { // one leg of the V
+	ctx.beginPath();
+	ctx.moveTo(x, y + SH * 1.32);
+	ctx.bezierCurveTo(x + side * SW * 0.02, y + SH * 0.7, x + side * SW * 0.22, y + SH * 0.12, x + side * SW * 0.46, y - SH * 0.06);
+	ctx.bezierCurveTo(x + side * SW * 0.56, y + SH * 0.36, x + side * SW * 0.4, y + SH * 0.98, x, y + SH * 1.32);
+	ctx.fill();
+};
+// rows are drawn once above and once below the tile so overlapping legs wrap cleanly
+for (let row = -1; row <= chart.length; row++) {
+	const stitches = chart[(row + chart.length) % chart.length];
+	for (let col = 0; col < COLS; col++) {
+		ctx.fillStyle = YARN[stitches[col]];
+		const x = (col + 0.5) * SW, y = row * SH;
+		leaf(x, y, -1);
+		leaf(x, y, 1);
+	}
+}
+document.title = `${canvas.width}x${canvas.height}`;
+</script>

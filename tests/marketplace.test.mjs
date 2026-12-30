@@ -1008,27 +1008,35 @@ test("every listed minAppVersion resolves to a published Desktop or a pinned can
 // `themes` / `backgrounds` / `ornaments` 与 `models.gateway` 都是较新的宿主能力，登记前
 // 先确认对应版本已发布；未落地时把插件留在目录里但不登记索引（见 docs/upstream-merge.md）。
 test("listed plugins only declare manifest features the host already ships", () => {
-  // 能力的宿主落地版本：清单 themes/backgrounds/ornaments 与 models.gateway 都随 0.6.38
-  // 这条版本线进入宿主。市场允许领先于用户已安装的版本，但 minAppVersion 不得低于落地
-  // 版本，否则登记出来的条目在宿主上会让清单校验直接拒绝。新增能力落地后在此更新。
-  const APPEARANCE_FLOOR = "0.6.38";
+  // 能力的宿主落地版本：清单 themes/backgrounds/ornaments 与 models.gateway 随 0.6.38
+  // 进入宿主；appIcons、后台任务、OAuth 连接、系统通知、项目与能力目录读取随 0.6.64
+  // 进入宿主。市场允许领先于用户已安装的版本，但 minAppVersion 不得低于落地版本，
+  // 否则登记出来的条目在宿主上会让清单校验直接拒绝。新增能力落地后在此更新。
+  const APPEARANCE_FLOORS = { themes: "0.6.38", backgrounds: "0.6.38", ornaments: "0.6.38", appIcons: "0.6.64" };
   const GATEWAY_FLOOR = "0.6.38";
+  const HOST_CAPABILITY_FLOOR = "0.6.64";
+  const HOST_CAPABILITY_PERMISSIONS = ["schedule.register", "connections.manage", "notifications.system", "projects.read", "abilities.read"];
   const atLeast = (version, floor) => {
     const left = version.split(".").map(Number);
     const right = floor.split(".").map(Number);
     return (left[0] - right[0]) || (left[1] - right[1]) || (left[2] - right[2]) >= 0;
   };
-  const APPEARANCE_FIELDS = ["themes", "backgrounds", "ornaments"];
   const GATEWAY_PERMISSION = "models.gateway";
   const offenders = [];
   for (const ability of catalog.abilities) {
     if (ability.type !== "plugin") continue;
     const manifest = readJson(packageFile(root, `${ability.source.path}/plugin.json`));
-    if (APPEARANCE_FIELDS.some((field) => manifest[field]) && !atLeast(ability.minAppVersion, APPEARANCE_FLOOR)) {
-      offenders.push(`${ability.slug} declares appearance below the host floor ${APPEARANCE_FLOOR}: ${ability.minAppVersion}`);
+    for (const [field, floor] of Object.entries(APPEARANCE_FLOORS)) {
+      if (manifest[field] && !atLeast(ability.minAppVersion, floor)) {
+        offenders.push(`${ability.slug} declares ${field} below the host floor ${floor}: ${ability.minAppVersion}`);
+      }
     }
     if ((manifest.permissions ?? []).includes(GATEWAY_PERMISSION) && !atLeast(ability.minAppVersion, GATEWAY_FLOOR)) {
       offenders.push(`${ability.slug} needs ${GATEWAY_PERMISSION} below the host floor ${GATEWAY_FLOOR}: ${ability.minAppVersion}`);
+    }
+    const gatedPermissions = (manifest.permissions ?? []).filter((permission) => HOST_CAPABILITY_PERMISSIONS.includes(permission));
+    if (gatedPermissions.length > 0 && !atLeast(ability.minAppVersion, HOST_CAPABILITY_FLOOR)) {
+      offenders.push(`${ability.slug} needs ${gatedPermissions.join("/")} below the host floor ${HOST_CAPABILITY_FLOOR}: ${ability.minAppVersion}`);
     }
   }
   assert.deepEqual(offenders, []);

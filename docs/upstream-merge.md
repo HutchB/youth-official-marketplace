@@ -76,8 +76,9 @@ Youth App 仍随安装包分发部分能力（例如 `chart-renderer`），能�
 
 处理方式：
 
-- 上游合并后正常登记索引，`minAppVersion` 取能力的宿主落地版本（当前 `themes` 与
-  `models.gateway` 都是 `0.6.38`）；
+- 上游合并后正常登记索引，`minAppVersion` 取能力的宿主落地版本（`themes` / `backgrounds` /
+  `ornaments` 与 `models.gateway` 是 `0.6.38`；后台任务、OAuth 连接、系统通知、项目与能力目录读取
+  以及 `appIcons` 是 `0.6.64`）；
 - 门禁按 `v<version>` 查 GitHub Release，而 Youth 的发布 tag 是 `youth-v<version>`，所以
   **每个 `minAppVersion` 都必须在 `publish.json` 的 `candidateAppCommits` 里钉定**该版本对应的
   完整提交；挑已推送到 Youth 仓库、且 `apps/desktop/package.json` 版本等于它的提交；

@@ -94,11 +94,11 @@ describe("Web Access settings page", () => {
     render(<WebAccessSettingsView store={store} call={fakeSearch} notify={vi.fn()} />);
 
     await screen.findByRole("radiogroup", { name: "settings.search.provider" });
-    // 图文结构回来了：页头「就绪」徽标、图标分组卡、八张服务瓷砖（推荐项通栏，DeepSeek 随上游 1.1.0 加入）。
+    // 图文结构回来了：页头「就绪」徽标、图标分组卡、九张服务瓷砖（推荐项通栏，Keenable 随上游 1.3.0 加入）。
     expect(checkedProvider()).toBe("auto");
     expect(screen.getByText("settings.status.ready")).toBeTruthy();
     expect(screen.getByText("settings.search.section")).toBeTruthy();
-    expect(providerGrid().querySelectorAll("input[type='radio']").length).toBe(8);
+    expect(providerGrid().querySelectorAll("input[type='radio']").length).toBe(9);
     // Nothing to press: the page persists edits on its own.
     expect(screen.queryByRole("button", { name: /settings\.save/u })).toBeNull();
 
@@ -203,6 +203,31 @@ describe("Web Access settings page", () => {
     await screen.findByText("DeepSeek result");
     expect(screen.getByText("DeepSeek")).toBeTruthy();
     expect(files.get("settings.json")).not.toContain("ds-key");
+  });
+
+  it("selects Keenable for search and page reading without a key, then searches with it", async () => {
+    const { backend, files, secrets } = memoryBackend();
+    const store = createSettingsStore(backend);
+    const keenableSearch = async (call: NetworkCall): Promise<NetworkResult> =>
+      call.url === "https://api.keenable.ai/v1/search/public"
+        ? ok(JSON.stringify({ results: [{ title: "Keenable result", url: "https://example.com/kn", description: "", snippet: "Found it." }] }))
+        : fakeSearch(call);
+    render(<WebAccessSettingsView store={store} call={keenableSearch} notify={vi.fn()} />);
+
+    await screen.findByRole("radiogroup", { name: "settings.search.provider" });
+    const user = userEvent.setup();
+    expect(within(settingRow("provider.keenable")).getByText("settings.key.optional")).toBeTruthy();
+
+    await chooseProvider("provider.keenable");
+    await user.click(screen.getByRole("button", { name: "settings.fetch.mode" }));
+    await user.click(await screen.findByText("settings.fetch.mode.keenable"));
+    await waitFor(() => expect(savedSettings(files)).toMatchObject({ searchProvider: "keenable", fetchMode: "keenable" }));
+    expect(screen.getByText("settings.fetch.mode.hint.keenable")).toBeTruthy();
+
+    await user.click(screen.getByRole("button", { name: "settings.test.run" }));
+    await screen.findByText("Keenable result");
+    expect(screen.getByText("Keenable")).toBeTruthy();
+    expect(secrets.size).toBe(0);
   });
 
   it("drives both numeric settings through the host stepper", async () => {
