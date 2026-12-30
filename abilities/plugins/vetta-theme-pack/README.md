@@ -1,41 +1,58 @@
 # Youth Theme Pack
 
-Color themes, backgrounds and an ornament for Youth, shipped as manifest data. The package carries no
-code: `plugin.json` declares `themes[]`, `backgrounds[]` and `ornaments[]`; the host reads the JSON files
+Color themes, backgrounds, an ornament and an app icon for Youth, shipped as manifest data. The package carries no
+code: `plugin.json` declares `themes[]`, `backgrounds[]`, `ornaments[]` and `appIcons[]`; the host reads the JSON files
 directly, and nothing goes through `activate`.
 
 Included palettes:
 
-| Theme id | Label | Sides |
-| --- | --- | --- |
-| `github` | GitHub | light + dark |
-| `nord` | Nord | light + dark |
-| `ayu` | Ayu | light + dark |
-| `tokyo-night` | Tokyo Night | light + dark |
-| `dracula` | Dracula | light + dark |
-| `one-dark-pro` | One Dark Pro | light + dark |
-| `monokai` | Monokai | light + dark |
-| `gruvbox` | Gruvbox | light + dark |
-| `high-contrast` | High Contrast | light + dark |
-| `christmas` | Winter Christmas | light + dark |
+| Theme id | Label | Sides | Bubble |
+| --- | --- | --- | --- |
+| `github` | GitHub | light + dark | `#238636` |
+| `nord` | Nord | light + dark | `#88c0d0` |
+| `ayu` | Ayu | light + dark | `#e6b450` |
+| `tokyo-night` | Tokyo Night | light + dark | `#3d59a1` |
+| `dracula` | Dracula | light + dark | `#bd93f9` |
+| `one-dark-pro` | One Dark Pro | light + dark | `#61afef` |
+| `monokai` | Monokai | light + dark | `#a6e22e` |
+| `gruvbox` | Gruvbox | light + dark | `#fb4934` |
+| `high-contrast` | High Contrast | light + dark | `#595959` |
+| `zed` | Zed | light + dark | `#373c46` |
+| `opencode` | OpenCode | light + dark | `#2e2e2e` |
+| `christmas` | Winter | light + dark | `#2c62c4` |
 
-Winter Christmas comes with scenery. Selecting the theme also applies Christmas Eve to the new-session
-page, Christmas Sweater to the chat page, and the Snow Globe through `pairing`; users can still pick each
-one separately in Settings → Appearance:
+Selecting a theme also colors the user's chat bubbles through `pairing.bubble`. One color serves both light
+and dark, so each theme uses its dark-side `primary` and `primaryForeground`, with four exceptions: `christmas`
+(Winter) takes the deeper light-side blue so the bubble matches the cord on its app icon, `high-contrast` uses a gray
+that keeps 7:1 text and stays visible on both a white and a black page, `zed` uses a quiet
+slate (`#373c46`) from its dark surfaces, and `opencode` uses the gray that the
+OpenCode desktop app puts behind user messages in dark mode.
+
+`opencode` follows the v2 tokens of the OpenCode desktop app (`packages/desktop/apps/desktop/assets/theme.json`
+in anomalyco/opencode, MIT, read at commit 4884744). Translucent borders are flattened to hex.
+
+Winter comes with scenery. Selecting the theme also applies Snowy Cabin to the new-session page, Winter
+Sweater to the chat page, the Snow Globe and the Winter Knit app icon through `pairing`; users can still pick
+each one separately in Settings → Appearance:
 
 | Id | Label | Kind |
 | --- | --- | --- |
-| `christmas-eve` | Christmas Eve | cover background, light + dark |
-| `christmas-sweater` | Christmas Sweater | tiled texture, light + dark |
+| `christmas-eve` | Snowy Cabin | cover background, light + dark |
+| `christmas-sweater` | Winter Sweater | tiled texture, light + dark |
 | `snow-globe` | Snow Globe | ornament |
+| `winter-knit` | Winter Knit | app icon |
+
+Up to 1.5.0 this theme was Winter Christmas. It keeps the `christmas*` ids, because a selection is stored by id
+and a renamed one would drop its users back to the default look; only the labels, files and art changed.
 
 ## Layout
 
 ```text
-plugin.json      # identity + themes[] / backgrounds[] / ornaments[] (no entry, no moduleFederation)
+plugin.json      # identity + themes[] / backgrounds[] / ornaments[] / appIcons[] (no entry, no moduleFederation)
 themes/*.json    # light / dark token subsets
 images/          # background and ornament images
-art/             # sources that render images/*.webp (not packed), see art/build.mjs
+icons/           # app icons: full-bleed 1024 px PNG, the host cuts the outline
+art/             # sources that render images/*.webp (build.mjs) and icons/*.png (winter-knit-icon.py), not packed
 locales/         # %plugin.name%, %plugin.description% and theme labels
 ability.json     # marketplace card and detail entry
 presentation/    # detail page (English + zh) and its banner image
@@ -66,7 +83,6 @@ Installing a local build: `npx vetta-plugin pack && npx vetta-plugin-cli add .`.
 - Colors must be hex or comma-form `rgb()` / `rgba()`. `oklch()`, `hsl()` and color names are rejected —
   the terminal and the charts parse these values themselves.
 - A theme that sets `background` but skips `panel` / `inputBarBg` leaves two visibly unchanged regions.
-- In `christmas`, `primary` is red, so `destructive` is orange to keep the two apart.
 - `id` is recorded as `<plugin id>/<theme id>` in the user's selection. Renaming an existing id drops
   that user back to the default theme, so ids are stable contract.
 
@@ -76,4 +92,4 @@ Fonts, terminal 16 colors, syntax highlighting, animated images and any componen
 part of this format. Those live in `theme-sdk` UI themes, which load from `~/.youth/themes` and are not
 distributed through the marketplace.
 
-Only hosts that accept plugins without `entry` can install it: Youth renumbers the themes capability to Plugin API 2.26.0 (upstream calls it 2.20.0). `pairing` needs Plugin API 2.22.0 upstream (Youth superset numbering 2.34.0) and installs on Youth 0.6.54 and later; older hosts stay on 1.2.0.
+Only hosts that accept plugins without `entry` can install it: Youth renumbers the themes capability to Plugin API 2.26.0 (upstream calls it 2.20.0). `pairing` needs Plugin API 2.22.0 upstream (Youth superset numbering 2.34.0); `pairing.bubble`, `pairing.appIcon` and `appIcons` need Plugin API 2.25.0 upstream (Youth superset numbering 2.38.0), so this version installs on Youth 0.6.64 and later; older hosts stay on 1.3.1.
