@@ -2590,9 +2590,9 @@
     {
       "type": "plugin",
       "slug": "dbx-pro",
-      "name": "dbx Database",
-      "description": "Connect to PostgreSQL, MySQL, SQLite, ClickHouse and 100+ databases. Encrypted connection manager, multi-tab SQL editor, sortable result grid, write safety confirmation and query history. Turn any query result into filterable dashboards — 11 chart types, offline single-file export — and let AI read your database through MCP.",
-      "version": "0.4.103",
+      "name": "dbx Database Workbench",
+      "description": "A standalone database workbench inside Youth: connect to PostgreSQL, MySQL, SQLite, ClickHouse and 100+ databases without installing DBX. Encrypted connection manager, multi-tab SQL editor, sortable result grid, write safety confirmation and query history. Turn any query result into filterable dashboards — 11 chart types, offline single-file export — and let AI read your database through MCP.",
+      "version": "0.4.104",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth",
@@ -2614,8 +2614,8 @@
       "detail": {
         "i18n": {
           "zh": {
-            "name": "dbx 数据库",
-            "description": "直连 PostgreSQL、MySQL、SQLite、ClickHouse 等 100+ 种数据库。连接管理（密码加密）、多标签 SQL 编辑器、可排序结果表格、写操作安全确认与查询历史；把查询结果做成可筛选的看板与大屏，11 种图表、导出为断网可用的单文件 HTML，并让 AI 通过 MCP 直接读取数据库。",
+            "name": "dbx 数据库工作台",
+            "description": "Youth 里的独立数据库工作台，无需安装 DBX 客户端：直连 PostgreSQL、MySQL、SQLite、ClickHouse 等 100+ 种数据库。连接管理（密码加密）、多标签 SQL 编辑器、可排序结果表格、写操作安全确认与查询历史；把查询结果做成可筛选的看板与大屏，11 种图表、导出为断网可用的单文件 HTML，并让 AI 通过 MCP 直接读取数据库。",
             "tags": [
               "数据库",
               "SQL",
@@ -2662,6 +2662,37 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-dbx-pro/dbx-pro-0.4.103.vettapkg",
             "sha256": "8cc014d8c93c973d8a3f15254edb6d58a86d362f05ea045fac13cda164b2aa4a"
+          }
+        },
+        {
+          "version": "0.4.104",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control",
+            "agent.skills.control",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.activity-tab",
+            "ui.slot.workspace-view",
+            "ui.slot.input-action",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.write",
+            "shell.openExternal",
+            "network.fetch",
+            "ai.complete"
+          ],
+          "commands": [
+            "dbx"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-dbx-pro/dbx-pro-0.4.104.vettapkg",
+            "sha256": "49f152989cde616e8b9c146ce738ef9da74f7b16ef673a9cddb7465399feb28d"
           }
         }
       ]
@@ -5195,5 +5226,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.30-2"
+  "marketplaceVersion": "2026.12.30-3"
 }
