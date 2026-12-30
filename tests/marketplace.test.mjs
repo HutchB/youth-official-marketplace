@@ -164,6 +164,29 @@ for (const ability of bySlug.values()) {
   });
 }
 
+test("plugin manifests with %key% name or description resolve them in the default locale catalog", () => {
+  const placeholder = /^%([^%]+)%$/u;
+  for (const ability of bySlug.values()) {
+    if (ability.type !== "plugin") continue;
+    const directory = packageFile(root, ability.source.path);
+    const plugin = readJson(packageFile(directory, "plugin.json"));
+    const defaultLocale = typeof plugin.defaultLocale === "string" && plugin.defaultLocale.trim()
+      ? plugin.defaultLocale.trim()
+      : "zh";
+    const keys = [plugin.name, plugin.description].flatMap((value) => {
+      if (typeof value !== "string") return [];
+      const match = placeholder.exec(value.trim());
+      return match ? [match[1]] : [];
+    });
+    if (keys.length === 0) continue;
+    const catalog = readJson(packageFile(directory, `locales/${defaultLocale}.json`));
+    for (const key of keys) {
+      assert.equal(typeof catalog[key], "string", `${ability.slug}: locales/${defaultLocale}.json missing ${key}`);
+      assert.ok(catalog[key].trim(), `${ability.slug}: locales/${defaultLocale}.json has empty ${key}`);
+    }
+  }
+});
+
 test("bundles resolve distinct, separately installable packages without requiring independent listings", () => {
   for (const bundle of catalog.abilities.filter((ability) => ability.type === "bundle")) {
     const seen = new Set();
