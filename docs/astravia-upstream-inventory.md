@@ -84,3 +84,19 @@
 | mahua-writing-team | 0.6.4（未变） | ainovel-cli v0.7.10；novel-master 2.0.0 | 无 pin/URL，需补 provenance 后人工 diff |
 
 另：`qiushi-skill`、`kali-linux` 复核仍与上游一致；`docx` / `pdf` / `xlsx` 仍为 Astravia 本地集合，与 Anthropic 官方同名 skill 无关，无公开上游 pin。
+
+## 2026-12-31 插件级升级与构建修复（第二批）
+
+在技能内容同步之后继续把插件升级推进到载荷、协议/宿主适配与 SDK 基线（提交 `4f7fb9be`）：
+
+| 插件 | 版本 | 上游 / 协议变化 | 本轮机内容 |
+| --- | --- | --- | --- |
+| craft 家族 14 支 | 各 +1 patch | 上游 release 保持最新；photocraft 0.24.6 → 0.25.0；vectorcraft 仍留 0.20.0（0.27.0 的 223MB wasm 压缩后仍超 50MB 包上限） | 关键修复：12-26 后发布的 `.vettapkg` 缺少 `web/` 站点——新增 npm `prebuild` 按 `payload/manifest.json` 下载/校验并 staging；photocraft 升 0.25.0 并更新 README；全部版本递增、prebuild 与 SDK 依赖（plugin-sdk ^0.3.33 / cli ^0.1.14 / vite ^0.2.8）升级 |
+| excalidraw | 0.2.8 | `excalidraw/excalidraw` master HEAD `65d0ecd9`（12-27 embeddable iframe 安全加固）；recipeVersion 3 | 更新 payload pin；修复构建脚本 Windows GNU tar 路径、pnpm 11 安装参数（`--ignore-engines`/`--non-interactive` 不被接受）；新增 `prebuild` staging `web/`；本地实跑构建成功（20.5MB 站点）；SDK 升级 |
+| open-ai-canvas | 0.1.104 | `ddcat-ai/open-ai-canvas` v1.9.4（commit `d331eca9`，12-29） | 修复 `build-canvas-payloads` 工作流：Windows 补装/校验 `unzip`（verify-payment-packages.sh 需要），darwin-arm64 runner `macos-14`→`macos-15`；详情页/测试/manifest 升 v1.9.4；已触发 workflow_dispatch payload 构建（待验证 Release 资产） |
+| strix | 1.7.7 | `usestrix/strix` v1.8.1 consumer skills（已同步）；TS 宿主重实现维持 0.7 TUI/40 工具基线（ADR 0003 明确不跑上游 Python agent loop） | 修复会话退出测试固定 250ms sleep 在高负载构建下的抖动（改为 3s 有界轮询）；SDK 升级；README 记录 1.8.1 技能基线及 effort 路由/多 Agent 等上游自有循环能力不直接移植的原因 |
+| mahua-writing-team | 0.6.5 | ainovel-cli v0.7.10→HEAD `25bd75c` 提示词修订；novel-master 2.1.0 references 与 2.0.0 无差异（仅脚本/多平台 frontmatter） | 人工移植架构/编辑/写作的不可逆事实、弧推进、定向复核、默认字数与标题由系统生成规则；ATTRIBUTION 更新；SDK 升级 |
+| viral-topic-distill | 0.2.85 | Popost v4.6.34→v4.6.37 | 人工移植声线设计/多片段角色先定声线、参考原声默认不复制、无声成片门禁、封面帧/语音类型判定、参考图带字、内容拒绝排查、ASR 不校验音色等规则到中文 skills；ATTRIBUTION 更新；SDK 升级 |
+| hanshuang-pojia | 2.17.45（文档） | 离线 seep-kit 1.6.0 快照，无公开上游 URL/commit | 新增 `UPSTREAM.md` 记录 171 文件/2,479,685 字节与 `spec/skill-library.sha256` 校验方式、更新流程与保留的跨平台差异；复核 `sync-skill-library --check` 与 `sync-docs --check` 通过 |
+
+另：`content-creation`（harness 内置预设）同步 visual-skills v1.3.0 `df65a20`；`vetta-ui-design` 与 `ppt-toolbox` 的解析/迁移见对应分支工作，完成后补记。
