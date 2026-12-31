@@ -2414,7 +2414,7 @@
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
       "description": "Create editable PowerPoint presentations (.pptx) in one continuous pass with the PPT Master pipeline — the agent adopts a recommended design, authors SVG slides, opens a live browser preview and exports the deck; an optional browser design review and workspace view are included too.",
-      "version": "0.4.14",
+      "version": "0.4.15",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2519,6 +2519,26 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.4.14.vettapkg",
             "sha256": "f2addab682d0561938565a405df5aaf5ba85ba56d4eb028506560bdb59634535"
+          }
+        },
+        {
+          "version": "0.4.15",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.ability-detail",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.write",
+            "fs.read",
+            "fs.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-ppt-toolbox/ppt-toolbox-0.4.15.vettapkg",
+            "sha256": "ea6653064db105410045879982814a37b2196cf816ca0de30de51e5b7c9e3852"
           }
         }
       ]
@@ -5741,5 +5761,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.31-2"
+  "marketplaceVersion": "2026.12.31-3"
 }
