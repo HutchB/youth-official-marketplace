@@ -29,8 +29,8 @@
     "verify:css": "node scripts/check-css.mjs --strict"
   },
   "devDependencies": {
-    "@vetta-org/plugin-sdk": "^0.3.13",
-    "@vetta-org/plugin-vite": "^0.2.4",
+    "@vetta-org/plugin-sdk": "^0.3.33",
+    "@vetta-org/plugin-vite": "^0.2.8",
     "@iconify-json/lucide": "^1.2.147",
     "@iconify-json/solar": "^1.2.13",
     "@tailwindcss/vite": "^4.1.12",
@@ -46,6 +46,6 @@
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vitest": "^3.2.4",
-    "@vetta-org/plugin-cli": "^0.1.7"
+    "@vetta-org/plugin-cli": "^0.1.14"
   }
 }

@@ -10,7 +10,7 @@
     "expose": "./plugin"
   },
   "styles": [
-    "dist/assets/style-593fe7d207.css"
+    "dist/assets/style-ff46840853.css"
   ],
   "permissions": [
     "agent.mcp.control",

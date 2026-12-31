@@ -10,8 +10,8 @@
     "install:vetta": "vetta-plugin pack && vetta-plugin-cli add ."
   },
   "devDependencies": {
-    "@vetta-org/plugin-cli": "^0.1.13",
-    "@vetta-org/plugin-sdk": "^0.3.30",
-    "@vetta-org/plugin-vite": "^0.2.6"
+    "@vetta-org/plugin-cli": "^0.1.14",
+    "@vetta-org/plugin-sdk": "^0.3.33",
+    "@vetta-org/plugin-vite": "^0.2.8"
   }
 }

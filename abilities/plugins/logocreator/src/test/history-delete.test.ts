@@ -35,6 +35,7 @@ function storage(seed: Record<string, string> = {}) {
 			revision: String(revision),
 			files: Object.fromEntries(paths.map((p) => [p, files[p] ?? null])),
 		}),
+		onDidChange: () => ({ dispose: () => undefined }),
 		putBlob: async () => ({ id: "b", url: "", mimeType: "image/png" }),
 		putBlobFromFile: async () => ({ id: "b", url: "", mimeType: "image/png" }),
 		readBlob: async () => null,

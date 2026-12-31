@@ -112,3 +112,14 @@
 | 安装解压守卫 | `plugin-package.ts` 的 `extractPluginArchive` 新增：最多 30,000 条目、解压总量 ≤ 512 MiB、拒绝加密条目 / symlink / 绝对路径 / `..` 路径；新增对应单测 |
 | vectorcraft | 插件 0.0.35→0.0.36，上游 0.20.0→0.27.0（commit `afcec8a0`，web zip sha256 `81f4c83d…`）；本地重新构建 web/ 并验证官方 stage 产物 91,982,677 bytes（87.7 MiB，136 条目，解压 249.7 MB），低于新上限且通过 512 MiB/30k 守卫 |
 | 说明 | DSH/Pi 没有 50MB 单一归档限制是因为它们把包分发交给 npm/git（并另有 index/detail/cache 限制），不是因为“完全无限制”；Youth 保留不可变单包 + 权限模型，并用 256 MiB + payload 分层作为折中 |
+
+## 2026-12-31 第四批：Marketplace 插件 SDK / 构建工具基线审计
+
+逐支核对 `abilities/plugins/*` 共 50 支后，扣除已升级的 20 支，实际剩余 30 支：**29 支已升级并通过验证，`hongguo-player` 只审计未改**（无失败或回退）。
+
+| 项 | 变化 |
+| --- | --- |
+| SDK 基线 | 29 支统一 `@vetta-org/plugin-sdk ^0.3.33`、`@vetta-org/plugin-cli ^0.1.14`、`@vetta-org/plugin-vite ^0.2.8`；声明 `@vetta-org/ui` 的 15 支升 `^0.1.9`；lockfile 全部回到 `registry.npmjs.org` |
+| 验证 | 29/29 `npm ci --ignore-scripts`、check、build、已有测试通过；`logocreator` 仅补测试 mock 类型（10 文件，生产代码未改）；`dbx-pro` 构建回写 `plugin.json` 的新样式哈希随依赖基线提交 |
+| 例外 | `@vetta-org/theme-ui` 保持在 0.1/0.3/0.8 三代（未跨 minor/major 自动升级，单独立项评估）；`hongguo-player` 保留 vendored plugin-sdk 0.4.0 + plugin-vite 0.2.4（check/build/25 tests 通过） |
+| 文档 | 完整逐插件验证表见 [`sdk-baseline-audit-2026-12-31.md`](./sdk-baseline-audit-2026-12-31.md) |

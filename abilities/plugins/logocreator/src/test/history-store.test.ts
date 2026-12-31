@@ -27,6 +27,7 @@ function fakeStorage(seed: Record<string, string> = {}): PluginStorageApi & { fi
 			revision: "r1",
 			files: Object.fromEntries(paths.map((path) => [path, files[path] ?? null])),
 		}),
+		onDidChange: () => ({ dispose: () => undefined }),
 		putBlob: async ({ id }) => ({ id: id ?? "blob-1", url: "host://blob-1", mimeType: "image/png" }),
 		putBlobFromFile: async () => ({ id: "blob-file", url: "host://blob-file", mimeType: "image/png" }),
 		readBlob: async () => null,

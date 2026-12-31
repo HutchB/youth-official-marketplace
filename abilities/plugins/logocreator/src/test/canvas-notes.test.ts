@@ -28,6 +28,7 @@ function fakeStorage(seed: Record<string, string> = {}) {
 			revision: "r",
 			files: Object.fromEntries(paths.map((p) => [p, files[p] ?? null])),
 		}),
+		onDidChange: () => ({ dispose: () => undefined }),
 		putBlob: async () => ({ id: "b", url: "u", mimeType: "image/png" }),
 		putBlobFromFile: async () => ({ id: "b", url: "u", mimeType: "image/png" }),
 		readBlob: async () => null,

@@ -116,6 +116,9 @@ beforeEach(() => {
 		usePromptAttachment: () => null,
 		useSidebarState: () => ({ visible: true, collapsed: false, narrow: false, width: 240 }),
 	ModelPicker: () => null,
+	Conversation: () => null,
+	ConversationMessages: () => null,
+	ConversationComposer: () => null,
 		conversation: {} as never,
 	});
 });

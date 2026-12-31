@@ -16,9 +16,9 @@
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vitest": "^3.2.4",
-    "@vetta-org/plugin-sdk": "^0.3.13",
-    "@vetta-org/plugin-vite": "^0.2.4",
-    "@vetta-org/plugin-cli": "^0.1.7"
+    "@vetta-org/plugin-sdk": "^0.3.33",
+    "@vetta-org/plugin-vite": "^0.2.8",
+    "@vetta-org/plugin-cli": "^0.1.14"
   },
   "name": "@vetta-marketplace/logocreator",
   "version": "0.18.2",

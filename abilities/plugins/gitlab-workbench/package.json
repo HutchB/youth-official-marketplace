@@ -11,10 +11,10 @@
     "where-glab": "node scripts/where-glab.mjs"
   },
   "devDependencies": {
-    "@vetta-org/plugin-cli": "^0.1.7",
-    "@vetta-org/plugin-sdk": "^0.3.13",
-    "@vetta-org/plugin-vite": "^0.2.4",
-    "@vetta-org/ui": "^0.1.0",
+    "@vetta-org/plugin-cli": "^0.1.14",
+    "@vetta-org/plugin-sdk": "^0.3.33",
+    "@vetta-org/plugin-vite": "^0.2.8",
+    "@vetta-org/ui": "^0.1.9",
     "@iconify-json/octicon": "^1.2.41",
     "@iconify-json/solar": "^1.2.5",
     "@iconify/tailwind4": "^1.0.6",
