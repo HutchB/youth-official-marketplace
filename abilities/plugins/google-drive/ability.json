@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "google-drive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -10,7 +10,7 @@
     "meta": [
       {
         "key": "docs",
-        "value": "https://github.com/openvetta/vetta-official-marketplace/tree/main/abilities/plugins/google-drive"
+        "value": "https://github.com/HutchB/youth-official-marketplace/tree/main/abilities/plugins/google-drive"
       }
     ],
     "i18n": {

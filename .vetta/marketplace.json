@@ -5423,7 +5423,7 @@
       "slug": "seo-geo-observatory",
       "name": "SEO & GEO Observatory",
       "description": "Multi-brand, multi-site SEO & GEO observatory: zero-config deterministic audits, background scheduled checks, Google/GSC OAuth, Bing, Baidu and Cloudflare telemetry, URL push center, AI visibility probes, entity discoverability and verified Agent fix handoff.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5508,6 +5508,47 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-seo-geo-observatory/seo-geo-observatory-0.1.2.vettapkg",
             "sha256": "04f1e0e4a04b0f953c6791ba9248f6a22d99403d4bef0a920c1059c0e1915705"
           }
+        },
+        {
+          "version": "0.1.3",
+          "minAppVersion": "0.6.64",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.ability-detail",
+            "ui.file-explorer.context-menu",
+            "workspace.read",
+            "projects.read",
+            "abilities.read",
+            "connections.manage",
+            "schedule.register",
+            "notifications.system",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "network.fetch",
+            "ai.models.list",
+            "ai.complete",
+            "fs.read",
+            "agent.command.run",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gcloud",
+            "curl",
+            "npx"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-seo-geo-observatory/seo-geo-observatory-0.1.3.vettapkg",
+            "sha256": "31a5c077cc60adf11e4d7eef7d8282220bdbe3d23fc12bf38d281b35115036c6"
+          }
         }
       ]
     },
@@ -5516,7 +5557,7 @@
       "slug": "docker-console",
       "name": "Docker",
       "description": "See every container live, find out why one crashed or ran out of memory, and let the agent start, restart or clean up Docker — as far as you allow. Deletions always ask.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5584,6 +5625,37 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-docker-console/docker-console-0.1.0.vettapkg",
             "sha256": "28e109965979f749a1090bf2674bdbf30dca241cdc8e16941a78f703c75add6f"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "minAppVersion": "0.6.64",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.message",
+            "agent.command.run",
+            "agent.command.spawn",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "ai.complete",
+            "storage.read",
+            "storage.write",
+            "notifications.system",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "docker"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-docker-console/docker-console-0.1.1.vettapkg",
+            "sha256": "dfdc3a34f39f02083da7d5582ac1cb36fb0f09bb1c8cb5d63a7a842edebee6cd"
           }
         }
       ]
@@ -5658,7 +5730,7 @@
       "slug": "google-drive",
       "name": "Google Drive",
       "description": "Search and read your Google Drive in conversation, and save new documents and sheets there. Uses your own Google credentials.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5713,6 +5785,26 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-google-drive/google-drive-0.1.0.vettapkg",
             "sha256": "d28fbb66203b0ac2a46ee283d1674681aafcc1e0f5b6f620439bc10415447003"
           }
+        },
+        {
+          "version": "0.1.1",
+          "minAppVersion": "0.6.64",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "connections.manage",
+            "fs.read",
+            "fs.write",
+            "network.fetch",
+            "shell.openExternal",
+            "ui.slot.workspace-view"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-google-drive/google-drive-0.1.1.vettapkg",
+            "sha256": "c10d050c9f65876100ef93cdaf964b3106b6a642cf9beed8bb2d55dbf9e843f1"
+          }
         }
       ]
     },
@@ -5721,7 +5813,7 @@
       "slug": "vetta-mail",
       "name": "Youth Mail",
       "description": "Read, search and answer your email in conversation. Works with Gmail, QQ, 163, iCloud and most other mailboxes; nothing is sent until you click Send.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5783,9 +5875,31 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-mail/vetta-mail-0.1.0.vettapkg",
             "sha256": "33b5db37473c8620a9820346ee61630aafcacbb39a06630140e32158af067e5d"
           }
+        },
+        {
+          "version": "0.1.1",
+          "minAppVersion": "0.6.64",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "ui.slot.workspace-view",
+            "ui.slot.message",
+            "storage.read",
+            "storage.write",
+            "secrets.read",
+            "secrets.write",
+            "shell.openExternal",
+            "notifications.system"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vetta-mail/vetta-mail-0.1.1.vettapkg",
+            "sha256": "b42b83684303f63bb9eb92439e01c8a3b7ddc2e8d235b3851f182c940a13d25f"
+          }
         }
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.31-4"
+  "marketplaceVersion": "2026.12.31-5"
 }
