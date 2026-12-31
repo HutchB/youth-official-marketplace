@@ -3,17 +3,47 @@
 from __future__ import annotations
 
 import re
+import statistics
+from collections import Counter
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from .utils import font_px_to_hpt, parse_font_family
+from language_tags import language_base, language_uses_rtl
+from project_management.project_specs import parse_spec_lock
+from slide_roster import discover_slide_svgs
+
+from .text_properties import _resolve_font_sizes, iter_visible_text_styles
+from .utils import (
+    _explicit_language_script,
+    _project_effective_presentation_value,
+    font_px_to_hpt,
+    parse_font_family,
+    split_project_text_clusters,
+)
 
 
 DML_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 PML_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
-_LOCK_ROW_RE = re.compile(r"^-\s+([A-Za-z0-9_]+)\s*:\s*(.+?)\s*$")
 _CJK_THEME_SCRIPTS = frozenset({"Hans", "Hant", "Jpan", "Hang"})
+_TITLE_PLACEHOLDER_TYPES = frozenset({"title", "subtitle"})
+_BODY_PLACEHOLDER_TYPES = frozenset({
+    "body",
+    "date",
+    "footer",
+    "slide-number",
+})
+_DEFAULT_MASTER_TITLE_PX = 40.0
+_DEFAULT_MASTER_BODY_PX = 24.0
+_MIN_BODY_SAMPLE_PX = 14.0
+_MIN_INFERRED_MASTER_BODY_PX = 16.0
+# Keep short number-led headings such as "2026 AI" eligible as titles.
+_UNIT_AMOUNT_RE = re.compile(
+    r"\s*[+−-]?\d+(?:[,.]\d+)*\s*"
+    r"(?:[KMGT]?(?:Wh?|Hz|B|bps|m[²³]?|g|s|J)|USD|CNY|RMB|[万亿]?[元人件台吨]|[年月日天倍万亿])\s*",
+    re.IGNORECASE,
+)
 
 
 class ThemeFontError(RuntimeError):
@@ -35,12 +65,16 @@ class ThemeFontFace:
 
 @dataclass(frozen=True)
 class ThemeFontSpec:
-    """Major/minor theme fonts derived from one project's typography lock."""
+    """Major/minor theme fonts derived from locked or observed typefaces."""
 
     major: ThemeFontFace
     minor: ThemeFontFace
     major_family: str
     minor_family: str
+    # Supplemental theme scripts (``Arab``, ``Hebr``, ``Thai``, ``Deva``, ...)
+    # the deck's primary language writes in; they take the locked
+    # complex-script face instead of the Office factory default.
+    cs_scripts: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -62,8 +96,137 @@ class MasterTextStyleSpec:
         return tuple(sizes)
 
 
-def _font_face(font_family: str) -> ThemeFontFace:
-    fonts = parse_font_family(font_family)
+@dataclass
+class _ThemeRun:
+    role: str
+    size: float
+    style: dict[str, str]
+    semantic: bool
+    chars: int
+
+
+def _node_has_word_char(node: ET.Element) -> bool:
+    """Return whether a text node carries alphabetic or CJK characters."""
+    for text in (node.text, *(child.tail for child in node)):
+        if text and any(ch.isalpha() for ch in text):
+            return True
+    return False
+
+
+def _iter_theme_runs(
+    root: ET.Element, *, exclude_shifted: bool = False,
+) -> Iterator[_ThemeRun]:
+    """Classify painted text by placeholder or, for flat slides, relative size."""
+    sizes, _ = _resolve_font_sizes(root)
+    parents = {id(child): node for node in root.iter() for child in node}
+    runs = list(iter_visible_text_styles(root))
+    if exclude_shifted:
+        # A small subscript in a headline must not become a body sample.
+        runs = [run for run in runs if run[1].get("baseline-shift") not in {"sub", "super"}] or runs
+    if not runs:
+        return
+    # A unit can be styled separately from its value in a nested tspan.
+    frames = {frame for frame, _, _ in runs}
+    amounts = {frame for frame in frames if _UNIT_AMOUNT_RE.fullmatch("".join(frame.itertext()))}
+    word_runs = [run for run in runs if run[0] not in amounts and _node_has_word_char(run[1])]
+    title_pool = word_runs or runs
+    largest = max(sizes[id(node)] for _, node, _ in title_pool)
+    has_smaller = any(sizes[id(node)] < largest for _, node, _ in runs)
+    ordinary = []
+    counted = set()
+    for frame, node, style in runs:
+        size = sizes[id(node)]
+        parent = parents.get(id(frame))
+        placeholder = parent.get("data-pptx-placeholder") if parent is not None else None
+        # The style iterator repeats a node for each child tail. Count its
+        # own text and tails once, leaving nested spans to their own styles.
+        chars = 0
+        if node not in counted:
+            counted.add(node)
+            for text in (node.text, *(child.tail for child in node)):
+                if text:
+                    chars += sum(not ch.isspace() for ch in split_project_text_clusters(text))
+        if placeholder in {"title", "body"}:
+            yield _ThemeRun(placeholder, size, style, True, chars)
+        else:
+            if size > largest:
+                # An oversized KPI is evidence for neither majorFont nor minorFont.
+                continue
+            title = size == largest and (has_smaller or size >= _DEFAULT_MASTER_TITLE_PX)
+            ordinary.append(_ThemeRun("title" if title else "body", size, style, False, chars))
+    yield from ordinary
+
+
+def iter_theme_text(
+    root: ET.Element, *, exclude_shifted: bool = False,
+) -> Iterator[tuple[str, float, dict[str, str]]]:
+    """Yield the role, size and style of each painted text run."""
+    for run in _iter_theme_runs(root, exclude_shifted=exclude_shifted):
+        yield run.role, run.size, run.style
+
+
+def infer_master_text_style_spec(
+    svg_files: list[Path],
+    *,
+    include_visible_text: bool = False,
+    exclude_shifted: bool = False,
+) -> tuple[MasterTextStyleSpec, float, float]:
+    """Infer Master defaults from structured carriers or visible text runs."""
+    title_sizes: list[float] = []
+    body_sizes: list[float] = []
+    placeholder_types = _TITLE_PLACEHOLDER_TYPES | _BODY_PLACEHOLDER_TYPES
+    for svg_path in svg_files:
+        try:
+            root = ET.parse(svg_path).getroot()
+        except (OSError, ET.ParseError) as exc:
+            raise ThemeFontError(
+                f"Cannot infer Master text defaults from {svg_path}: {exc}"
+            ) from exc
+        if include_visible_text:
+            for role, size, _style in iter_theme_text(root, exclude_shifted=exclude_shifted):
+                (title_sizes if role == "title" else body_sizes).append(size)
+            continue
+        parents = {id(child): node for node in root.iter() for child in node}
+        sizes, _ = _resolve_font_sizes(root)
+        for slot in root.iter():
+            placeholder = slot.get("data-pptx-placeholder")
+            if placeholder not in placeholder_types:
+                continue
+            target = (
+                title_sizes
+                if placeholder in _TITLE_PLACEHOLDER_TYPES
+                else body_sizes
+            )
+            for carrier in slot.iter():
+                if carrier.get("data-pptx-carrier") != "true":
+                    continue
+                if _project_effective_presentation_value(carrier, "font-size", parents):
+                    target.append(sizes[id(carrier)])
+
+    title_px = (
+        float(statistics.median(title_sizes))
+        if title_sizes
+        else _DEFAULT_MASTER_TITLE_PX
+    )
+    body_px = (
+        float(statistics.median(body_sizes))
+        if body_sizes
+        else _DEFAULT_MASTER_BODY_PX
+    )
+    if include_visible_text:
+        body_px = max(body_px, _MIN_INFERRED_MASTER_BODY_PX)
+    return (
+        MasterTextStyleSpec(
+            title_hpt=font_px_to_hpt(title_px),
+            body_hpt=font_px_to_hpt(body_px),
+        ),
+        title_px,
+        body_px,
+    )
+
+
+def _font_face(font_family: str, language: str | None = None) -> ThemeFontFace:
+    fonts = parse_font_family(font_family, language)
     return ThemeFontFace(
         latin=fonts["latin"],
         ea=fonts["ea"],
@@ -72,43 +235,112 @@ def _font_face(font_family: str) -> ThemeFontFace:
 
 
 def _typography_rows(lock_path: Path) -> dict[str, str]:
-    rows: dict[str, str] = {}
-    current_section: str | None = None
     try:
-        lines = lock_path.read_text(encoding="utf-8").splitlines()
-    except OSError as exc:
+        rows = parse_spec_lock(lock_path).get("typography")
+    except (OSError, ValueError) as exc:
         raise ThemeFontError(f"Cannot read {lock_path}: {exc}") from exc
-
-    for raw_line in lines:
-        line = raw_line.strip()
-        if line.startswith("## "):
-            current_section = line[3:].strip()
-            continue
-        if current_section != "typography":
-            continue
-        match = _LOCK_ROW_RE.fullmatch(line)
-        if match:
-            rows[match.group(1)] = match.group(2)
-    return rows
+    if rows is not None and not any(rows.values()):
+        raise ThemeFontError("spec_lock.md typography is empty; supply a face or size, or omit the section")
+    return rows or {}
 
 
-def load_theme_font_spec(project_path: Path) -> ThemeFontSpec | None:
+def load_theme_font_spec(
+    project_path: Path,
+    language: str | None = None,
+) -> ThemeFontSpec | None:
     """Load major/minor theme fonts from ``spec_lock.md`` typography rows."""
     lock_path = project_path / "spec_lock.md"
     if not lock_path.is_file():
         return None
-    rows = _typography_rows(lock_path)
+    return _font_spec_from_rows(_typography_rows(lock_path), language)
+
+
+def _font_spec_from_rows(
+    rows: dict[str, str], language: str | None,
+) -> ThemeFontSpec | None:
     default_family = rows.get("font_family")
     major_family = rows.get("title_family") or default_family
     minor_family = rows.get("body_family") or default_family
     if not major_family or not minor_family:
         return None
     return ThemeFontSpec(
-        major=_font_face(major_family),
-        minor=_font_face(minor_family),
+        major=_font_face(major_family, language),
+        minor=_font_face(minor_family, language),
         major_family=major_family,
         minor_family=minor_family,
+        cs_scripts=_complex_theme_scripts(language),
     )
+
+
+def _dominant_family(weights: Counter[str]) -> str | None:
+    """Break equal character counts in paint order."""
+    return max(weights, key=weights.get, default=None)
+
+
+def load_theme_font_spec_from_pages(
+    project_path: Path,
+    language: str | None = None,
+    *,
+    exclude_shifted: bool = False,
+    svg_files: list[Path] | None = None,
+) -> ThemeFontSpec | None:
+    """Derive theme families by visible character weight, preferring carriers.
+
+    Pool ordinary body runs across content pages. A cover subtitle is a
+    fallback when no body samples are available beyond the first page.
+    """
+    title_family = body_family = small_family = root_family = None
+    first_body = None
+    first_weight = 0
+    deck_body: Counter[str] = Counter()
+    default_family = parse_font_family("", language)["latin"]
+    if svg_files is None:
+        svg_files = discover_slide_svgs(project_path / "svg_output")
+    for index, page in enumerate(svg_files):
+        try:
+            root = ET.parse(page).getroot()
+        except ET.ParseError:
+            continue
+        except OSError as exc:
+            raise ThemeFontError(f"Cannot infer theme fonts from {page}: {exc}") from exc
+        carriers = {"title": Counter(), "body": Counter()}
+        titles, body, small = Counter(), Counter(), Counter()
+        for run in _iter_theme_runs(root, exclude_shifted=exclude_shifted):
+            family = run.style.get("font-family") or default_family
+            if run.semantic:
+                carriers[run.role][family] += run.chars
+            elif run.role == "title":
+                titles[family] += run.chars
+            elif run.size >= _MIN_BODY_SAMPLE_PX:
+                body[family] += run.chars
+            else:
+                small[family] += run.chars
+
+        title_family = title_family or _dominant_family(carriers["title"] or titles)
+        body_family = body_family or _dominant_family(carriers["body"])
+        root_family = root_family or _project_effective_presentation_value(root, "font-family", {})
+        if index == 0:
+            first_body = _dominant_family(body)
+            # Keep a first content page's inherited family when later pages
+            # offer only equally sparse labels.
+            if root.get("data-pptx-page-role") != "cover" and first_body == root_family:
+                first_weight = max(body.values(), default=0)
+        else:
+            deck_body.update(body)
+            if max(body.values(), default=0) > first_weight:
+                first_body = None
+        small_family = small_family or _dominant_family(small)
+        if title_family and body_family:
+            break
+    body_family = (
+        body_family or first_body or _dominant_family(deck_body) or small_family or root_family or title_family
+    )
+    if not body_family:
+        return None
+    return _font_spec_from_rows({
+        "font_family": body_family,
+        "title_family": title_family or body_family,
+    }, language)
 
 
 def _font_size_hpt(raw: str, field: str) -> int:
@@ -148,6 +380,63 @@ def load_master_text_style_spec(project_path: Path) -> MasterTextStyleSpec:
     )
 
 
+def resolve_theme_fonts(
+    project_path: Path,
+    language: str | None = None,
+    *,
+    svg_files: list[Path] | None = None,
+    template_families: dict[str, str] | None = None,
+) -> ThemeFontSpec | None:
+    """Resolve each face from the project lock, identity owner or exported SVGs."""
+    lock = project_path / "spec_lock.md"
+    rows = _typography_rows(lock) if lock.is_file() else {}
+    if template_families and not rows.get("font_family"):
+        rows = {**template_families, **rows}
+    fonts = _font_spec_from_rows(rows, language)
+    if fonts is None:
+        inferred = load_theme_font_spec_from_pages(
+            project_path, language, svg_files=svg_files, exclude_shifted=True,
+        )
+        if inferred is not None:
+            fonts = _font_spec_from_rows({
+                "title_family": inferred.major_family,
+                "body_family": inferred.minor_family,
+                **rows,
+            }, language)
+        else:
+            family = rows.get("title_family") or rows.get("body_family")
+            if not family and svg_files is not None:
+                # An image-only template still needs usable faces for new placeholders.
+                family = parse_font_family("", language)["latin"]
+            if family:
+                fonts = _font_spec_from_rows({"font_family": family, **rows}, language)
+    return fonts
+
+
+def resolve_master_text_style(project_path: Path) -> MasterTextStyleSpec:
+    """Keep locked sizes and infer only missing title or body anchors."""
+    lock = project_path / "spec_lock.md"
+    rows = _typography_rows(lock) if lock.is_file() else {}
+    if "title" in rows and "body" in rows:
+        return load_master_text_style_spec(project_path)
+    defaults, _, _ = infer_master_text_style_spec(
+        discover_slide_svgs(project_path / "svg_output"),
+        include_visible_text=True, exclude_shifted=True,
+    )
+    return MasterTextStyleSpec(
+        title_hpt=_font_size_hpt(rows["title"], "title") if "title" in rows else defaults.title_hpt,
+        body_hpt=_font_size_hpt(rows["body"], "body") if "body" in rows else defaults.body_hpt,
+    )
+
+
+def resolve_project_typography(
+    project_path: Path,
+    language: str | None = None,
+) -> tuple[ThemeFontSpec | None, MasterTextStyleSpec]:
+    """Resolve theme faces and Master text sizes independently."""
+    return resolve_theme_fonts(project_path, language), resolve_master_text_style(project_path)
+
+
 def theme_font_tokens(
     fonts: dict[str, str],
     spec: ThemeFontSpec | None,
@@ -173,7 +462,36 @@ def theme_font_tokens(
     }
 
 
-def _patch_font_collection(collection: ET.Element, face: ThemeFontFace) -> None:
+# Theme ``<a:font script="...">`` codes by language base for scripts that
+# PowerPoint renders through the complex-script slot.
+_COMPLEX_SCRIPT_BY_LANGUAGE = {
+    "he": "Hebr", "yi": "Hebr",
+    "th": "Thai", "lo": "Laoo", "km": "Khmr", "my": "Mymr", "bo": "Tibt",
+    "hi": "Deva", "mr": "Deva", "ne": "Deva", "sa": "Deva", "kok": "Deva",
+    "bn": "Beng", "as": "Beng", "pa": "Guru", "gu": "Gujr", "or": "Orya",
+    "ta": "Taml", "te": "Telu", "kn": "Knda", "ml": "Mlym", "si": "Sinh",
+    "ka": "Geor", "hy": "Armn", "am": "Ethi", "ti": "Ethi",
+}
+
+
+def _complex_theme_scripts(language: str | None) -> tuple[str, ...]:
+    """Return the theme supplemental script(s) the primary language writes in."""
+    if not language:
+        return ()
+    script = _explicit_language_script(language)
+    if script:
+        return (script,)
+    base = language_base(language)
+    if base in _COMPLEX_SCRIPT_BY_LANGUAGE:
+        return (_COMPLEX_SCRIPT_BY_LANGUAGE[base],)
+    return ("Arab",) if language_uses_rtl(language) else ()
+
+
+def _patch_font_collection(
+    collection: ET.Element,
+    face: ThemeFontFace,
+    cs_scripts: tuple[str, ...] = (),
+) -> None:
     for tag, value in (("latin", face.latin), ("ea", face.ea), ("cs", face.cs)):
         elem = collection.find(f"{{{DML_NS}}}{tag}")
         if elem is None:
@@ -182,6 +500,8 @@ def _patch_font_collection(collection: ET.Element, face: ThemeFontFace) -> None:
     for supplemental in collection.findall(f"{{{DML_NS}}}font"):
         if supplemental.get("script") in _CJK_THEME_SCRIPTS:
             supplemental.set("typeface", face.ea)
+        elif supplemental.get("script") in cs_scripts:
+            supplemental.set("typeface", face.cs)
 
 
 def apply_theme_font_spec(extract_dir: Path, spec: ThemeFontSpec) -> None:
@@ -205,8 +525,8 @@ def apply_theme_font_spec(extract_dir: Path, spec: ThemeFontSpec) -> None:
         if major is None or minor is None:
             raise ThemeFontError(f"Theme has no major/minor font collection: {theme_path}")
         font_scheme.set("name", "PPT Master")
-        _patch_font_collection(major, spec.major)
-        _patch_font_collection(minor, spec.minor)
+        _patch_font_collection(major, spec.major, spec.cs_scripts)
+        _patch_font_collection(minor, spec.minor, spec.cs_scripts)
         tree.write(theme_path, encoding="utf-8", xml_declaration=True)
 
 

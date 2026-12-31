@@ -457,6 +457,39 @@ describe("browser service and workspace tools", () => {
 		expect(result.instructions).toContain("Never use terminal --wait / --wait-only");
 	});
 
+	it("waits for the upstream v8 two-stage final result and returns final instructions", async () => {
+		vi.useFakeTimers();
+		const fs = memoryFs({
+			...sampleFiles(false, false),
+			[`${projectRoot}/confirm_ui/recommendations.stage2.json`]: { content: "{}" },
+			[`${projectRoot}/confirm_ui/result.json`]: {
+				content: JSON.stringify({ stage: "stage1", status: "stage1-confirmed" }),
+			},
+		});
+		setRuntime(fs);
+		const tool = createPptWaitConfirmationTool();
+		const pending = tool.handler({
+			session: { cwd },
+			trigger: { input: { project: "q4-review" } },
+		});
+		await vi.advanceTimersByTimeAsync(0);
+		await fs.writeFile(
+			`${projectRoot}/confirm_ui/result.json`,
+			JSON.stringify({ stage: "final", status: "confirmed" }),
+		);
+		await vi.advanceTimersByTimeAsync(1100);
+		const result = (await pending) as {
+			ok: boolean;
+			status: string;
+			stage: string;
+			instructions: string;
+		};
+		expect(result.ok).toBe(true);
+		expect(result.status).toBe("confirmed");
+		expect(result.stage).toBe("final");
+		expect(result.instructions).toContain("--shutdown");
+	});
+
 	it("returns a timeout result instead of blocking terminal hosts", async () => {
 		vi.useFakeTimers();
 		const fs = memoryFs(sampleFiles(false, false));
@@ -552,6 +585,7 @@ describe("browser service and workspace tools", () => {
 		expect(confirmResultMatchesStage('{"stage":"stage1","status":"stage1-confirmed"}', "stage1")).toBe(true);
 		expect(confirmResultMatchesStage('{"stage":"stage2","status":"stage2-confirmed"}', "stage2")).toBe(true);
 		expect(confirmResultMatchesStage('{"stage":"final","status":"confirmed"}', "final")).toBe(true);
+		expect(confirmResultMatchesStage('{"stage":"final","status":"confirmed"}', "stage2")).toBe(true);
 		expect(confirmResultMatchesStage('{"stage":"stage3","status":"confirmed"}', "final")).toBe(false);
 		expect(confirmResultMatchesStage("not json", "stage1")).toBe(false);
 	});

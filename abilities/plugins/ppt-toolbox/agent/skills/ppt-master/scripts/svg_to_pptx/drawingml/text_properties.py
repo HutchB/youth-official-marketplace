@@ -10,10 +10,20 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
-from .utils import font_px_to_hpt, parse_svg_length
+from .utils import (
+    PROJECT_NON_VISUAL_DEFINITION_CHILD_TAGS,
+    _extract_inheritable_styles,
+    _project_effective_presentation_value,
+    font_px_to_hpt,
+    parse_inline_style,
+    parse_opacity,
+    parse_svg_color,
+    parse_svg_length,
+)
 
 
 _SVG_TEXT_PROPERTIES = frozenset({
@@ -25,6 +35,7 @@ _SVG_TEXT_PROPERTIES = frozenset({
 })
 
 _TEXT_DECLARATION_PROPERTIES = _SVG_TEXT_PROPERTIES | {
+    'baseline-shift',
     'font-family',
     'font-size',
 }
@@ -33,7 +44,6 @@ _TEXT_INHERITANCE_TARGETS = frozenset({'svg', 'g', 'text', 'tspan'})
 
 _UNSUPPORTED_TEXT_PROPERTIES = frozenset({
     'alignment-baseline',
-    'baseline-shift',
     'direction',
     'dominant-baseline',
     'font-kerning',
@@ -86,6 +96,7 @@ _TEXT_DIRECT_ATTRIBUTES = frozenset({
 })
 
 _TSPAN_DIRECT_ATTRIBUTES = frozenset({
+    'baseline-shift',
     'dx',
     'dy',
     'fill',
@@ -315,6 +326,17 @@ def parse_project_text_decoration(raw: str) -> ParsedTextProperty:
     )
 
 
+def parse_project_baseline_shift(raw: str) -> ParsedTextProperty:
+    """Map the closed superscript/subscript grammar to DrawingML baseline."""
+    values = {
+        'super': 30_000,
+        'sub': -25_000,
+    }
+    if raw not in values:
+        raise ValueError("expected exactly 'super' or 'sub'")
+    return ParsedTextProperty(values[raw], raw)
+
+
 def parse_project_letter_spacing(
     raw: str,
     *,
@@ -385,6 +407,7 @@ def parse_project_text_property(
 ) -> ParsedTextProperty:
     """Parse one declaration from the shared text-property value contract."""
     parsers = {
+        'baseline-shift': parse_project_baseline_shift,
         'font-weight': parse_project_font_weight,
         'font-style': parse_project_font_style,
         'text-anchor': parse_project_text_anchor,
@@ -419,6 +442,44 @@ def _iter_style_declarations(
             continue
         declarations.append((name, value))
     return declarations, malformed
+
+
+def iter_visible_text_styles(
+    root: ET.Element,
+    inherited: dict[str, str] | None = None,
+) -> Iterator[tuple[ET.Element, ET.Element, dict[str, str]]]:
+    """Yield the text frame, run owner and effective style of painted text in SVG order."""
+    def transparent(value: str | None) -> bool:
+        try:
+            return parse_opacity(value, allow_percentage=True) == 0
+        except ValueError:
+            return False  # Declaration errors belong to the SVG validator.
+
+    def visit(node: ET.Element, parent: dict[str, str], frame: ET.Element | None):
+        tag = _local_name(node.tag)
+        if tag in PROJECT_NON_VISUAL_DEFINITION_CHILD_TAGS:
+            return
+        inline = parse_inline_style(node.get('style'))
+        if inline.get('display', node.get('display')) == 'none' or transparent(
+            inline.get('opacity', node.get('opacity'))
+        ):
+            return
+        if tag == 'text':
+            frame = node
+        style = {**parent, **_extract_inheritable_styles(node)}
+        style['visibility'] = inline.get('visibility', node.get('visibility', parent.get('visibility', '')))
+        visible = frame is not None and style['visibility'] not in {'hidden', 'collapse'}
+        if visible:
+            fill = style.get('fill', '#000000')
+            visible = fill != 'none' and parse_svg_color(fill)[1] > 0 and not transparent(style.get('fill-opacity'))
+        if visible and (node.text or '').strip():
+            yield frame, node, style
+        for child in node:
+            yield from visit(child, style, frame)
+            if visible and (child.tail or '').strip():
+                yield frame, node, style
+
+    yield from visit(root, inherited or {}, None)
 
 
 def _resolve_font_sizes(
@@ -623,6 +684,26 @@ def _diagnose_text_declaration(
                 "'default' or 'preserve'",
             )
         return True, None
+    if name == 'baseline-shift':
+        if source != 'attribute':
+            return True, TextPropertyDiagnostic(
+                'error', label, source, name, raw,
+                f'{label} must declare baseline-shift as a direct attribute; '
+                'inline style is not supported',
+            )
+        if tag != 'tspan':
+            return True, TextPropertyDiagnostic(
+                'error', label, source, name, raw,
+                f'{label} can use baseline-shift only on <tspan>',
+            )
+        try:
+            parse_project_baseline_shift(raw)
+        except ValueError as exc:
+            return True, TextPropertyDiagnostic(
+                'error', label, source, name, raw,
+                f'{label} attribute baseline-shift={raw!r}: {exc}',
+            )
+        return True, None
     if _is_unregistered_prefixed_text_property(name):
         return True, TextPropertyDiagnostic(
             'error', label, source, name, raw,
@@ -678,6 +759,7 @@ def project_text_property_diagnostics(
 ) -> list[TextPropertyDiagnostic]:
     """Validate the closed text attribute/value surface for one SVG tree."""
     font_sizes, diagnostics = _resolve_font_sizes(root)
+    parents = {id(child): parent for parent in root.iter() for child in parent}
 
     for elem in root.iter():
         tag = _local_name(elem.tag)
@@ -717,6 +799,23 @@ def project_text_property_diagnostics(
                 ))
 
         declarations, malformed = _iter_style_declarations(elem)
+        if tag in {'text', 'tspan'} and (
+            (elem.text or '').strip() or any((child.tail or '').strip() for child in elem)
+        ):
+            # A tspan can introduce or suppress a stroke independently of its parent.
+            stroke = _project_effective_presentation_value(elem, 'stroke', parents)
+            if stroke and stroke.strip().lower() not in {'none', 'transparent'}:
+                limit = _project_effective_presentation_value(elem, 'stroke-miterlimit', parents)
+                if (
+                    limit is not None
+                    and 'stroke-miterlimit' not in elem.attrib
+                    and 'stroke-miterlimit' not in dict(declarations)
+                ):
+                    diagnostics.append(TextPropertyDiagnostic(
+                        'error', label, 'inherited', 'stroke-miterlimit', limit,
+                        f'{label} inherits stroke-miterlimit on stroked text. '
+                        'Scope the miter limit to non-text shapes.',
+                    ))
         for fragment in malformed:
             property_hint = fragment.split(None, 1)[0].lower()
             if (

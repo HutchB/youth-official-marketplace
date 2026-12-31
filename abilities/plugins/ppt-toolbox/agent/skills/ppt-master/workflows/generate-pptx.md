@@ -1,604 +1,220 @@
 ---
-description: Generate PPTX route authority for source intake, planning, SVG authoring, quality gates, and native PPTX export.
+description: Guided Mode (opt-in Generate PPTX authority) — constraint-first two-stage confirmation defaulting open dimensions to Unrestricted, full 10-section design_spec.md (with AI-authored open sections marked (Reference) so only explicit restrictions compile into spec_lock.md), deterministic compile-lock, lean unified authoring, single-command quick-verify, and verified native PPTX export.
 ---
 
-# Generate PPTX Route
+# Generate PPTX Route — Guided Mode
 
-> Load only after [`routing.md`](./routing.md) selects Generate PPTX. This file owns the route's Step 1–7 sequence, gates, role switching, and mandatory commands.
+> Enter on the planning, confirmation, or review triggers in [`routing.md`](./routing.md) §3, and as the **Youth default** (autonomous delegated confirmation) per [`routing.md`](./routing.md) §0. Delegated confirmation stays in Guided Mode. Quick Mode is used only when explicitly requested. In Youth, the browser confirmation page is opt-in only — never launch it or write `confirm_ui/` stage files in the default autonomous path.
 
-**Default Core Pipeline**: `Initial Materials → [Fact Research] → Create Project → [Template] → Strategist Structured Plan → [Image Acquisition] → Executor Live Preview → Quality Check → Post-processing → Export`
+**Pipeline**: `Sources → [Topic Research] → Init → Template Prep → Stage-1 Confirm (contract / template / optional reference_doc) → [Install Template / Read reference_doc] → Stage-2 Constraint Board (Unrestricted by default) → Full 10-Section design_spec.md (locked + (Reference)) → [refine-spec] → compile-lock → [Upfront External Images] → Lean Executor → quick-verify → Publish`
 
-**Generate-specific execution discipline**:
+- Page SVG authoring stays with the current main agent ([`executor-base.md`](../references/executor-base.md) §3). Gate checklists are internal: emit at most one compact status line on pass, or only blocking items on failure.
+- **SVG page-design boundary**: `svg_output/` is the sole visible slide source ([`shared-standards-core.md`](../references/shared-standards-core.md) §4.0). Export compiles only the route's explicit structure contract (`flat` vs `structured`) and never reads `svg_final/`.
+- **Cross-cutting authorities**: [`artifact-ownership.md`](../references/artifact-ownership.md) (fact channels & regeneration) · [`failure-recovery.md`](./governance/failure-recovery.md) (stop/resume) · [`confirm-surface.md`](../references/confirm-surface.md) & [`confirm_ui.md`](../scripts/docs/confirm_ui.md) (confirmation UI & payloads) · [`apply-template-workspace.md`](./stages/apply-template-workspace.md) (template validation/installation).
 
-- The current main agent hand-writes every SVG page; never delegate page generation or run a Python, Node, or shell generator over `svg_output/`.
-- Initial SVG cadence: P01 → first-page gate → uninterrupted remaining pages → final gate. Grouped batches and mid-run checker calls are forbidden.
-- `preset_shape_svg.py` and `shape_boolean_svg.py` may provide only their documented stdout fragment(s) after the main agent chooses the object's role, operands, paint, and z-order; neither helper chooses layout or writes a page.
-- Gate checklists are internal verification, not user-facing output. On success, continue automatically and emit at most one compact status line when useful; on failure, report only the blocking items and required recovery.
+**Youth Host Integration (default & opt-in review)** — In the PPT Toolkit plugin:
 
-### Quick Test Profile Short Circuit
+- **Default = autonomous delegated confirmation.** Settle Stage 1 (communication contract, template mode, optional `reference_doc`) and Stage 2 (constraint board) internally as the Strategist; adopt those decisions as authoritative, write **no** `confirm_ui/recommendations.stage*.json` or `result.json`, do not launch `confirm_ui`, and continue straight through `design_spec.md` → `compile-lock` → authoring → live preview → export. Report one compact summary of the adopted decisions.
+- **Opt-in browser review only** when the user explicitly asks to review/confirm the design before generation: start `confirm_ui/server.py <project_path> --daemon` (**never** `--wait` / `--wait-only` — the Youth terminal host interrupts long-blocking commands), call `ppt_browser_service` (service: `confirm`) and include its exact `url` in your reply, then call `ppt_wait_confirmation` so the conversation waits inside the plugin handler. Repeat for Stage 2; when it returns `status: confirmed`, read `confirm_ui/result.json` once and continue in the same turn.
+- **Live preview & workspace sync**: start `svg_editor/server.py <project_path> --live --daemon`, report the exact URL from `ppt_browser_service` (service: `preview`) in your reply, keep generating, and call `ppt_show_workspace` after project creation, after the design decisions are settled, and after export.
+- **Native checks**: run `python3 ${SKILL_DIR}/scripts/ppt_doctor.py` before the first native write/export (or `--install` for missing Python packages); `quick-verify` already includes `pptx_delivery_check.py`; after publishing, run `ppt_render.py <exported.pptx> --out <render_dir> --dpi 120` and inspect the PNGs when LibreOffice + a PDF renderer are available (otherwise disclose skipped rendering).
+- **Workspace edit requests**: follow [`apply-page-draft.md`](stages/apply-page-draft.md) for a planned page (`pd_xxx` draft) or page/region rewrite in an existing project.
 
-When the user explicitly requests quick/fast mode for a disposable test with a
-small fixed roster of self-contained slides, load and follow
-[`quick-test.md`](./profiles/quick-test.md). That profile owns the complete
-test-only sequence and skips this route's Steps 1–7.
-
-**Hard rule — no implicit downgrade**: page count alone never selects quick
-test. Normal delivery, source conversion, factual research, template use,
-external assets, native data objects, notes, animation, narration, and reusable
-output remain on the default pipeline below.
-
-### SVG Page-Design Boundary
-
-| Scope | Contract |
-|---|---|
-| Any route that authors or regenerates slide visuals through SVG | `svg_output/` is the complete page-design source: every visible text, image, shape, chart/table fallback, and layout element that should appear on the exported slide is present in that page SVG or referenced by it. |
-| Templates, `design_spec.md`, and `spec_lock.md` | Authoring/control inputs. They guide SVG creation but MUST NOT supply visible slide content that is absent from the completed SVG during export. |
-| Semantic SVG markers | Minimal rendering-neutral compiler hints used only after existing Layout/Layer/Placeholder/Native metadata has been considered. They never replace native SVG geometry, text, styles, grouping, or asset references. |
-| `svg_final/` | Mandatory derived, self-contained SVG visual preview in the default pipeline. It may be opened directly or inserted into PowerPoint as an SVG picture, but it is not a supported PPTX source and carries no manual Convert-to-Shape compatibility contract. Quick-test skips it. |
-| SVG-to-PPTX export | The only supported generated-PPTX route reads `svg_output/` and maps its content through the project converter to DrawingML/native objects. It compiles only the selected route's explicit structure contract: `flat` keeps represented content Slide-local, while `structured` may place explicitly scoped content in Master/Layout/Slide parts. It MUST NOT infer structure, upgrade `flat`, or invent new visible page content. |
-| Native PPTX routes and presentation-behavior stages | Remain outside SVG page-design closure. `template-fill-pptx`, `native-enhance-pptx`, animations, transitions, speaker notes, narration, and package relationships are not required to round-trip through SVG. |
-
-**MUST — page-design closure**: For an SVG-authoring route, inspect the final page SVG to determine what the exported slide looks like. Do not reinterpret “SVG is the page-design language” as “SVG is the complete PPTX package description language.”
-
-## Cross-Cutting Authorities
-
-| Concern | Authority | Contract |
-|---|---|---|
-| Main pipeline sequencing | This file | Owns Step 1–7 order, gates, role switching, and mandatory commands |
-| Artifact ownership | [`artifact-ownership.md`](../references/artifact-ownership.md) | Owns fact channels, source/derived artifact boundaries, and regeneration rules |
-| Failure recovery | [`failure-recovery.md`](./governance/failure-recovery.md) | Owns stop/continue policy and resume pointers |
-| Confirm UI details (opt-in design review) | [`confirm_ui.md`](../scripts/docs/confirm_ui.md) | Owns the JSON schema, launcher behavior, staged-result contract, port strategy, and chat fallback details |
-| Explicit template workspace | [`apply-template-workspace.md`](./stages/apply-template-workspace.md) | Owns Step 3 validation, installation, and fusion; load only when Step 3's explicit-path trigger fires |
+---
 
 ## Workflow
 
 ### Step 1: Source Content Processing
 
-🚧 **GATE**: The user has provided a topic / desired outcome and any available initial material.
+🚧 **GATE**: user supplied a topic/goal and any initial material.
 
-> **Topic-only**: run [`topic-research`](stages/topic-research.md) immediately, then use its factual supplement as source content.
-
-When the user provides non-Markdown content, convert immediately through the
-unified dispatcher. It preserves the backend converters' existing behavior,
-routes by source type, and writes the standard Markdown plus conversion profile.
-
-| User Provides | Action |
-|---------------|--------|
-| PDF / DOCX / Office document / XLSX / XLSM / PPTX / EPUB / HTML / LaTeX / RST / web URL | `python3 ${SKILL_DIR}/scripts/source_to_md.py <file_or_URL_or_dir> [<file_or_URL_or_dir> ...]` |
-| CSV / TSV | Read directly as plain-text table source |
-| Markdown | Read directly |
-
-For PPTX sources, Step 1 converts the deck to Markdown content; after Step 2
-`import-sources`, standard PPTX intake is also written to `<project>/analysis/`.
-Use `source_to_md.py -t <type>` only when extension detection is ambiguous.
-Default local conversion writes Markdown/profile outputs beside each source file.
-Use `-o` only when a specific output file/directory is required; with multiple
-inputs or directory inputs, `-o` is an output directory. Backend converter details are documented in
-[`scripts/docs/conversion.md`](../scripts/docs/conversion.md).
-
-After reading direct and converted content, assess factual sufficiency:
-
-| Material state | Action |
+| Input | Action |
 |---|---|
-| Requested outcome is supported | Continue Step 2 |
-| Required externally verifiable claims remain unsupported | Run [`topic-research`](stages/topic-research.md) for those gaps only |
-| Closed corpus / source-only / no external enrichment | Stay within supplied material |
+| PDF / Office / XLSX / PPTX / EPUB / HTML / LaTeX / RST / URL | `python3 ${SKILL_DIR}/scripts/source_to_md.py <file_or_URL_or_dir> [...]` (`-t` only if ambiguous; `-o` only if required) |
+| CSV / TSV / wide public dataset | Read plain text directly; slice wide datasets/workbooks with a short read-only Python snippet instead of reading whole |
+| Markdown / chat text | Read directly |
+| Topic only | Run [`topic-research`](stages/topic-research.md) first; Step 2 imports its pair without expanding facts URLs |
 
-**Sufficiency test**: research only to avoid inventing, omitting, or leaving unsupported a factual claim the requested outcome requires; file presence or length is irrelevant. It gathers facts only. Step 5 acquires Strategist-selected images after the design decision set is settled.
-
-> **Office vector assets (EMF/WMF) from DOCX/PPTX sources**:
-> Source conversion extracts embedded Office vector images (.emf/.wmf)
-> alongside bitmap images when the source format exposes them. After `import-sources`, these land in `images/`
-> together with `image_manifest.json` and are first-class assets in §VIII Image Resource List.
->
-> **Do NOT convert EMF/WMF to PNG.** The PPT Master pipeline preserves them as external
-> references (`finalize_svg.py` skips them) and `svg_to_pptx.py` embeds them as
-> PPTX-native media via `image/x-emf` / `image/x-wmf` MIME — PowerPoint renders them at full vector fidelity.
-> Converting via LibreOffice/Inkscape introduces CJK font substitution drift and
-> rasterization loss; the original EMF/WMF is always higher fidelity than the converted PNG.
->
-> Browser-based live preview cannot render EMF (will show blank) — this is expected;
-> the PPTX output is the source of truth.
-
-**✅ Checkpoint — Confirm source content and any factual supplement are ready, proceed to Step 2.**
+Backend & orientation-review details live in [`conversion.md`](../scripts/docs/conversion.md). After reading all sources, run `topic-research` **only** for factual gaps where the requested outcome would otherwise invent or omit externally verifiable claims (closed corpora stay inside supplied material). Embedded Office **EMF/WMF** vectors land in `images/` as first-class assets — never convert them to PNG (blank browser preview is expected).
 
 ---
 
 ### Step 2: Project Initialization
 
-🚧 **GATE**: Step 1 complete; source content is ready (Markdown file, user-provided text, or requirements described in conversation are all valid).
+🚧 **GATE**: Step 1 complete.
 
 ```bash
-python3 ${SKILL_DIR}/scripts/project_manager.py init <project_name> --format <format>
+python3 ${SKILL_DIR}/scripts/project_manager.py init <project_name>
+# Run import-sources only when files, directories, URLs, or research pairs exist (skip for pure chat text):
+python3 ${SKILL_DIR}/scripts/project_manager.py import-sources <project_path> [<source_files_or_dirs...>] [<research_slug>.md <research_slug>.facts.json]
 ```
 
-Format options must be named with concrete dimensions. Default: `ppt169` = `1280x720`, `viewBox="0 0 1280 720"`. Other examples: `ppt43` = `1024x768`, `story` = `1080x1920`, `banner` = `1920x1080`. For the full format list, see `references/canvas-formats.md`.
-
-Import source content (choose based on the situation):
-
-| Situation | Action |
-|-----------|--------|
-| Has source files (PDF/MD/etc.) | `python3 ${SKILL_DIR}/scripts/project_manager.py import-sources <project_path> <source_files_or_dirs...>` |
-| User provided text directly in conversation | No import needed — content is already in conversation context; subsequent steps can reference it directly |
-
-For PPTX sources, `import-sources` automatically runs the standard intake enrichment:
-
-```bash
-python3 ${SKILL_DIR}/scripts/pptx_intake.py <project_path>/sources/<source.pptx> -o <project_path>/analysis
-```
-
-For each PPTX it writes `<stem>.identity.json` (canvas, theme palette/fonts, observed usage) and `<stem>.slide_library.json` (text slots, geometry, native tables, native chart caches, SmartArt nodes/connections), and merges that deck's Strategist-facing digest into the single multi-deck index `analysis/source_profile.json` (`decks[]`, one self-contained entry per source deck, with prefixed artifact pointers). In the main generation path these are source facts and recommendation candidates, not replica constraints; the beautify profile and Fill Native PPTX route decide separately which fields become locked constraints.
-
-Multi-deck: several PPTX files may be imported into one main-pipeline project — each gets its own `<stem>.*` artifacts and a deck entry in `source_profile.json`. `source_profile.json` stays the single must-read index (one entry for a one-deck project, several for a combined-source project). Stems must be distinct; re-importing the same stem replaces that deck's entry. The beautify profile and Fill Native PPTX route remain single-deck (1:1 to one chosen source deck) and read that deck's `<stem>.*` artifacts.
-
-**Source ownership boundary**: Use the automatic import mode shown above. Only inputs already under the repository's `projects/` tree move into the target project's `sources/`; every other local path is copied and remains untouched, even if `--move` is supplied. Use `--copy` when a projects-local input must also remain in place. If Step 1 wrote Markdown beside the original sources, pass that source path/directory once. If Step 1 used `-o` to write Markdown elsewhere, pass both the original source path(s)/directory and the Markdown output path(s)/directory. Intermediate artifacts (e.g., `_files/`) are handled automatically.
-
-Direct supported bitmap inputs follow both boundaries: the original is archived under `sources/`, and a collision-safe basename is copied into `images/` for analysis and §VIII planning. SVG/EMF/WMF remain source assets unless they arrive through a converter companion manifest that supplies their display metadata. This does not classify an asset's role; Strategist still decides whether it is used.
-
-**✅ Checkpoint — Confirm project structure created successfully, `sources/` contains all source files, converted materials are ready. Proceed to Step 3.**
+- **Truthful canvas token**: pass `--format <registered_format>` only when an explicit user/source fact fixes an exact registered canvas ([`canvas-formats.md`](../references/canvas-formats.md)); otherwise confirm canvas in Stage 1.
+- **Auto image staging**: `import-sources` automatically copies supplied local images into `images/`, populates baseline `images/image_sources.json`, and generates `analysis/image_analysis.csv` — do **not** hand-write `image_sources.json` for already-imported files. Keep original sources and Step 1 Markdown sidecars (including both locations when `-o` wrote elsewhere) plus any `topic-research` pair; check `skipped` reasons ([`project.md`](../scripts/docs/project.md)).
+- **One-off visual reference PPTX(s)**: keep reference-only style/layout PPTXs out of `sources/` (so old facts never mix with content sources) and inspect them with `python3 ${SKILL_DIR}/scripts/project_manager.py inspect-reference <project_path> <ref1.pptx> [ref2.pptx ...] --json`. Review `analysis/reference_decks/<slug>/summary.json`, representative `authoring-svg/` files, `assets_sheet.png` (when present), and `preview/contact_sheet.png` (from the receipt's `contact_sheet` field; skip when `null`) to inform Stage 2 constraints and copy any reusable generic background/brand asset into `images/` before refreshing `analyze_images.py`.
+- **Workflow log**: `init` creates cold audit log `<project_path>/validation/workflow.log` (tools append automatically; use `workflow_log.py` only for material handoffs/manual recovery; never read during generation).
+- **Youth native preflight**: run `python3 ${SKILL_DIR}/scripts/ppt_doctor.py` before the first native write/export (`--install` installs missing Python packages; missing LibreOffice/`pdftoppm`/`mutool` only means render acceptance must be reported as skipped). In Youth call `ppt_show_workspace` after project init so the workspace view tracks the new project.
 
 ---
 
-### Step 3: Template Option
+### Step 3: Template Candidate Preparation
 
-🚧 **GATE**: Step 2 complete; project directory structure is ready.
+Silent internal prep (no UI, question, receipt, or installation; read only frontmatter needed for kind/canvas of an exact supplied root). Candidates follow [`routing.md`](./routing.md) §7 (raw PPTX is source, not a template workspace).
 
-**Default — free design**: Proceed directly to Step 4. Do not query any `*_index.json`, ask about templates, suggest a local template, or fuzzy-match a name from content, brand mentions, or style language.
-
-**Explicit-path trigger only**: Load and run [`apply-template-workspace.md`](./stages/apply-template-workspace.md) only when either condition is true:
-
-- The user supplied one or more explicit workspace-root paths.
-- Create Template completed in the current conversation and handed off its exact validated workspace root.
-
-Bare names, style descriptions, brand mentions, vague template intent, and silence do not trigger the runbook. There is no slug lookup or fuzzy path resolution.
-
-**Raw PPTX boundary**: A raw PPTX remains valid source material, but it is not a Step 3 workspace. Raw PPTX plus new content uses [`template-fill-pptx`](./template-fill-pptx.md). To create a reusable workspace, run [`create-template`](./create-template.md), then return with the generated root. Never add Master/Layout/placeholder structure directly to an existing PPTX or SVG project.
-
-> “What templates exist?” is out-of-band Q&A. List indexed workspace paths, then stop; listing does not trigger Step 3. The user must send an explicit path.
-
-**✅ Checkpoint**: Free design selected without loading template details, or the conditional template runbook completed and `<project_path>/templates/` plus any portable assets are ready.
+- Resolve surface under [`confirm-surface.md`](../references/confirm-surface.md).
+- **UI branch**: embed `template_options` in `recommendations.stage1.json` (`schema_version: 1`, `phase: "template"`, UI `lang`, `explicit_workspace_roots`, `default_mode`: `templates` if explicit template intent or supplied root, else `free_design`; preselect only a sole supplied root). Do not launch yet.
+- **Chat / delegated branch**: retain the same candidate boundary in context; create no UI artifact.
 
 ---
 
-### Step 4: Strategist Phase (MANDATORY in the default pipeline)
+### Step 4: Constraint-First Confirmation & Spec Compilation (MANDATORY)
 
-🚧 **GATE**: Step 3 complete; default free-design path taken, or (if triggered) template files copied or installed in place in the project.
+🚧 **GATE**: Steps 1–3 complete.
 
-First, read the role core, then only the modules triggered by the current plan:
+**Hard rule — a template never rewrites the goal**: audience, intent, outcome, core message, delivery context, and afterlife come strictly from user request, sources, and project init — never bent by candidate summaries or prototypes.
+
+Load the confirmation & planning core and the three lightweight catalog indexes in one batch so Stage-2 suggestions are grounded in real catalog distinctions and full 10-dimension `design_spec.md` planning is always available (do **not** preload detail leaf files, `strategist-image.md`, `icons/README.md`, `chart-vocabulary.md`, or `table-vocabulary.md`):
+
 ```
-Read references/strategist.md
+Read ${SKILL_DIR}/references/strategist.md
+Read ${SKILL_DIR}/references/plan-core.md
+Read ${SKILL_DIR}/references/confirm-surface.md
+Read ${SKILL_DIR}/references/canvas-formats.md
+Read ${SKILL_DIR}/references/modes/_index.md
+Read ${SKILL_DIR}/references/visual-styles/_index.md
+Read ${SKILL_DIR}/references/image-renderings/_index.md
 ```
 
-| Deterministic trigger | Additional Strategist reference |
-|---|---|
-| Step 3 installed an explicit Brand/Layout/Deck workspace | `references/strategist-template.md` |
-| The core's proposed Stage 2 `image_usage` contains a source other than `none`, the user supplied an explicit non-`none` image constraint, or formula-worthy content activates formula planning | `references/strategist-image.md` before authoring image renderings, production detail, formula resources, or §VIII |
+- Read `analysis/image_analysis.csv` when `images/` is non-empty (already generated by `import-sources`; run `analyze_images.py` only if images were added outside `import-sources`). Read `analysis/source_profile.json` digests only when present (content comes from `sources/`, never digests — see `artifact-ownership.md` §§1–2).
+- If confirmed `delivery_context` is recorded/self-running/video or input is a final/literal narration script, load [`video-design.md`](../references/video-design.md) before Stage 2.
 
-The core first chooses the proposed Stage 2 source ids. Load the image module before writing Stage 2 whenever that proposal is non-`none`; after the decision set is settled, keep it active only for adopted non-`none` sources or an active formula plan. An adopted `none` path with no formula work writes no image rows. Bare template names and style language do not load the template module.
+⛔ **BLOCKING — two-stage confirmation (opt-in review only in Youth)** — In Youth's default autonomous flow, perform the same two stages internally as delegated confirmation (no files, no server, no wait). Only when the user explicitly asks to review the design before generation run the browser flow below; never fabricate receipts or auto-submit, and never use terminal `--wait` / `--wait-only` in Youth.
 
-> ⚠️ **Mandatory artifact gates**: after the design decision set is settled, author the complete `design_spec.md` from `templates/design_spec_reference.md`. After Gate 1, run enabled refinement and wait for approval; then author `spec_lock.md` from its reference, the approved Design Spec, and context. Create each new artifact once—no placeholder scaffold; `scaffold-*` commands remain manual-only. Schemas validate structure; semantic fidelity remains mandatory.
-
-**Artifact ownership**: fact-channel and source/derived artifact boundaries are defined in [`references/artifact-ownership.md`](../references/artifact-ownership.md). This Step uses those ownership rules; it does not redefine them.
-
-**`<project_path>/analysis/` is the project's intermediate-analysis folder: the canonical home for machine-extracted source/asset facts — the PPTX intake bundle (`source_profile.json` index + per-deck `<stem>.identity.json` / `<stem>.slide_library.json`) and `image_analysis.csv`. It holds facts, not design contracts — `design_spec.md` / `spec_lock.md` stay at the project root.** The MUST-read contract covers only the **compact structured data files (`.json` / `.csv`)**; other artifacts that may live under `analysis/` (e.g. a beautify `source_svg_import/` vector reference package) are NOT bulk-read — they are read selectively only when a specific workflow step calls for them. Before the Strategist decision pass, Strategist MUST read the auto-extracted fact files already in `analysis/` — currently `source_profile.json` (PPTX intake), when present. This file is the multi-deck index: read it once for the `decks[]` digests (canvas / chart / table / SmartArt entries per source deck), then open a specific deck's `<stem>.identity.json` / `<stem>.slide_library.json` only if you need its full raw facts. Use these entries as **factual source context** (format default + content facts); when several decks are present, synthesize across all of them. The source's **palette / typography / visual identity are a reference, not a constraint**: the main pipeline may inherit them where they fit the content and the settled style, or design fresh where they don't — the Strategist's judgment, never an obligation to either keep or discard. (Template-fill preserves the native source design by editing cloned slides directly; beautify defaults to the source identity but still follows the settled values; the main pipeline treats source identity as reference only and defaults to fresh design.) (`image_analysis.csv` lands later, at the image-analysis step below, and is the authoritative regenerated image-fact view there — re-derived from the live `images/` folder, not a durable store.)
-
-**Channel ownership — read each fact once from its owning channel.** In the main pipeline the **content contract is the content-type files in `sources/`** — primarily `<stem>.md`, but also any user-supplied content the import archived there: `.md` / `.markdown` / `.txt` / `.csv` / `.tsv` / `.json` / `.jsonl` / `.yaml` / `.yml` (a `metrics.json` or `data.csv` may carry core content — judge by what the file holds). Text, tables, chart data values, and SmartArt node wording come from these (`ppt_to_md` transcribes native charts as Markdown tables and SmartArt nodes as hierarchical bullets). **Do NOT read pipeline sidecars in `sources/` as content**: `*.conversion_profile.json` (conversion audit) and `*_files/image_manifest.json` (asset index) are process metadata — open them only to audit a conversion or resolve assets, never as slide content. Converted-source originals archived in `sources/` (`.pdf` / `.pptx` / `.docx` / `.xlsx` / `.html` / `.epub` / `.tex` / `.rst` / `.ipynb` / `.typ`, etc.) are read via their converted `<stem>.md`, not scanned directly in the main pipeline. The `analysis/` chart / table / diagram entries are a **structural digest** for outline decisions (which slides carried charts, tables, or SmartArt; chart types / series names; SmartArt layout and hierarchy) — not a second copy of the content values; do NOT also pull chart values or SmartArt wording from `<stem>.slide_library.json` in the main pipeline. The `<stem>.slide_library.json` full structured data is owned by the direct-PPTX workflows: template-fill uses it as the native fill contract while preserving SmartArt unchanged; beautify uses it for native chart / table data and SmartArt relationships while keeping all wording from the Markdown.
-
-**Confirmation orchestration**: field meaning and recommendation logic belong to the active Strategist modules. By default the Strategist settles them with its own recommendations and proceeds without asking the user; [`confirm_ui.md`](../scripts/docs/confirm_ui.md) owns the optional browser design-review page used only when the user explicitly asks to review the design first.
-
-**Default — autonomous decision pass (no user gate).** Author the complete decision set in order — Stage 1 communication contract, Stage 2 complete deck solution derived from those values, Stage 3 production mechanics — and adopt those recommendations directly as the authoritative decision set for `design_spec.md` and `spec_lock.md`. Do not present a confirmation question, do not launch the confirmation page, do not write `confirm_ui/recommendations.stage*.json`, and do not call `ppt_wait_confirmation`; continue through Design Spec, lock, image acquisition, slide authoring, live preview and export in the same turn. Report one brief summary of the adopted plan in your reply so the user can see what was chosen. Author each stage once; the adopted values — including blanks or deliberate defaults — are authoritative.
-
-**Opt-in — only when the user explicitly asks to review or confirm the design before generation** (for example “先确认设计再生成” / “先给我看方案” / “don’t generate until I confirm the design”): use the browser confirmation flow below and wait for the user’s stage submissions. Do not add this gate on your own — ordinary requests always use the autonomous default. If the user asked for review but opted out of the page, or the page launch fails, present one compact AI-authored summary of the same three stages in chat and wait once for approval.
-
-**Confirmation ownership and surface (opt-in review only)**: Only the user confirms in this mode. In Youth launch the confirmation page with `--daemon` only — **never** run `--wait` or `--wait-only` in the terminal; those commands block for minutes, get interrupted by the terminal host, and discard the conversation. After `ppt_browser_service`, report the URL and call `ppt_wait_confirmation`; the tool handler polls `confirm_ui/result.json` inside the plugin and keeps the conversation waiting without a terminal command. Its return is the resume signal for that stage. The default autonomous flow creates no confirmation files and never waits on them.
-
-Opt-in review page files (written only in opt-in review mode; never created in the default autonomous path):
-
-| Stage file (the active unconfirmed stage may be overwritten) | Strategist writes | Completion evidence |
-| --- | --- | --- |
-| `confirm_ui/recommendations.stage1.json` | Communication contract, `content_divergence`, and canvas only | `status: stage1-confirmed` |
-| `confirm_ui/recommendations.stage2.json` | Complete deck solution from the confirmed contract; never skip for a template | `status: stage2-confirmed` |
-| `confirm_ui/recommendations.stage3.json` | Production mechanics only: conditional AI path, formula policy, generation mode, refine-spec, proactive speaker notes, custom animations, and narration audio | `stage: final`, `status: confirmed` |
-
-If the user rejects the current recommendation before confirming it, regenerate by overwriting that same stage file and have the page refresh; do not create revision-suffixed files. This never authorizes one stage file to carry another stage's payload.
-
-Opt-in review procedure:
-
-1. Create `confirm_ui/recommendations.stage1.json` per the Confirm UI contract, then launch non-blocking:
-
+1. **Stage 1 (opt-in UI branch)**: write `recommendations.stage1.json` (with `template_options` and optional `reference_doc`) without opening candidate specs/prototypes; launch non-blocking with `--daemon`, then in Youth call `ppt_browser_service` (service: `confirm`), include the exact returned URL in your reply, and call `ppt_wait_confirmation`; outside Youth use the documented `--wait-only --wait-stage stage1` wait:
    ```bash
    python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --daemon
+   # non-Youth shells only: python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --wait-only --wait-stage stage1
    ```
-
-   Immediately call `ppt_browser_service` (project: `<project_path>`, service: `confirm`) and include the exact URL it returns in your reply, in the user's language, so the user can open the confirmation page. Call `ppt_show_workspace` to show the project in the workspace view. Then call `ppt_wait_confirmation` (project: `<project_path>`) — do not wait in the terminal and do not end the turn. The tool keeps this conversation waiting and returns when Stage 1 is submitted (or times out).
-
-2. When `ppt_wait_confirmation` reports Stage 1 confirmed, read the Stage 1 result. Derive proposed image sources in core and load `strategist-image.md` before constructing Stage 2 when its trigger fires; apply `strategist-template.md` when active. Create `confirm_ui/recommendations.stage2.json` without changing Stage 1, then call `ppt_browser_service` (project: `<project_path>`, service: `confirm`), reply with the current URL if the service changed, and call `ppt_wait_confirmation` again for Stage 2. Do not run `--wait-only`.
-
-3. When `ppt_wait_confirmation` reports Stage 2 confirmed, read the Stage 2 result, create `confirm_ui/recommendations.stage3.json` without changing either earlier stage, then call `ppt_browser_service`, reply with the URL if needed, and call `ppt_wait_confirmation` again for the final confirmation. Do not run `--wait-only`.
-
-4. When `ppt_wait_confirmation` reports the final confirmation confirmed (or after a manual resume), read the complete `result.json` exactly once.
-
-5. After final confirmation or chat fallback, always release the server:
-
+   **Hard rule — Stage 1 is intermediate**: a confirmed Stage 1 means continue immediately (never end turn). Read `result.json` + `template_selection.json` once.
+2. **Template installation & optional `reference_doc` read**:
+   - For `templates`, run [`apply-template-workspace.md`](./stages/apply-template-workspace.md) on every confirmed root, then load [`strategist-template.md`](../references/strategist-template.md) (and refresh `analyze_images.py` if installation added images); for `free_design`, skip.
+   - If Stage 1 supplied a non-empty `reference_doc` path, read ONLY that file once to extract explicit user constraints for Stage 2.
+3. **Stage 2 constraint board (index-grounded, non-binding content suggestions)**: write lean `recommendations.stage2.json` (`stage: "stage2"`, `selection_sha256` from server receipt, omitting `design_directions` so every open dimension — including `page_count`, `delivery_purpose`, `image_usage`, visual styling, and `outline_mode` — starts **Unrestricted** unless fixed by user, `reference_doc`, or installed template, while using the loaded `_index.md` catalogs and source material to attach grounded, content-tailored `suggestions` per `confirm-surface.md` §3 for one-click adoption without auto-locking). Wait, read final `result.json` **once** (`stage: final`, `status: confirmed`), then always shut down:
    ```bash
+   # Youth opt-in review: call ppt_browser_service, reply with the URL if it changed, then call ppt_wait_confirmation (never --wait-only)
+   # non-Youth shells only: python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --wait-only
    python3 ${SKILL_DIR}/scripts/confirm_ui/server.py <project_path> --shutdown
    ```
+   On UI→chat switch or launch failure, follow `confirm-surface.md` §1. Chat/delegated/autonomous branches preserve the exact same Stage-1 → install/`reference_doc` → Stage-2 state without UI files. In Youth opt-in review, after the final confirmation call `ppt_show_workspace`.
 
-⛔ **GATE — decision set → Design Spec → conditional review → lock.** Consume the decision set once into the complete, audited `design_spec.md` under [`strategist.md`](../references/strategist.md) §6.2: in the default autonomous path it is the Stage 1/2/3 values you authored and adopted; in opt-in review mode it is the complete final `result.json` (or the single chat summary). Preserve each owning semantic type and all production, typography, image-source, and `image_notes` obligations; acceptance never turns a Reference/Permission into a Literal. Do not reopen `result.json`.
+**Production outcomes** — Resolve Speaker Notes, Custom Animations, and Narration Audio from the latest explicit instruction, then final Stage-2 proactive values, then defaults `true / true / false`. Retain raw fields as evidence. Record effective outcomes and provenance only in `design_spec.md` §I, never in the lock.
 
-With `refine_spec: true` (explicit user request or opt-in review toggle), run [`refine-spec`](stages/refine-spec.md) after Gate 1: review that same file in chat, accept arbitrary revisions, touch no lock, and stop until explicit approval. Revisions supersede only affected decisions. Otherwise skip the stop.
+⛔ **BLOCKING — narration dependency** — If narration is on and the user explicitly disabled notes, stop before writing either row. Ask one question in the user's language — disable narration too, or keep the notes required for narration? Wait for the answer. If narration is on and notes are off only by default or proactive choice, enable notes and record `Narration Audio dependency` as their provenance.
 
-After the review closes, author `spec_lock.md` from the approved Design Spec and context. Preserve identity/refinements, every recurring typography role, reusable routing anchors, and each placed image's source/layout suggestion/crop policy; omit page-local garnish and never write a separate image palette. Apply `strategist-template.md` §3 when active. Unhonorable requirements follow [`failure-recovery.md`](governance/failure-recovery.md).
+⛔ **GATE — full single-source `design_spec.md` (locked + `(Reference)`) → optional refine → deterministic `compile-lock`**
 
-**Conditional — split-mode note (opt-in review only)**: only when presenting confirmation details in the opt-in review page or chat review, append one short line (rendered in the user's language, prefixed with 💡) when the selected mode is `split` or upstream-load signals make a fresh execution context materially useful:
+Apply [`plan-core.md`](../references/plan-core.md) (full 10-dimension thinking with mutable `(Reference)` semantics) and [`visual-intent.md`](../references/visual-intent.md) §§1–2 to retained Stage 1–2 decisions, letting key scenes drive Step 5 even with no source images. Favor supplied or verified web photos for named subjects when image sources are unrestricted; prepare reusable exposed canvas grounds and a spot-illustration sheet per [`plan-core.md`](../references/plan-core.md) §§5–5.1 unless a concrete subject, fidelity or no-image reason rules them out.
 
-| Signal read | Line content |
-|---|---|
-| Heavy (long page count / bulky sources / heavy web-fetch accumulation) | State estimated page count and large source size; recommend switching to [split mode](stages/resume-execute.md) after Step 5 — stop this chat, open a fresh window and input `继续生成 projects/<project_name>` to enter the execution session (SVG generation + export); no response or "continue" = default continuous mode. |
-| Explicit `split` selection | Confirm that planning will stop after Step 5 and give the `继续生成 projects/<project_name>` handoff command. |
-
-For the normal/default `continuous` path, print no split-mode reminder and proceed automatically. The default autonomous path uses `continuous` unless the user explicitly asked to split; opt-in review still exposes the generation-mode toggle and records it in `result.json`.
-
-**Spec-refinement prompt (opt-in review only)**: when presenting confirmation details in opt-in review, append one localized 💡 line offering review of the complete Design Spec before the lock; any part may be revised in chat until explicit approval. Default OFF; only explicit chat opt-in or an opt-in review `refine_spec: true` runs [`refine-spec`](stages/refine-spec.md) after Gate 1. Do not solicit refinement in the default autonomous path — proceed unless the user explicitly asks to review or refine the spec.
-
-**Formula policy**: the Stage-3 decision is `mixed` (default), `render-all`, or `text-only` — authored by the Strategist in the default path or confirmed in opt-in review. When the effective policy requires rendering formula-worthy content, load [`strategist-image.md`](../references/strategist-image.md) even if `image_usage` is `none`, and follow its formula-resource contract before filling the planning artifacts. `text-only` creates no formula image rows.
-
-**Proactive production decisions**: Stage 3 records
-`proactive_speaker_notes`, `proactive_custom_animations`, and
-`proactive_narration_audio`. They control only what the agent initiates when the
-user has not already given an explicit instruction. Resolve each effective
-outcome in this order: latest explicit user instruction → Stage 3 value
-(opt-in review result, or the Strategist's authored default in the default path) → fixed compatibility
-default `true` / `false` / `false`. Narration Audio enabled requires Speaker
-Notes enabled without rewriting the raw `proactive_speaker_notes` preference;
-the Speaker Notes provenance then names the enabled Narration Audio dependency.
-Persist the resolved effective outcomes plus provenance as the `Speaker Notes`,
-`Custom Animations`, and `Narration Audio` rows in `design_spec.md §I`; keep the
-raw proactive fields only as decision evidence and do not project either
-form into `spec_lock.md`.
-
-**Post-decision override**: A later explicit user request changes the
-corresponding effective outcome and provenance directly in
-`design_spec.md §I`, then resumes at its owning Generate step. Do not reopen
-Confirm UI or rewrite unrelated planning decisions. The latest explicit
-instruction remains authoritative over the earlier proactive policy. Enabling
-Narration Audio also recomputes the dependent Speaker Notes outcome and
-provenance. Before entering `generate-audio`, generate `notes/total.md` and run
-Step 7.1 whenever complete per-slide notes are not already present.
-
-If the user provided images or formula PNGs were rendered, run analysis **before outputting the design spec**. It writes `analysis/image_analysis.csv` — the authoritative regenerated image-fact view in the `analysis/` folder, which MUST be read before authoring §VIII:
-```bash
-python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images
-```
-
-> 🔁 **Image facts are regenerated on change, never maintained as a second store.** `images/` is the live working folder and single source of truth; `analysis/image_analysis.csv` is its regenerated view. Run `analyze_images.py` before the first inventory read, then reuse that CSV while `images/` is unchanged. Re-run after import/acquisition or any user addition, removal, or replacement; an empty folder produces a fresh header-only CSV rather than leaving stale facts.
-
-> ⚠️ **Image understanding**: Do not bulk-open images. Strategist starts from context, filenames, records, and `image_analysis.csv`; inspect only a specifically ambiguous asset under [`strategist-image.md`](../references/strategist-image.md), then record the result in §VIII. Under [`executor-image.md`](../references/executor-image.md), Executor may inspect one selected `Existing` / `Sourced` asset only to resolve crop, focal placement, or text contrast—never to reselect, replace, or infer provenance.
-
-**Output**:
-- `<project_path>/design_spec.md` — complete human-readable design narrative and durable settled production state
-- `<project_path>/spec_lock.md` — machine-readable stable execution anchors/routing, authored after conditional review approval
-
-For a new project, use the reference-first whole-document sequence:
-
-1. Read `templates/design_spec_reference.md`; compose I–X from the retained decision set, analysis, and context; create `<project_path>/design_spec.md` once without placeholders/examples.
-2. Audit it field by field against the retained decision set; Gate 1 must pass.
-3. If enabled, run [`refine-spec`](stages/refine-spec.md) on that file until explicit approval; touch no lock.
-4. From `templates/spec_lock_reference.md`, the approved Design Spec, and context, create the new lock once or resynchronize stale derived state. Do not reopen `result.json` (opt-in review only) or make a new design choice.
-5. Compare lock anchors/routing to the Design Spec; run `python3 ${SKILL_DIR}/scripts/project_manager.py validate <project_path>`.
-
-Final state → initial Design Spec mismatch, approved Design Spec/context → lock mismatch, or an unapplied revision blocks despite schema validity. `validate` does not prove fidelity. Repair from the retained decision set before refinement; during it, preserve unaffected values and apply explicit revisions. After approval, derive the lock from that Design Spec/context. Resume/refine edits existing files, never scaffolds. Fresh recovery alone may reread persisted final evidence once.
-
-**✅ Internal checkpoint — Phase deliverables complete**: facts read; decision set consumed once; Design Spec passed Gate 1; enabled refinement approved; lock derived from it; split handling resolved; communication and every §IX `Audience move` validated. Do not print this checklist; auto-proceed.
+1. Read `${SKILL_DIR}/templates/design_spec_reference.md` (plus [`strategist-image.md`](../references/strategist-image.md) for upfront `ai`/`web`/`slice`/`script` rows or custom `image_strategy` prose) and write the complete 10-section `design_spec.md` once per [`strategist.md`](../references/strategist.md) §§1–2 (never reopen `result.json` and **never hand-write `spec_lock.md`**):
+   - Always write `§I Project Information` (`Outline Mode: unrestricted | planned`, `Page Count`, `Primary Language`, deliverables, explicit `Image Usage` whenever restricted, `AI Image Acquisition Path` — `none` only when `Image Usage` excludes `ai` and is not `unrestricted`, and 1–3 concise `Required Coverage` obligations), `§II Canvas Specification`, `§VIII Image Resource List` (even when empty), and `## Forbidden` (verbatim `(user)` bans).
+   - Write §III–§VII, §IX and §X per `strategist.md` §§1c–1e. Apply [`design_spec_reference.md`](../templates/design_spec_reference.md) §3 to open `(Reference)` sections, explicit restrictions including §V `(binding)` requirements, and empty lists.
+   - Include `- **Composition**:` in every §IX slide block per [`plan-core.md`](../references/plan-core.md) §4.1. Retain it as a mutable Reference in both `planned` and `unrestricted` outlines.
+   - If §VI icons are restricted to a bundled library, sync the curated pool in one batch with `icon_sync.py`; if §VI is `(Reference)`, Executor may adopt or replace the suggested library and sync freely in Step 6.
+2. Audit every restricted decision against retained confirmation (**Gate 1**), including `Required Coverage`, acquisition path, refinement and effective notes, animation and narration settings with provenance. Resolve omissions and unintended locks before proceeding.
+3. If `refine_spec: true` (always `Outline Mode: planned`), run [`refine-spec`](stages/refine-spec.md) on `design_spec.md` and wait for explicit chat approval before compiling the lock.
+4. Compile `spec_lock.md` deterministically from `design_spec.md` (**Gate 2** — never hand-author `spec_lock.md` or read `spec_lock_reference.md`):
+   ```bash
+   python3 ${SKILL_DIR}/scripts/project_manager.py compile-lock <project_path>
+   python3 ${SKILL_DIR}/scripts/project_manager.py validate <project_path>
+   ```
+5. After Gate 2, write any [`video-design.md`](../references/video-design.md) §3 pre-SVG narration (supplied literal script verbatim, or Guided Mode self-authored recorded/self-running narration; always `Outline Mode: planned`) to `notes/total.md` once before Step 5.
+6. **Explicit split handoff**: if the user explicitly requested a split/cross-session handoff, stop after Gate 2 (and any pre-SVG narration) before Step 6 and report the project path for [`resume-execute`](stages/resume-execute.md).
 
 ---
 
-### Step 5: Image Acquisition Phase (Conditional)
+### Step 5: External Asset Prep (Conditional — Skip Straight to Step 6 If None Needed)
 
-🚧 **GATE**: Step 4 complete; `<project_path>/design_spec.md` and `<project_path>/spec_lock.md` both exist. If either required artifact is missing, stop before any acquisition or generation and follow [`failure-recovery.md`](governance/failure-recovery.md) §3. Formula rows already have `Acquire Via: formula` and status `Rendered` or `Needs-Manual`.
+🚧 **GATE**: `design_spec.md` and `spec_lock.md` exist. **Trigger**: §VIII declares upfront `ai`, `web`, `slice`, `script`, or pending `Derived from` rows, or `image_usage` is unrestricted and the subject needs external real-world/AI photos before coding. Fast local tools (`geo_map.py`, `image_treat.py`, `svg_draft.py`) run on demand during Step 6 authoring.
 
-> **Trigger**: At least one row in the resource list has `Acquire Via: ai`, `web`, and/or `slice`. A prepared-user-only plan contains `user / Existing` rows and skips this entire step; `formula` and `placeholder` rows also do not trigger acquisition. A permitted but unused image source creates no row and does not trigger acquisition. If §VIII omits a source, asset, or page role that `image_notes` explicitly requires, the Design Spec is incomplete; return to Step 4 Gate 1, repair it from the retained decision set, and re-author the affected lock anchors from context. Do not reopen `result.json` during this check.
+Load `${SKILL_DIR}/references/image-base.md` plus ONLY the triggered module(s):
 
-**Failure recovery**: stop/continue behavior for AI/web/slice/image-readiness failures is defined in [`workflows/governance/failure-recovery.md`](governance/failure-recovery.md). This Step keeps the acquisition procedure.
-
-**Always load the common framework**:
-
-```
-Read references/image-base.md
-```
-
-Then **lazy-load the path-specific reference** for each row that actually needs it:
-
-| Acquire Via | Load reference (only if any such row exists) | Run |
+| Preparation | Reference | Command / Rule |
 |---|---|---|
-| `ai` | `references/image-generator.md` | write `<project_path>/images/image_prompts.json`, then follow `image-generator.md §7 Path Selection` (`image_gen.py --manifest` is **Path A only**) |
-| `web` | `references/image-searcher.md` | `python3 ${SKILL_DIR}/scripts/image_search.py ...` (≥2 web rows → `--batch images/image_queries.json`) |
-| `slice` | `references/image-generator.md` §4.3 | derived — **after** the parent `ai` sheet row is `Generated`, run `python3 ${SKILL_DIR}/scripts/slice_images.py <project_path>/images/<sheet>.png --grid RxC --names ... --trim --alpha` (see workflow step 2.5) |
-| `user` / `formula` / `placeholder` | (skip) | (skip) |
+| `ai` | `image-generator.md` | Apply §§2–3 for all adopted rendering leaves and the cross-scene `reference_image` ban, resolve path under §7 (§I wins over `IMAGE_BACKEND`: `auto` = API first, host-native fallback), write `images/image_prompts.json`, run `image_gen.py --render-md images/image_prompts.json`, then execute (`--manifest` for Path A, host tool for Path B, stop for `manual`) |
+| `web` | `image-searcher.md` §§2, 5 | Subject-aware hybrid: `--batch images/image_queries.json` for stock/moods; bounded host search + `--from-url --batch` (with verified license/author) or `wikimedia` for exact real-world entities. With vision on `--batch`, inspect candidates via [`web-image-review`](stages/web-image-review.md) before `--promote-batch`. `slide` is optional when `Outline Mode: unrestricted` |
+| `slice` | `image-generator.md` §4.3 | After parent sheet is `Generated`: `slice_images.py <sheet>.png --grid RxC --names ... --trim --alpha --strict-alpha` (never `--trim` full-canvas registered plates §4.4) |
+| `script` / Derivative | `image-base.md` §1 | `geo_map.py`, `image_treat.py` (`no-crop` still forbids `--crop-aspect`), or `svg_draft.py` — may run here or on the fly in Step 6 |
 
-A deck with only `ai` rows never loads `image-searcher.md`; a deck with only `web` rows never loads `image-generator.md`. A mixed deck loads both, processes each row through its own path, and writes both `image_prompts.json` and `image_sources.json`.
+🚧 **Exhausted-automation GATE**: `auto` tries Path A then Path B and never silently drops to Offline Manual. If automation stays unavailable after retry, ask user whether to retry, generate manually (`Needs-Manual`), or drop affected AI rows and repair the plan. Web exhaustion marks `Needs-Manual`, reports, and continues (`image-base.md` §3).
 
-> ⚠️ **In-pipeline ai rows MUST use the manifest contract** — even when only 1 ai row exists. Always write `images/image_prompts.json` first and render `image_prompts.md` with `image_gen.py --render-md`. Then execute the settled path from `image-generator.md §7`: `image_gen.py --manifest` is **Path A only**; `host-native` is **Path B** and MUST skip `--manifest`; `manual` writes the prompts and stops for external generation. The positional form (`image_gen.py "prompt" ...`) is reserved for **out-of-pipeline one-off testing / single-image fixups** — it skips manifest + sidecar, leaving no audit trail.
-
-> ⚠️ **web path — batch multiple rows**: when ≥2 rows are `Acquire Via: web`, write all queries into `images/image_queries.json` and run `image_search.py --batch` once (concurrent acquisition, status written back), instead of one CLI call per row. A single web row may use the positional single-query form. See [image-searcher.md](../references/image-searcher.md) §5.
-
-> **Default — short provider query (may override for a complete entity name or necessary disambiguation)**: keep §VIII `Reference` as the locked subject/focal/crop intent and author a separate concrete `image_queries.json.query`. Search/review never rewrites the Design Spec or lock to fit a candidate.
-
-> **Default — one sheet for compatible AI spots (may override for different cell shape, detail, quality, or semantics)**: prefer one grid sheet for a same-family set; independent `ai` rows remain valid. When selected, choose a grid matching the planned cells, keep the sheet unplaced, and place/project each `slice` row. Contract: [image-generator.md](../references/image-generator.md) §4.3.
-
-> ⚠️ **Honor the Design Spec's recorded image source before running any generation command**: the `ai` generation path (Path A = `image_gen.py` API / Path B = host-native tool / Offline Manual) is **not** auto-only — the production value recorded in `design_spec.md §I` wins. `host-native` forces Path B even when `IMAGE_BACKEND` is configured; `api` forces Path A; `manual` forces offline. Never reopen `result.json` (opt-in review only) here, and never run `image_gen.py --manifest` when the recorded value is `host-native` or `manual`. Full selection rule: [image-generator.md](../references/image-generator.md) §7 Path Selection.
-
-Workflow:
-
-1. Extract all resource rows from the design spec and group them by `Acquire Via`; rows with `Status: Pending` or `Status: Failed` and `Acquire Via ∈ {ai, web, slice}` must all reach a terminal state before Executor starts
-2. Generate prompts (ai rows) and/or run search (web rows) per [image-base.md](../references/image-base.md) §3 dispatch table
-2.5. **Slice any spot-illustration sheets (only if `slice` rows exist).** For each generated `ai` **sheet** row, run `slice_images.py` (grid + the element `--names` matching the `slice` rows, `--trim --alpha`) so every element file lands in `images/`; mark each `slice` row `Generated`. A sheet still in `Needs-Manual` cannot be sliced — leave its `slice` rows `Needs-Manual` and surface them at the Step 7 readiness gate. Contract: [image-generator.md](../references/image-generator.md) §4.3.
-3. Verify every row reaches a terminal status: `Generated` (ai success / sliced element), `Sourced` (web success), or `Needs-Manual`. `Failed` is not a terminal status: it means the current run did not generate that item, but the item remains retryable. On `auto`, follow the owning fallback chain. On an explicitly chosen `api` or `host-native` path, retry only that path; if it still fails, mark the row `Needs-Manual` without switching to another automated provider.
-4. Re-derive image facts now that web / AI / sliced files are in the folder — `python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images` — so `analysis/image_analysis.csv` reflects every acquired image **including the sliced elements** (real measured sizes) before the Executor lays them out. Image facts are regenerated on use, never a stale store (see Step 4's image-facts note).
-
-**✅ Internal checkpoint — acquisition complete**: verify conditional AI/web sidecars, all required slice outputs, terminal status for every resource row, and a refreshed `image_analysis.csv`. Do not print this checklist. On success, auto-proceed under the compact status rule above.
-
-**Default — auto-proceed to Step 6.** Only when `design_spec.md §I` records `generation_mode: split`, output the planning-session handoff below and stop this conversation:
-
-  ```markdown
-  ## ✅ Planning Session Complete
-  - [x] Spec: `design_spec.md`, `spec_lock.md`
-  - [x] Resources: `sources/`, `images/`, `templates/`
-  - [ ] **Next**: open a fresh chat window and input `继续生成 projects/<project_name>` to enter the execution session via the [`resume-execute`](stages/resume-execute.md) stage.
-  ```
-
-> On acquisition failure, follow [image-base.md](../references/image-base.md) §5 without halting. Web rows continue through materially different query/provider/license/URL strategies; after exhaustion, mark `Needs-Manual`, report, and continue.
+After adding new files under `images/`, verify every §VIII row is terminal (no `Pending`, `Failed`, or `Needs-Selection`; local on-the-fly `geo_map`/`image_treat`/`svg_draft` assets created during Step 6 do not need upfront §VIII pre-declaration, while any new external `ai`/`web` file added after Step 5 updates §VIII and re-runs `compile-lock` before `quick-verify`) and run `python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images`.
 
 ---
 
-### Step 6: Executor Phase
+### Step 6: Lean Unified Authoring (Executor Phase)
 
-🚧 **GATE**: Step 4 (and Step 5 if triggered) complete; all prerequisite deliverables are ready.
+🚧 **GATE**: Step 4 (and Step 5 if triggered) complete. If the user resumes authoring later in a fresh session, follow [`resume-execute`](stages/resume-execute.md).
 
-**Exact page roster**: render `design_spec.md §IX` one-for-one, in order. Any add/drop/merge/split/reorder requires Spec repair/refinement first.
-
-**Page content**: §IX is preferred wording and semantic authority. Use it when it works; adapt it when presentation benefits while preserving intent, facts, and explicit literal requirements. Read sources only to verify requested evidence; return incomplete blocks to Step 4 instead of enriching them during execution.
-
-**Planning context**: follow [`executor-base.md`](../references/executor-base.md) §2.1. Reuse the complete Design Spec and lock in an unchanged, uncompacted context. Fresh/resumed/restarted, compacted/summary-only, or externally/unknown changed execution reads both once and reloads triggered inputs. For a local question, consult the retained lock first, then only the owning Design Spec fragment; do not poll files merely to prove validity.
-
-**Artifact ownership**: `svg_output/` is the author source, `svg_final/` is derived, and image facts come from the regenerated `analysis/image_analysis.csv`; see [`references/artifact-ownership.md`](../references/artifact-ownership.md).
-
-Read the execution references for this deck's locked `mode` + `visual_style` (from `spec_lock.md`):
-```
-Read references/executor-base.md                  # REQUIRED: flat/shared execution core
-Read references/shared-standards-core.md          # REQUIRED: SVG compatibility core
-Read references/semantic-svg.md                   # REQUIRED: semantic metadata boundary
-Read references/modes/<resolved-id>.md            # one preset id, or each `mode_references` id
-Read references/visual-styles/<resolved-id>.md    # one preset id, or each `visual_style_references` id
-```
-
-> Read only the five always-on references above plus the conditionally triggered modules below. A preset reads its one locked file. For `mode: custom` or `visual_style: custom`, read every exact file named by the optional `mode_references` / `visual_style_references`, then synthesize those sources under the corresponding behavior. If the reference field is absent, the direction is genuinely novel: read no preset file and follow the behavior directly. Never infer adjacent references or glob `modes/` / `visual-styles/`.
-
-| Deterministic trigger | Additional references |
-|---|---|
-| `pptx_structure.mode: structured` | `executor-structured.md` + `pptx-structure-interface.md` |
-| Any data chart/table, including mini or inset charts and sparklines | `executor-chart.md` |
-| Preset pattern or supported native chart/table | `native-data-interface.md` before drawing |
-| `spec_lock.md images` / §VIII has an image/formula row, or the template has bundled images | `executor-image.md` + `image-layout-spec.md` + `svg-image-embedding.md`; add `image-layout-patterns.md` only for a cited `#<id>` or optional composition recall |
-| At least one placed image has `Status: Sourced` | `executor-web-image.md` after the image branch |
-| The locked style/current page calls for noncanonical or alpha paint, dash/cap/join, tracking/decoration/outline, gradient/filter/glow/shadow, path/transform/clipping, or another constructed effect | `svg-effects.md` before authoring that value or effect |
-| §IX contains `Native shape suggestion`, or current page construction calls for a literal PowerPoint stock shape, a stock Connector contour, an explicit Merge Shapes operation or result, or a shape-built dimensional form (cylinder/pedestal, layered diagram, reflection, ground plane), or Executor is about to hand-author a freeform not already required by data geometry or the locked organic / hand-drawn style | `native-shape-authoring.md` before selecting or materializing that geometry. This trigger is image-independent: a text-only, data-only, or icon-only page reaches it the same way |
-| All SVG pages and SVG quality gates are complete, and the effective Speaker Notes outcome in `design_spec.md §I` is enabled | `executor-notes.md` before generating speaker notes |
-
-No branch is loaded by analogy. Evaluate these triggers from `spec_lock.md`, §VII/§VIII, the selected style, and the current page plan.
-
-**Design Parameter Confirmation (Mandatory)**: before the first SVG, output key design parameters from the spec (canvas dimensions, color scheme, font plan, body font size). See executor-base.md §2.
-
-**Live Preview Auto-Startup (Mandatory)**: before the first SVG, automatically start the bundled SVG editor live preview in the background (`--daemon` spawns it detached, waits for `/api/health`, prints its URL and returns) and keep it running continuously through Executor + Step 7 export:
-```bash
-python3 ${SKILL_DIR}/scripts/svg_editor/server.py <project_path> --live --daemon
-```
-
-Immediately call `ppt_browser_service` (project: `<project_path>`, service: `preview`) and include the exact URL it returns in your reply so the user can watch the slides and request changes. Also call `ppt_show_workspace`.
-The SVG editor is a local browser viewer with direct SVG editing and annotation markers (trilingual UI, element selection, drag-to-move, arrow-key nudge, undo, staged **Apply changes**, and automatic `data-icon` embedding). It prints its URL (starts at 5050, auto-advances when busy).
-- Start it immediately when Executor begins; `svg_output/` may be empty. Editor opens at the launch-log URL such as `http://127.0.0.1:5050`; if another project already holds it, the launcher **auto-advances to the next free port** — read the actual URL from the launch log and report that.
-- Treat the launch URL as a checkpoint value: before writing the first SVG, either report the actual URL from the launcher or state the launch failure explicitly. Do not silently continue while claiming preview is available.
-- Run it as a long-running side process/session; do not wait for it to exit before generating SVG pages. Do not wait for user confirmation after startup.
-- **Service must keep running** until one of: (a) the user clicks **Exit preview** in the browser, or (b) the user explicitly asks in chat to stop it. Generation continues even if the user closes the editor.
-- **Do NOT read or apply submitted annotations during generation.** Users may annotate at any time, but Executor proceeds without touching them. The window to apply annotations opens only after Step 7 completes — see [`workflows/stages/live-preview.md`](stages/live-preview.md).
-- The editor also supports **staged direct edits** (text content + SVG element attributes previewed immediately, then written to `svg_output/` only when the user clicks **Apply changes**; `Ctrl+Z` / Undo drops staged edits) alongside annotation; re-export stays chat-driven. Full scope and editor details: see [`workflows/stages/live-preview.md`](stages/live-preview.md) Notes.
-
-**Conditional reference reads**: Follow `executor-structured.md` for template Design Spec/prototypes and `executor-chart.md` for chart SVGs. Read each selected full reference once per valid context; reread only after a known change or context invalidation. Flat routes skip template reads. Summaries and sidecars never replace full SVGs.
-
-> Image facts: trust the latest `analysis/image_analysis.csv` from the Step 4 inventory read or the Step 5 post-acquisition refresh. If `images/` changed since, re-run `python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images` before layout; if the folder is empty, use no image inventory and ignore a stale CSV.
-
-**Page-context**: use the read-only projector only for the diagnostic/telemetry triggers in Executor §2.1, never as a routine pre-page load.
-
-> ⚠️ **Main-agent only**: SVG generation MUST stay in the current main agent — page design depends on full upstream context. Do NOT delegate to sub-agents.
-> ⚠️ **Generation rhythm**: P01 → first-page gate → uninterrupted remaining pages → final gate. After context invalidation, reload under §2.1 before continuing; do not insert batches or mid-run checker calls.
-
-**Visual Construction Phase**: generate SVG pages sequentially, one at a time, in one continuous pass → `<project_path>/svg_output/`
-
-Each completed SVG MUST be a standalone, complete representation of that slide's visible design. Template SVGs and locked planning artifacts may guide construction, but export must not reach back to them to add visible objects omitted from `svg_output/`. Speaker notes, animation, narration, transitions, and direct native-PPTX workflows remain separately owned artifacts/capabilities. Treat §IX `Native shape suggestion` as a candidate, not a command: inspect the actual page construction, then choose the highest-level faithful construction in this order — editable basic primitive, exact Office preset, Merge Shapes Boolean result, and only then a necessary freeform. Load and apply [`native-shape-authoring.md`](../references/native-shape-authoring.md) before materializing an adopted native treatment. Diagram relationships follow the same Shape-first order; do not infer a preset from contour similarity.
-
-**Motion-ready image composition**: Only when an explicit user motion
-instruction, the effective Custom Animations outcome in `design_spec.md §I` is
-enabled, or an existing `animations.json` activates custom motion, evaluate §IX `Motion suggestion`
-rows. If the adopted motion depends on distinct in-slide image states or
-cross-slide image continuity, author those visible states now under
-[`executor-image.md`](../references/executor-image.md). Give each independently
-revealable or continuing ordinary Slide-local unit a descriptive direct-root
-`<g id>`; structured atoms/slots retain their declared boundaries and are
-targetable only when that contract permits. Do not defer required visible
-content or reshape structure for the later stage. This is SVG preparation, not
-early animation authoring: effects, pairing, order, and timing remain in the
-conditional custom stage after the final SVG quality gate and any enabled
-speaker-note pass. A Motion suggestion alone does not activate preparation or
-custom animation. A page-transition-only request requires no extra visible
-layer; deterministic Morph still needs the continuing object as a direct-root
-group on both pages.
-
-`template_reuse_scope: mirror|layout` pages MUST start from the complete `page_layouts` SVG, keep inherited visible objects, and preserve root Master/Layout identity plus stable atoms/slots. Strict preserves that reusable contract; under `layout`, the once-loaded Design Spec's `Template Application` may still authorize carrier text/tspan reflow inside unchanged slot bounds. Adaptive uses the current or new Layout key/name already declared by Strategist. If construction proves that fixed atoms or slot topology/bounds must change, stop and return upstream for Strategist to repair the owning plan and lock, validate and read back the affected fragments, then resume; Executor never mutates `spec_lock.md`. `mirror` changes only visible text values while preserving text/tspan topology and attributes. `style` follows the flat paragraph below without structure metadata.
-
-`template_reuse_scope: style`, free-design, and brand-only pages use `pptx_structure.mode: flat`. Draw the complete page directly: keep backgrounds, repeated chrome, headings, text, images, and decoration as ordinary Slide-local SVG content. Do not plan `pptx_masters` / `pptx_layouts` / `page_pptx_layouts`, do not add root Master/Layout identity, and do not add `data-pptx-layer` or `data-pptx-placeholder` metadata. Group logical content normally with top-level `<g id>` elements. Export materializes one clean project-owned Master plus one Blank Layout, applies the locked theme colors/fonts/title-body defaults, removes stock content placeholders and unused built-in Layouts, and retains only the standard date/footer/slide-number capability hooks. It does not promote or deduplicate page content.
-
-Do not duplicate specialized identity with `data-pptx-role`. Add it only to structural page-frame objects whose package, page-number, or animation behavior is not already expressed by `data-pptx-layer`, `data-pptx-placeholder`, or `data-pptx-replace-with`; such an element needs a stable unique `id`. Do not add generic content roles to ordinary titles, body text, cards, KPIs, diagrams, charts, icons, or images. Full contract: [`references/semantic-svg.md`](../references/semantic-svg.md).
-
-**First-page gate (Mandatory)** — after the **first** SVG page, before drawing page 2:
-```bash
-python3 ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path> --stage first-page --json
-```
-Run the command unfiltered—do not pipe it through `tail`, `head`, `grep`, or another output truncator. Review the complete P01 issue set from that one run before editing. Select any advisory warnings worth addressing, fix all blocking errors and selected warnings in one consolidated edit pass, then perform one verification rerun. Do not rerun merely to reveal the next issue. If verification still fails, treat its complete output as the next batch and repeat the same review → consolidated edit → single verification cycle; never check between individual fixes. If the terminal output itself is truncated, read only the relevant issue arrays from `validation/svg_quality_first_page_report.json`; do not launch another checker run for discovery. After the gate passes, draw P02 through the final page without checker calls.
-
-**Mandatory — read P01 as a method sample, then emit the classification before editing**: the gate validates how the remaining pages will be authored, not only this page.
-
-| Signal | Reading |
-|---|---|
-| Two or more issues share a category and direction | Method-level bias — resolve it to the authoritative rule before P02; a correction fitted to the observed offset only patches this sample. For text extents that rule is `svg_to_pptx.drawingml.elements.estimate_single_line_text_frame_width(runs)`, with `skills/ppt-master/scripts` on `sys.path` and every run key present — `text`, `font_size`, `font_family`, `font_weight`, `letter_spacing` — since omissions under-measure |
-| One isolated issue tied to this page's structure | Page-local — fix and continue |
-| A recurring element appears for the first time (page furniture, caption format, section numbering, accent discipline) | It will be copied to every later page — confirm its semantics now |
-
-Emit one line before the consolidated edit:
+Before P01, load the [Executor Reference Bundle](../references/executor-base.md#executor-reference-bundle) in one parallel batch. Reuse retained selections from Step 4. Apply its `text_measure.py calibrate` step once with `--outline` for fully locked type or explicit `--role` values for open typography.
 
 ```
-gate-signal: method=<rule resolved, or none> | page-local=<count> | not-exercised=<list>
+Read ${SKILL_DIR}/references/executor-base.md
+Read ${SKILL_DIR}/references/shared-standards-core.md
+Read ${SKILL_DIR}/references/semantic-svg.md
+Read ${SKILL_DIR}/references/image-layout-patterns.md
+Read ${SKILL_DIR}/references/preset-shape-vocabulary.md
+Read ${SKILL_DIR}/templates/charts/chart-vocabulary.md
+Read ${SKILL_DIR}/templates/tables/table-vocabulary.md
+Read ${SKILL_DIR}/templates/icons/README.md
+Read confirmed or selected modes/<id>.md and visual-styles/<id>.md
 ```
 
-`not-exercised` names what P01 could not test — a cover typically omits multi-line text, columns, charts, image captions, and data objects. Carry every resolved rule forward as arithmetic; P02 through the final page run without further tool calls.
-
-**Quality Check Gate (Mandatory)** — only after every planned SVG exists, BEFORE annotation handling and speaker notes:
-```bash
-python3 ${SKILL_DIR}/scripts/svg_quality_checker.py <project_path> --stage final --json
-```
-- **MUST**: Before this gate, every chart/table whose Design Spec §IX page block says `Native-ready: yes` already has its own draw-time marker plus JSON metadata. Rows marked `no` and incidental microvisuals remain ordinary SVG. For legacy specs only, a matching §VII value may supply the decision when §IX has no field.
-- Run the command unfiltered—do not pipe it through `tail`, `head`, `grep`, or another output truncator. One invocation already scans every page and reports the complete issue set.
-- On failure, review all `blocking` errors and all advisory warnings from that run before editing. Choose which warnings merit work, fix every blocking error and the selected warnings in one consolidated edit pass, then perform one verification rerun. If it still fails, its complete output begins the next batch cycle; never run the checker between individual fixes or use repeated invocations to discover one next issue at a time. If terminal output is truncated, extract only `categories.blocking.issues` and, when needed, `categories.introduced.issues` from the report written by that same run.
-- Every `warning` is advisory and non-blocking: do not return the page for mandatory modification, do not auto-normalize user-authored compatible syntax, and do not require an acknowledgement/disposition line. Recommendation warnings identify the generated-SVG default; fidelity/quality warnings may be reported when material, but the existing input may ship unchanged. If a condition must be corrected before release, the checker must classify it as an `error`, not a `warning`.
-- The same rule applies to structured-template warnings (empty/framing-only Layout, bare Master, duplicate layout keys): they may guide an optional template cleanup, but warnings alone never fail the quality gate. Flat `style`, free-design, and brand-only routes still rely on their existing hard errors for invalid structure metadata or incomplete required locks.
-- Run against `svg_output/` (not after `finalize_svg.py` — finalize rewrites SVG and masks violations).
-- The JSON report is written to `validation/svg_quality_report.json`. `inherited` prototype diagnostics and `source-import` compatibility losses are informational provenance; only changed/new warnings remain `introduced`, and all release-blocking failures remain `blocking`.
-- **Hard rule — token-safe report handling**: On a successful checker run, use the exit status and terminal summary as gate evidence. Do not open, `cat`, or otherwise load the complete JSON report into model context. Read it only for failure investigation, an explicit audit request, or a field absent from stdout; extract only the required field(s).
-
-**Logic Construction Phase (conditional)**: after the SVG quality gate passes,
-when the effective Speaker Notes outcome in `design_spec.md §I` is enabled, load
-[`executor-notes.md`](../references/executor-notes.md), ground each page's
-narration in all information-bearing content in its final SVG, and generate
-speaker notes → `<project_path>/notes/total.md`. When the outcome is `disabled`,
-do not load the notes branch and do not require or create `notes/total.md`.
-
-**✅ Internal checkpoint — execution complete**: verify live preview timing,
-the P01 method gate, uninterrupted remaining-page generation, consolidated
-repair of any complete failure set, exact §IX roster coverage, one-frame prose
-wrapping, a final checker result of 0 errors, and `notes/total.md` only when
-speaker notes are enabled. Do not print this checklist. Run the applicable
-conditional gates below, then proceed to Step 7 under the compact status rule
-above.
-
-> **Chart pages?** If this deck contains data charts, run the [`verify-charts`](stages/verify-charts.md) quality-gate stage before Step 7 to calibrate coordinates. Skip if no chart pages.
-
-> **Visual self-check (opt-in)?** If the user explicitly asked for a per-page visual re-pass on the SVGs ("跑一下视觉自检 / 视觉回看", "visual review", "check pages visually", etc.), run the [`visual-review`](stages/visual-review.md) quality-gate stage before Step 7. Do NOT run it by default and do NOT recommend it based on inferred model capability or deck size — trigger is user request only.
-
-> **Motion execution (conditional)?** Visible-layer preparation belongs to the
-> main SVG pass above. An existing `<project_path>/animations.json` always runs
-> [`customize-animations`](stages/customize-animations.md) to validate and
-> resolve preserve/adjust/replace intent before export. Without a sidecar, run
-> the custom stage only for an explicit per-slide/per-object motion request or
-> when the effective Custom Animations outcome in `design_spec.md §I` is
-> enabled; §IX `Motion suggestion` rows inform that active pass but never
-> trigger it alone. A deck-wide request loads
-> [`animations.md`](../references/animations.md) and resolves Step 7.3 flags
-> without activating the custom stage. Otherwise keep the exporter defaults
-> (`fade` page transition, per-element animation `none`) and load no motion
-> reference. Strategist owns the communication purpose; Executor owns exact
-> native effects, options, order, timing, and whether a non-literal suggestion
-> should simplify to `none`. Never add motion for coverage or variation.
+- **Style exploration and on-demand specialists**:
+  - For locked presets or custom catalog references, read each named leaf directly. Reuse rendering leaves from Step 5.
+  - Free design before P01 → apply [`visual-styles/_index.md`](../references/visual-styles/_index.md) §§2–3 (≥3 relevant leaves, no fixed upper cap). Start from the `(Reference)` sections. Retain every adopted leaf and refine open choices without adding locks.
+  - Custom native data objects / chart-table validation → [`native-data-interface.md`](../references/native-data-interface.md) §2.
+  - Advanced shape adjustments / custom preset raw-SVG authoring → [`native-shape-authoring.md`](../references/native-shape-authoring.md).
+  - Spatial topology → [`executor-structure.md`](../references/executor-structure.md) + [`topology-assembly.md`](../references/topology-assembly.md).
+  - Complex image arrays → [`executor-image.md`](../references/executor-image.md) §1 and [`image-layout-spec.md`](../references/image-layout-spec.md) §4.
+  - Structured templates → [`executor-structured.md`](../references/executor-structured.md) and [`pptx-structure-interface.md`](../references/pptx-structure-interface.md).
+- **Context & lock discipline**: honor both `design_spec.md` and `spec_lock.md` per [`executor-base.md`](../references/executor-base.md) §2, including §V in either outline mode. On fresh or compacted context reload both once (`failure-recovery.md`). Re-read `spec_lock.md` once silently after P05, P10, P15, … when more pages follow.
+  - **`Outline Mode: unrestricted`**: use `## IX. Content Outline (Reference)` (when present) as a mutable starting blueprint and author contiguous `01..N` slides directly from `sources/`, `Required Coverage`, and `spec_lock.md`, freely adapting slide splits, pacing, carriers, and every `(Reference)` visual/layout dimension (`svg_to_pptx.py` auto-derives PowerPoint theme colors and fonts for unlocked dimensions).
+  - **`Outline Mode: planned`**: preserve `§IX` exact ordered roster and `(binding)` directives; trust latest `analysis/image_analysis.csv`.
+- **Live Preview (default before P01)**: start `python3 "${SKILL_DIR}/scripts/svg_editor/server.py" "<project_path>" --live --daemon` before P01 without waiting and report its actual URL per [`live-preview`](./stages/live-preview.md) and [`failure-recovery.md`](./governance/failure-recovery.md) §1. In Youth immediately call `ppt_browser_service` (service: `preview`) and include its exact URL in your reply; never use `--wait` / `--wait-only`; keep generating without waiting for a reply.
+- **Authoring & Early Sanity Gate**:
+  - **Flat routes** — Hand-write native SVG serially in `svg_output/` per [`executor-base.md`](../references/executor-base.md) §1.1. Revisit each §IX `Composition` against its evidence and choose native objects per §1.3. Use `svg_slide.py` only under the optional helper guidance.
+  - **Early gate (`≥7` slides, after P05 before P06)** — Author P01–P05, expand pending declarations per `executor-base.md` §3 and run
+    ```bash
+    python3 "${SKILL_DIR}/scripts/svg_quality_checker.py" "<project_path>" --canonical-authoring --stage early --receipt json
+    ```
+    Review the receipt per `executor-base.md` §3 and address systematic issues before P06.
 
 ---
 
-### Step 7: Post-processing & Export
+### Step 7: Single-Command Verify, Bounded Check & Publish
 
-🚧 **GATE**: Step 6 is complete; `svg_output/` contains every final page, all
-required conditional quality gates passed, and the final SVG quality report has
-0 errors. When the effective Speaker Notes outcome in `design_spec.md §I` is
-enabled,
-`notes/total.md` also exists and covers every page; when it is disabled, notes
-artifacts are not gate requirements.
+🚧 **Image readiness GATE**: if any required §VIII row is `Needs-Manual`, pause and list exact missing files — never ship placeholders. Once supplied, rerun `analyze_images.py`, replace placeholders, and proceed.
 
-🚧 **Image readiness GATE**: When any required resource row is `Needs-Manual`, every expected file and derived slice output MUST exist under `<project_path>/images/` before the first active Step 7 sub-step. If any file is absent, pause and list the exact filenames. After the files arrive, rerun `analyze_images.py`, replace each dashed placeholder in `svg_output/`, reconcile every `no-crop` container to the measured native ratio, then rerun the final SVG quality check so the gate covers the changed sources.
+1. **Charts verification (only if data charts exist)**: run [`verify-charts`](stages/verify-charts.md).
+2. **Speaker Notes (when §I Speaker Notes is enabled)**: load [`executor-notes.md`](../references/executor-notes.md) to validate frozen `notes/total.md` or author `<project_path>/notes/total.md` (`# Slide <N>` sections separated by `---`).
+3. **Visual review (opt-in only)**: if explicitly requested, run inline expansion + `svg_quality_checker.py "<project_path>" --canonical-authoring --stage final --receipt json`, then [`visual-review`](stages/visual-review.md) before step 4.
+4. **Motion & sound (when custom motion is enabled or `animations.json` exists)**: load [`animations.md`](../references/animations.md) + [`customize-animations`](stages/customize-animations.md) after materializing required targets per `executor-base.md` §3 and author `animations.json` (optional post-motion sound per `animations.md` §2.2; for explicit static requests pass `--no-animations`).
+5. **Run single-command `quick-verify` (auto-detects `spec_lock.md` as Guided Mode)**:
+   ```bash
+   python3 "${SKILL_DIR}/scripts/project_manager.py" quick-verify "<project_path>" [--native-charts-and-tables] [--no-notes] [--no-animations] [-a none] [--auto-advance <s>] [--kiosk] [--conversion-trace <path>] [--image-sizing display] [--reflow-text | --no-merge] [--json]
+   ```
+   Pass `--native-charts-and-tables` for explicit editable charts/tables or structured `chart`/`table` slots (safe no-op when no native markers exist). `quick-verify` deterministically runs only needed inline expanders → canonical final `svg_quality_checker` (enforcing `spec_lock.md` and projection freshness) → `total_md_split.py` → `animation_config.py validate` → `finalize_svg.py` (`svg_final/`) → `svg_to_pptx.py --draft` → `pptx_preview.py --odp --json` (auto-skipped if LibreOffice is unavailable; never install LibreOffice) → `pptx_delivery_check.py`, returning a compact summary (`carriers`, `typography`, `delivery`, and `contact_sheet.png`).
+6. **Bounded visual inspection & publish (`exports/` holds ONLY final deliverables)**:
+   - Cross-check suspected missing effects against `unpreviewed_effects` when present.
+   - Review the receipt per `executor-base.md` §3. On a vision host with `preview_status: passed`, inspect `validation/preview/contact_sheet.png` once and open `png/slide-XX.png` only for flagged pages. Never use stale previews.
+   - Resolve blockers and clear visual defects in one consolidated repair pass at most (up to two `quick-verify` runs). Publish immediately on a clean pass.
+   - Promote the exact verified draft bytes into `exports/` and snapshot `backup/<timestamp>/svg_output/`:
+     ```bash
+     python3 "${SKILL_DIR}/scripts/svg_to_pptx.py" "<project_path>" --publish-draft [--also-pdf]
+     ```
+     (`--also-pdf` only when PDF was explicitly requested **and** `preview_status: passed`; if LibreOffice is unavailable, report that PDF delivery is blocked without running `--also-pdf`). Disclose material warnings, report the published path(s), and include a one-line summary of used vs omitted default capabilities per [`plan-core.md`](../references/plan-core.md) §5 stating the concrete subject, fidelity, or environment reason for each omitted item (honest subject-fit omissions are expected). If §I Narration Audio is enabled, proceed to [`generate-audio`](stages/generate-audio.md).
+   - **Post-export render acceptance**: when `ppt_doctor.py` reports LibreOffice plus `pdftoppm`/`mutool`, run `python3 "${SKILL_DIR}/scripts/ppt_render.py" "<exported.pptx>" --out "<project_path>/validation/render" --dpi 120` and inspect the PNGs for visible regressions; otherwise disclose that rendering verification was skipped. In Youth call `ppt_show_workspace` after publishing so the workspace shows the exported deck.
 
-After the separate readiness gate above has supplied every required manual file, the final SVG quality check closes each usable terminal §VIII row through `spec_lock.md images`, the exact locked file, and a real `<image href>`; it rejects unplanned/wrong-path references and also validates Sourced provenance/license records, image-specific visible credits, and effective per-placement pixel scale under `meet` / `slice` / `none`.
+### Revision Round (Delivered Project)
 
-**Toolbox preflight**: once per session before the first export, run `python3 ${SKILL_DIR}/scripts/ppt_doctor.py` and record missing packages or rendering tools. Missing `python-pptx` blocks export until installed (`--install`); missing LibreOffice/`pdftoppm`/`mutool` does not block export but means Step 7.4 visual acceptance must be reported as skipped.
-
-**Failure recovery**: On a command failure, repair the owning source artifact and resume from that failed sub-step per [`failure-recovery.md`](./governance/failure-recovery.md). Do not restart planning unless its owning source changed.
-
-**Hard rule — strict serial commands**: Run the following commands one at a time. Do not combine them in one code block or shell invocation. Enter the next sub-step only after the current command exits successfully and its success criterion is true.
-
-#### Step 7.1 — Split Speaker Notes
-
-Run this sub-step only when the effective Speaker Notes outcome in
-`design_spec.md §I` is enabled:
-
-```bash
-python3 ${SKILL_DIR}/scripts/total_md_split.py <project_path>
-```
-
-**Success criterion**: When enabled, per-slide Markdown files exist under
-`<project_path>/notes/` and cover every published slide. When disabled, skip the
-command and proceed directly to Step 7.2.
-
-#### Step 7.2 — Build the Self-Contained SVG Preview
-
-```bash
-python3 ${SKILL_DIR}/scripts/finalize_svg.py <project_path>
-```
-
-**Success criterion**: `<project_path>/svg_final/` contains one self-contained preview SVG for every published slide. This mandatory derived preview does not replace `svg_output/` as the native-export source.
-
-#### Step 7.3 — Export the Native PPTX
-
-Choose exactly one notes mode:
-
-| Effective decision | Command |
-|---|---|
-| Speaker Notes `enabled` | `python3 ${SKILL_DIR}/scripts/svg_to_pptx.py <project_path>` |
-| Speaker Notes `disabled` | `python3 ${SKILL_DIR}/scripts/svg_to_pptx.py <project_path> --no-notes` |
-
-For deck-wide motion settings, append the resolved flags from
-[`animations.md`](../references/animations.md). When the conditional custom
-stage preserves or produces `<project_path>/animations.json`, keep the base command above:
-the exporter reads the sidecar automatically. Explicit motion flags override
-the corresponding sidecar default/slide fields, while group overrides remain
-unless `-a none` hard-disables all object motion; do not mix deck-wide flags
-with a custom sidecar in the normal workflow. With no adopted motion input or
-existing sidecar, preserve the normal `fade` / `none` defaults.
-
-**Success criterion**: The command exits successfully and produces:
-
-- `exports/<project_name>_<timestamp>.pptx`
-- `validation/<project_name>_<timestamp>.report.json` with `passed` or `passed-with-warnings` package/resource postflight status
-- `validation/<project_name>_<timestamp>.trace.json` when bare `--conversion-trace` is enabled; an explicit `--conversion-trace <path>` uses that destination instead
-
-The command prints a compact `[POSTFLIGHT]` receipt containing `status`, `quality_gate`, Slide count, warning-category counts, and the PPTX/report paths. Use that receipt as completion evidence and disclose its material warnings to the user. Do not open or `cat` the complete report on routine success; use targeted field extraction only for failure investigation, an explicit audit request, or information absent from the receipt. A failed report or missing PPTX is not success.
-
-#### Step 7.4 — Verify the Exported PPTX
-
-Run the structural delivery check if the exporter did not already include it, then render the **actual exported `.pptx`** (not the SVG source) for visual acceptance when the Step 7 preflight found LibreOffice and a PDF renderer:
-
-```bash
-python3 ${SKILL_DIR}/scripts/pptx_delivery_check.py <exported_pptx>
-```
-
-Then, only when rendering tools are available:
-
-```bash
-python3 ${SKILL_DIR}/scripts/ppt_render.py <exported_pptx> --out <project_path>/validation/render --dpi 120
-```
-
-Inspect the rendered PNGs for text overflow, missing glyphs/fonts, clipped or stretched images, and layout regressions. If rendering tools are unavailable, skip this command and explicitly report that visual rendering was not run; never claim visual verification from the SVG preview alone.
-
-**Success criterion**: delivery check passes and either rendered PNGs were inspected or the skipped rendering is disclosed.
-
-## ✅ Generate PPTX Complete
-
-- [x] Image readiness gate passed
-- [x] Notes split completed when enabled; disabled exports used `--no-notes`
-- [x] `svg_final/` preview completed
-- [x] Native PPTX published and postflight report written
-- [x] Step 7.4 delivery check passed and exported PPTX rendered, or skipped rendering disclosed
-- [ ] **Next**: Report the exported PPTX path and call `ppt_show_workspace` so the workspace view shows the new export; when the effective Narration Audio outcome in `design_spec.md §I` is enabled, run [`generate-audio`](stages/generate-audio.md), otherwise run a supporting post-export stage only when its explicit trigger is present
+Stay in this route; act at the owning layer without restarting planning. Wording/content edits update affected SVG pages per `executor-base.md` §3, `design_spec.md` (and §IX if `planned`), `notes/total.md`, and any repeating page. Any change to `design_spec.md` constraints or slide count re-runs `project_manager.py compile-lock <project_path>` to refresh `spec_lock.md` deterministically. Adding/dropping/moving slides renumbers files, footers, TOC, §IX (if present), `animations.json`, `notes/total.md`, hyperlinks, and Morph `from` links, and clears stale per-slide `notes/` and `svg_final/` before rerunning. Deck-wide color/font swaps run [`update_spec.py`](../scripts/docs/update_spec.md) (report generated images baked with old accents instead of regenerating unprompted). Rerun `quick-verify`, verify every revised visual page via Step 7.6's preview inspection, and `--publish-draft` (plus `beautify_inventory.py --verify` per [`beautify-pptx.md`](profiles/beautify-pptx.md) §7 for Beautify projects).

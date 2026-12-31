@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-import re
+import sys
 from pathlib import Path
+
+from slide_roster import discover_slide_svgs, legacy_slide_index_from_stem
 
 
 class NotesFileReadError(RuntimeError):
@@ -52,7 +54,7 @@ def find_svg_files(
         else:
             return [], ''
 
-    return sorted(svg_dir.glob('*.svg')), dir_name
+    return discover_slide_svgs(svg_dir), dir_name
 
 
 def find_notes_files(
@@ -63,7 +65,9 @@ def find_notes_files(
 
     Supports two matching modes (mixed matching supported):
     1. Match by filename (priority): notes/01_cover.md -> 01_cover.svg
-    2. Match by index (backward compatible): notes/slide01.md -> 1st SVG
+    2. Match by index (backward compatible, non-roundtrip only):
+       notes/slide01.md or notes/slide_01.md -> 1st SVG. The whole stem must
+       match a positive slide index.
 
     Args:
         project_path: Project directory path.
@@ -73,10 +77,15 @@ def find_notes_files(
         Dict mapping SVG filename stem to notes content.
     """
     notes_dir = project_path / 'notes'
-    notes: dict[str, str] = {}
+    roundtrip = (
+        (project_path / 'analysis' / 'roundtrip_manifest.json').is_file()
+        or (project_path / 'authoring-svg-flat').is_dir()
+    )
+    index_notes: dict[str, tuple[Path, str]] = {}
+    filename_notes: dict[str, tuple[Path, str]] = {}
 
     if not notes_dir.exists():
-        return notes
+        return {}
 
     svg_stems_mapping: dict[str, int] = {}
     svg_index_mapping: dict[int, str] = {}
@@ -88,19 +97,24 @@ def find_notes_files(
     for notes_file in notes_dir.glob('*.md'):
         stem = notes_file.stem
 
-        # Try index-based matching (backward compat with slide01.md format).
-        match = re.search(r'slide[_]?(\d+)', stem)
+        # Try index-based matching (backward compat with exact slide01.md / slide_01.md stems).
+        filename_match = stem in svg_stems_mapping
+        legacy_index = (
+            None
+            if roundtrip or filename_match
+            else legacy_slide_index_from_stem(stem)
+        )
         mapped_stem = (
-            svg_index_mapping.get(int(match.group(1)))
-            if match
+            svg_index_mapping.get(legacy_index)
+            if legacy_index is not None
             else None
         )
-        filename_match = stem in svg_stems_mapping
         if mapped_stem is None and not filename_match:
             continue
 
         try:
-            content = notes_file.read_text(encoding='utf-8').strip()
+            # Leading indentation distinguishes an ATX heading from literal text.
+            content = notes_file.read_text(encoding='utf-8').rstrip()
         except (OSError, UnicodeError) as exc:
             raise NotesFileReadError(
                 f"Cannot read matched notes file {notes_file}: {exc}"
@@ -109,10 +123,19 @@ def find_notes_files(
             continue
 
         if mapped_stem:
-            notes[mapped_stem] = content
+            index_notes[mapped_stem] = (notes_file, content)
 
-        # Filename-based matching overrides index-based matching.
         if filename_match:
-            notes[stem] = content
+            filename_notes[stem] = (notes_file, content)
 
-    return notes
+    # Apply filename priority after collecting both modes, regardless of glob order.
+    for stem, (notes_file, _content) in filename_notes.items():
+        indexed = index_notes.get(stem)
+        if indexed is not None and indexed[0] != notes_file:
+            print(
+                f"  Note: {stem}.svg uses filename-matched notes {notes_file} "
+                f"instead of index-matched {indexed[0]}",
+                file=sys.stderr,
+            )
+    index_notes.update(filename_notes)
+    return {stem: content for stem, (_path, content) in index_notes.items()}

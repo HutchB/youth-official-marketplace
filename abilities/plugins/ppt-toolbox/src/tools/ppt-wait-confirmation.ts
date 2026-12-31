@@ -94,12 +94,13 @@ export function createPptWaitConfirmationTool() {
 			}
 
 			announcePptToolboxRefresh("confirm");
+			const finalStage = stage === "final" || outcome.final === true;
 			return {
 				ok: true as const,
 				status: "confirmed" as const,
-				stage,
+				stage: finalStage ? ("final" as const) : stage,
 				project: projectInfo,
-				instructions: instructionsForStage(stage, project.root),
+				instructions: instructionsForStage(finalStage ? "final" : stage, project.root),
 			};
 		},
 	};

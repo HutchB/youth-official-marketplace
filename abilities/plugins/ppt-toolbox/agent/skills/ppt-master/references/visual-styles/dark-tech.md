@@ -16,14 +16,10 @@ Dark canvas, luminous accents, geometric precision. For tech, AI, dev tools, dat
 - Clean sans for body; monospace for labels / figures / code cues. Wide tracking on small-caps labels.
 - High-contrast hierarchy against the dark field.
 
-> Families are chosen at confirmation `g`; this style asks for a clean sans + monospace pairing.
-
 ## 3. Using the deck's colors
 
 - Dark background; a restrained set of luminous accents carries focus through glowing figures or active nodes while everything else stays low-key.
 - The accent does the work of attention through localized, high-contrast use rather than a fixed point count.
-
-> HEX values come from confirmation `e`; this style only governs the dark-field, luminous-accent discipline — it names no colors.
 
 ## 4. Texture / elevation
 
@@ -35,4 +31,4 @@ Dark canvas, luminous accents, geometric precision. For tech, AI, dev tools, dat
 
 ## 6. Illustration propensity
 
-**sparse** — glow accents and geometric precision lead, and raster spots tend to read as clip-art against the dark UI. With no user steer, default to none. If the user explicitly asks, prefer restrained geometric marks over illustrated characters. `image_usage: none` writes no illustration rows.
+**selective** — glow accents and geometric precision lead technical spreads, while bespoke 3D-isometric, hardware-macro, or blueprint-lit concept imagery on covers, chapter dividers, and key system metaphors elevates visual impact well beyond pure geometric frames; form and scale follow the page job.

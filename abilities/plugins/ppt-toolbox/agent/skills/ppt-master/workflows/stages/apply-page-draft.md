@@ -15,7 +15,7 @@ Conditional stage of Generate PPTX for an **existing project** when the PPT Tool
 1. If the request names a draft id, call `ppt_page_drafts` (`operation: "list"`) or read `<project_path>/.ppt-toolbox/page-drafts.json`. Claim it with `operation: "claim"` before authoring so the workspace shows it as working.
 2. If the project has `.ppt-toolbox/materialize-journal.json` or `.ppt-toolbox/materialize.lock`, a previous materialization was interrupted: run
    `python3 ${SKILL_DIR}/scripts/apply_page_draft.py <project_path> --repair` first. Never start a second insertion while either exists.
-3. Read `design_spec.md` (especially §IX) and `spec_lock.md` for the design lock. A new page and a rewritten page follow the same visual system and naming rules as the rest of the deck — do not open a new confirmation stage and do not change the lock.
+3. Read `design_spec.md` (especially §IX) and `spec_lock.md` for the design lock. A new page and a rewritten page follow the same visual system and naming rules as the rest of the deck — do not open a new confirmation stage and do not change the lock. In Youth this flow assumes the default autonomous Guided project (with `design_spec.md` and `spec_lock.md`).
 
 ## 2. Author the change
 
@@ -33,7 +33,7 @@ For a new page, write two (or three) staging files next to the SVG:
 
 1. `<project_path>/.ppt-toolbox/incoming/<draft-id>.outline.md` — only the outline body bullets for the new page; the tool wraps them in the `#### Slide NN - <title>` block in `design_spec.md §IX` at the intended position.
 2. `<project_path>/.ppt-toolbox/incoming/<draft-id>.notes.md` — only the speaker-notes body when notes are enabled; the tool adds the `# NN_<title>` heading and `---` separator in `notes/total.md`.
-3. If `spec_lock.md` or another planning artifact enumerates pages by number, do not renumber it yourself; list such files in your report so the workspace can flag them.
+3. Do not hand-edit `spec_lock.md`: it is derived from `design_spec.md`. After materializing, refresh it with `python3 ${SKILL_DIR}/scripts/project_manager.py compile-lock <project_path>` and validate with `python3 ${SKILL_DIR}/scripts/project_manager.py validate <project_path>`.
 
 ## 4. Materialize
 
@@ -56,6 +56,13 @@ The script performs one locked, recoverable transaction:
 - migrates `notes/<stem>.md`, `notes.json` keys, `notes/total.md` headings, §IX slide headings and `Page Count`;
 - rewrites remaining drafts anchored `after-draft <draft-id>` to `after-page <new file>`;
 - removes the draft from `.ppt-toolbox/page-drafts.json`, clears the lock, and records the rename map in `.ppt-toolbox/last-materialize.json` so the workspace can follow the selected page.
+
+Then refresh the derived lock and validate the project:
+
+```bash
+python3 ${SKILL_DIR}/scripts/project_manager.py compile-lock <project_path>
+python3 ${SKILL_DIR}/scripts/project_manager.py validate <project_path>
+```
 
 On interruption it exits with code 2 and keeps `.ppt-toolbox/materialize-journal.json`; rerun with `--repair` to finish. Then call `ppt_page_drafts` (`operation: "complete"`, `file: "<new page>"`) only if the draft still exists; normally it is already gone.
 

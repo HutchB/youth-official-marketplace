@@ -402,6 +402,8 @@
     var slidePollTimer    = null;
     var pendingModalAction = "submit";
     var slideMtimes       = {};     // {name: mtime} — last-seen mtime for each slide
+    var slideDigests      = {};     // {name: sha256} — server source digest for edit/annotation binding
+    var slideStagingVersions = {};  // {name: token} — server staged-change version for undo
     var reloadBannerEl    = null;   // singleton banner element shown when currentSlide mtime drifts
     var editStackCount    = {};     // {name: staged edit count} — mirrors backend PENDING_EDITS
     var savedHintShown    = false;  // show the "staged edit" hint once per session
@@ -813,6 +815,12 @@
                 // Record the mtime so the next poll can detect on-disk drift.
                 if (data.mtime !== undefined) {
                     slideMtimes[name] = data.mtime;
+                }
+                if (data.source_digest !== undefined) {
+                    slideDigests[name] = data.source_digest;
+                }
+                if (data.staging_version !== undefined) {
+                    slideStagingVersions[name] = data.staging_version;
                 }
 
                 updateNotesPanel(name);
@@ -1644,11 +1652,16 @@
         if (!text) return;
 
         var ids = Array.from(selectedElementIds);
+        var slideName = currentSlide;
         var promises = ids.map(function (eid) {
-            return fetch("/api/slide/" + encodeURIComponent(currentSlide) + "/annotate", {
+            return fetch("/api/slide/" + encodeURIComponent(slideName) + "/annotate", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ element_id: eid, annotation: text })
+                body: JSON.stringify({
+                    element_id: eid,
+                    annotation: text,
+                    source_digest: slideDigests[slideName]
+                })
             }).then(jsonOrThrow);
         });
 
@@ -1675,8 +1688,11 @@
     function removeAnnotation(elementId) {
         if (!currentSlide) return;
 
-        fetch("/api/slide/" + encodeURIComponent(currentSlide) + "/annotate/" + encodeURIComponent(elementId), {
-            method: "DELETE"
+        var slideName = currentSlide;
+        fetch("/api/slide/" + encodeURIComponent(slideName) + "/annotate/" + encodeURIComponent(elementId), {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source_digest: slideDigests[slideName] })
         })
             .then(function (res) { return res.json(); })
             .then(function () {
@@ -1975,7 +1991,12 @@
 
     function runUndo() {
         if (!currentSlide || !editStackCount[currentSlide]) return;
-        fetch("/api/slide/" + encodeURIComponent(currentSlide) + "/undo", { method: "POST" })
+        var slideName = currentSlide;
+        fetch("/api/slide/" + encodeURIComponent(slideName) + "/undo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ staging_version: slideStagingVersions[slideName] })
+        })
             .then(jsonOrThrow)
             .then(function (data) {
                 if (data.status === "empty") {
@@ -2831,7 +2852,7 @@
         // navigated, and must still POST to the slide it was made on, not the
         // global currentSlide.
         var slide = slideName || currentSlide;
-        var body = { element_id: eid };
+        var body = { element_id: eid, source_digest: slideDigests[slide] };
         if (payload.text !== undefined) body.text = payload.text;
         if (payload.attrs !== undefined) body.attrs = payload.attrs;
         if (payload.promote_tspan !== undefined) body.promote_tspan = payload.promote_tspan;
@@ -2842,6 +2863,9 @@
         }).then(jsonOrThrow).then(function (data) {
             if (data && data.undo_depth !== undefined) {
                 editStackCount[slide] = data.undo_depth;
+                if (data.staging_version !== undefined) {
+                    slideStagingVersions[slide] = data.staging_version;
+                }
                 if (slide === currentSlide) updateUndoButton();
                 updatePendingStatus();
             }

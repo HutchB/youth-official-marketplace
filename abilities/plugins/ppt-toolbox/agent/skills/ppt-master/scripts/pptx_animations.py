@@ -68,11 +68,13 @@ import random
 import re
 import zipfile
 from dataclasses import dataclass, replace
+from difflib import get_close_matches
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 from xml.etree import ElementTree as ET
 
 from console_encoding import configure_utf8_stdio
+from pptx_sounds import validate_sound_payload
 from pptx_transitions import (
     LEGACY_TRANSITION_KEYS,
     MAX_OOXML_MILLISECONDS,
@@ -393,6 +395,32 @@ _NODE_TYPE_TRIGGERS = {
 }
 
 
+def _behavior_span_ms(effect: str | None, requested_ms: int) -> int:
+    """Use a fixed native span when present, otherwise the requested row duration."""
+    spec = NATIVE_ANIMATIONS.get(effect)
+    if spec and not spec['durationScalable'] and spec['defaultDurationMs'] is not None:
+        return spec['defaultDurationMs']
+    return requested_ms
+
+
+def animation_playback_duration_ms(
+    duration_ms: int,
+    *,
+    effect: str | None = None,
+    repeat_count: float | None = None,
+    repeat_duration_ms: int | None = None,
+    auto_reverse: bool | None = None,
+) -> int:
+    """Resolve scheduled playback, or use the measured duration on read-back."""
+    if repeat_duration_ms is not None:
+        return repeat_duration_ms
+    span = _behavior_span_ms(effect, duration_ms)
+    one_play = span * (2 if auto_reverse else 1)
+    if repeat_count is None:
+        return one_play
+    return max(1, round(one_play * (round(repeat_count * 1000) / 1000)))
+
+
 @dataclass(frozen=True)
 class AnimationTarget:
     """Resolved object-animation request for one PowerPoint shape."""
@@ -402,6 +430,7 @@ class AnimationTarget:
     effect: str
     duration_ms: int
     effect_options: Mapping[str, object]
+    trigger: str = 'after-previous'
     trigger_shape_id: int | None = None
     repeat_count: float | None = None
     repeat_duration_ms: int | None = None
@@ -419,12 +448,13 @@ class AnimationTarget:
     @property
     def playback_duration_ms(self) -> int:
         """Return the wall-clock duration used by after-previous scheduling."""
-        one_play = self.duration_ms * (2 if self.auto_reverse else 1)
-        if self.repeat_duration_ms is not None:
-            return self.repeat_duration_ms
-        if self.repeat_count is not None:
-            return max(1, round(one_play * self.repeat_count))
-        return one_play
+        return animation_playback_duration_ms(
+            self.duration_ms,
+            effect=self.effect,
+            repeat_count=self.repeat_count,
+            repeat_duration_ms=self.repeat_duration_ms,
+            auto_reverse=self.auto_reverse,
+        )
 
 
 @dataclass(frozen=True)
@@ -500,9 +530,14 @@ def normalize_animation_effect(
         valid.extend(ANIMATION_MODES)
     if allow_none:
         valid.append('none')
-    raise ValueError(
-        f'unknown animation effect {effect!r}; valid effects: {", ".join(valid)}'
-    )
+    matches = get_close_matches(effect.casefold(), valid, n=3)
+    if matches and matches[0] in ANIMATION_ALIASES:
+        matches.insert(1, ANIMATION_ALIASES[matches[0]])
+    message = f'unknown animation effect {effect!r}.'
+    if matches:
+        suggestions = list(dict.fromkeys(matches))[:3]
+        message += ' Did you mean ' + ', '.join(map(repr, suggestions)) + '?'
+    raise ValueError(message + ' See pptx_animations.py --list for all presets.')
 
 
 def _finite_number(value: object, field: str) -> float:
@@ -849,6 +884,7 @@ def _normalize_sound(value: object) -> tuple[str | None, str | None]:
 def _normalize_target_mapping(
     target: Mapping[str, object],
     default_duration_ms: int,
+    default_trigger: str,
 ) -> AnimationTarget:
     allowed = {
         'shape_id',
@@ -856,6 +892,7 @@ def _normalize_target_mapping(
         'effect',
         'duration',
         'effect_options',
+        'trigger',
         'trigger_shape_id',
         *ANIMATION_TIMING_OPTION_FIELDS,
         'after_effect',
@@ -896,6 +933,18 @@ def _normalize_target_mapping(
         raise ValueError(
             'animation trigger_shape_id must target a different shape'
         )
+    target_trigger = (
+        normalize_animation_trigger(target['trigger'])
+        if 'trigger' in target
+        else default_trigger
+    )
+    if trigger_shape_id is not None:
+        if 'trigger' in target and target_trigger != 'on-click':
+            raise ValueError(
+                'animation target with trigger_shape_id must use '
+                'trigger "on-click"'
+            )
+        target_trigger = 'on-click'
     repeat_count = (
         _normalize_repeat_count(target['repeat_count'])
         if 'repeat_count' in target
@@ -968,6 +1017,7 @@ def _normalize_target_mapping(
         effect=effect,
         duration_ms=duration_ms,
         effect_options=effect_options,
+        trigger=target_trigger,
         trigger_shape_id=trigger_shape_id,
         repeat_count=repeat_count,
         repeat_duration_ms=repeat_duration_ms,
@@ -987,9 +1037,14 @@ def _normalize_target_mapping(
 def _normalize_target(
     target: Sequence[object] | Mapping[str, object],
     default_duration_ms: int,
+    default_trigger: str = 'after-previous',
 ) -> AnimationTarget:
     if isinstance(target, Mapping):
-        return _normalize_target_mapping(target, default_duration_ms)
+        return _normalize_target_mapping(
+            target,
+            default_duration_ms,
+            default_trigger,
+        )
     if isinstance(target, (str, bytes)) or not isinstance(target, Sequence):
         raise ValueError(f'animation target must be a 3- or 4-item sequence: {target!r}')
     if len(target) not in (3, 4):
@@ -1014,6 +1069,7 @@ def _normalize_target(
         effect=effect,
         duration_ms=duration_ms,
         effect_options=effect_options,
+        trigger=default_trigger,
     )
 
 # Pool used by 'mixed' / 'random' modes. Every entry is a canonical
@@ -1146,6 +1202,9 @@ def _ctn_numeric_delay(ctn: ET.Element) -> int:
 
 def _row_effective_duration_ms(row: ET.Element) -> int | None:
     """Return the finite end time PowerPoint exposes for one preset row."""
+    row_duration = row.get('dur', '')
+    if row_duration.isdigit():
+        return int(row_duration)
     ends: list[int] = []
     for ctn in row.iter(_qn(PML_NS, 'cTn')):
         if ctn is row:
@@ -1489,6 +1548,11 @@ def animation_effect_supports_bounce_end(
 
 
 def _apply_timing_options(row: ET.Element, target: AnimationTarget) -> None:
+    if NATIVE_ANIMATIONS[target.effect]['defaultDurationMs'] is None:
+        # The preset's indefinite child behaviors apply a persistent style.
+        # Give their parent a finite timeline span and retain the final state.
+        row.set('dur', str(target.duration_ms))
+        row.set('fill', 'hold')
     if target.repeat_count is not None:
         row.set('repeatCount', str(round(target.repeat_count * 1000)))
         row.attrib.pop('repeatDur', None)
@@ -1548,6 +1612,12 @@ def _apply_timing_options(row: ET.Element, target: AnimationTarget) -> None:
         )
 
 
+def after_effect_requires_click(after_effect: object) -> bool:
+    """Return whether the resolved after-effect starts on the next click."""
+    value = after_effect.get('type') if isinstance(after_effect, Mapping) else after_effect
+    return value in ('dim', 'hide-on-next-click')
+
+
 def _append_after_effect(
     row: ET.Element,
     target: AnimationTarget,
@@ -1602,11 +1672,7 @@ def _append_after_effect(
         'dur': '1',
         'fill': 'hold',
         'display': '0',
-        'masterRel': (
-            'sameClick'
-            if target.after_effect == 'hide'
-            else 'nextClick'
-        ),
+        'masterRel': 'nextClick' if after_effect_requires_click(target.after_effect) else 'sameClick',
         'afterEffect': '1',
     }
     ctn = ET.SubElement(behavior, _qn(PML_NS, 'cTn'), ctn_attributes)
@@ -1694,17 +1760,7 @@ def _instantiate_animation_row(
     direct_conditions[0].attrib.clear()
     direct_conditions[0].set(
         'delay',
-        str(
-            target.delay_ms
-            if (
-                node_type == 'afterEffect'
-                or (
-                    node_type == 'clickEffect'
-                    and target.trigger_shape_id is not None
-                )
-            )
-            else 0
-        ),
+        str(target.delay_ms),
     )
 
     if spec['durationScalable']:
@@ -1746,6 +1802,95 @@ def _build_animation_row_xml(
     )
 
 
+def _main_target_offsets(targets: Sequence[AnimationTarget]) -> list[int]:
+    """Return each regular row's start offset within its click group."""
+    offsets: list[int] = []
+    beat_start_ms = 0
+    timeline_end_ms = 0
+    for target in targets:
+        if target.trigger == 'on-click':
+            beat_start_ms = 0
+            timeline_end_ms = 0
+        elif target.trigger == 'after-previous':
+            beat_start_ms = timeline_end_ms
+        # With-previous rows share the beat's trigger, before any row delay.
+        start_ms = beat_start_ms + target.delay_ms
+        if start_ms > MAX_OOXML_MILLISECONDS:
+            raise ValueError(
+                'animation sequence offset exceeds the OOXML millisecond '
+                f'limit at target {len(offsets) + 1}: {start_ms}'
+            )
+        offsets.append(start_ms)
+        timeline_end_ms = max(timeline_end_ms, start_ms + target.playback_duration_ms)
+    return offsets
+
+
+def _build_mixed_main_steps(
+    targets: Sequence[AnimationTarget],
+    next_id: int,
+) -> tuple[str, int]:
+    """Build click groups with one shared wrapper per semantic beat."""
+    offsets = _main_target_offsets(targets)
+    groups: list[list[tuple[AnimationTarget, int]]] = []
+    for target, offset_ms in zip(targets, offsets):
+        if not groups or target.trigger == 'on-click':
+            groups.append([])
+        groups[-1].append((target, offset_ms))
+
+    rendered_groups: list[str] = []
+    for group in groups:
+        group_id = next_id
+        next_id += 1
+        first_target = group[0][0]
+        if first_target.trigger == 'on-click':
+            group_conditions = '<p:cond delay="indefinite"/>'
+        else:
+            group_conditions = (
+                '<p:cond delay="indefinite"/>'
+                '<p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>'
+            )
+        beats: list[list[tuple[AnimationTarget, int]]] = []
+        for target, offset_ms in group:
+            if not beats or target.trigger != 'with-previous':
+                beats.append([])
+            beats[-1].append((target, offset_ms))
+
+        rendered_beats: list[str] = []
+        for beat in beats:
+            wrapper_id = next_id
+            next_id += 1
+            leader, offset_ms = beat[0]
+            wrapper_offset_ms = offset_ms - leader.delay_ms
+            rendered_rows: list[str] = []
+            for target, _ in beat:
+                row_xml, next_id = _build_animation_row_xml(
+                    target,
+                    target.trigger,
+                    next_id,
+                    next_id + 1,
+                )
+                rendered_rows.append(f'<p:par>{row_xml}</p:par>')
+            rows_xml = '\n                      '.join(rendered_rows)
+            rendered_beats.append(f'''<p:par>
+                  <p:cTn id="{wrapper_id}" fill="hold">
+                    <p:stCondLst><p:cond delay="{wrapper_offset_ms}"/></p:stCondLst>
+                    <p:childTnLst>
+                      {rows_xml}
+                    </p:childTnLst>
+                  </p:cTn>
+                </p:par>''')
+        beats_xml = '\n                    '.join(rendered_beats)
+        rendered_groups.append(f'''<p:par>
+                <p:cTn id="{group_id}" fill="hold">
+                  <p:stCondLst>{group_conditions}</p:stCondLst>
+                  <p:childTnLst>
+                    {beats_xml}
+                  </p:childTnLst>
+                </p:cTn>
+              </p:par>''')
+    return '\n              '.join(rendered_groups), next_id
+
+
 def create_sequence_timing_xml(
     targets: list,
     duration: float = 0.3,
@@ -1756,19 +1901,21 @@ def create_sequence_timing_xml(
     Args:
         targets: list of (shape_id, delay_ms, animation_name) or
             (shape_id, delay_ms, animation_name, duration_seconds) tuples, in
-            the order they should play. ``delay_ms`` is the gap before
-            this element starts in ``after-previous`` mode. For a mapping
-            target with ``trigger_shape_id``, it is the delay after that
-            shape is clicked; otherwise the other Start modes ignore it.
+            animation-pane order. ``delay_ms`` is measured from the beat
+            start, before its leader's own delay. Mapping targets
+            may set an independent ``trigger``; otherwise they inherit the
+            function-level ``trigger``. A target with ``trigger_shape_id``
+            must use ``on-click`` and runs in an interactive sequence.
         duration: per-element animation duration in seconds. Instantaneous
             native presets retain their PowerPoint-authored duration.
         trigger: PowerPoint-standard Start mode for each element.
             ``'after-previous'`` — first element fires on slide entry,
-            rest chain after the previous one with ``delay_ms`` spacing
+            rest wait for all earlier rows in the click group to finish,
+            then apply ``delay_ms`` spacing
             (default).
             ``'on-click'`` — one presenter click per element.
-            ``'with-previous'`` — all elements start together on slide
-            entry.
+            ``'with-previous'`` — all elements share the slide-entry beat,
+            each with its own ``delay_ms``.
 
     Returns:
         A ``<p:timing>`` element string. Returns an empty string when
@@ -1785,12 +1932,9 @@ def create_sequence_timing_xml(
     if not targets:
         return ''
     normalized_targets = [
-        _normalize_target(target, default_dur_ms)
+        _normalize_target(target, default_dur_ms, trigger)
         for target in targets
     ]
-    shape_ids = [target.shape_id for target in normalized_targets]
-    if len(shape_ids) != len(set(shape_ids)):
-        raise ValueError('animation targets must not contain duplicate shape ids')
     next_id = 3
     main_targets = [
         target
@@ -1803,123 +1947,7 @@ def create_sequence_timing_xml(
         if target.trigger_shape_id is not None
     ]
 
-    if trigger == 'on-click':
-        # Each element is an independent click-driven par directly under
-        # mainSeq. Three-level nesting per element: outer cTn holds for
-        # the click via delay="indefinite", innermost cTn owns the
-        # clickEffect + animation children. Each click advances the seq.
-        steps = []
-        for target in main_targets:
-            wrapper_id = next_id
-            inner_id = next_id + 1
-            leaf_id = next_id + 2
-            row_xml, next_id = _build_animation_row_xml(
-                target,
-                trigger,
-                leaf_id,
-                next_id + 3,
-            )
-            steps.append(f'''<p:par>
-  <p:cTn id="{wrapper_id}" fill="hold">
-    <p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>
-    <p:childTnLst>
-      <p:par>
-        <p:cTn id="{inner_id}" fill="hold">
-          <p:stCondLst><p:cond delay="0"/></p:stCondLst>
-          <p:childTnLst>
-            <p:par>
-              {row_xml}
-            </p:par>
-          </p:childTnLst>
-        </p:cTn>
-      </p:par>
-    </p:childTnLst>
-  </p:cTn>
-</p:par>''')
-        all_steps = '\n              '.join(steps)
-    else:
-        # with-previous / after-previous: wrap the entire cascade in ONE
-        # par so the sequence has a real trigger anchor under mainSeq.
-        #
-        # Native PowerPoint after-previous export uses two timing layers:
-        # each row owns its TriggerDelayTime, while its wrapper owns the
-        # previous row's absolute end. Their sum is the absolute start offset.
-        outer_id = next_id
-        next_id += 1
-        inner_steps = []
-        with_wrapper_id = None
-        if trigger == 'with-previous':
-            with_wrapper_id = next_id
-            next_id += 1
-        elapsed_ms = 0
-        for target_index, target in enumerate(main_targets, 1):
-            if trigger == 'with-previous':
-                leaf_id = next_id
-                row_xml, next_id = _build_animation_row_xml(
-                    target,
-                    trigger,
-                    leaf_id,
-                    next_id + 1,
-                )
-                inner_steps.append(f'''<p:par>
-                  {row_xml}
-                </p:par>''')
-            else:
-                if elapsed_ms > MAX_OOXML_MILLISECONDS:
-                    raise ValueError(
-                        'animation sequence offset exceeds the OOXML '
-                        f'millisecond limit at target {target_index}: {elapsed_ms}'
-                    )
-                wrapper_id = next_id
-                leaf_id = next_id + 1
-                row_xml, next_id = _build_animation_row_xml(
-                    target,
-                    trigger,
-                    leaf_id,
-                    next_id + 2,
-                )
-                inner_steps.append(f'''<p:par>
-                  <p:cTn id="{wrapper_id}" fill="hold">
-                    <p:stCondLst><p:cond delay="{elapsed_ms}"/></p:stCondLst>
-                    <p:childTnLst>
-                      <p:par>
-                        {row_xml}
-                      </p:par>
-                    </p:childTnLst>
-                  </p:cTn>
-                </p:par>''')
-                elapsed_ms += target.delay_ms + target.playback_duration_ms
-
-        inner_xml = '\n                '.join(inner_steps)
-        if trigger == 'with-previous':
-            # Match PowerPoint's native "Start: With Previous" export:
-            # one delay=0 wrapper begins on slide entry, and all withEffect
-            # rows live under that wrapper so they truly start in parallel.
-            inner_xml = f'''<p:par>
-                      <p:cTn id="{with_wrapper_id}" fill="hold">
-                        <p:stCondLst><p:cond delay="0"/></p:stCondLst>
-                        <p:childTnLst>
-                          {inner_xml}
-                        </p:childTnLst>
-                      </p:cTn>
-                    </p:par>'''
-        if trigger in ('with-previous', 'after-previous'):
-            # Match PowerPoint's native slide-entry export: the wrapper waits
-            # for mainSeq to begin, then child nodes resolve their Start modes.
-            outer_start_conditions = (
-                '<p:cond delay="indefinite"/>'
-                '<p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>'
-            )
-        else:
-            outer_start_conditions = '<p:cond delay="0"/>'
-        all_steps = f'''<p:par>
-                <p:cTn id="{outer_id}" fill="hold">
-                  <p:stCondLst>{outer_start_conditions}</p:stCondLst>
-                  <p:childTnLst>
-                    {inner_xml}
-                  </p:childTnLst>
-                </p:cTn>
-              </p:par>'''
+    all_steps, next_id = _build_mixed_main_steps(main_targets, next_id)
 
     if main_targets:
         main_sequence_xml = f'''<p:seq concurrent="1" nextAc="seek">
@@ -2105,41 +2133,52 @@ def _direct_conditions(ctn: ET.Element) -> list[ET.Element]:
 def _shape_index(
     slide_root: ET.Element,
 ) -> tuple[dict[int, tuple[str, bool]], list[str]]:
-    parent_map = {
-        child: parent
-        for parent in slide_root.iter()
-        for child in list(parent)
-    }
+    """Index slide-local shapes, allowing IDs shared by alternative renderings."""
     index: dict[int, tuple[str, bool]] = {}
     errors: list[str] = []
-    shape_tags = {'sp', 'grpSp', 'pic', 'graphicFrame', 'cxnSp', 'contentPart'}
-    for non_visual in slide_root.iter(_qn(PML_NS, 'cNvPr')):
-        shape_id = _int_attribute(
-            non_visual,
-            'id',
-            'p:cNvPr@id',
-            errors,
-            minimum=1,
-            maximum=MAX_OOXML_UNSIGNED_INT,
-        )
-        if shape_id is None:
-            continue
-        owner = parent_map.get(non_visual)
-        while owner is not None and _local_name(owner.tag) not in shape_tags:
-            owner = parent_map.get(owner)
-        kind = _local_name(owner.tag) if owner is not None else 'unknown'
-        has_text = bool(
-            owner is not None
-            and kind == 'sp'
-            and any(
+    shape_tags = {
+        _qn(PML_NS, kind) for kind in ('sp', 'grpSp', 'pic', 'graphicFrame', 'cxnSp', 'contentPart')
+    }
+    alternate = _qn(_MC_NS, 'AlternateContent')
+    non_visual = _qn(PML_NS, 'cNvPr')
+
+    def visit(node: ET.Element, owner: ET.Element, seen: set[int]) -> None:
+        if node.tag == alternate:
+            # Choice and Fallback cannot coexist. Check each branch separately,
+            # then reserve the union of its IDs against the surrounding tree.
+            alternatives: set[int] = set()
+            for branch in node:
+                branch_ids: set[int] = set()
+                visit(branch, owner, branch_ids)
+                alternatives.update(branch_ids)
+            for duplicate in sorted(seen & alternatives):
+                errors.append(f'duplicate p:cNvPr@id {duplicate}')
+            seen.update(alternatives)
+            return
+        if node.tag in shape_tags:
+            owner = node
+        if node.tag == non_visual:
+            shape_id = _int_attribute(
+                node, 'id', 'p:cNvPr@id', errors, minimum=1, maximum=MAX_OOXML_UNSIGNED_INT,
+            )
+            if shape_id is None:
+                return
+            if shape_id in seen:
+                errors.append(f'duplicate p:cNvPr@id {shape_id}')
+            seen.add(shape_id)
+            kind = _local_name(owner.tag)
+            has_text = kind == 'sp' and any(
                 _local_name(element.tag) == 't' and (element.text or '').strip()
                 for element in owner.iter()
             )
-        )
-        if shape_id in index:
-            errors.append(f'duplicate p:cNvPr@id {shape_id}')
-        else:
-            index[shape_id] = (kind, has_text)
+            index.setdefault(shape_id, (kind, has_text))
+            return
+        for child in node:
+            visit(child, owner, seen)
+
+    tree = slide_root.find(f"{_qn(PML_NS, 'cSld')}/{_qn(PML_NS, 'spTree')}")
+    if tree is not None:
+        visit(tree, tree, set())
     return index, errors
 
 
@@ -2493,13 +2532,12 @@ def _timing_summary(
 
     playback_duration_ms = None
     if duration_ms is not None:
-        one_play = duration_ms * (2 if auto_reverse else 1)
-        if repeat_duration_ms is not None:
-            playback_duration_ms = repeat_duration_ms
-        elif repeat_count is not None:
-            playback_duration_ms = max(1, round(one_play * repeat_count))
-        else:
-            playback_duration_ms = one_play
+        playback_duration_ms = animation_playback_duration_ms(
+            duration_ms,
+            repeat_count=repeat_count,
+            repeat_duration_ms=repeat_duration_ms,
+            auto_reverse=auto_reverse,
+        )
     return (
         repeat_count,
         repeat_duration_ms,
@@ -2621,34 +2659,14 @@ def _row_offset_ms(
         errors.append(
             'object-animation row must have one numeric leaf start condition'
         )
-    if (
-        trigger != 'after-previous'
-        and trigger_shape_id is None
-        and leaf_delay not in {None, 0}
-    ):
-        errors.append(
-            f'{trigger} object-animation row must have leaf delay="0"'
-        )
-
     current = parent_map.get(row)
     saw_indefinite = False
-    saw_main_begin = False
     numeric_offset: int | None = None
     while current is not None:
         if current.tag == _qn(PML_NS, 'cTn'):
             conditions = _direct_conditions(current)
             if any(condition.get('delay') == 'indefinite' for condition in conditions):
                 saw_indefinite = True
-            if any(
-                condition.get('evt') == 'onBegin'
-                and condition.get('delay') == '0'
-                and any(
-                    target.get('val') == '2'
-                    for target in condition.iter(_qn(PML_NS, 'tn'))
-                )
-                for condition in conditions
-            ):
-                saw_main_begin = True
             if trigger in {'with-previous', 'after-previous'}:
                 numeric = [
                     condition.get('delay')
@@ -2673,15 +2691,13 @@ def _row_offset_ms(
         errors.append(
             'on-click object-animation row is missing an indefinite click wrapper'
         )
-    if trigger in {'with-previous', 'after-previous'} and not (
-        saw_indefinite and saw_main_begin
-    ):
-        errors.append(f'{trigger} sequence is missing the slide-entry onBegin anchor')
-    if trigger == 'after-previous' and numeric_offset is None:
+    if trigger in {'with-previous', 'after-previous'} and not saw_indefinite:
+        errors.append(f'{trigger} sequence is missing its sequence anchor')
+    if trigger in {'with-previous', 'after-previous'} and numeric_offset is None:
         errors.append(
-            'after-previous object-animation row is missing its numeric offset wrapper'
+            f'{trigger} object-animation row is missing its numeric offset wrapper'
         )
-    if trigger == 'after-previous':
+    if trigger in {'with-previous', 'after-previous'}:
         absolute_offset = (numeric_offset or 0) + (leaf_delay or 0)
         if absolute_offset > MAX_OOXML_MILLISECONDS:
             errors.append(
@@ -2691,12 +2707,97 @@ def _row_offset_ms(
         return absolute_offset
     if trigger_shape_id is not None:
         return leaf_delay or 0
-    return 0
+    return leaf_delay or 0
+
+
+def _row_matches_powerpoint_behavior(
+    row: ET.Element,
+    *,
+    shape_id: int,
+    effect: str,
+    effect_options: Mapping[str, object],
+    trigger: str,
+    duration_ms: int,
+    repeat_count: float | None,
+    repeat_duration_ms: int | None,
+    auto_reverse: bool,
+    rewind: bool,
+    accelerate: float,
+    decelerate: float,
+    bounce_end: float,
+    restart: str,
+    after_effect: str,
+    after_effect_color: str | None,
+    sound_relationship_id: str | None,
+    sound_name: str | None,
+) -> bool:
+    """Match one read-back row to its reconstructed native behavior tree."""
+    spec = NATIVE_ANIMATIONS[effect]
+    target = AnimationTarget(
+        shape_id=shape_id,
+        delay_ms=0,
+        effect=effect,
+        duration_ms=duration_ms,
+        effect_options=effect_options,
+        trigger=trigger,
+        repeat_count=repeat_count,
+        repeat_duration_ms=repeat_duration_ms,
+        auto_reverse=True if auto_reverse else None,
+        rewind=True if rewind else None,
+        accelerate=accelerate or None,
+        decelerate=decelerate or None,
+        bounce_end=bounce_end or None,
+        restart=restart if row.get('restart') is not None else None,
+        after_effect=after_effect,
+        after_effect_color=after_effect_color,
+        sound_relationship_id=sound_relationship_id,
+        sound_name=sound_name,
+    )
+    option_candidates = [dict(effect_options)]
+    option_candidates.extend(
+        {
+            name: value
+            for name, value in effect_options.items()
+            if name != omitted
+        }
+        for omitted in effect_options
+    )
+    option_candidates.append({})
+    seen: set[tuple[tuple[str, object], ...]] = set()
+    for candidate in option_candidates:
+        candidate_key = tuple(sorted(candidate.items()))
+        if candidate_key in seen:
+            continue
+        seen.add(candidate_key)
+        expected = _animation_row_for_options(effect, candidate)
+        if spec['durationScalable']:
+            _scale_animation_row_duration(
+                expected,
+                base_duration_ms=int(spec['defaultDurationMs']),
+                requested_duration_ms=duration_ms,
+            )
+        _apply_timing_options(expected, target)
+        row_id = row.get('id')
+        expected.set('id', row_id if row_id and row_id.isdigit() else '1')
+        _append_after_effect(
+            expected,
+            target,
+            int(expected.get('id', '1')),
+        )
+        _append_animation_sound(expected, target)
+        if _animation_spec_matches_row(
+            row,
+            {'rowXml': ET.tostring(expected, encoding='unicode')},
+        ):
+            return True
+    return False
 
 
 def _animation_rows(
     slide_root: ET.Element,
     errors: list[str],
+    *,
+    require_behavior_signatures: bool = False,
 ) -> list[AnimationRowSummary]:
     parent_map = {
         child: parent
@@ -2761,6 +2862,35 @@ def _animation_rows(
             or preset_subtype is None
         ):
             continue
+        if (
+            require_behavior_signatures
+            and resolved_effect is not None
+            and duration_ms is not None
+            and not _row_matches_powerpoint_behavior(
+                row,
+                shape_id=shape_id,
+                effect=resolved_effect,
+                effect_options=effect_options,
+                trigger=trigger,
+                duration_ms=duration_ms,
+                repeat_count=repeat_count,
+                repeat_duration_ms=repeat_duration_ms,
+                auto_reverse=auto_reverse,
+                rewind=rewind,
+                accelerate=accelerate,
+                decelerate=decelerate,
+                bounce_end=bounce_end,
+                restart=restart,
+                after_effect=after_effect,
+                after_effect_color=after_effect_color,
+                sound_relationship_id=sound_relationship_id,
+                sound_name=sound_name,
+            )
+        ):
+            errors.append(
+                'object-animation PowerPoint-authored behavior tree changed '
+                f'for shape {shape_id}'
+            )
         rows.append(
             AnimationRowSummary(
                 shape_id=shape_id,
@@ -2833,7 +2963,7 @@ def validate_slide_animation_structure(
     *,
     require_supported_effects: bool = False,
 ) -> list[str]:
-    """Return root timing, target, and generated-object structure errors."""
+    """Return shape ID errors on all slides and timing errors on animated slides."""
     errors: list[str] = []
     if slide_root.tag != _qn(PML_NS, 'sld'):
         return ['animation validation requires a PresentationML p:sld root']
@@ -2854,6 +2984,8 @@ def validate_slide_animation_structure(
         errors.append(
             f'slide has {len(direct_timings)} root p:timing elements; expected at most 1'
         )
+    shape_index, shape_errors = _shape_index(slide_root)
+    errors.extend(shape_errors)
     if not direct_timings:
         return errors
 
@@ -2930,8 +3062,6 @@ def validate_slide_animation_structure(
             f'p:timing must contain exactly one tmRoot time node; found {len(roots)}'
         )
 
-    shape_index, shape_errors = _shape_index(slide_root)
-    errors.extend(shape_errors)
     for target in timing.iter(_qn(PML_NS, 'spTgt')):
         shape_id = _int_attribute(
             target,
@@ -2980,7 +3110,11 @@ def validate_slide_animation_structure(
         if node.get('presetClass') in set(_PRESET_CLASS_BY_CATEGORY.values())
     ]
     if require_supported_effects:
-        rows = _animation_rows(slide_root, errors)
+        rows = _animation_rows(
+            slide_root,
+            errors,
+            require_behavior_signatures=True,
+        )
         if not rows and animation_nodes:
             errors.append('generated object-animation rows could not be read back')
     else:
@@ -3012,16 +3146,6 @@ def validate_slide_animation_structure(
                 'each generated trigger-shape animation must have one '
                 'interactiveSeq time node'
             )
-        regular_triggers = {row.trigger for row in regular_rows}
-        if len(regular_triggers) > 1:
-            errors.append(
-                'one generated main object-animation sequence must use one '
-                'Start mode; found '
-                + ', '.join(sorted(regular_triggers))
-            )
-        row_shape_ids = [row.shape_id for row in rows]
-        if len(row_shape_ids) != len(set(row_shape_ids)):
-            errors.append('generated object-animation sequence repeats a shape target')
         for row in rows:
             if (
                 row.trigger_shape_id is not None
@@ -3047,6 +3171,34 @@ def validate_slide_animation_structure(
     return errors
 
 
+def read_slide_click_dependencies(
+    slide_xml: str | bytes, *, include_after_effects: bool = True,
+) -> tuple[int, ...]:
+    """Read native click/interactive targets without requiring supported effects."""
+    root = ET.fromstring(slide_xml)
+    targets: set[int] = set()
+    for timing in root.iter(_qn(PML_NS, 'timing')):
+        for behavior in timing.iter(_qn(PML_NS, 'cBhvr')) if include_after_effects else ():
+            node = behavior.find(_qn(PML_NS, 'cTn'))
+            if node is not None and node.get('masterRel') == 'nextClick':
+                targets.update(
+                    int(value) for target in behavior.iter(_qn(PML_NS, 'spTgt'))
+                    if (value := target.get('spid', '')).isdigit()
+                )
+        for node in timing.iter(_qn(PML_NS, 'cTn')):
+            conditions = node.findall(f"{_qn(PML_NS, 'stCondLst')}/{_qn(PML_NS, 'cond')}")
+            interactive = node.get('nodeType') in {'clickEffect', 'interactiveSeq'} or any(
+                condition.get('evt') in {'onClick', 'onDblClick', 'onMouseOver', 'onMouseOut', 'onNext', 'onPrev'}
+                for condition in conditions
+            )
+            if interactive:
+                targets.update(
+                    int(value) for target in node.iter(_qn(PML_NS, 'spTgt'))
+                    if (value := target.get('spid', '')).isdigit()
+                )
+    return tuple(sorted(targets))
+
+
 def read_slide_animation_sequence(
     slide_xml: str | bytes,
     *,
@@ -3064,7 +3216,11 @@ def read_slide_animation_sequence(
         require_supported_effects=require_supported_effects,
     )
     row_errors: list[str] = []
-    rows = _animation_rows(root, row_errors)
+    rows = _animation_rows(
+        root,
+        row_errors,
+        require_behavior_signatures=require_supported_effects,
+    )
     for error in row_errors:
         if error not in errors:
             errors.append(error)
@@ -3111,7 +3267,7 @@ def validate_generated_animation_xml(
         allow_zero=False,
     )
     normalized_expected = tuple(
-        _normalize_target(target, default_duration_ms)
+        _normalize_target(target, default_duration_ms, trigger)
         for target in targets
     )
     # PowerPoint stores ordinary rows in mainSeq and shape-triggered rows in
@@ -3130,6 +3286,13 @@ def validate_generated_animation_xml(
         slide_xml,
         require_supported_effects=True,
     )
+    data = slide_xml.encode('utf-8') if isinstance(slide_xml, str) else slide_xml
+    actual_root = _select_supported_timing_branch(ET.fromstring(data))
+    actual_row_elements = [
+        row
+        for row in actual_root.iter(_qn(PML_NS, 'cTn'))
+        if row.get('presetClass') in set(_PRESET_CLASS_BY_CATEGORY.values())
+    ]
     errors: list[str] = []
     if len(summary.rows) != len(expected):
         errors.append(
@@ -3139,8 +3302,17 @@ def validate_generated_animation_xml(
     expected_main_targets = tuple(
         target for target in expected if target.trigger_shape_id is None
     )
+    expected_main_triggers = {
+        target.trigger for target in expected_main_targets
+    }
     expected_sequence_trigger = (
-        trigger if expected_main_targets else ('on-click' if expected else None)
+        (
+            next(iter(expected_main_triggers))
+            if len(expected_main_triggers) == 1
+            else None
+        )
+        if expected_main_targets
+        else ('on-click' if expected else None)
     )
     if expected and summary.trigger != expected_sequence_trigger:
         errors.append(
@@ -3148,28 +3320,19 @@ def validate_generated_animation_xml(
             f'expected {expected_sequence_trigger!r}'
         )
 
-    expected_offsets: list[int] = []
-    elapsed_ms = 0
-    previous_duration_ms = 0
-    main_index = 0
-    for index, target in enumerate(expected):
-        if target.trigger_shape_id is not None:
-            expected_offsets.append(target.delay_ms)
-        elif trigger == 'after-previous':
-            if main_index == 0:
-                elapsed_ms = target.delay_ms
-            else:
-                elapsed_ms += previous_duration_ms + target.delay_ms
-            if elapsed_ms > MAX_OOXML_MILLISECONDS:
-                errors.append(
-                    'requested animation sequence offset exceeds the OOXML '
-                    f'millisecond limit at row {index + 1}: {elapsed_ms}'
-                )
-            expected_offsets.append(elapsed_ms)
-            previous_duration_ms = target.playback_duration_ms
-            main_index += 1
-        else:
-            expected_offsets.append(0)
+    try:
+        main_offsets = iter(_main_target_offsets(expected_main_targets))
+    except ValueError as exc:
+        errors.append(str(exc))
+        main_offsets = iter(())
+    expected_offsets = [
+        (
+            target.delay_ms
+            if target.trigger_shape_id is not None
+            else next(main_offsets, 0)
+        )
+        for target in expected
+    ]
 
     for index, (actual, target) in enumerate(zip(summary.rows, expected), 1):
         spec = NATIVE_ANIMATIONS[target.effect]
@@ -3196,6 +3359,7 @@ def validate_generated_animation_xml(
             expected_filter,
             option_errors,
         )
+        expected_duration = _behavior_span_ms(target.effect, target.duration_ms)
         (
             expected_repeat_count,
             expected_repeat_duration_ms,
@@ -3208,11 +3372,7 @@ def validate_generated_animation_xml(
             expected_playback_duration_ms,
         ) = _timing_summary(
             expected_row,
-            (
-                target.duration_ms
-                if spec['durationScalable']
-                else spec['defaultDurationMs']
-            ),
+            expected_duration,
             option_errors,
         )
         if option_errors:
@@ -3220,13 +3380,43 @@ def validate_generated_animation_xml(
                 f'animation row {index} expected-option model failed: '
                 + '; '.join(option_errors)
             )
+        if index <= len(actual_row_elements):
+            actual_row_element = actual_row_elements[index - 1]
+            expected_behavior_row = copy.deepcopy(expected_row)
+            actual_row_id = actual_row_element.get('id')
+            expected_behavior_row.set(
+                'id',
+                actual_row_id
+                if actual_row_id and actual_row_id.isdigit()
+                else '1',
+            )
+            _append_after_effect(
+                expected_behavior_row,
+                target,
+                int(expected_behavior_row.get('id', '1')),
+            )
+            _append_animation_sound(expected_behavior_row, target)
+            behavior_spec = {
+                'rowXml': ET.tostring(
+                    expected_behavior_row,
+                    encoding='unicode',
+                )
+            }
+            if not _animation_spec_matches_row(
+                actual_row_element,
+                behavior_spec,
+            ):
+                errors.append(
+                    f'animation row {index} PowerPoint-authored behavior '
+                    'tree changed'
+                )
         if actual.shape_id != target.shape_id:
             errors.append(
                 f'animation row {index} targets shape {actual.shape_id}; '
                 f'expected {target.shape_id}'
             )
         expected_row_trigger = (
-            'on-click' if target.trigger_shape_id is not None else trigger
+            target.trigger
         )
         if actual.trigger != expected_row_trigger:
             errors.append(
@@ -3257,11 +3447,6 @@ def validate_generated_animation_xml(
                 f'animation row {index} effect_options are '
                 f'{dict(actual.effect_options)!r}; expected {expected_options!r}'
             )
-        expected_duration = (
-            target.duration_ms
-            if spec['durationScalable']
-            else spec['defaultDurationMs']
-        )
         if actual.duration_ms != expected_duration:
             errors.append(
                 f'animation row {index} duration is {actual.duration_ms}ms; '
@@ -3332,9 +3517,12 @@ def validate_pptx_animation_package(
     pptx_path: str | Path,
     *,
     require_supported_effects: bool = False,
+    skip_slide_numbers: set[int] | None = None,
+    check_sound_payloads: bool = True,
 ) -> None:
-    """Validate timing placement and shape references for every slide part."""
+    """Validate generated timing, excluding byte-preserved source slides."""
     path = Path(pptx_path)
+    skipped = skip_slide_numbers or set()
     errors: list[str] = []
     try:
         with zipfile.ZipFile(path) as package:
@@ -3344,6 +3532,9 @@ def validate_pptx_animation_package(
                 if re.fullmatch(r'ppt/slides/slide\d+\.xml', name)
             )
             for name in names:
+                match = re.search(r'slide(\d+)\.xml$', name)
+                if match is not None and int(match.group(1)) in skipped:
+                    continue
                 slide_data = package.read(name)
                 try:
                     root = ET.fromstring(slide_data)
@@ -3415,6 +3606,11 @@ def validate_pptx_animation_package(
                             f'{name}: animation sound target is missing: '
                             f'{target_part}'
                         )
+                    elif check_sound_payloads:
+                        try:
+                            validate_sound_payload(package.read(target_part), Path(target_part).suffix)
+                        except ValueError as exc:
+                            errors.append(f'{name}: invalid animation sound {target_part}: {exc}')
     except (OSError, zipfile.BadZipFile) as exc:
         raise ValueError(f'unable to read PPTX package {path}: {exc}') from exc
     if errors:
@@ -3571,6 +3767,19 @@ def describe_animation_effect(effect: object) -> dict[str, Any]:
         }
         if raw_spec.get('type') == 'enum':
             spec['values'] = list(raw_spec['values'])
+        if name == 'direction' and canonical in ('entrance_fly', 'entrance_peek'):
+            spec['note'] = (
+                'Origin side. Use left to enter from the left, right from the right, '
+                'up from above and down from below.'
+            )
+        elif name == 'direction' and canonical in ('exit_fly', 'exit_peek'):
+            spec['note'] = 'Destination side. Use right to leave toward the right.'
+        elif name == 'direction':
+            spec['note'] = (
+                'the direction the motion travels; PowerPoint names the origin '
+                'edge, so right = "From Left", left = "From Right", down = '
+                '"From Top", up = "From Bottom"'
+            )
         option_contract[name] = spec
     return {
         'input': effect,
@@ -3581,13 +3790,22 @@ def describe_animation_effect(effect: object) -> dict[str, Any]:
         'implied_effect_options': implied_options,
         'effect_options': option_contract,
         'timing': {
-            'duration': 'positive seconds',
-            'delay': 'non-negative seconds; group scope only',
+            'duration': (
+                'positive seconds; legacy group effect or effects[] row'
+            ),
+            'delay': (
+                'non-negative seconds; legacy group effect or effects[] row'
+            ),
             'stagger': 'non-negative seconds; animation scope only',
             'trigger': list(ANIMATION_TRIGGERS),
+            'trigger_scope': (
+                'animation default for a legacy group effect; each effects[] '
+                'row may override it'
+            ),
             'trigger_shape': (
-                'other top-level SVG group id; group scope only; maps to '
-                'PowerPoint "On Click of"'
+                'other top-level SVG group id; legacy group effect or '
+                'effects[] row; maps to PowerPoint "On Click of" and requires '
+                'trigger on-click'
             ),
             'repeat_count': 'positive number; mutually exclusive with repeat_duration',
             'repeat_duration': 'positive seconds; mutually exclusive with repeat_count',
@@ -3609,6 +3827,39 @@ def describe_animation_effect(effect: object) -> dict[str, Any]:
             'smooth_end': 'derived from decelerate',
         },
     }
+
+
+def effective_animation_effect_options(
+    effect: object,
+    effect_options: Mapping[str, object] | None = None,
+) -> dict[str, object]:
+    """Return the effective option values encoded by one registry request."""
+    canonical, normalized_options = normalize_animation_effect_request(
+        effect,
+        effect_options,
+        allow_none=False,
+        allow_modes=False,
+    )
+    assert canonical is not None
+    row = _animation_row_for_options(canonical, normalized_options)
+    errors: list[str] = []
+    filter_name = _row_filter(
+        row,
+        str(NATIVE_ANIMATIONS[canonical]['presetClass']),
+        errors,
+    )
+    effective = _read_effect_options(
+        row,
+        canonical,
+        filter_name,
+        errors,
+    )
+    if errors:
+        raise RuntimeError(
+            f'animation effect {canonical!r} option model failed: '
+            + '; '.join(errors)
+        )
+    return effective
 
 
 def main() -> None:

@@ -155,9 +155,9 @@ describe("ADR 0001：共享原生 PPTX 工具箱归属", () => {
 		for (const file of [
 			"workflows/routing.md",
 			"workflows/generate-pptx.md",
-			"workflows/template-fill-pptx.md",
-			"workflows/native-enhance-pptx.md",
+			"workflows/profiles/edit-native-pptx.md",
 			"workflows/create-template.md",
+			"workflows/profiles/quick-generate.md",
 		]) {
 			const text = readFileSync(resolve(process.cwd(), "agent/skills/ppt-master", file), "utf8");
 			expect(text, file).toContain("ppt_doctor.py");

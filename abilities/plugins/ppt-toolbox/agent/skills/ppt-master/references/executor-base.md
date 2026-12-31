@@ -1,311 +1,128 @@
 # Executor Flat and Shared Core
 
-Always-loaded Executor authority for flat SVG page authoring and behavior shared by every Generate route. Load conditional branches only when their trigger is present.
+Quick Mode takes constraints from the request and active context. Guided Mode uses `design_spec.md` and its compiled `spec_lock.md`. Executor owns canvas decisions and every unrestricted dimension (§2).
 
-**Conditional branch routing**:
+## Executor Reference Bundle
 
-| Trigger | Load |
+Before P01, load the resident bundle in **one parallel batch**. Reuse files already in active context.
+
+| Scope | Read |
 |---|---|
-| `pptx_structure.mode: structured` | [`executor-structured.md`](./executor-structured.md) |
-| Any data chart, chart catalog selection, or text-grid table | [`executor-chart.md`](./executor-chart.md) |
-| A page will use a preset pattern fill or evaluate native chart/table replacement | [`native-data-interface.md`](./native-data-interface.md) before deciding eligibility or emitting metadata |
-| Any image/formula; a cited `#<id>` or optional composition recall also triggers the library | [`executor-image.md`](./executor-image.md); conditionally [`image-layout-patterns.md`](./image-layout-patterns.md) |
-| Any `Status: Sourced` web image | [`executor-web-image.md`](./executor-web-image.md), after `executor-image.md` |
-| Effective Speaker Notes outcome is enabled after all SVG pages pass | [`executor-notes.md`](./executor-notes.md) |
+| Page contract | `executor-base.md`, [`shared-standards-core.md`](./shared-standards-core.md), [`semantic-svg.md`](./semantic-svg.md), [`image-layout-patterns.md`](./image-layout-patterns.md) |
+| Native vocabulary | [`preset-shape-vocabulary.md`](./preset-shape-vocabulary.md), [`chart-vocabulary.md`](../templates/charts/chart-vocabulary.md), [`table-vocabulary.md`](../templates/tables/table-vocabulary.md), [`icons/README.md`](../templates/icons/README.md) |
+| Selected leaves | Confirmed or selected `modes/<id>.md` and `visual-styles/<id>.md`, including exact custom references. Apply [open exploration](./visual-styles/_index.md) §3 when style is free. |
 
-> Narrative skeleton and visual aesthetic come from this deck's locked files under [`modes/`](./modes/_index.md) and [`visual-styles/`](./visual-styles/_index.md). Technical constraints are in [`shared-standards-core.md`](./shared-standards-core.md).
+Add [`executor-structured.md`](./executor-structured.md) and [`pptx-structure-interface.md`](./pptx-structure-interface.md) for structured pages. Load [`executor-notes.md`](./executor-notes.md) when authoring or validating enabled notes. Consult specialists under §1.3 on demand.
 
-**Hard rule — complete page SVG**: Every visible object intended for the exported slide MUST exist in the final page SVG or be explicitly referenced by it. Templates and `spec_lock.md` guide construction; they are not export-time overlays for missing visible content.
-
-**Hard rule — flat PowerPoint structure**: Free-design, brand-only, and `template_reuse_scope: style` projects use `pptx_structure.mode: flat`: write no root Master/Layout identity, `data-pptx-layer`, or `data-pptx-placeholder`; every visible object remains Slide-local, and the root declares exactly one canonical `data-pptx-page-role` (`cover` / `toc` / `section` / `content` / `ending`). A `style` template supplies colors, typography, decoration, and rhythm as style input without creating per-page prototype mappings. Export materializes one clean project-owned Master plus one Blank Layout from the current lock. Add `data-pptx-role` only to structural page-frame objects whose package, page-number, or animation behavior is not already expressed by specialized metadata; the marked element uses a stable unique `id`. See [`semantic-svg.md`](./semantic-svg.md).
-
-**Hard rule — supported PPTX route**: The only supported generated-PPTX path is `svg_output/` through the project SVG-to-DrawingML converter. Step 7.2 still generates `svg_final/` as a mandatory self-contained visual preview that may be inserted as an SVG picture. Do not treat PowerPoint's manual Convert-to-Shape operation as an authoring target or compatibility requirement.
-
-> Note: this rule covers page design only. Speaker notes, animations, transitions, narration, and direct native-PPTX workflows retain their separate artifacts and package-level processing.
+**Calibration** — Run `python3 "${SKILL_DIR}/scripts/text_measure.py" calibrate "<project_path>" --role "NAME:FAMILY:SIZE" [...]` once before P01, repeating `--role` for the active type scale. Use `--outline` instead when Guided Mode locks both families and sizes. Estimate by role thereafter. Never measure per page or phrase or trim wording to satisfy an estimate.
 
 ---
 
-## 1. Effect Capability Discovery
+## 1. Page Expression Core
 
-**Reference — not a constraint**: Scan this menu for treatments that support the locked style and hierarchy. After selecting one, load [`svg-effects.md`](./svg-effects.md) before authoring it — except the cross-page motion row, which loads [`animations.md`](./animations.md) §3.1.
+### 1.1 Direct Native SVG
 
-| Visual need | Available construction |
-|---|---|
-| Color / material | alpha paint, gradients, translucent overlays |
-| Elevation | shadow, glow, explicit highlights |
-| Image integration | scrim, vignette, brand wash, clipping, faux glass |
-| Line / type | dash/cap/join, markers, gradient stroke; tracking, outline, alpha/gradient text |
-| Space / constructed style | transform/reuse, hand-drawn, ink/Riso, halftone, isometric, paper cut; custom curves/arcs only when meaning or the locked style requires them |
-| Continuous action across pages | Paired pages that differ in one property, exported with morph |
+**Serial main-agent authoring** — Author every slide serially in presentation order into `<project_path>/svg_output/` (`01_*.svg` … `NN_*.svg`), starting from its own [`Composition`](./plan-core.md) §4.1, comparing it with the preceding slide and adapting it to the actual evidence. Hand-write raw native SVG for typographic, diagram and simple-frame pages. Never delegate slide authoring to parallel subagents or generate pages with a generic template loop. Structured templates and Image to PPTX retain their own fidelity contracts.
 
-**Hard rule — discovery does not expand compatibility**: Follow `svg-effects.md` syntax and fallbacks; unsupported blur, blend, mask, dense texture, or skew remains baked/alternative-only.
+**Recalled studies & shaped photo spreads (`svg_slide.py`)** — Whenever a cover, section divider or photo-led page adopts a recalled composition study (`s.study()`) or a shaped/curved/multi-window photo arrangement (`s.photo_groups(...)`: `wall`, `fan`, `bow`, `seam`, `slant`, `poster`, shared-curve clips), or needs scripted multi-node connector snapping, materialize it directly via a short per-page `svg_slide.py` script rather than simplifying the chosen silhouette back into hand-drawn rectangles (or copy exact `clips` paths from `composition_recall.py --catalog ... --page N --frame ...`). Run `python3 "${SKILL_DIR}/scripts/svg_slide.py" describe` and `describe photo` once before the first scripted slide, keep one bespoke function per scripted page, and preserve any existing script structure:
 
-**Default — resolve active cross-page geometry here, while pages are still being authored (may override when the deck has no continuous action to express)**: object effects, page transitions, and Morph pair keys are post-processing decisions, but the two visible endpoint states are not. Apply this preparation only when an explicit user motion instruction, an enabled effective Custom Animations outcome, or an existing `animations.json` activates motion; a §IX Motion suggestion alone remains non-operative advice. An active sequence that should read as one continuous action (slide-in, flip, camera push-in, progressive reveal, camera pan) must be authored as consecutive pages in `svg_output/` now. Give each continuing endpoint a compatible direct-root group; source and destination ids or geometry may differ because the later motion stage can bind them explicitly through `animations.json`. A deck that reaches export without both states cannot gain the motion by adding a flag. Adding pages is a §IX roster change and returns to Strategist for Design Spec repair first.
-
----
-
-## 2. Design Parameter Confirmation (Mandatory Step)
-
-Before the first SVG page, output a confirmation listing: the compact communication objective, canvas dimensions, body font size, color scheme (primary/secondary/accent HEX), font plan, and the live-preview URL reported by the launcher. If the preview launch failed, state that failure before generating SVGs instead of silently proceeding. Prevents purpose/spec/execution drift.
-
-### 2.1 Execution context validity (Mandatory)
-
-- **Valid**: if the exact complete Design Spec and lock remain in the unchanged, uncompacted active context, reuse both for every page. Do not reread or poll them.
-- **Invalid**: fresh/resumed/restarted execution, compaction/summary-only recovery, or an external/unknown change requires one complete read of `design_spec.md`, then `spec_lock.md`, plus triggered references/template inputs. Mid-deck recovery also reads the latest completed SVG and, when images are used, current image metadata.
-- **Uncertain**: consult the retained lock first, then only the owning Design Spec fragment; use sources only for facts. Design Spec remains upstream on conflict.
-
-**On-demand page-context diagnostic**: only for explicit telemetry/debugging or an unresolved page/template/chart path-SHA question; never as a pre-page gate:
-
-```bash
-python3 skills/ppt-master/scripts/project_manager.py page-context <project_path> P<NN> [--record-usage]
+```python
+study = s.study("<handle>")  # accepts preview handles ("studio:<page>", "C<NNN>", "B<NNN>") or (catalog, page=N, frame=box)
+study.photos("hero.jpg", group="views", focal=(0.5, 0.5))  # or files, ids=[...], focals=[...], morph_staging=True
+# study.texts / study.pictures expose the study's reading-order boxes for placing native copy
+# Overview -> zoom callout on one source: view = g.photo_view(box, "hero.jpg"); view.detail(g2, inset, region, max_upscale=2.5)
+# Device mockup & bindable connectors: g.device_frame(x, y, w, h, "ui.png", kind="laptop|browser|phone|tablet"); g.connect("src", "dst", style="elbow")
 ```
 
-Consume stdout directly; stop on non-zero exit. The projection is derived, not authoritative. Use `--record-usage` only for measurement.
+### 1.2 Visual Craft & Editorial Discipline
 
-**Same-context repair**: in a valid uncompacted context, a bounded repair that preserves roster/order/identity/communication needs only affected Design Spec/lock fragment readback plus `project_manager.py validate`. Any broader or invalid-context repair requires the complete reads above.
+- **Composition** — Give balanced and presentation pages one primary claim. Show mechanisms for explanations, options and trade-offs for decisions, worked examples for teaching. What can viewers infer at first glance? Follow the subject, sight line or comparison axis with type, texture and labels. Where geometry clarifies `order`, `link`, `parent`, `membership`, `contrast` or `overlap`, consult [`executor-structure.md`](./executor-structure.md) and [`topology-assembly.md`](./topology-assembly.md). Otherwise use alignment, sequence or prose.
+- **Titles and rhythm** — Place the title where the eye needs it, including within headerless spreads. Keep running headers, footers and page numbers for navigation or attribution. Give covers and section dividers unmistakable visual impact through full-bleed imagery, multi-window panoramas, oversized numerals or glyph cutouts (`#M1-05`), sweeping photo walls or tactile carriers rather than falling back to repetitive side-by-side splits. Reset the scene at chapter changes, connect cases with synthesis and keep meaningful comparison axes. Derive contours and layers from the visual identity. Use shared rules, proximity or a boundary to clarify grouping.
+- **Narrative pivots** — A reversal, turning point or reveal can earn a dark, tonal or atmospheric content page mid-deck. Carry the identity through type, accents and recurring motifs. Pair every ink with its actual ground and recheck labels, rules and secondary copy after the shift.
+- **Photo and type** — Let strong photography carry primary scale through edge bleed, shaped contours (`clip-path`), shared curves or recalled study silhouettes instead of shrinking every spread into boxed rectangular cards beside dense copy. When a study or metaphor uses a tangible `object` carrier (such as a perforated filmstrip, ring binding or print mount), draw its defining carrier geometry (e.g. dark film ribbon and evenly spaced sprocket holes moving with the frames) alongside the photos rather than leaving bare tiles. Set concise prose on a quiet ground; keep decisive figures, dates, comparisons and caveats visible on screen while moving extended spoken narrative to enabled speaker notes. Place any reusable static backdrop `<image data-pptx-role="background" …/>` directly above the solid fallback `<rect>` and behind all slide content, verifying contrast against the rendered composite ground. On full bleeds, keep the picture replaceable and place a short native claim in a quiet region. Tune a broad translucent gradient scrim to the crop, protecting every label while keeping the subject visible. Pixel `--edge-fade` and `--canvas-extend` remain opt-in.
+- **Reading mode** — Make `text` pages self-contained. Pair claims with evidence on `balanced` pages. Let visuals lead in `presentation`, moving spoken detail to enabled notes. Keep essential qualifications visible. Use prose for connected reasoning and bullets for parallel or ordered items.
+- **Scale and fit** — Size the hierarchy from [`canvas-formats.md`](./canvas-formats.md) § Typography Scale Start, [`plan-core.md`](./plan-core.md) §6.2 and [`shared-standards-core.md`](./shared-standards-core.md) §6 for the viewing distance and reading mode; prefer `presentation`-scale legibility on visual talks and showcase decks with speaker notes. When a rich case or photo spread crowds readable type, split across slides or move extended detail into enabled speaker notes rather than shrinking body copy or captions toward readability warning floors. Reflow at phrase boundaries to avoid stranded words. Preserve fixed copy and page counts.
+- **Spacing** — Reuse margins and gutters, align peer baselines and keep related items closer together. Adapt the spacing to dense layouts, joined structures and deliberate bleed.
+- **Leading** — Apply [`shared-standards-core.md`](./shared-standards-core.md) §4.2. Fit geometry to readable type. Check the fullest and shortest peers for clipping or wasted height.
+- **Editorial space** — Preserve asymmetry that frames a silhouette, follows a gaze or isolates a claim. Repair accidental crowding, missed baselines or an oversized empty container by moving the affected objects or resizing the container. Leave deliberate voids open.
+- **Text stacks and rules** — Allow for descenders and separate paragraphs more than wrapped lines. Align dividers to the deepest peer and accent bars to the full text stack. Leave room above and below ledger rows and tall figures.
+- **Display type** — Default to solid text. Reserve picture fills for explicit requests with uniform-luminance textures.
 
-**Hard rule — exact page roster**: `design_spec.md §IX` is the ordered queue: one final slide per entry, with the same id/order. The UI range no longer applies. Never add, drop, merge, split, or reorder; repair/reconfirm the Design Spec first.
+### 1.3 Native Capabilities
 
-**Hard rule — binding selection vs realization**: use Strategist-selected semantic content, resources/paths, chart keys, template/layout routing keys, core fonts, palette anchors, icons, and crop boundaries. Adapt realization, never those binding selections, except sparse local font/color garnish allowed below. A §VIII preferred image pattern is not a template/layout routing key; [`executor-image.md`](./executor-image.md) owns its realization freedom. Missing or unresolved material stops execution and returns to Strategist-owned acquisition/failure recovery; never search, generate, download, sync, invent, or substitute it. Binding selection changes require upstream repair.
+Choose from the resident vocabularies by the relationship viewers need to see. Match measured objects to the deck's font stacks, sizes and palette.
 
-**Hard rule — content vs expression**: `design_spec.md §IX` owns each page's semantic content and supplies complete preferred wording and block texture; those expression choices are not verbatim requirements unless explicitly literal. Executor may paraphrase, condense repetition, regroup or reorder material within the same page, and switch among prose, bullets, keywords, labels, or visual annotation when fit or readability benefits. The result must remain information-equivalent: preserve the `Core message`, `Audience move`, and every substantive claim, fact, data value, proper name, qualifier or caveat, relationship, key argument or evidence, and literal requirement. Never add a claim, move content across pages, or drop information to make the layout fit; return an unfit or underspecified block for Design Spec repair.
+**Reference** — Before P01, revisit the roster with these vocabularies and treat each capability (presets, diagrams, charts, tables, maps, icons, backdrops, spot illustrations) as active by default wherever facts or relationships fit; omit one only for a concrete subject, fidelity or reading-mode reason, never because plain rectangles or prose feel faster. Where does the lead visual leave a comparison or mechanism implicit? Consider giving decisive evidence buried in prose or notes its own visual role. Preserve deliberate pauses and fidelity constraints.
 
-Use named lock roles literally when that role applies, and use optional `Template Application` from the retained Design Spec. Choose contextual page-local values from the Design Spec, style, content, and current composition rather than forcing every object into a lock row. A page-context delta overrides neither facts nor constraints. Deprecated `page-context --bundle` is a compatibility no-op.
-
-**Source verification**: §IX owns the complete page brief; the page delta does not carry the source corpus. Read sources only to resolve listed `Fact IDs` or verify required claims, quotes, names, or data. Do not add facts, claims, or selected content. Return underspecified blocks for Design Spec repair.
-
-**Per-page communication trace**: Read `communication.objective`, `communication.core_message`, and the current §IX `Core message` + `Audience move` before choosing composition. The page must advance the compact objective and move the audience as authored in §IX; the global core message remains the deck-wide north star. A page that cannot state this movement is an upstream outline defect — surface `warning: P<NN> has no communication move` instead of compensating with decorative layout. Do not invent a new purpose, ask, or outcome at execution time. Structural pages may advance the contract by establishing relevance / tension / decision frame or by completing the final commitment; they are not exempt from having a reason to exist.
-
-**Per-page reading-mode check**: Read `communication.consumption_mode` before choosing the page's composition. Apply it together with the authored §IX block texture and `page_rhythm`:
-
-| `consumption_mode` | Page execution |
+| Communication job | Editable construction |
 |---|---|
-| `text` | Make the visible page independently understandable. Preserve complete prose, explicit labels / captions / sources, tables, and necessary detail; use bullets only for genuinely parallel or ordered items. |
-| `balanced` | Keep the primary claim and its evidence on the page; when notes are enabled, let them add interpretation and transitions. Mix prose, structured evidence, and necessary lists according to their semantic relationship. |
-| `presentation` | Make one claim and one dominant visual expression legible at projection distance. Keep visible copy concise; when notes are enabled, put explanation and transitions there instead of creating paragraph dumps or compressed bullet prose. When notes are disabled, rely only on the confirmed presenter/page channels and never omit required content on the assumption that notes will carry it. |
+| Standard structures | Run `diagram_fragment_svg.py recall --tag <concept>` then `describe <kind>` across `sequence`, `hierarchy`, `swimlane`, `cycle`, `quadrant`, `pyramid`, `compare`, `relation`, `grid`, `columns` and `wordcloud`. Pick a matching variant and item style. Word clouds retain term weights and plot area. |
+| Branches, messages or transitions | `mermaid_to_svg.py describe` for supported flowcharts, sequence diagrams and state machines. Use a swimlane for explicit lanes. |
+| Custom topology or shapes | Give primary diagram spines, flows, cycles and directional structures real visual mass using solid Office presets (block/circular arrows, thick arcs, interlocking stages, tapered tiers) or `diagram_fragment_svg.py` rather than propping up a whole diagram with bare thin lines. When a contour matches one of the 187 Office presets, declare it inline with `<g data-pptx-preset="…" data-pptx-frame="…" …/>` (`quick-verify` expands it automatically) instead of hand-writing `<polygon>` or a stroked `<path>` plus triangle — hand-drawn substitutes degrade into handle-less `custGeom` or split pieces in PowerPoint. Reserve `<g data-pptx-connect="a -> b" data-pptx-style="straight\|elbow\|curved" stroke="…" marker-end="arrow"/>` (or `g.connect("a", "b")`) and fine strokes for secondary edges and leader callouts. Use `preset_shape_svg.py describe <preset> --compact` and [`native-shape-authoring.md`](./native-shape-authoring.md) §1 for adjustment guides, text insets and bound endpoints. |
+| Overlaps, shared contours or glyph cutouts | [Boolean operands](./native-shape-authoring.md) §2 support `union`, `subtract`, `intersect`, `combine` (XOR), `fragment` and `partition`. Subtract text outlines for a true aperture. |
+| Isometric cutaways, silhouettes, technical or radial drawings | Draw layered native vector paths — or use `svg_draft.py describe` for repeated projections, shared geometric parameters or multi-part precision under `fragments/` (register in `svg_components.json`). Never substitute a crude few-stroke outline for a depicted object: defining parts, proportions and connections must remain legible at presentation size, or acquire prepared imagery per `plan-core.md` §5.1 instead. |
+| Values determining geometry | Choose by relationship from the resident chart vocabulary. Use a waterfall for variance, dumbbells for gaps, a bubble plot for three variables a Sankey for flow, or stacked, grouped or horizontal bars and radar charts for comparisons. Follow [`executor-chart.md`](./executor-chart.md) §1. |
+| Row and column lookup | Choose among six table references per [`executor-table.md`](./executor-table.md) §2. Use `ppt-master.semantic-table.v2` for merges, diagonal rules or multi-paragraph rich runs. |
+| Real places, editorial scenes or cutouts | Place prepared photos, illustrations, transparent slices or registered plates per [`executor-image.md`](./executor-image.md) §1. Follow [file status](./svg-image-embedding.md) and [web credits](./executor-web-image.md). |
 
-Apply the content-vs-expression contract above within the selected reading mode. Never drop or invent facts to force a mode. When the authored texture materially conflicts with the lock, render the least-destructive faithful composition and surface `warning: P<NN> content texture conflicts with consumption_mode <value>` as an upstream outline issue; do not encode this subjective judgment in the checker.
-
-**Default — authored texture (may override when information-equivalent)**: start from each `design_spec.md §IX Content` block's written texture because it is the Strategist's recommended expression. Keep prose when its continuity carries causal, argumentative, narrative, qualification, or emphasis relationships; use bullets or keywords when the material is genuinely parallel or ordered, or another information-equivalent structure is clearer. Never convert solely because a list is easier to lay out or an inherited template exposes a list slot.
-
-- **Hard rule — one paragraph, one text frame**: use one `<text>` per prose paragraph, never one sibling `<text>` per visual line. Keep the first line as direct text; each later wrap is a direct `<tspan>` that repeats the parent `x`, keeps its effective font size, and uses one positive relative `dy`. An all-`<tspan>` form may start with `dy="0"`. Choose consistent positive line spacing from the typeface, size, density, and reading distance; no fixed ratio overrides legibility or the selected style.
-- **Template precedence**: an inherited slot never overrides the content relationship. If faithful expression needs prose, widen or reflow the container, or drop that card; never convert solely to fill a list slot.
-- **Mode precedence**: the locked mode shapes voice / register, not §IX's authored titles or page order. When a `§IX` title is a user-authored topic label, keep it — do not upgrade it to an assertion just because the mode (e.g. `pyramid`) favors them; mode title-tendencies apply only to AI-drafted titles.
-
-> Note: block-level phrasing, applied *within* the page's `page_rhythm` density (below), not against it.
-
-**Missing `spec_lock.md` or `design_spec.md`** → stop before drawing and report the missing gate artifact. Recover through [`failure-recovery.md`](../workflows/governance/failure-recovery.md) §3; do not silently downgrade. A failed on-demand `page-context` diagnostic is also not evidence that a required planning artifact may be bypassed.
-
-**Missing field in an existing lock**: follow [`failure-recovery.md`](../workflows/governance/failure-recovery.md) §2.
-
-**Execution anchors and contextual values**:
-
-- Icons may use any SVG already prepared under `<project_path>/icons/`. `icons.library` records the Strategist's primary bundled style choice and `icons.inventory` records its planned selection; neither is an execution whitelist over project-local assets.
-- Core color roles retain their meaning. Derive tints, shades, alpha, gradients, and effects; preserve natural asset colors; and use sparse page-local accents for differentiation/ornament. They must not become a competing or recurring palette.
-- Resolve structural families by role: exact `<role>_family` first, then `title_family` for title roles or `body_family` for other unoverridden roles, then legacy `font_family`. Never flatten declared role overrides. A sparse export-safe accent family may style short non-structural display/ornament only—never title/body/data/annotation. Recurrence requires upstream selection.
-- Font sizes use the named `typography` role values as deck-wide anchors. Map every structural text item to a declared role before drawing; never inherit a template placeholder size. Start from the anchor, then use composition and content fit to adjust that occurrence by at most `±2`px. Keep same-page peers consistent and preserve the role hierarchy; bounded adjustment does not create a new role.
-- **Core message ≥ `body`**: map the page's primary claim to declared `lead` / `subtitle`, never below the current body treatment. Footnotes, page numbers, and credits use declared `footnote` / `annotation`; do not invent a smaller role.
-- **Write unitless px, with at most two decimals.** Structural and mapped-role text uses only its anchor or a value within its `±2`px band; the sparse display-size exception is defined separately below. Do not substitute familiar pt-style numbers or emit long precision tails.
-- **Sparse display-size exception**: a short non-structural Hero/Display element may use one undeclared size outside all anchor bands at most twice across the deck without a lock row. The third occurrence makes that size recurring: stop and return to Strategist to name the role in the Design Spec and `spec_lock.md`, then read back and validate the affected fragments before reuse. This exception never applies to titles, body copy, subtitles, annotations, footnotes, captions, data labels, or card copy, and nearby sizes must not be introduced to imitate one recurring treatment.
-- **Outside-band recovery**: for structural text, reflow geometry and use the declared role band locally. For a sparse display occurrence, keep the unitless value and verify that its deck-wide count remains at most two. Never flatten a justified distinction or add a role merely to silence the checker. Mirror pages preserve exact source typography as inherited input.
-- Images MUST reference files listed under `images`; no invented filenames
-- Formula PNGs are images with `Acquire Via: formula`; place a `Rendered` file only from its listed path, use the normal placeholder for `Needs-Manual`, and never recreate the formula as text.
-
-Return upstream before any derived/accent identity becomes recurring or structural, or when an undeclared display size reaches its third occurrence, then update the retained context under §2.1. Local garnish, same-role `±2`px adjustments, and at most two sparse display-size occurrences need no lock row. Never expand the lock to silence a comparison. New icon acquisition, images, structural fonts, role anchors, and resources keep their preparation/role rules.
-
-**Per-page layout rhythm — `page_rhythm` section**:
-
-Before drawing each page, look up its entry in `page_rhythm` (key format `P<NN>` matching the page index in §IX of `design_spec.md`) and apply the corresponding layout discipline:
-
-| Tag | Layout discipline |
-|-----|-------------------|
-| `anchor` | Structural page (cover / chapter / TOC / ending). `mirror` follows its prototype; `layout` retains its structure system. `style` / free design preserves the §IX cover hook or closing takeaway but may adapt the recommended composition. Avoid an information-empty generic cover/sign-off unless content, user direction, or template requires it. |
-| `dense` | Information-heavy. Card grids, multi-column layouts, KPI dashboards, tables, and charts are all permitted. This is the baseline behavior. |
-| `breathing` | Low-density impact page. Avoid **multi-card grid layouts** — do not organize content as multiple parallel rounded containers (3-card row, 4-card KPI grid, 2×2 matrix rendered as cards). Use naked text blocks, dividers, whitespace, or full-bleed imagery as the content structure. Single rounded visual elements (hero image corners, callouts, tags, one emphasis block) are fine — the rule is about grid structure, not about the `rx` attribute. Proportions follow information weight (not a preset ratio). Typical forms: hero quote, single large number with one-line interpretation, full-bleed image with floating caption, section transition. |
-
-> Without rhythm variation, every page defaults to card grids (the "AI-generated" look). Context recovery follows §2.1.
-
-**Missing or empty `page_rhythm` section — fixed compatibility default** → emit `warning: spec_lock.md missing/empty page_rhythm — defaulting all pages to dense` once, fall back to `dense` for all pages.
-
-**Tag not found for current page — fixed compatibility default** → emit `warning: spec_lock.md page_rhythm tag not found for P<NN> — falling back to dense` once per deck (aggregate; do not repeat per page), fall back to `dense`. Do not invent a tag.
-
-
----
-
-## 3. Execution Guidelines
-
-- **Proximity**: group related elements with tight spacing; separate unrelated groups
-- **Element grouping (Mandatory)**: wrap each logical Slide-local body unit in a descriptive, page-unique top-level `<g id>`. Every visible direct root `<g>` declares root-coordinate `data-pptx-bounds="x y width height"`; frame/native coordinates do not replace it, and placeholder bounds also supply the slot frame. Nested groups need no bounds and any such values are ignored. Checker compares root bounds with the `viewBox` and recursively checks only estimable text against its root module: through `1px` is ignored, through `5%` warns, above `5%` fails per side. Images, shapes, paths, `<use>`, effects, and object frames remain geometrically free. Flat pages use ordinary groups; structured slots already qualify, while titles, direct Master/Layout atoms, and canvas-level static framing may remain root primitives. On flat pages, give a root background image or full-canvas scrim/decoration rectangle a stable `id` plus `data-pptx-role="background"` / `"decoration"`; never wrap it only to silence the advisory.
-- **Reference — not a constraint**: top-level groups set semantic and automatic-animation granularity, but they may contain descriptive nested `<g>` edit groups when the page has meaningful internal subunits. Nested groups need no bounds and create no automatic animation step; use or omit them from the page's actual editing semantics, with no default pattern, depth, or quota.
-- **Default — size `data-pptx-bounds` as the intended module zone, not a glyph box (may skip when no text is estimable)**: make the zone as generous as the canvas and sibling layout allow, without overlapping another module zone. An untransformed line spans `y - 0.85 × font_size` to `y + 0.35 × font_size`; width uses the shared SVG-to-PPTX per-run estimate and safety headroom. If text does not fit, first expand a zone that has unused non-overlapping space; otherwise reflow or adapt. Larger bounds do not repair off-canvas text.
-- **Spec adherence**: follow color, layout, canvas format, and typography in the spec
-- **Template structure**: inherit the native visual framework only for `template_reuse_scope: mirror|layout`; `style` uses the flat route
-- **Main-agent ownership**: SVG generation must run in the main agent (not sub-agents) — pages share upstream context for cross-page visual continuity
-- **Generation rhythm**: P01 → first-page gate → uninterrupted remaining pages → final gate, in one context without batches or mid-run checker calls.
-- **Fact provenance**: when a §IX page lists `Fact IDs`, resolve each ID from `sources/*.facts.json` and keep the claim/value unchanged. Render a compact source footnote using the source name and a short URL/domain when space permits; when speaker notes are enabled, state the attribution naturally there too. When §IX says `Data class: scenario`, place a visible localized `Scenario data` / `情景数据` label adjacent to the affected KPI/chart and, when notes are enabled, state naturally there that the number is illustrative. Never attach an external fact ID to scenario data or let an unlabeled invented KPI look factual.
-- **Default — stage each page with the style's composition geometry (may override when the content genuinely calls for a plain grid)**: an SVG page is a canvas, not a DOM. Before defaulting to stacked rounded-rect cards or uniform equal columns, pick one page-scale move from the locked visual style's §1 `Composition geometry` (a bleed shape, diagonal split, oversized numeral, orbit rings, …) to stage the page's primary zone. Card grids are one option among many, not the house layout.
-- **Containers are structural**: cards and grids express grouping, hierarchy, or capacity, not a house style. Preserve meaningful template frames; restyle radius, fill, stroke, and depth from the active Design Spec and `spec_lock.md`. Chart-catalog adaptation is owned by [`executor-chart.md`](./executor-chart.md); preview effects never override project styling or structural roles.
-- **Reference — prefer semantic geometry over preset stacks**: for relationships such as ascending, converging, breaking through, or stacking, first seek a basic primitive, one exact preset, or a clear Boolean result. Only when none can faithfully express the relationship should one page-specific polygon/path replace a stack of generic arrows.
-- **Reference — create depth with restraint**: use rhythm, spacing, typography, accent bars, and subtle tints before shadows. Reserve lift for a few genuinely floating elements; keep peer grids, dividers, and body containers flat.
-- **Phased generation** (recommended):
-  1. **Visual Construction Phase**: generate all SVG pages sequentially for visual consistency. Use layout judgment for chart marks during the draft. **MUST embed plot-area markers** per [`executor-chart.md`](./executor-chart.md) §2.1 on every §IX-planned data-chart page — coordinate calibration is a post-generation step (see [`verify-charts`](../workflows/stages/verify-charts.md)) that depends on these markers — and **native object metadata** per [`executor-chart.md`](./executor-chart.md) §2.2 on every planned native-ready object. **Reach for native presets** per §3.0 as you draw each page: a block arrow, chevron, banner/ribbon, callout, standard flowchart node, or star is authored through `preset_shape_svg.py` at draw time — decided by the object's intent as you create it, never by scanning finished paths, and never committed to a bare `<path>`/`<polygon>` when a preset expresses it (a gradient fill/stroke or a pattern fill is the one paint exception — keep those ordinary SVG). **First-page gate (Mandatory)**: after completing the first page, run `python3 scripts/svg_quality_checker.py <project_path> --stage first-page --json` without output filtering. Review the whole P01 issue set, make one consolidated edit pass for every error and any selected warnings, then perform one verification rerun. If it still fails, treat that complete output as the next batch; never check between individual fixes. After it passes, draw P02 through the last page without checker calls.
-  2. **Quality Check Gate**: only after every planned SVG exists, run `python3 scripts/svg_quality_checker.py <project_path> --stage final --json` on `svg_output/` without `tail` / `head` / `grep` filtering. One run already reports all pages. Review its complete issue set, fix every `error` plus any selected advisory warnings in one consolidated edit pass, then perform one verification rerun. If it still fails, its complete output begins the next batch cycle; never use checker calls to discover or fix one next issue at a time. Every `warning` is advisory: it never sends the page back for required modification, never authorizes automatic rewriting of compatible user syntax, and needs no acknowledgement/disposition line. Recommendation warnings describe the generated-SVG default; fidelity/quality warnings may be surfaced when material, while the existing input remains releasable. Prototype-identical diagnostics are recorded as `inherited`, source conversion losses as `source-import`, changed/new advisories as `introduced`, and release failures as `blocking` in `validation/svg_quality_report.json`. If release truly depends on a condition, it belongs in `errors`. On success, use the exit status and terminal summary; do not open or `cat` the complete JSON into model context. If terminal output is truncated on failure, read only the relevant issue arrays from the report written by that same run. Do NOT defer error handling to after `finalize_svg.py` — finalize rewrites SVG and masks some violations.
-  3. **Logic Construction Phase (conditional)**: after SVGs pass the quality check, batch-generate speaker notes for narrative continuity only when the effective Speaker Notes outcome is enabled.
-
-### 3.0 Native Shape Selection
-
-**Use the highest-level native construction that faithfully expresses the
-object.** Basic primitives already export as editable PowerPoint shapes. For
-anything beyond them, an exact Office preset is the default; when no single
-preset suffices but closed operands can express the result, materialize a
-Merge Shapes Boolean result. Hand-authored freeform geometry is the final
-fallback, not the first drawing convenience. Block arrows, chevrons, banners /
-ribbons, callouts, flowchart nodes, stars, and other Office symbols should be
-**authored as presets** via `preset_shape_svg.py`, not redrawn as plain
-`<path>`s or faked with rectangles. Apply the decision gate in
-[`native-shape-authoring.md`](./native-shape-authoring.md) before drawing the
-object.
-
-§IX `Native shape suggestion` records a semantic opportunity, not a literal
-tool command. Decide from the actual page construction whether a basic
-primitive, preset, Boolean result, or necessary freeform best realizes it; a
-different implementation is valid when it preserves the intended object and
-content.
-
-| Decision | Action |
-|---|---|
-| Plain rect / symmetric round rect / circle / ellipse | Keep the ordinary SVG primitive; it is already natively editable. |
-| Straight relationship / divider / leader | Use `<line>`; add a registered marker only when direction is meaningful. |
-| Exact single-preset match | Call `preset_shape_svg.py render` and paste its complete stdout fragment into the current hand-authored SVG. |
-| Bent / curved relationship exactly expressed by a stock Connector contour, with no required endpoint attachment | Use the matching `bentConnector*` / `curvedConnector*` preset through the helper as an unconnected native Connector shape. |
-| Two or more closed operands whose final semantic object depends on union, cutout, overlap-only coverage, symmetric difference, or fragmentation | Evaluate `shape_boolean_svg.py` at draw time and use it when Boolean materialization is the clearest faithful construction; follow [`native-shape-authoring.md`](./native-shape-authoring.md) §6. |
-| Stock shape that needs a gradient fill/stroke or a pattern fill | Keep ordinary SVG — the helper paints `none` or a solid HEX on both fill and stroke only ([`native-shape-authoring.md`](./native-shape-authoring.md) §5). |
-| Page-specific freeform, organic, branded, icon, data geometry, or relationship contour that primitives, one preset, and Boolean materialization cannot faithfully express | Keep ordinary SVG path/polygon geometry. |
-| Similar-looking contour only | Never infer a preset; continue to the Boolean gate, then use freeform only if no faithful construction exists. |
-
-**Hard rule — freeform is the last construction tier**: before hand-authoring a
-stock-looking `<path>` / `<polygon>`, complete the primitive → exact preset →
-Boolean-result decision order above. A freeform is permitted only when those
-tiers cannot faithfully express the object; avoiding a helper or drawing the
-browser-visible contour faster is not a valid exception. Data-defined geometry
-and a genuinely locked organic / hand-drawn contour satisfy the exception by
-semantics, not by convenience.
-
-This decision applies only while drawing a new object. A suggestion never
-triggers retrospective scanning, contour classification, or automatic
-upgrading of ordinary SVG during export.
-
-**Hard rule**: do not hand-write `data-pptx-authoring`, `data-pptx-prst`,
-`data-pptx-frame`, adjustment metadata, or registry paths. The preset helper
-generates one compact atomic `<g>` from the shared 187-shape registry, with
-semantic metadata and base paint written once. Rerun that helper when geometry
-or paint changes; never edit one of its direct paths.
-
-**Default — relationship geometry**: use `<line>` for a straight relationship.
-When a relationship genuinely needs a bend or curve and a stock Connector
-contour fits, prefer the matching `bentConnector*` / `curvedConnector*` preset
-over a hand-authored SVG Bézier. Use an open freeform path only when a straight
-line and the native Connector families cannot faithfully express the required
-route, data geometry, or locked hand-drawn / organic style. A directional solid
-object remains an ordinary `shape` preset such as `rightArrow` or `chevron`.
-
-Authored Connector presets export as unconnected `p:cxnSp` objects: they do not
-bind to node sites or follow moved nodes. Never hand-add endpoint/site metadata
-or claim attachment semantics. Imported Connector topology stays under the
-preserve/mirror contract. `actionButton*` presets provide visual geometry only,
-not actions or hyperlinks.
-
-**Hard rule — narrow helper scope**: Both helpers print only their documented
-stdout fragment(s); neither writes a page or chooses layout. Read every returned
-fragment and insert it through the normal `apply_patch` page edit; never
-redirect, loop, or batch helper output into `svg_output/`.
-
-
-### SVG File Naming Convention
-
-Format: `<NN>_<page_name>.svg` (two-digit number from 01; name matches the deck's language and the page title in the Design Spec).
-
-Examples: `01_封面.svg` / `02_目录.svg` / `03_核心优势.svg`; `01_cover.svg` / `02_agenda.svg` / `03_key_benefits.svg`.
-
----
-
-## 4. Icon Usage
-
-Strategist chooses at most one primary bundled stylistic library and may select `simple-icons` alone or alongside it; Executor implements from the complete prepared project-local pool. Library details and selection rules: [`../templates/icons/README.md`](../templates/icons/README.md). This section defines placeholder syntax.
-
-> **Prepared-project boundary.** Any SVG already under `<project_path>/icons/<lib>/` is valid execution material, whether selected from a bundled library or supplied by the user, a template, or an import workflow. New authoring must resolve there. The global fallback in `finalize_svg.py embed-icons` is legacy compatibility, not permission for Executor to discover or use an unprepared global icon.
-
-> **Icon identifiers are case-sensitive filenames.** Every `data-icon` value must use the exact project-local relative basename (`tabler-outline/award`, never `tabler-outline/Award`). Strategist records its planned bundled choices in `spec_lock.md`; Executor need not add other already-prepared project-local icons to that inventory. Custom identifiers preserve the custom file's exact case; the pipeline never silently lowercases names.
-
-**Built-in icons — Placeholder method (recommended)**:
+**Inline declarations** — Use unique IDs, XML-escape JSON and reserve the actual frame. `quick-verify` auto-expands `data-pptx-component`, `data-pptx-boolean`, `data-pptx-preset`, `data-pptx-connect`, `data-pptx-mermaid`, `data-pptx-diagram` and `data-pptx-visual-spec` in §3 order (`seal` needs a registered component; `data-pptx-connect` binds two existing targets such as `stage` and `next-box`). Formula and `data-icon` elements resolve directly during export.
 
 ```xml
-<!-- chunk-filled (straight-line geometry, sharp corners, structured) -->
-<use data-icon="chunk-filled/home" x="100" y="200" width="48" height="48" fill="#005587"/>
-
-<!-- tabler-filled (bezier-curve forms, smooth & rounded contours) -->
-<use data-icon="tabler-filled/home" x="100" y="200" width="48" height="48" fill="#005587"/>
-
-<!-- tabler-outline (light, line-art style — screen-only decks) -->
-<use data-icon="tabler-outline/home" x="100" y="200" width="48" height="48" fill="#005587"/>
-
-<!-- phosphor-duotone (single color + 20% backplate — soft depth without solid weight) -->
-<use data-icon="phosphor-duotone/house" x="100" y="200" width="48" height="48" fill="#005587"/>
-
-<!-- simple-icons (brand logos — used alongside the deck's primary library, only for real company/product marks) -->
-<use data-icon="simple-icons/github" x="100" y="200" width="48" height="48" fill="#181717"/>
-
-<!-- tabler-outline with thin / bold stroke (stroke-style libraries only) -->
-<use data-icon="tabler-outline/home" x="100" y="200" width="48" height="48" fill="#005587" stroke-width="1.5"/>
-<use data-icon="tabler-outline/home" x="100" y="200" width="48" height="48" fill="#005587" stroke-width="3"/>
+<g id="mark" data-pptx-bounds="0 0 80 80" data-pptx-component="seal"/>
+<g id="cut" data-pptx-bounds="80 80 240 180" data-pptx-boolean='{"operation":"subtract","fill":"#2166A0","operands":[{"type":"rect","frame":[80,80,240,180]},{"type":"circle","cx":200,"cy":170,"r":60}]}'/>
+<g id="stage" data-pptx-preset="homePlate" data-pptx-frame="80 200 240 72" data-pptx-adj="adj=28%" fill="#2166A0"/>
+<g id="wire" data-pptx-connect="stage -> next-box" data-pptx-style="elbow" stroke="#2166A0" stroke-width="2" marker-end="arrow"/>
+<g id="pipe" data-pptx-mermaid="1"><metadata type="application/json">{"frame":[80,180,800,240],"code":"flowchart LR\nA --> B"}</metadata></g>
+<g id="flow" data-pptx-diagram="1"><metadata type="application/json">{"kind":"sequence","frame":[80,180,800,240],"theme":{"font_family":"Arial","title_size":24,"body_size":18,"accent":"#2166A0","bg":"#FFFFFF","text":"#112233","secondary_text":"#445566","border":"#8899AA"},"item_style":"pill","nodes":[{"id":"a","title":"Test"},{"id":"b","title":"Ship"}]}</metadata></g>
+<g id="sales" data-pptx-visual-spec="1"><metadata type="application/json">{"type":"line_chart","frame":{"x":80,"y":180,"width":800,"height":400},"categories":["Q1","Q2"],"series":[{"name":"Sales","values":[1,2]}]}</metadata></g>
+<g id="ratio" data-pptx-replace-with="formula" data-pptx-x="100" data-pptx-y="100" data-pptx-width="200" data-pptx-height="100" data-pptx-bounds="100 100 200 100"><metadata type="application/json">{"latex":"\\frac{a}{b}","display":"block","font_size":28,"color":"#112233","align":"left"}</metadata><text x="100" y="160" font-size="28" fill="#112233">a/b</text></g>
+<g id="home" data-pptx-bounds="100 200 48 48"><use data-icon="chunk-filled/home" x="100" y="200" width="48" height="48" fill="#0076A8"/></g>
 ```
 
-> ⚠️ **Color**: ALWAYS use `fill="#HEX"` on `<use data-icon="...">`. NEVER use `stroke` or `fill="none"`, even for stroke-style libraries.
->
-> **stroke-width** (stroke-style libraries only, currently `tabler-outline`): allowed values `{1.5, 2, 3}`. If `spec_lock.md icons.stroke_width` is declared, all placeholders MUST use that value deck-wide. Ignored on non-stroke libraries.
->
-> **Missing `icons.stroke_width` in an existing stroke-library lock — fixed compatibility default**: use `2`, emit one warning, and continue. New authoring must still declare the field.
->
-> Icons are auto-embedded by `finalize_svg.py` — no need to run `embed_icons.py` manually.
-
-**Project-local verification**: verify the exact prepared file before use:
-```bash
-test -f "<project_path>/icons/<lib>/<name>.svg"
-```
-
-**Missing project-local icon** → return to Strategist's preparation / `icon_sync.py` gate. Do not search the global library, select an alternative, or copy a candidate in Executor.
-
-**Hard rule — prepared assets**: Executor may freely combine project-local icons, regardless of namespace or style. It may not acquire a new icon or treat a globally resolvable file as prepared material.
+- **Charts and tables** — Use `data_visual_svg.py describe <type>` for 22 chart generators (17 native-ready and 5 measured SVG-only) and three table generators (`record_table`, `comparison_matrix`, `hierarchical_table`). Add data-coordinate `reference_lines`, `highlight_bands` and `callouts` on cartesian specs (exported natively alongside `<p:graphicFrame>`) when thresholds, target zones or inflection points carry the takeaway. Resolve specialist references with `visualization_recall.py validate` per [`executor-visualization.md`](./executor-visualization.md), read the selected template once and adapt it to the data. Keep series colors stable across plots, legends and commentary.
+- **Native replacements** — Follow [`native-data-interface.md`](./native-data-interface.md) §2 for all 22 Excel chart types and native tables. Pair custom inline payloads with matching visible SVG fallbacks and stamp SVG-first baselines as specified there. Honor `<key>=no`. Activate eligible replacements with `--native-charts-and-tables`.
+- **Math and links** — Use [`native-formula.md`](./native-formula.md) §2 for editable OMML blocks and inline `<tspan data-pptx-inline-formula="…">`. Link whole groups or individual runs with `<a href="…">` per [`native-hyperlinks.md`](./native-hyperlinks.md). Check absolute URIs and `#slide-N` jumps after reordering. Keep `dx` outside linked and formula runs.
+- **Photo framing** — Inspect the subject before cropping. For `no-crop` keep a complete `meet` placement on the slide and zoom only in an additional picture. When focus is uncertain keep the original intact. Transcribe small evidence into native text or tables. Use [`image-layout-patterns.md`](./image-layout-patterns.md) §§2, 7 for relationships and shared contours, [`image-layout-spec.md`](./image-layout-spec.md) §4 for arrays and [`svg-effects.md`](./svg-effects.md) §6.5 for nested crops and registered windows.
+- **Paint, geometry and type** — Use solid, gradient or pattern backgrounds, independent channel opacity, custom dashes, line-end markers, rotation, shadow and glow. See [`native-data-interface.md`](./native-data-interface.md) §1 for 54 patterns and [`svg-effects.md`](./svg-effects.md) for rich runs, editable bullets, gradient and picture fills, text outlines, transforms and static reuse. Check flat preview fidelity before removing native camera, reflection, bevel, soft-edge or warp effects.
+- **Offline maps** — Assess `geo_map.py` for multi-city, country or route stories even without a source map. Use `--source natural-earth --svg-out images/world_map.svg --coords-out analysis/world_coords.json` for an offline base and `geo_map.py project --coords analysis/world_coords.json --frame X,Y,W,H` for exact slide coordinates. Place native pins, arcs, leaders and labels at verified coordinates. Trace each label to its pin, use insets for clusters and keep aggregates in the key. For individually editable regions register `--fragment-out` as a component with `china-admin`, `geojson`, `gbopen` or `ne-admin`, without `--bounds`.
+- **Icons** — Use the selected icon pool for small semantic cues (never improvise crude few-stroke pictograms). Confirm bundled names via `icon_sync.py search-batch` and sync the selected pool into project `icons/`. Use case-sensitive `library/name`, explicit monochrome fill and the selected outline stroke width per [`icons/README.md`](../templates/icons/README.md). Prepared `custom/` icons can preserve original color. Export resolves project-local icons including those inside diagrams. No manual embedding pass.
+- **Continuity** — Group independent reveals separately, reserve click targets and travel bounds, and author compatible direct-root `<g id>` Morph endpoints for meaningful shared subjects through clear state changes even with motion disabled. Record partner IDs via `workflow_log.py`. Bind effects only in [`customize-animations`](../workflows/stages/customize-animations.md) per [`animations.md`](./animations.md) and validate `animations.json` with `animation_config.py validate`.
 
 ---
 
-## 5. Font Usage
+## 2. Binding, Content Fidelity & Asset Pools
 
-Typography comes from `spec_lock.md`: `<role>_family` wins; otherwise titles use `title_family`, body/support `body_family`, then legacy `font_family`. Sparse accents follow §2.1. LaTeX renders stay PNG, not `code_family`.
+Honor canvas, `Primary Language`, `Page Count`, `Required Coverage`, crop policy, prepared assets, template structure and restricted visual anchors. With `Outline Mode: planned`, preserve §IX roster, rhythm, `Audience move`, `Relationships`, `Images (binding)` and `<key>=yes`/`=no` native declarations. Adapt References freely without upstream repair. Follow `(binding)` literally, including §V layout instructions read directly from `design_spec.md` in either outline mode ([`design_spec_reference.md`](../templates/design_spec_reference.md) §3).
 
-**Default — font-family inheritance (may override where needed)**: Put the common stack on root `<svg>`; matching descendants omit it. Override at the nearest clear `<g>`, `<text>`, or `<tspan>`. Change placement, never lock selection.
+- **Content fidelity** — Preserve claims, figures, units, definitions, polarity, attribution and caveats. Never invent facts or add unrequested recommendations. In Quick Mode and unrestricted outlines, build a contiguous `01..N` arc from `sources/` covering all required material. Keep planned content on its assigned slide. Resolve `Fact ID` from `sources/*.facts.json` to human-readable attribution and visibly label `Data class: scenario` as `Scenario data`.
+- **After context compaction** — Recover the active brief and Guided specs, inspect `svg_output/` and reconcile outstanding coverage and required assets.
+- **Free asset pools**: treat `§VIII` `user` (`Existing`) photos and `icons/` synced icons as **reusable pools** — reuse strong photographs across cover, dividers, case slides, and synthesis, leave redundant `user` pool photos unused if unneeded, and honor `Images (binding)` strictly on its declared slide in `planned` mode. When `## icons` is unrestricted in `spec_lock.md`, pick one primary bundled library (`tabler-outline`, `tabler-filled`, `phosphor-duotone`, or `chunk-filled`) and sync a cohesive thematic pool via `icon_sync.py` before P01. Missing external `ai`/`web`/`Needs-Manual` files still return upstream — never substitute unapproved external assets.
+- **Typography & colors** — Honor locked `## colors` and `## typography` in `spec_lock.md`. Apply open palette and type roles consistently in the SVGs. `svg_to_pptx.py` derives the PowerPoint theme from the finished SVGs.
+- **Palette** — Define `background`, `secondary_bg`, `primary`, `accent`, `secondary_accent`, `body_text`, `secondary_text` and `divider`. Balance accent weight against each ground. Recheck contrast after crops and scrims per [`shared-standards-core.md`](./shared-standards-core.md) §6.
+- **Type roles** — Follow [`shared-standards-core.md`](./shared-standards-core.md) §4.1 for the delivery target. Set concrete `font-family` stacks, Latin first with a CJK face where needed. Use scale, color and spacing alongside PowerPoint's `normal` and `bold`. Keep structural text within ±2 px of its locked role anchor. Size display numerals freely and use lining figures for data.
 
-**Missing required field — `typography.font_family`** → stop and return to Generate Step 4 / [`strategist.md`](strategist.md) §6.2 to repair `spec_lock.md`; do not infer a stack from `design_spec.md`.
+Choose by tone and target script. Slashes separate alternatives. Check glyph coverage on the delivery target.
 
-**Hard rule**: every SVG `font-family` stack MUST resolve to target-installed/approved Latin and EA faces. PPTX writes one face per script; CSS tails affect preview only, and fonts are not embedded. Missing-face substitution is viewer-selected—not guaranteed Calibri or a later stack entry.
+| Latin / Cyrl / Grek | Heading | Body and details |
+|---|---|---|
+| Business / product | Calibri / Segoe UI | Segoe UI / Calibri |
+| Swiss minimal / technology | Arial / Segoe UI | Arial / Segoe UI, Consolas for code |
+| Editorial / magazine | Cambria / Georgia | Calibri / Arial, Cambria for figures |
+| Classical / humanities | Garamond / Times New Roman | Calibri |
+| Poster / brutalist | Arial Black | Georgia / Calibri, Consolas for data |
+
+- **zh-CN** — Business/data `Arial, Microsoft YaHei` or `Calibri, Microsoft YaHei` · modern design/architecture `Calibri, DengXian` · editorial headings/lining figures `Cambria, Microsoft YaHei` or `Cambria, DengXian` · engineering/code `Consolas` · literary/heritage quotes `Cambria, SimSun`, FangSong or KaiTi. For mixed Chinese headings, use bold Arial or Cambria with Microsoft YaHei. Keep Arial Black for standalone Latin words or numerals, away from regular SimHei.
+- **Modern sans → editorial/classical serif** — ja Yu Gothic / Meiryo → Yu Mincho · ko Malgun Gothic → Batang · zh-TW Microsoft JhengHei → PMingLiU (DFKai-SB for calligraphy).
+- **Other scripts** — Arab Segoe UI / Tahoma / Times New Roman · Hebr Segoe UI / Arial / David · Deva Nirmala UI / Mangal · Thai Leelawadee UI / Tahoma. For Thai, Lao, Khmer, Burmese, RTL and stacked diacritics see [`shared-standards-core.md`](./shared-standards-core.md) §6.
 
 ---
 
-## 6. Completion Routing
+## 3. Technical Contract & Checkpoints
 
-After every SVG page passes the final quality check, load
-[`executor-notes.md`](./executor-notes.md) and complete its notes contract only
-when the effective Speaker Notes outcome in `design_spec.md §I` is enabled.
-When disabled, proceed directly to the route's conditional motion handling and
-Step 7.
-
-## 7. Next Steps After Completion
-
-> **Auto-continuation**: After Visual Construction Phase and any enabled Logic Construction Phase are complete, the Executor proceeds directly to the post-processing pipeline.
-
-**Post-processing & Export**: Follow [`generate-pptx.md`](../workflows/generate-pptx.md)
-Step 7. That workflow owns the serial commands, gates, success criteria, and
-published artifacts; [`svg-pipeline.md`](../scripts/docs/svg-pipeline.md) owns
-tool-specific flags and behavior.
-
-`svg_final/` may be opened directly or manually inserted into PowerPoint as an SVG picture. It is not a second PPTX route. Use `-s final` only for converter diagnostics; release exports use the default `svg_output/` source. Manual Convert-to-Shape behavior is unsupported.
+- **Page source** — Edit `svg_output/` per [`shared-standards-core.md`](./shared-standards-core.md) §4.0. Keep page IDs, visible geometry and playback groups together. Never edit regenerated previews.
+- **Local assets** — On-demand `image_treat.py` derivatives and `geo_map.py` basemaps follow [`plan-core.md`](./plan-core.md) §5.1, including during post-preview polish. Preserve originals and provenance. Never use `--crop-aspect` on `no-crop` sources.
+- **Expansion order** — `quick-verify` runs only needed expanders automatically. Before an earlier consumer needs materialized geometry (P05 checker, preview, chart verification or motion targeting), run each pending `python3 "${SKILL_DIR}/scripts/<tool>.py" expand "<project_path>"` once in this order. `svg_components` → `shape_boolean_svg` → `preset_shape_svg` → `mermaid_to_svg` → `diagram_fragment_svg` → `data_visual_svg`.
+- **Revisions** — When a revision shifts visual style, aesthetic register, or layout constraints, re-run `composition_recall.py` per [`visual-intent.md`](./visual-intent.md) §2 before redrawing pages. Edit the affected SVG in place. Preserve unchanged geometry, curvature and relationships the user did not ask to alter (e.g. upgrade thin curved arrows to native curved/circular block arrows rather than straightening them). Regenerate a changed native atom or replace its group with a revised declaration and expand it. For an opt-in Python page, edit its owning function and rebuild only that page. Trusted expanders and controlled `update_spec.py` edits refresh matching hashes in `validation/svg_slide_hashes.json`. Reconcile external edits before rebuilding and exclude hand-finished pages from regeneration. Treat every user-named visual revision page as flagged during the pre-publish preview check.
+- **Gates** — Follow the active route’s early check and final `quick-verify`. Review reported issues, typography (including `readability_body_small_text` warnings) and wrapping. Check page numbers and credits against captions at the slide edges. Consolidate repairs and re-verify once. Never `cat` a passing report.
+- **Composition review** — At either gate, glance at `[CARRIERS]` framing when available. As the viewing task changes, does anything change besides the subject or crop? Can viewers locate the evidence for the claim? Counts are informational, with no warnings or quotas.
+- **Audience review** — In the same inspection, hide the cover mentally. Can viewers see the decisive contrast or follow the mechanism? Check the ending against the opening and later use. Trace dates, status qualifiers, units, measurement endpoints and legend colors to their evidence. Keep case IDs stable across reordered views. Repair concrete misses (wrong emphasis, lost or crude unrecognized subject per §1.3, visually thin or repetitive open-design pages, label collisions, unclear attribution or unsupported visual implication) within the existing pass. Preserve reference-only and 1:1 boundaries.

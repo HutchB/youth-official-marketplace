@@ -4,6 +4,7 @@ Handles:
 - <a:solidFill>     -> fill="#XXXXXX" (+ fill-opacity)
 - <a:noFill/>       -> fill="none"
 - <a:gradFill>      -> linearGradient/radialGradient in <defs>, fill="url(#id)"
+- <a:pattFill>      -> named pattern in <defs>, fill="url(#id)"
 - <a:blipFill>      -> handled by pic_to_svg (this module short-circuits)
 
 Returned FillResult is a struct of attribute dict + optional <defs> XML so the
@@ -18,6 +19,9 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from xml.etree import ElementTree as ET
 
+from pptx_gradients import native_gradient_metadata
+from pptx_patterns import OOXML_PATTERN_PRESETS, pattern_tile
+
 from .color_resolver import (
     COLOR_TAGS,
     ColorPalette,
@@ -30,6 +34,7 @@ from .emu_units import (
     ANGLE_UNIT,
     NS,
     PERCENT_UNIT,
+    emu_attr_to_px,
     fmt_num,
     format_ooxml_alpha,
     format_ooxml_unit_ratio,
@@ -43,6 +48,7 @@ _OOXML_PERCENT_LITERAL_RE = re.compile(
 _OOXML_FULL_CIRCLE = 360 * ANGLE_UNIT
 _OOXML_PERCENTAGE_MIN = Decimal(-(2**31)) / Decimal(PERCENT_UNIT)
 _OOXML_PERCENTAGE_MAX = Decimal(2**31 - 1) / Decimal(PERCENT_UNIT)
+_SVG_RADIAL_FOCUS_TOLERANCE = Decimal(1) / Decimal(PERCENT_UNIT)
 _DRAWINGML_FILL_NAMES = (
     "noFill",
     "solidFill",
@@ -80,6 +86,8 @@ def resolve_fill(
     id_prefix: str = "g",
     id_seq: list[int] | None = None,
     placeholder_hex: str | None = None,
+    group_fill: FillResult | None = None,
+    gradient_size: tuple[float, float] | None = None,
 ) -> FillResult:
     """Inspect <p:spPr>'s fill children and emit an SVG fill descriptor.
 
@@ -89,6 +97,7 @@ def resolve_fill(
         id_prefix: prefix for generated gradient IDs.
         id_seq: external counter (single-element list) so callers can share
             unique gradient IDs across the whole slide.
+        gradient_size: local frame width and height after group scaling.
 
     Returns:
         FillResult. If no recognized fill is found, result.attrs is empty —
@@ -101,7 +110,6 @@ def resolve_fill(
     handlers = {
         "noFill": _resolve_no_fill,
         "solidFill": _resolve_solid_fill,
-        "gradFill": _resolve_grad_fill,
         "blipFill": _resolve_blip_fill,
         "pattFill": _resolve_patt_fill,
     }
@@ -123,7 +131,19 @@ def resolve_fill(
         fill_elem, fill_name = fill_children[0]
 
     if fill_name == "grpFill":
-        raise ValueError("Unsupported DrawingML fill: grpFill")
+        if group_fill is None:
+            raise ValueError(
+                "DrawingML grpFill requires a resolved ancestor group fill"
+            )
+        return FillResult(attrs=dict(group_fill.attrs))
+    if fill_name == "gradFill":
+        if gradient_size is None:
+            extent = sp_pr.find("a:xfrm/a:ext", NS)
+            if extent is not None:
+                gradient_size = (emu_attr_to_px(extent, "cx"), emu_attr_to_px(extent, "cy"))
+        return _resolve_grad_fill(
+            fill_elem, palette, id_prefix, id_seq, placeholder_hex, gradient_size,
+        )
     return handlers[fill_name](
         fill_elem,
         palette,
@@ -172,13 +192,19 @@ def _resolve_solid_fill(elem: ET.Element, palette: ColorPalette | None,
     return FillResult(attrs=attrs)
 
 
-def _resolve_grad_fill(elem: ET.Element, palette: ColorPalette | None,
-                       prefix: str, seq, placeholder_hex: str | None) -> FillResult:
+def _resolve_grad_fill(
+    elem: ET.Element,
+    palette: ColorPalette | None,
+    prefix: str,
+    seq: list[int] | None,
+    placeholder_hex: str | None,
+    gradient_size: tuple[float, float] | None,
+) -> FillResult:
     """Convert <a:gradFill> to an SVG linearGradient or radialGradient."""
     _validate_gradient_attributes(elem)
-    _validate_gradient_rotation(elem)
+    _validate_gradient_rotation(elem, palette)
     _validate_gradient_flip(elem)
-    _validate_gradient_tile_rect(elem)
+    _validate_or_normalize_gradient_tile_rect(elem, palette)
     if seq is None:
         seq = [0]
     seq[0] += 1
@@ -247,24 +273,60 @@ def _resolve_grad_fill(elem: ET.Element, palette: ColorPalette | None,
         # ang is 1/60000 deg. 0° = horizontal left-to-right.
         _validate_linear_gradient_structure(lin)
         angle = _linear_gradient_angle(lin)
-        _validate_linear_gradient_scaling(lin, angle)
-        angle_deg = angle / ANGLE_UNIT
-        x1, y1, x2, y2 = _angle_to_unit_endpoints(angle_deg)
+        size = _unscaled_gradient_size(lin, angle, gradient_size, palette)
+        x1, y1, x2, y2 = _angle_to_unit_endpoints(angle / ANGLE_UNIT, size)
+        # Thin frames amplify coordinate rounding when recovering a physical angle.
+        precision = 12 if size else 4
         defs_xml = (
             f'<linearGradient id="{grad_id}" '
-            f'x1="{fmt_num(x1, 4)}" y1="{fmt_num(y1, 4)}" '
-            f'x2="{fmt_num(x2, 4)}" y2="{fmt_num(y2, 4)}">'
+            f'x1="{fmt_num(x1, precision)}" y1="{fmt_num(y1, precision)}" '
+            f'x2="{fmt_num(x2, precision)}" y2="{fmt_num(y2, precision)}">'
             + "".join(stops_xml)
             + "</linearGradient>"
         )
     elif rad is not None:
         _validate_path_gradient_structure(rad)
         _validate_path_gradient_type(rad)
-        _validate_path_gradient_focus(rad)
+        focus = _validate_path_gradient_focus(rad)
+        focus_attrs = ""
+        if focus is not None:
+            focus_x = focus["l"]
+            focus_y = focus["t"]
+            point_focus = (
+                focus_x + focus["r"] == Decimal(1)
+                and focus_y + focus["b"] == Decimal(1)
+                and Decimal(0) <= focus_x <= Decimal(1)
+                and Decimal(0) <= focus_y <= Decimal(1)
+                and (
+                    (focus_x - Decimal("0.5")) ** 2
+                    + (focus_y - Decimal("0.5")) ** 2
+                    <= Decimal("0.25") + _SVG_RADIAL_FOCUS_TOLERANCE
+                )
+            )
+            if (
+                point_focus
+                and (
+                    focus_x != Decimal("0.5")
+                    or focus_y != Decimal("0.5")
+                )
+            ):
+                focus_attrs = (
+                    f' fx="{format_ooxml_unit_ratio(float(focus_x))}"'
+                    f' fy="{format_ooxml_unit_ratio(float(focus_y))}"'
+                )
+            elif not point_focus and palette is not None:
+                palette._diagnose(
+                    "path-gradient-focus-normalized",
+                    "DrawingML path gradient focus is not one point within "
+                    "the canonical SVG radial circle",
+                    "center the radial gradient while preserving its stops",
+                )
         # Treat as radial regardless of path="circle" / "rect" / "shape" — SVG
-        # only has circle/ellipse, and path="circle" maps to fillToRect=center.
+        # only has circle/ellipse. Point-style fillToRect retains its focus;
+        # the outer center and radius remain normalized.
         defs_xml = (
-            f'<radialGradient id="{grad_id}" cx="0.5" cy="0.5" r="0.5">'
+            f'<radialGradient id="{grad_id}" cx="0.5" cy="0.5" '
+            f'r="0.5"{focus_attrs}>'
             + "".join(stops_xml)
             + "</radialGradient>"
         )
@@ -276,10 +338,21 @@ def _resolve_grad_fill(elem: ET.Element, palette: ColorPalette | None,
             + "</linearGradient>"
         )
 
+    defs_xml = _attach_native_gradient_metadata(defs_xml, elem)
     return FillResult(
         attrs={"fill": f"url(#{grad_id})"},
         defs=[defs_xml],
     )
+
+
+def _attach_native_gradient_metadata(
+    svg_gradient_xml: str,
+    grad_fill: ET.Element,
+) -> str:
+    """Bind the normalized SVG preview to its exact source gradFill."""
+    preview = ET.fromstring(svg_gradient_xml)
+    preview.attrib.update(native_gradient_metadata(grad_fill, preview))
+    return ET.tostring(preview, encoding="unicode")
 
 
 def _gradient_stop_position(gs: ET.Element) -> float:
@@ -363,35 +436,55 @@ def _validate_linear_gradient_structure(lin: ET.Element) -> None:
         )
 
 
-def _validate_linear_gradient_scaling(
+def _unscaled_gradient_size(
     lin: ET.Element,
     angle: int,
-) -> None:
-    """Require a scaling mode representable by unit-box SVG geometry."""
+    size: tuple[float, float] | None,
+    palette: ColorPalette | None,
+) -> tuple[float, float] | None:
+    """Resolve the physical frame needed by an unscaled oblique gradient."""
     scaled = _parse_ooxml_boolean(
         lin.get("scaled"),
         default=False,
         label="linear gradient scaled value",
     )
-    quarter_turn = 90 * ANGLE_UNIT
-    if not scaled and angle % quarter_turn:
-        raise ValueError(
-            "Unscaled non-cardinal DrawingML linear gradients are not "
-            "representable by the normalized SVG mapping"
-        )
+    if scaled or angle % (90 * ANGLE_UNIT) == 0:
+        return None
+    if size is not None and all(math.isfinite(side) and side > 0 for side in size):
+        return size
+    message = "Unscaled non-cardinal DrawingML linear gradients require a positive frame"
+    if palette is None or palette.strict:
+        raise ValueError(message)
+    palette._diagnose(
+        "gradient-scaling-normalized",
+        message,
+        "map the angle to the normalized SVG unit box while preserving its stops",
+    )
+    return None
 
 
-def _validate_gradient_rotation(gradient: ET.Element) -> None:
-    """Require a gradient that rotates with its containing shape."""
+def _validate_gradient_rotation(
+    gradient: ET.Element,
+    palette: ColorPalette | None,
+) -> None:
+    """Normalize fixed-page gradient rotation only in tolerant import mode."""
     rotates_with_shape = _parse_ooxml_boolean(
         gradient.get("rotWithShape"),
         default=True,
         label="gradient rotWithShape value",
     )
     if not rotates_with_shape:
-        raise ValueError(
+        message = (
             "DrawingML gradients that do not rotate with their shape are "
             "not representable by the local SVG mapping"
+        )
+        if palette is None or palette.strict:
+            raise ValueError(message)
+        palette._diagnose(
+            "gradient-rotation-normalized",
+            message,
+            "render the gradient in the shape-local SVG box and preserve "
+            "the exact DrawingML gradient for unchanged round-trip",
         )
 
 
@@ -438,8 +531,11 @@ def _validate_gradient_flip(gradient: ET.Element) -> None:
         raise ValueError(f"Unsupported DrawingML gradient flip: {flip!r}")
 
 
-def _validate_gradient_tile_rect(gradient: ET.Element) -> None:
-    """Accept only the full-area gradient tile rectangle."""
+def _validate_or_normalize_gradient_tile_rect(
+    gradient: ET.Element,
+    palette: ColorPalette | None,
+) -> None:
+    """Ignore a cropped gradient tile only in tolerant import mode."""
     tile_rects = gradient.findall("a:tileRect", NS)
     if len(tile_rects) > 1:
         raise ValueError(
@@ -453,24 +549,40 @@ def _validate_gradient_tile_rect(gradient: ET.Element) -> None:
     )
     for value in values.values():
         if value != 0:
-            raise ValueError(
+            message = (
                 "Non-zero DrawingML gradient tileRect is not representable "
                 "by the project SVG gradient mapping"
             )
+            if palette is None or palette.strict:
+                raise ValueError(message)
+            palette._diagnose(
+                "gradient-tile-rect-normalized",
+                message,
+                "use the full object bounding box while preserving the "
+                "gradient stops and direction",
+            )
+            return
 
 
-def _validate_path_gradient_focus(path: ET.Element) -> None:
-    """Validate the focus rectangle normalized by the radial approximation."""
+def _validate_path_gradient_focus(
+    path: ET.Element,
+) -> dict[str, Decimal] | None:
+    """Validate and return one path-gradient focus rectangle."""
     focus_rects = path.findall("a:fillToRect", NS)
     if len(focus_rects) > 1:
         raise ValueError(
             "DrawingML path gradient must contain at most one fillToRect"
         )
-    if focus_rects:
-        _relative_rect_values(
-            focus_rects[0],
-            label="path gradient fillToRect",
-        )
+    if not focus_rects:
+        return None
+    values = _relative_rect_values(
+        focus_rects[0],
+        label="path gradient fillToRect",
+    )
+    return {
+        edge: values.get(edge, Decimal(0))
+        for edge in ("l", "t", "r", "b")
+    }
 
 
 def _relative_rect_values(
@@ -573,168 +685,26 @@ def _resolve_patt_fill(elem: ET.Element, palette: ColorPalette | None,
         return FillResult.inherit()
 
     prst = elem.attrib.get("prst", "")
-    geom = _pattern_foreground(prst, fg_hex, fg_alpha)
-    if geom is None:
+    if prst not in OOXML_PATTERN_PRESETS:
         # Unsupported preset → degrade to solid fg color so the shape at
         # least carries the right tone. Round-trip will lose the texture.
         attrs: dict[str, str] = {"fill": fg_hex}
         if fg_alpha < 1.0:
             attrs["fill-opacity"] = format_ooxml_alpha(fg_alpha)
         return FillResult(attrs=attrs)
-    tile_w, tile_h, fg_svg = geom
 
     if seq is None:
         seq = [0]
     seq[0] += 1
     pattern_id = f"{prefix}patt{seq[0]}"
-    bg_rect = ""
+    tile = pattern_tile(pattern_id, prst, fg_hex, bg_hex, fg_opacity=fg_alpha, bg_opacity=bg_alpha)
+    tile.set("data-pptx-fg", fg_hex)
     if bg_hex is not None:
-        bg_opacity = (
-            f' fill-opacity="{format_ooxml_alpha(bg_alpha)}"'
-            if bg_alpha < 1.0 else ""
-        )
-        bg_rect = (
-            f'<rect width="{tile_w}" height="{tile_h}" '
-            f'fill="{bg_hex}"{bg_opacity}/>'
-        )
-    # Tag with data attributes so the reverse exporter can rebuild <a:pattFill>
-    # faithfully (preset + fg/bg colors) instead of inferring from path geometry.
-    bg_attr = f' data-pptx-bg="{bg_hex}"' if bg_hex is not None else ""
-    pattern_xml = (
-        f'<pattern id="{pattern_id}" patternUnits="userSpaceOnUse" '
-        f'width="{tile_w}" height="{tile_h}" '
-        f'data-pptx-pattern="{prst}" data-pptx-fg="{fg_hex}"{bg_attr}>'
-        f'{bg_rect}{fg_svg}</pattern>'
-    )
+        tile.set("data-pptx-bg", bg_hex)
     return FillResult(
         attrs={"fill": f"url(#{pattern_id})"},
-        defs=[pattern_xml],
+        defs=[ET.tostring(tile, encoding="unicode")],
     )
-
-
-# ---------------------------------------------------------------------------
-# Per-preset SVG geometry for <a:pattFill prst="...">
-#
-# Each handler returns (tile_w, tile_h, foreground_svg). The caller wraps with
-# the background rect + <pattern> element. None means "unsupported preset" and
-# the caller degrades to a solid fg color.
-# ---------------------------------------------------------------------------
-
-def _pattern_foreground(prst: str, fg: str,
-                        fg_alpha: float) -> tuple[int, int, str] | None:
-    stroke_op = (
-        f' stroke-opacity="{format_ooxml_alpha(fg_alpha)}"'
-        if fg_alpha < 1.0 else ""
-    )
-    fill_op = (
-        f' fill-opacity="{format_ooxml_alpha(fg_alpha)}"'
-        if fg_alpha < 1.0 else ""
-    )
-
-    # Diagonal stripes — tile size and stroke width pick the visual weight.
-    diag = {
-        "ltUpDiag":   (8,  1.0, "up", False),
-        "dkUpDiag":   (8,  2.0, "up", False),
-        "wdUpDiag":   (16, 1.0, "up", False),
-        "dashUpDiag": (8,  1.0, "up", True),
-        "ltDnDiag":   (8,  1.0, "dn", False),
-        "dkDnDiag":   (8,  2.0, "dn", False),
-        "wdDnDiag":   (16, 1.0, "dn", False),
-        "dashDnDiag": (8,  1.0, "dn", True),
-    }
-    if prst in diag:
-        tile, sw, direction, dashed = diag[prst]
-        dash = ' stroke-dasharray="3 2"' if dashed else ""
-        if direction == "up":
-            d = f"M -2 {tile} L {tile} -2 M 0 {tile + 2} L {tile + 2} 0"
-        else:
-            d = f"M -2 0 L {tile} {tile + 2} M 0 -2 L {tile + 2} {tile}"
-        return tile, tile, (
-            f'<path d="{d}" stroke="{fg}"{stroke_op} '
-            f'stroke-width="{fmt_num(sw)}" fill="none"{dash}/>'
-        )
-
-    # Horizontal / vertical lines.
-    line_specs = {
-        "horz":     ("h", 8, 1.0, False),
-        "ltHorz":   ("h", 8, 0.5, False),
-        "dkHorz":   ("h", 8, 2.0, False),
-        "narHorz":  ("h", 4, 1.0, False),
-        "dashHorz": ("h", 8, 1.0, True),
-        "vert":     ("v", 8, 1.0, False),
-        "ltVert":   ("v", 8, 0.5, False),
-        "dkVert":   ("v", 8, 2.0, False),
-        "narVert":  ("v", 4, 1.0, False),
-        "dashVert": ("v", 8, 1.0, True),
-    }
-    if prst in line_specs:
-        axis, tile, sw, dashed = line_specs[prst]
-        dash = ' stroke-dasharray="3 2"' if dashed else ""
-        mid = tile / 2.0
-        if axis == "h":
-            line = (
-                f'<line x1="0" y1="{fmt_num(mid)}" '
-                f'x2="{tile}" y2="{fmt_num(mid)}"'
-            )
-        else:
-            line = (
-                f'<line x1="{fmt_num(mid)}" y1="0" '
-                f'x2="{fmt_num(mid)}" y2="{tile}"'
-            )
-        return tile, tile, (
-            f'{line} stroke="{fg}"{stroke_op} '
-            f'stroke-width="{fmt_num(sw)}"{dash}/>'
-        )
-
-    # Grids / crosses.
-    if prst == "cross":
-        return 8, 8, (
-            f'<line x1="0" y1="4" x2="8" y2="4" stroke="{fg}"{stroke_op} stroke-width="1"/>'
-            f'<line x1="4" y1="0" x2="4" y2="8" stroke="{fg}"{stroke_op} stroke-width="1"/>'
-        )
-    if prst == "diagCross":
-        d = (
-            "M -2 8 L 8 -2 M 0 10 L 10 0 "
-            "M -2 0 L 8 10 M 0 -2 L 10 8"
-        )
-        return 8, 8, (
-            f'<path d="{d}" stroke="{fg}"{stroke_op} stroke-width="1" fill="none"/>'
-        )
-    if prst in ("smGrid", "lgGrid"):
-        tile = 4 if prst == "smGrid" else 16
-        # Lines along top + left edges; tiles together produce a uniform grid.
-        return tile, tile, (
-            f'<path d="M 0 0 L {tile} 0 M 0 0 L 0 {tile}" '
-            f'stroke="{fg}"{stroke_op} stroke-width="0.5" fill="none"/>'
-        )
-    if prst == "dotGrid":
-        # Dots at corners → tiling yields a uniform dot grid.
-        return 8, 8, (
-            f'<circle cx="0" cy="0" r="1" fill="{fg}"{fill_op}/>'
-        )
-    if prst == "dotDmnd":
-        return 8, 8, (
-            f'<circle cx="0" cy="0" r="1" fill="{fg}"{fill_op}/>'
-            f'<circle cx="4" cy="4" r="1" fill="{fg}"{fill_op}/>'
-        )
-
-    # Percentage shading — single centered dot whose area matches the target
-    # density. Approximates PowerPoint's stipple without per-tile artwork.
-    if prst.startswith("pct"):
-        try:
-            pct = float(prst[3:])
-        except ValueError:
-            return None
-        pct = max(0.0, min(pct, 100.0))
-        tile = 8
-        radius = math.sqrt(pct / 100.0 * tile * tile / math.pi)
-        radius = max(0.3, min(radius, tile / 2.0))
-        return tile, tile, (
-            f'<circle cx="{tile / 2}" cy="{tile / 2}" '
-            f'r="{fmt_num(radius, 3)}" fill="{fg}"{fill_op}/>'
-        )
-
-    return None
 
 
 def _hex_distance(a: str, b: str) -> float:
@@ -751,7 +721,10 @@ def _hex_distance(a: str, b: str) -> float:
 # Geometry helpers
 # ---------------------------------------------------------------------------
 
-def _angle_to_unit_endpoints(angle_deg: float) -> tuple[float, float, float, float]:
+def _angle_to_unit_endpoints(
+    angle_deg: float,
+    size: tuple[float, float] | None = None,
+) -> tuple[float, float, float, float]:
     """Convert a DrawingML linear gradient angle to SVG x1/y1/x2/y2 in unit box.
 
     DrawingML 0° = horizontal pointing right; angle is clockwise.
@@ -760,6 +733,12 @@ def _angle_to_unit_endpoints(angle_deg: float) -> tuple[float, float, float, flo
     rad = math.radians(angle_deg % 360)
     cos_a = math.cos(rad)
     sin_a = math.sin(rad)
+    if size is not None:
+        # At unit-box point (u, v) the physical color ramp varies as
+        # w*u*cos(angle) + h*v*sin(angle). Project its normal into that box.
+        dx, dy = size[0] * cos_a, size[1] * sin_a
+        length = math.hypot(dx, dy)
+        cos_a, sin_a = dx / length, dy / length
     # Center of unit box
     cx, cy = 0.5, 0.5
     # Half-extent in the direction of the angle vector.

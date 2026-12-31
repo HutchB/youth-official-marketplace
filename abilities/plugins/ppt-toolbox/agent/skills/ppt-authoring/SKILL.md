@@ -1,11 +1,11 @@
 ---
 name: ppt-authoring
-description: Low-level python-pptx / OOXML helper toolbox (ppt_reader, ppt_lib, ppt_run + ppt-master shared ppt_doctor, ppt_unpack, ppt_pack, ppt_render). Do NOT use this to create a new presentation or deck — the ppt-master skill is the only default pipeline (browser confirmation page → SVG slides → live preview → export). Use this only for scripted edits to an existing .pptx, after ppt-master explicitly delegates an export/raw-script step, or when the user explicitly asks for raw python-pptx/OOXML tooling. Shared native helpers (doctor, unpack/pack, render) live in ppt-master/scripts; animation, transition and delivery validation live in ppt-master (pptx_motion_patch.py, pptx_delivery_check.py).
+description: Low-level python-pptx / OOXML helper toolbox (ppt_reader, ppt_lib, ppt_run + ppt-master shared ppt_doctor, ppt_unpack, ppt_pack, ppt_render). Do NOT use this to create a new presentation or deck — the ppt-master skill is the only default pipeline (autonomous design plan → SVG slides → live preview → export; optional browser design review is opt-in). Use this only for scripted edits to an existing .pptx, after ppt-master explicitly delegates an export/raw-script step, or when the user explicitly asks for raw python-pptx/OOXML tooling. Shared native helpers (doctor, unpack/pack, render) live in ppt-master/scripts; animation, transition and delivery validation live in ppt-master (pptx_motion_patch.py, pptx_delivery_check.py).
 ---
 
 # PPT Toolkit
 
-> **Default route notice**: to create a new presentation ("做一份 PPT"), use the `ppt-master` skill — it runs the required browser confirmation page, SVG authoring, live preview and export. This skill is only the hidden low-level helper layer used after `ppt-master` explicitly delegates a step or when the user explicitly asks for raw python-pptx/OOXML tooling; it must not bypass `ppt-master`'s confirmation and preview gates.
+> **Default route notice**: to create a new presentation ("做一份 PPT"), use the `ppt-master` skill — it runs the default autonomous pipeline (recommended design decisions, SVG authoring, live preview and export; the browser confirmation page is opt-in only on explicit user request). This skill is only the hidden low-level helper layer used after `ppt-master` explicitly delegates a step or when the user explicitly asks for raw python-pptx/OOXML tooling; it must not bypass `ppt-master`'s design and preview gates.
 
 一个可运行的 PowerPoint 底层工具链：脚本化构建/编辑用 `python-pptx`，零损失编辑走 OOXML，
 渲染 PNG 自查视觉效果。不要凭记忆写不熟悉的 API；先跑 doctor，再按任务路由读一份 reference。

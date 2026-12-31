@@ -8,8 +8,26 @@ import shutil
 import subprocess
 import sys
 
-REQUIRED = ("pptx", "lxml", "PIL")
-PIP_PACKAGES = {"pptx": "python-pptx", "lxml": "lxml", "PIL": "Pillow"}
+REQUIRED = (
+    "pptx",
+    "lxml",
+    "PIL",
+    "yaml",
+    "xlsxwriter",
+    "pathops",
+    "uharfbuzz",
+    "numpy",
+)
+PIP_PACKAGES = {
+    "pptx": "python-pptx>=0.6.21",
+    "lxml": "lxml",
+    "PIL": "Pillow>=9.0.0",
+    "yaml": "PyYAML>=6.0",
+    "xlsxwriter": "XlsxWriter>=3.0.0",
+    "pathops": "skia-pathops>=0.9.2",
+    "uharfbuzz": "uharfbuzz>=0.50.0",
+    "numpy": "numpy>=1.20.0",
+}
 
 
 def module_version(name: str):
@@ -94,7 +112,7 @@ def main() -> int:
             packages = " ".join(PIP_PACKAGES[name] for name in missing)
             print(f"\n缺少依赖。安装：python3 -m pip install {packages}")
             print('或运行：python3 "$SKILL_DIR/scripts/ppt_doctor.py" --install')
-            print("渲染验收为可选；仅创建/编辑只需 python-pptx + lxml。")
+            print("渲染验收为可选；创建/编辑需要 python-pptx、lxml、Pillow 及上游核心依赖（PyYAML、XlsxWriter、skia-pathops、uharfbuzz、numpy）。")
         else:
             print("READY")
     return 0 if report["ready"] else 1

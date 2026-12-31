@@ -16,6 +16,8 @@ export interface ConfirmWaitOptions {
 
 export interface ConfirmWaitOutcome {
 	status: "confirmed" | "timeout";
+	/** The awaited stage completed the final confirmation (upstream v8 two-stage contract). */
+	final?: true;
 }
 
 /**
@@ -50,6 +52,8 @@ export function confirmResultMatchesStage(text: string | undefined, stage: Confi
 	if (!result) return false;
 	if (stage === "final") return result.stage === "final" && result.status === "confirmed";
 	if (stage === "stage1") return result.stage === "stage1" && result.status === "stage1-confirmed";
+	// Upstream v8 uses two confirmation stages: Stage 2 submits the final result directly.
+	if (result.stage === "final" && result.status === "confirmed") return true;
 	return result.stage === "stage2" && result.status === "stage2-confirmed";
 }
 
@@ -82,7 +86,11 @@ export async function waitForPptConfirmStage(
 
 	while (true) {
 		const text = await readResultText(fs, resultPath);
-		if (confirmResultMatchesStage(text, stage)) return { status: "confirmed" };
+		if (confirmResultMatchesStage(text, stage)) {
+			const result = parseResultStatus(text);
+			const final = stage === "final" || (result?.stage === "final" && result.status === "confirmed");
+			return final ? { status: "confirmed", final: true } : { status: "confirmed" };
+		}
 		const remaining = deadline - now();
 		if (remaining <= 0) return { status: "timeout" };
 		await sleep(Math.min(pollIntervalMs, remaining));

@@ -1018,7 +1018,7 @@
       "slug": "ppt-toolbox",
       "name": "PPT Toolkit",
       "description": "Create editable PowerPoint presentations (.pptx) in one continuous pass with the PPT Master pipeline — the agent adopts a recommended design, authors SVG slides, opens a live browser preview and exports the deck; an optional browser design review and workspace view are included too.",
-      "version": "0.4.14",
+      "version": "0.4.15",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",

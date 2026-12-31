@@ -17,7 +17,7 @@ SCQA opening, pyramid body:
 | Question | the implicit question to resolve | transition |
 | Answer | the recommendation, developed through structured evidence; use MECE when the source supports it | body pages |
 
-**Assertion titles** — write the finding, not the topic:
+**Assertion titles** — state the finding plainly, not the topic (prefer direct statements over forced contrast slogans):
 
 | Weak (topic) | Strong (assertion) |
 |---|---|
@@ -38,7 +38,7 @@ SCQA opening, pyramid body:
 - Decomposition pages (driver tree / MECE breakdown / 2×2 matrix) carry the analytical load.
 - Source attribution on every data page.
 
-> Page structure is a tendency, not a coordinate template. Card / tree / chart / KPI geometry lives in [`templates/charts/`](../../templates/charts/) — adapt those skeletons, do not reinvent. This mode decides *what argument each page makes*, not pixel positions.
+> Page structure is a tendency, not a coordinate template. Compose qualitative card/tree/KPI/2×2 topology at runtime through [`executor-structure.md`](../executor-structure.md); value-driven charts and cell grids may use their catalogs. This mode decides *what argument each page makes*, not pixel positions.
 
 ---
 
@@ -51,8 +51,8 @@ Conclusion-driven: open each page's notes with the takeaway, then support it wit
 ## 4. Page skeleton example
 
 ```
-Title:    "Retention, not acquisition, now drives growth"   ← the conclusion
-Takeaway: one line — "CAC up 40% YoY, yet repurchase lifted 60% of revenue growth"
+Title:    "Repeat purchases drove 60% of revenue growth"   ← the conclusion
+Takeaway: one line — "CAC rose 40% YoY as existing customers led revenue gains"
 Body:     supporting arguments with contextualized data
 Footer:   Source: … | page #
 ```

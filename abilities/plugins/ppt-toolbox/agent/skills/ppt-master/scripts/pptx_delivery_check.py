@@ -3,16 +3,19 @@
 PPT Master - PPTX Delivery Check
 
 Inspect a finished PPTX without modifying it and report package integrity,
-delivery portability, media footprint, hidden slides, and motion presence.
+delivery portability, media footprint, hidden slides, motion and native charts.
+Optionally compare rendered PDF text and ODP motion. See scripts/docs/svg-pipeline.md.
 
 Usage:
-    python3 scripts/pptx_delivery_check.py <presentation.pptx>
+    python3 scripts/pptx_delivery_check.py <presentation.pptx> [--json] [--pdf render.pdf] [--odp render.odp]
+        [--source-report export.report.json] [--receipt-out receipt.json]
 
 Examples:
     python3 scripts/pptx_delivery_check.py projects/demo/exports/demo.pptx
 
 Dependencies:
     Same repository dependencies as beautify_identity.py and svg_to_pptx.py.
+    PyMuPDF is optional for --pdf.
 """
 
 from __future__ import annotations
@@ -25,6 +28,7 @@ import sys
 import tempfile
 import unicodedata
 import zipfile
+import zlib
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 from xml.etree import ElementTree as ET
@@ -38,39 +42,53 @@ from console_encoding import configure_utf8_stdio  # noqa: E402
 configure_utf8_stdio()
 
 from beautify_identity import extract_identity  # noqa: E402
+from delivery_artifacts import file_sha256, utc_timestamp, write_atomic_json  # noqa: E402
+from pptx_delivery import compact_report, issue as _issue  # noqa: E402
+from pptx_delivery.odp import check_odp  # noqa: E402
+from pptx_delivery.parts import relationship_inventory, xml_and_font_inventory  # noqa: E402
+from pptx_delivery.pdf import check_pdf  # noqa: E402
+from pptx_delivery.slides import slide_typography  # noqa: E402
+from pptx_ooxml.ooxml import NS, XLSX_CONTENT_TYPE  # noqa: E402
+from pptx_ooxml.package import unused_slide_relationship_problems  # noqa: E402
+from pptx_ooxml.slideshow import custom_show_problems  # noqa: E402
 from pptx_opc_validation import (  # noqa: E402
     canonical_opc_part_path,
-    resolve_internal_opc_target,
     verify_internal_relationships,
 )
 from pptx_animations import (  # noqa: E402
+    _select_supported_timing_branch,
     object_animation_fingerprint,
     read_slide_animation_sequence,
     validate_pptx_animation_package,
 )
+from pptx_to_svg.color_resolver import ColorPalette  # noqa: E402
 from pptx_to_svg.ooxml_loader import (  # noqa: E402
     OoxmlPackage,
+    SlideRef,
     parse_ooxml_boolean,
 )
 from pptx_transitions import (  # noqa: E402
+    is_instant_cut_transition,
+    is_valid_extension_transition_xml,
     read_slide_transition_xml,
     validate_slide_transition_xml,
 )
 from svg_to_pptx.drawingml.utils import PPT_SAFE_FONTS  # noqa: E402
+from typography_summary import format_typography, summarize_typography  # noqa: E402
 
 
 REPORT_SCHEMA = "ppt-master.pptx-delivery-check.v1"
-PACKAGE_REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships"
 CONTENT_TYPES_NS = "http://schemas.openxmlformats.org/package/2006/content-types"
-DRAWINGML_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 PRESENTATION_NS = (
     "http://schemas.openxmlformats.org/presentationml/2006/main"
 )
-_SLIDE_PART_RE = re.compile(r"ppt/slides/slide[1-9]\d*\.xml")
-_NOTES_PART_RE = re.compile(r"ppt/notesSlides/notesSlide[1-9]\d*\.xml")
-_MASTER_PART_RE = re.compile(r"ppt/slideMasters/slideMaster[1-9]\d*\.xml")
-_LAYOUT_PART_RE = re.compile(r"ppt/slideLayouts/slideLayout[1-9]\d*\.xml")
-_MEDIA_REL_KINDS = frozenset({"audio", "image", "media", "video"})
+_PRESENTATION_PART_TYPES = {
+    key: f"application/vnd.openxmlformats-officedocument.presentationml.{kind}+xml"
+    for key, kind in (
+        ("slides", "slide"), ("notes", "notesSlide"),
+        ("masters", "slideMaster"), ("layouts", "slideLayout"),
+    )
+}
 _PPT_SAFE_FONT_ALIASES = {
     "等线": "DengXian",
     "等线 light": "DengXian Light",
@@ -84,10 +102,77 @@ _PPT_DELIVERY_SAFE_FONTS = PPT_SAFE_FONTS | frozenset(
 )
 
 
-def _issue(code: str, message: str, **details: object) -> dict[str, object]:
-    issue: dict[str, object] = {"code": code, "message": message}
-    issue.update(details)
-    return issue
+
+_SLIDE_CHILD_ORDER = {
+    "cSld": 0,
+    "clrMapOvr": 1,
+    "transition": 2,
+    "timing": 3,
+    "extLst": 4,
+}
+_SLIDE_SHAPE_TAGS = frozenset({"sp", "pic", "graphicFrame", "grpSp", "cxnSp"})
+
+
+def _slide_structure_problems(slide_xml: bytes | str) -> list[str]:
+    """Check slide root, direct-child order, cSld uniqueness, and shape ids."""
+    try:
+        root = ET.fromstring(slide_xml)
+    except ET.ParseError as exc:
+        return [f"slide XML is not parseable: {exc}"]
+    if root.tag != f"{{{PRESENTATION_NS}}}sld":
+        return [f"root element is not p:sld (found {root.tag})"]
+
+    problems: list[str] = []
+    ranks: list[int] = []
+    seen: Counter[str] = Counter()
+    for child in root:
+        local = child.tag.rsplit("}", 1)[-1]
+        seen[local] += 1
+        if local in _SLIDE_CHILD_ORDER:
+            ranks.append(_SLIDE_CHILD_ORDER[local])
+        elif local == "AlternateContent":
+            descendants = {node.tag for node in child.iter()}
+            if f"{{{PRESENTATION_NS}}}transition" in descendants:
+                ranks.append(_SLIDE_CHILD_ORDER["transition"])
+            if f"{{{PRESENTATION_NS}}}timing" in descendants:
+                ranks.append(_SLIDE_CHILD_ORDER["timing"])
+    if ranks != sorted(ranks):
+        problems.append(
+            "children are not in cSld/clrMapOvr/transition/timing/extLst order"
+        )
+    if seen["cSld"] > 1:
+        problems.append(
+            f"slide has {seen['cSld']} p:cSld elements; expected at most 1"
+        )
+
+    has_timing = any(
+        child.tag == f"{{{PRESENTATION_NS}}}timing" for child in root
+    )
+    if not has_timing:
+        sp_tree = root.find(
+            f"{{{PRESENTATION_NS}}}cSld/{{{PRESENTATION_NS}}}spTree"
+        )
+        ids: list[str] = []
+        if sp_tree is not None:
+            for child in sp_tree:
+                local = child.tag.rsplit("}", 1)[-1]
+                if local not in _SLIDE_SHAPE_TAGS:
+                    continue
+                c_nv_pr = child.find(f".//{{{PRESENTATION_NS}}}cNvPr")
+                if c_nv_pr is None:
+                    continue
+                value = c_nv_pr.get("id")
+                if value:
+                    ids.append(value)
+        duplicate_ids = sorted(
+            key for key, count in Counter(ids).items() if count > 1
+        )
+        if duplicate_ids:
+            problems.append(
+                "duplicate shape cNvPr id(s) without timing: "
+                + ", ".join(duplicate_ids)
+            )
+    return problems
 
 
 def _empty_report(path: Path) -> dict[str, object]:
@@ -111,6 +196,7 @@ def _empty_report(path: Path) -> dict[str, object]:
             "hidden_count": 0,
             "hidden": [],
         },
+        "typography": summarize_typography({}, include_unresolved=True),
         "fonts": {
             "theme": {},
             "declared": {},
@@ -135,6 +221,8 @@ def _empty_report(path: Path) -> dict[str, object]:
                 "timed_advance_slide_count": 0,
                 "carrier_slides": [],
                 "visual_effect_slides": [],
+                "extension_effect_slides": [],
+                "instant_cut_slides": [],
                 "timed_advance_slides": [],
                 "effects": {},
             },
@@ -145,6 +233,10 @@ def _empty_report(path: Path) -> dict[str, object]:
                 "timing_slides": [],
                 "object_animation_slides": [],
                 "audio_timing_slides": [],
+                "total_clicks": 0,
+                "total_targets": 0,
+                "effect_count": 0,
+                "per_slide": [],
             },
         },
         "errors": [],
@@ -283,121 +375,6 @@ def _declared_content_type_for_part(
     return defaults.get(extension)
 
 
-def _xml_and_font_inventory(
-    archive: zipfile.ZipFile,
-    part_names: set[str],
-    errors: list[dict[str, object]],
-) -> dict[str, list[dict[str, object]]]:
-    font_counts: dict[str, Counter[str]] = {
-        "latin": Counter(),
-        "ea": Counter(),
-        "cs": Counter(),
-    }
-    for part_name in sorted(
-        name
-        for name in part_names
-        if name.endswith(".xml") and name != "[Content_Types].xml"
-    ):
-        try:
-            root = ET.fromstring(archive.read(part_name))
-        except (KeyError, ET.ParseError) as exc:
-            errors.append(
-                _issue(
-                    "invalid_xml_part",
-                    f"Cannot parse XML part {part_name}: {exc}.",
-                    part=part_name,
-                )
-            )
-            continue
-        for role in font_counts:
-            for element in root.iter(
-                f"{{{DRAWINGML_NS}}}{role}"
-            ):
-                face = (element.attrib.get("typeface") or "").strip()
-                if face:
-                    font_counts[role][face] += 1
-    return {
-        role: [
-            {"value": face, "count": count}
-            for face, count in sorted(
-                counts.items(),
-                key=lambda item: (-item[1], item[0].casefold()),
-            )
-        ]
-        for role, counts in font_counts.items()
-    }
-
-
-def _relationship_kind(relationship_type: str) -> str | None:
-    kind = relationship_type.rstrip("/").rsplit("/", 1)[-1].lower()
-    return kind if kind in _MEDIA_REL_KINDS else None
-
-
-def _relationship_inventory(
-    archive: zipfile.ZipFile,
-    part_names: set[str],
-    errors: list[dict[str, object]],
-) -> tuple[
-    Counter[str],
-    dict[str, set[str]],
-    list[dict[str, object]],
-]:
-    reference_counts: Counter[str] = Counter()
-    relationship_types: dict[str, set[str]] = defaultdict(set)
-    external_counts: Counter[tuple[str, str, str]] = Counter()
-
-    for rels_name in sorted(
-        name for name in part_names if name.endswith(".rels")
-    ):
-        try:
-            root = ET.fromstring(archive.read(rels_name))
-        except (KeyError, ET.ParseError) as exc:
-            errors.append(
-                _issue(
-                    "invalid_relationship_part",
-                    f"Cannot parse relationship part {rels_name}: {exc}.",
-                    part=rels_name,
-                )
-            )
-            continue
-        for relationship in root.findall(
-            f"{{{PACKAGE_REL_NS}}}Relationship"
-        ):
-            relationship_type = (
-                relationship.attrib.get("Type") or ""
-            ).strip()
-            target = (relationship.attrib.get("Target") or "").strip()
-            target_mode = (
-                relationship.attrib.get("TargetMode") or ""
-            ).strip().lower()
-            kind = _relationship_kind(relationship_type)
-            if target_mode == "external":
-                if kind and target:
-                    external_counts[(kind, target, relationship_type)] += 1
-                continue
-            resolved = resolve_internal_opc_target(rels_name, target)
-            if resolved is None:
-                continue
-            reference_counts[resolved] += 1
-            if relationship_type:
-                relationship_types[resolved].add(relationship_type)
-
-    external = [
-        {
-            "target": target,
-            "kind": kind,
-            "relationship_type": relationship_type,
-            "bytes": None,
-            "compressed_bytes": None,
-            "reference_count": count,
-        }
-        for (kind, target, relationship_type), count in sorted(
-            external_counts.items()
-        )
-    ]
-    return reference_counts, relationship_types, external
-
-
 def _embedded_part_record(
     info: zipfile.ZipInfo,
     *,
@@ -445,6 +422,8 @@ def _archive_member_problems(
 
 
 def _relationship_problem_code(problem: str) -> str:
+    if "unreferenced relationship" in problem:
+        return "unreferenced_slide_relationship"
     if "<invalid relationships XML:" in problem:
         return "invalid_relationship_xml"
     if " -> <" in problem:
@@ -500,96 +479,86 @@ def _unsafe_font_faces(faces: list[str]) -> list[str]:
     return unsafe
 
 
-_SLIDE_CHILD_ORDER = {
-    "cSld": 0,
-    "clrMapOvr": 1,
-    "transition": 2,
-    "timing": 3,
-    "extLst": 4,
-}
-_SLIDE_SHAPE_TAGS = frozenset({"sp", "pic", "graphicFrame", "grpSp", "cxnSp"})
+def _animation_metrics(root: ET.Element, index: int) -> dict[str, int]:
+    """Count slide-local targets and clicks in just one active timing branch."""
+    if root.find("p:timing", NS) is None and root.find(".//p:timing", NS) is not None:
+        root = _select_supported_timing_branch(root)
+    targets = {node.attrib["spid"] for node in root.iterfind("p:timing//p:spTgt[@spid]", NS)}
+    clicks = len(root.findall('p:timing//p:cTn[@nodeType="clickEffect"]', NS))
+    # Count compound presets once, plus any standalone behaviors.
+    presets = root.findall("p:timing//p:cTn[@presetClass]", NS)
+    standalone = set(root.iterfind("p:timing//p:cBhvr", NS))
+    for preset in presets:
+        standalone.difference_update(preset.iterfind(".//p:cBhvr", NS))
+    effects = len(presets) + len(standalone)
+    return {"slide": index, "clicks": clicks, "targets": len(targets), "effects": effects}
 
 
-def _slide_structure_problems(slide_xml: bytes | str) -> list[str]:
-    """Check slide root, direct-child order, cSld uniqueness, and shape ids."""
-    try:
-        root = ET.fromstring(slide_xml)
-    except ET.ParseError as exc:
-        return [f"slide XML is not parseable: {exc}"]
-    if root.tag != f"{{{PRESENTATION_NS}}}sld":
-        return [f"root element is not p:sld (found {root.tag})"]
-
-    problems: list[str] = []
-    ranks: list[int] = []
-    seen: Counter[str] = Counter()
-    for child in root:
-        local = child.tag.rsplit("}", 1)[-1]
-        seen[local] += 1
-        if local in _SLIDE_CHILD_ORDER:
-            ranks.append(_SLIDE_CHILD_ORDER[local])
-        elif local == "AlternateContent":
-            descendants = {node.tag for node in child.iter()}
-            if f"{{{PRESENTATION_NS}}}transition" in descendants:
-                ranks.append(_SLIDE_CHILD_ORDER["transition"])
-            if f"{{{PRESENTATION_NS}}}timing" in descendants:
-                ranks.append(_SLIDE_CHILD_ORDER["timing"])
-    if ranks != sorted(ranks):
-        problems.append(
-            "children are not in cSld/clrMapOvr/transition/timing/extLst order"
-        )
-    if seen["cSld"] > 1:
-        problems.append(
-            f"slide has {seen['cSld']} p:cSld elements; expected at most 1"
-        )
-
-    has_timing = any(
-        child.tag == f"{{{PRESENTATION_NS}}}timing" for child in root
-    )
-    if not has_timing:
-        sp_tree = root.find(
-            f"{{{PRESENTATION_NS}}}cSld/{{{PRESENTATION_NS}}}spTree"
-        )
-        ids: list[str] = []
-        if sp_tree is not None:
-            for child in sp_tree:
-                local = child.tag.rsplit("}", 1)[-1]
-                if local not in _SLIDE_SHAPE_TAGS:
-                    continue
-                c_nv_pr = child.find(f".//{{{PRESENTATION_NS}}}cNvPr")
-                if c_nv_pr is None:
-                    continue
-                value = c_nv_pr.get("id")
-                if value:
-                    ids.append(value)
-        duplicate_ids = sorted(
-            key for key, count in Counter(ids).items() if count > 1
-        )
-        if duplicate_ids:
-            problems.append(
-                "duplicate shape cNvPr id(s) without timing: "
-                + ", ".join(duplicate_ids)
-            )
-    return problems
+def _animation_advisories(motion: dict, slide_count: int, advisories: list[dict[str, object]]) -> None:
+    animations = motion["object_animations"]
+    metrics = animations["per_slide"]
+    total_clicks = animations["total_clicks"]
+    overloaded = [row["slide"] for row in metrics if row["clicks"] > 8]
+    if overloaded or total_clicks > 2.5 * slide_count:
+        advisories.append(_issue(
+            "animation_click_overload",
+            f"{total_clicks} click effects across {slide_count} slides. "
+            "Review slides with more than 8 clicks or decks averaging over 2.5 clicks per slide.",
+            slides=overloaded or [row["slide"] for row in metrics if row["clicks"]],
+            total_clicks=total_clicks,
+        ))
+    fragmented = [row["slide"] for row in metrics if row["targets"] > 30]
+    if fragmented:
+        advisories.append(_issue(
+            "animation_target_fragmentation",
+            "More than 30 distinct animation targets on a slide. Check whether related shapes can animate together.",
+            slides=fragmented, total_targets=animations["total_targets"],
+        ))
 
 
-def _motion_and_hidden_summary(
+def _slide_palette(
+    package: OoxmlPackage,
+    slide: SlideRef,
+    cache: dict[str | None, ColorPalette | None],
+) -> ColorPalette | None:
+    master_key = slide.master.path if slide.master is not None else None
+    if master_key not in cache:
+        try:
+            theme = package.resolve_theme(slide.master) if slide.master is not None else None
+            cache[master_key] = ColorPalette(slide.master, theme, strict=False)
+        except (ValueError, LookupError, RuntimeError, ET.ParseError):
+            cache[master_key] = None
+    palette = cache[master_key]
+    if palette is None:
+        return None
+    return palette.with_clr_map_override(slide.part, fallback_part=slide.layout)
+
+
+def _slide_summary(
     path: Path,
     errors: list[dict[str, object]],
-) -> tuple[int, list[dict[str, object]], dict[str, object]]:
+    pdf_slides: list[ET.Element] | None = None,
+    pdf_palettes: list[ColorPalette | None] | None = None,
+) -> tuple[int, list[dict[str, object]], dict, dict]:
     hidden: list[dict[str, object]] = []
+    typography = {}
     transition_carriers: list[int] = []
     visual_transitions: list[int] = []
+    extension_transitions: list[int] = []
+    instant_cut_transitions: list[int] = []
     timed_advances: list[int] = []
     transition_effects: Counter[str] = Counter()
     timing_slides: list[int] = []
     object_animation_slides: list[int] = []
     audio_timing_slides: list[int] = []
+    metrics: list[dict[str, int]] = []
     slide_count = 0
 
     try:
         validate_pptx_animation_package(
             path,
             require_supported_effects=False,
+            check_sound_payloads=False,  # Preserved source media need only structural checks.
         )
     except ValueError as exc:
         errors.append(
@@ -620,8 +589,13 @@ def _motion_and_hidden_summary(
             loaded_count = package.slide_count
             inspected_count = 0
             slide_count = roster_count
+            master_palettes: dict[str | None, ColorPalette | None] = {}
             for slide in package.iter_slides():
                 inspected_count += 1
+                if pdf_slides is not None:
+                    pdf_slides.append(slide.part.xml)
+                if pdf_palettes is not None:
+                    pdf_palettes.append(_slide_palette(package, slide, master_palettes))
                 try:
                     visible = parse_ooxml_boolean(
                         slide.part.xml.attrib.get("show"),
@@ -645,6 +619,13 @@ def _motion_and_hidden_summary(
                             "part": slide.part.path,
                         }
                     )
+                else:
+                    try:
+                        typography[slide.index] = slide_typography(slide, package.presentation.xml)
+                    except (ValueError, LookupError, ArithmeticError, RuntimeError, ET.ParseError):
+                        # An unreadable style or deeply nested shape tree must not
+                        # turn optional metrics into a slide_inventory_failed finding.
+                        pass
 
                 slide_xml = package.zip.read(slide.part.path)
                 for problem in _slide_structure_problems(slide_xml):
@@ -687,8 +668,14 @@ def _motion_and_hidden_summary(
                             or "timing-only"
                         )
                         transition_effects[effect] += 1
-                    if transition.effect is not None:
+                    if transition.effect is not None or transition.fallback_effect is not None:
                         visual_transitions.append(slide.index)
+                        if (not transition_problems and transition.carrier == "alternate-content"
+                                and is_valid_extension_transition_xml(slide_xml)):
+                            extension_transitions.append(slide.index)
+                        if (not transition_problems and transition.effect == "cut"
+                                and is_instant_cut_transition(slide.part.xml)):
+                            instant_cut_transitions.append(slide.index)
                     if transition.advance_after_ms is not None:
                         timed_advances.append(slide.index)
 
@@ -715,7 +702,8 @@ def _motion_and_hidden_summary(
                     )
                     has_object_animation = False
 
-                root = ET.fromstring(slide_xml)
+                root = slide.part.xml
+                metrics.append(_animation_metrics(root, slide.index))
                 has_timing = any(
                     node.tag == f"{{{PRESENTATION_NS}}}timing"
                     for node in root
@@ -763,13 +751,15 @@ def _motion_and_hidden_summary(
             )
         )
 
-    return slide_count, hidden, {
+    motion = {
         "transitions": {
             "carrier_slide_count": len(transition_carriers),
             "visual_effect_slide_count": len(visual_transitions),
             "timed_advance_slide_count": len(timed_advances),
             "carrier_slides": transition_carriers,
             "visual_effect_slides": visual_transitions,
+            "extension_effect_slides": extension_transitions,
+            "instant_cut_slides": instant_cut_transitions,
             "timed_advance_slides": timed_advances,
             "effects": dict(sorted(transition_effects.items())),
         },
@@ -780,8 +770,13 @@ def _motion_and_hidden_summary(
             "timing_slides": timing_slides,
             "object_animation_slides": object_animation_slides,
             "audio_timing_slides": audio_timing_slides,
+            "total_clicks": sum(row["clicks"] for row in metrics),
+            "total_targets": sum(row["targets"] for row in metrics),
+            "effect_count": sum(row["effects"] for row in metrics),
+            "per_slide": metrics,
         },
     }
+    return slide_count, hidden, motion, summarize_typography(typography, include_unresolved=True)
 
 
 def _deduplicate_issues(
@@ -798,10 +793,17 @@ def _deduplicate_issues(
     return output
 
 
-def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
+def audit_pptx_delivery(
+    path: str | Path, *, pdf: str | Path | None = None, odp: str | Path | None = None,
+    source_report: str | Path | None = None,
+) -> dict[str, object]:
     """Return a JSON-safe, read-only delivery audit for one PPTX file."""
     pptx_path = Path(path).expanduser().resolve()
     report = _empty_report(pptx_path)
+    if source_report is not None:
+        from pptx_delivery.source_reconcile import reconcile_source_expectations, source_summary
+
+        report["source_reconciliation"] = source_summary()
     errors = report["errors"]
     advisories = report["advisories"]
     if not isinstance(errors, list) or not isinstance(advisories, list):
@@ -846,6 +848,10 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                 raise AssertionError("delivery report package container is invalid")
             try:
                 corrupt_member = archive.testzip()
+            except (EOFError, zlib.error) as exc:
+                package["zip_integrity"] = "failed"
+                errors.append(_issue("zip_integrity_failed", f"Cannot decompress PPTX ZIP member: {exc}."))
+                return report
             except (NotImplementedError, RuntimeError) as exc:
                 package["zip_integrity"] = "failed"
                 errors.append(
@@ -865,10 +871,7 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
             package["parts"] = {
                 "entries": len(file_infos),
                 "unique": len(part_names),
-                "slides": sum(bool(_SLIDE_PART_RE.fullmatch(name)) for name in part_names),
-                "notes": sum(bool(_NOTES_PART_RE.fullmatch(name)) for name in part_names),
-                "masters": sum(bool(_MASTER_PART_RE.fullmatch(name)) for name in part_names),
-                "layouts": sum(bool(_LAYOUT_PART_RE.fullmatch(name)) for name in part_names),
+                **dict.fromkeys(_PRESENTATION_PART_TYPES, 0),
                 "media": sum(
                     (canonical_opc_part_path(name) or "").startswith(
                         "ppt/media/"
@@ -913,6 +916,15 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                 )
 
             defaults, overrides = _content_type_maps(archive, errors)
+            content_types = {
+                name: _declared_content_type_for_part(name, defaults, overrides)
+                for name in part_names
+            }
+            declared_types = Counter(content_types.values())
+            package["parts"].update({
+                key: declared_types[content_type]
+                for key, content_type in _PRESENTATION_PART_TYPES.items()
+            })
             content_type_registry_valid = not any(
                 issue.get("code") in {
                     "missing_content_types",
@@ -924,14 +936,8 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
             if content_type_registry_valid:
                 missing_content_types = sorted(
                     name
-                    for name in part_names
-                    if name != "[Content_Types].xml"
-                    and _declared_content_type_for_part(
-                        name,
-                        defaults,
-                        overrides,
-                    )
-                    is None
+                    for name, content_type in content_types.items()
+                    if name != "[Content_Types].xml" and content_type is None
                 )
                 if missing_content_types:
                     errors.append(
@@ -944,14 +950,37 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                             parts=missing_content_types,
                         )
                     )
-            declared_fonts = _xml_and_font_inventory(
-                archive,
-                part_names,
-                errors,
+            workbook_parts = {
+                key: name for name, content_type in content_types.items()
+                if name.lower().endswith(".xlsx")
+                and content_type == XLSX_CONTENT_TYPE
+                and (key := canonical_opc_part_path(name)) is not None
+            }
+            reference_counts, relationship_types, external_media, workbooks = relationship_inventory(
+                archive, part_names, errors, workbook_parts,
             )
-            reference_counts, relationship_types, external_media = (
-                _relationship_inventory(archive, part_names, errors)
+            chart_inputs = {} if source_report is not None else None
+            declared_fonts = xml_and_font_inventory(
+                archive, content_types, errors, advisories, workbooks, chart_inputs,
             )
+            if source_report is not None and chart_inputs is not None:
+                report["source_reconciliation"] = reconcile_source_expectations(
+                    archive, source_report, charts=chart_inputs, errors=errors,
+                )
+            orphan_notes = sorted(
+                name for name in part_names
+                if _content_type_for_part(name, defaults, overrides) in {
+                    'application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml',
+                    'application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml',
+                }
+                and reference_counts.get(canonical_opc_part_path(name) or '', 0) == 0
+            )
+            if orphan_notes:
+                advisories.append(_issue(
+                    "orphan_notes_parts",
+                    "Unreferenced speaker notes parts remain in the package; remove them if no longer needed.",
+                    parts=orphan_notes,
+                ))
 
             media_infos = [
                 info_by_name[name]
@@ -1061,6 +1090,11 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                     relationship_problems = verify_internal_relationships(
                         extract_dir
                     )
+                    relationship_problems.extend(unused_slide_relationship_problems(extract_dir))
+                    for problem in custom_show_problems({
+                        name: archive.read(name) for name in archive.namelist() if name.endswith('.xml')
+                    }):
+                        errors.append(_issue("dangling_custom_show_reference", problem))
             relationships = package["relationships"]
             if not isinstance(relationships, dict):
                 raise AssertionError(
@@ -1068,12 +1102,22 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                 )
             relationships["problems"] = relationship_problems
             for problem in relationship_problems:
+                code = _relationship_problem_code(problem)
+                if code == "unreferenced_slide_relationship":
+                    # The target exists and PowerPoint ignores the entry; it
+                    # is dead weight, not a broken package.
+                    advisories.append(_issue(code, problem))
+                    continue
                 errors.append(
                     _issue(
-                        _relationship_problem_code(problem),
+                        code,
                         problem,
                     )
                 )
+    except (LookupError, ValueError) as exc:
+        # ElementTree can reject the XML declaration before raising ParseError.
+        errors.append(_issue("invalid_xml_encoding", f"Cannot decode package XML: {exc}."))
+        return report
     except zipfile.BadZipFile as exc:
         errors.append(
             _issue(
@@ -1139,10 +1183,20 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
                 )
             )
 
-    slide_count, hidden_slides, motion = _motion_and_hidden_summary(
-        pptx_path,
-        errors,
+    pdf_slides = [] if pdf is not None else None
+    pdf_palettes: list[ColorPalette | None] | None = [] if pdf is not None else None
+    slide_count, hidden_slides, motion, typography = _slide_summary(
+        pptx_path, errors, pdf_slides, pdf_palettes,
     )
+    report["typography"] = typography
+    _animation_advisories(motion, slide_count, advisories)
+    if odp is not None:
+        report["odp"] = check_odp(Path(odp).expanduser(), slide_count, motion, errors, advisories)
+    if pdf is not None and pdf_slides is not None:
+        if len(pdf_slides) == slide_count:
+            check_pdf(Path(pdf).expanduser(), pdf_slides, errors, advisories, palettes=pdf_palettes)
+        else:
+            errors.append(_issue("pdf_slide_inventory_failed", "Cannot align PDF pages with unresolved slides."))
     slides = report["slides"]
     if not isinstance(slides, dict):
         raise AssertionError("delivery report slides container is invalid")
@@ -1194,19 +1248,90 @@ def audit_pptx_delivery(path: str | Path) -> dict[str, object]:
     return report
 
 
+def _input_hashes(inputs: dict[str, Path]) -> dict[str, str | None]:
+    """Keep failed checks reportable even when an input is missing or unreadable."""
+    hashes = {}
+    for name, path in inputs.items():
+        try:
+            digest = file_sha256(path) if path.is_file() else None
+        except OSError:
+            digest = None
+        hashes[name] = digest
+    return hashes
+
+
+def _write_receipt(
+    target: Path, inputs: dict[str, Path], hashes: dict, summary: dict,
+) -> None:
+    """Bind the compact check result to inputs that stayed stable during the audit."""
+    destination = target.parent.resolve() / target.name
+    if any(path.resolve() == destination for path in inputs.values()):
+        raise ValueError("Choose a --receipt-out path separate from all checked files.")
+    if hashes != _input_hashes(inputs) or (
+        hashes["pptx"] is None and summary["status"] != "failed"
+    ):
+        raise ValueError("Delivery inputs changed or became unreadable. Run the check again.")
+    checks = summary["checks"]
+    write_atomic_json(target, {
+        "schema_version": 1,
+        "pptx_path": str(inputs["pptx"].resolve()),
+        "pptx_sha256": hashes["pptx"],
+        "pdf_sha256": hashes.get("pdf"),
+        "odp_sha256": hashes.get("odp"),
+        **({"source_report_sha256": hashes["source_report"]} if "source_report" in hashes else {}),
+        "status": summary["status"],
+        "blocking_count": summary["blocking_count"],
+        "warning_count": summary["warning_count"],
+        "pdf_checked": checks["pdf"]["status"] != "skipped",
+        "odp_checked": "odp" in checks and checks["odp"]["status"] != "skipped",
+        "typography": summary["typography"],
+        "checked_at": utc_timestamp(),
+    })
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Inspect a finished PPTX for delivery risks without modifying it.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument("pptx", help="Finished .pptx file to inspect")
+    parser.add_argument("--json", action="store_true", help="Print a compact JSON summary with issue counts")
+    parser.add_argument("--source-report", type=Path, help="Reconcile native objects with an export report")
+    parser.add_argument("--pdf", type=Path, help="Check a rendered PDF against the slide roster and text")
+    parser.add_argument("--odp", type=Path, help="Check an Impress ODP round trip for lost transitions and animations")
+    parser.add_argument("--receipt-out", type=Path, help="Atomically write a compact JSON receipt with input hashes")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    report = audit_pptx_delivery(args.pptx)
-    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.receipt_out is not None:
+        inputs = {
+            name: Path(path).expanduser()
+            for name, path in (("pptx", args.pptx), ("pdf", args.pdf), ("odp", args.odp),
+                               ("source_report", args.source_report))
+            if path is not None
+        }
+        hashes = _input_hashes(inputs)
+    report = audit_pptx_delivery(args.pptx, pdf=args.pdf, odp=args.odp, source_report=args.source_report)
+    if args.json or args.receipt_out is not None:
+        summary = compact_report(report, pdf_requested=args.pdf is not None, odp_requested=args.odp is not None)
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, separators=(",", ":")))
+    else:
+        # Keep the full report on stdout parseable as JSON.
+        print(format_typography(report["typography"]), file=sys.stderr)
+        if "source_reconciliation" in report:
+            from pptx_delivery.source_reconcile import format_source_summary
+
+            print(format_source_summary(report["source_reconciliation"]), file=sys.stderr)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.receipt_out is not None:
+        try:
+            _write_receipt(args.receipt_out.expanduser(), inputs, hashes, summary)
+        except (OSError, ValueError) as exc:
+            print(f"Cannot write delivery receipt {args.receipt_out}: {exc}", file=sys.stderr)
+            return 1
     return 1 if report["status"] == "failed" else 0
 
 

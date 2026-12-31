@@ -4,7 +4,7 @@
 
 ## 随包能力
 
-- **`ppt-master` Skill**（`agent/skills/ppt-master/`）：默认入口与完整设计优先工作流——默认自主采用推荐设计决策（无需中间确认）、可选的设计确认页（`scripts/confirm_ui/server.py`）、视觉系统与模板、SVG 幻灯片、实时预览（`scripts/svg_editor/server.py`）、动画与导出可编辑 PPTX。
+- **`ppt-master` Skill**（`agent/skills/ppt-master/`）：已同步上游 `hugohe3/ppt-master` v8.4.1 的默认入口与完整设计优先工作流——默认自主采用推荐设计决策（两阶段设计决策自主完成、无需中间确认）、可选的两阶段设计确认页（`scripts/confirm_ui/server.py`）、Brand/Style/Layout/Deck 模板与图标/图表/版式/音效素材、SVG 幻灯片、实时预览（`scripts/svg_editor/server.py`，含缩略图、备注、总览、放映、搜索与缩放）、Edit Native 原生 PPTX 编辑、动画与导出可编辑 PPTX。
 - **`ppt-authoring` Skill**（`agent/skills/ppt-authoring/`）：底层 python-pptx/OOXML 工具链与速查文档（doctor、读取、解包/打包、渲染与构建辅助）；默认隐藏，由 `ppt-master` 按需加载。切换/对象动画与交付结构校验统一由 `ppt-master` 的 `scripts/pptx_motion_patch.py` 和 `scripts/pptx_delivery_check.py` 提供。
 
 ## 宿主工具
@@ -58,4 +58,4 @@ npm test           # vitest
 npm run build      # Module Federation 入口产物（dist/ 不提交）
 ```
 
-Python 工具链的运行依赖由 `ppt_doctor.py --install` 在用户机器上安装；渲染验收需要 LibreOffice + poppler。
+Python 工具链的运行依赖（含上游 v8.4.1 新增的 PyYAML、XlsxWriter、skia-pathops、uharfbuzz、numpy）由 `ppt_doctor.py --install` 在用户机器上安装；渲染验收需要 LibreOffice + poppler。
