@@ -3,9 +3,9 @@
   "blocks": [
     {
       "type": "hero",
-      "eyebrow": "MATT POCOCK · 38 个可组合模块",
+      "eyebrow": "MATT POCOCK · 39 个可组合模块",
       "title": "真实工程流程，一个可组合的包",
-      "description": "自 mattpocock/skills 汇聚的 38 个技能模块——Matt Pocock 每天用来做真实工程（而不是凭感觉编码）的工作流。模块名称、文件布局与内容与上游仓库逐字对齐。",
+      "description": "自 mattpocock/skills 汇聚的 39 个技能模块——Matt Pocock 每天用来做真实工程（而不是凭感觉编码）的工作流。模块名称、文件布局与内容与上游仓库逐字对齐。",
       "badges": ["TDD", "代码评审", "缺陷诊断", "规格与工单", "规划", "写作"]
     },
     {
@@ -27,7 +27,7 @@
         },
         {
           "title": "2. 两种方式调起模块",
-          "description": "对话框输入斜杠命令（如 `/tdd`、`/code-review`），或点对话框第一个技能图标，在面板里按名字选。两种方式等价；模块名就是命令名。全部 38 个模块都已注册为命令——engineering、productivity、in-progress、misc 一视同仁——目录里没有哪个模块需要你手动去翻文件。"
+          "description": "对话框输入斜杠命令（如 `/tdd`、`/code-review`），或点对话框第一个技能图标，在面板里按名字选。两种方式等价；模块名就是命令名。全部 39 个模块都已注册为命令——engineering、productivity、in-progress、misc 一视同仁——目录里没有哪个模块需要你手动去翻文件。"
         },
         {
           "title": "3. 先把想法拷问清楚",
@@ -43,7 +43,7 @@
         },
         {
           "title": "6. 跨越会话与长任务",
-          "description": "上下文装不下时用 `/handoff` 压缩成交接文档；工程规模超过一个会话时用 `/wayfinder` 把它铺成决策工单地图，逐个击破；长跑目标用 `/chief-of-staff` 协调子代理。"
+          "description": "上下文装不下时用 `/handoff` 压缩成交接文档；工程规模超过一个会话时用 `/wayfinder` 把它铺成决策工单地图，逐个击破。"
         }
       ]
     },
@@ -72,17 +72,17 @@
         },
         {
           "title": "跨会话的连续性",
-          "description": "handoff、claude-handoff 把当前会话压缩成交接文档，下一个代理立即接手；chief-of-staff 通过协调子代理推进长期目标。",
+          "description": "handoff、claude-handoff 把当前会话压缩成交接文档，下一个代理立即接手；ea 通过记住学到的东西，让上下文跨任务延续。",
           "icon": "solar:refresh-circle-bold"
         },
         {
           "title": "护栏与工程卫生",
-          "description": "git-guardrails 用 hooks 拦截危险的 git 命令；setup-pre-commit 配置 Husky + lint-staged、类型检查与测试；setup-ts-deep-modules 接入 dependency-cruiser。",
+          "description": "git-guardrails 用 hooks 拦截危险的 git 命令；setup-ts-deep-modules 接入 dependency-cruiser。",
           "icon": "solar:shield-check-bold"
         },
         {
           "title": "为人也为代理写作",
-          "description": "writing-for-agents 打磨 AGENTS.md 与技能文档；writing-fragments / writing-shape / writing-beats 三部曲把素材一路推进成成文的文章。",
+          "description": "writing-for-agents 打磨 AGENTS.md 与技能文档；perfect-docs 定义图书馆式文档站的目标形态；writing-fragments / writing-shape / writing-beats 三部曲把素材一路推进成成文的文章。",
           "icon": "solar:pen-new-square-bold"
         }
       ]
@@ -91,11 +91,11 @@
       "type": "callout",
       "tone": "info",
       "title": "忠实还原上游",
-      "content": "全部 38 个模块与 mattpocock/skills（MIT，revision d1478fcb）逐字节一致——包括附属文档、脚本与 agent 定义。上游标记为用户手动调用（user-invoked）的模块（grill-me、to-spec、retro 等）会在你点名时触发。署名信息见 NOTICE.md。"
+      "content": "全部 39 个模块与 mattpocock/skills（MIT，revision 558baad）逐字节一致——包括附属文档、脚本与 agent 定义。上游标记为用户手动调用（user-invoked）的模块（grill-me、to-spec、retro 等）会在你点名时触发。署名信息见 NOTICE.md。"
     },
     {
       "type": "markdown",
-      "content": "## 模块地图\n\n- **Engineering（20）**：ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement-spec、implement、improve-codebase-architecture、pr、prototype、research、retro、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard\n- **Productivity（7）**：grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents\n- **Misc（4）**：git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises、setup-pre-commit\n- **In progress（7）**：chief-of-staff、claude-handoff、loop-me、setup-ts-deep-modules、writing-beats、writing-fragments、writing-shape\n\n这些技能刻意做得小而可改。如果某个模块与你的仓库约定冲突，直接改它——它们本来就是为被改造而设计的。"
+      "content": "## 模块地图\n\n- **Engineering（20）**：ask-matt、code-review、codebase-design、diagnosing-bugs、domain-modeling、grill-with-docs、implement-spec、implement、improve-codebase-architecture、pr、prototype、research、retro、setup-matt-pocock-skills、tdd、to-spec、to-tickets、triage、wayfinder、wizard\n- **Productivity（7）**：grill-me、grilling、handoff、teach、to-questionnaire、wait-what、writing-for-agents\n- **Misc（3）**：git-guardrails-claude-code、migrate-to-shoehorn、scaffold-exercises\n- **In progress（9）**：claude-handoff、ea、loop-me、perfect-docs、setup-ts-deep-modules、software-factory、writing-beats、writing-fragments、writing-shape\n\n这些技能刻意做得小而可改。如果某个模块与你的仓库约定冲突，直接改它——它们本来就是为被改造而设计的。"
     }
   ]
 }

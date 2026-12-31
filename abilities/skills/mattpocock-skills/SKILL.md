@@ -2,7 +2,7 @@
 name: mattpocock-skills
 alias: Pocock 工程流
 description: Matt Pocock's composable engineering workflow skills, consolidated from github.com/mattpocock/skills. Covers test-driven development, code review, bug diagnosis, domain modeling, specs and tickets, issue triage, PR writing, prototyping, research, retrospectives, grilling/planning interviews, conversation handoffs, teaching, writing for agents, git guardrails, pre-commit setup and more. Use for any real-engineering workflow task, or when the user asks for one of the named skills (tdd, code-review, to-spec, to-tickets, triage, grill-me, handoff, etc.).
-version: 1.1.1
+version: 1.2.0
 references:
   - engineering
   - productivity
@@ -28,9 +28,9 @@ This is a consolidated package of Matt Pocock's agent skills ("Skills For Real E
 
 ## Activation in the host
 
-All thirty-eight modules — `references/engineering/` (20), `references/productivity/` (7), `references/in-progress/` (7) and `references/misc/` (4) — are each a real `SKILL.md` with its upstream frontmatter, and the host registers every one of them as its own skill, so each answers to its upstream name: `/tdd`, `/code-review`, `/to-spec`, `/grill-me`, `/git-guardrails-claude-code`, …, or by picking it out of the skill panel. Nothing in the catalog is out of reach. This package's own entry is the router you are reading: when a conversation arrives through the package entry instead of a module, follow the catalog and load the module file directly.
+All thirty-nine modules — `references/engineering/` (20), `references/productivity/` (7), `references/in-progress/` (9) and `references/misc/` (3) — are each a real `SKILL.md` with its upstream frontmatter, and the host registers every one of them as its own skill, so each answers to its upstream name: `/tdd`, `/code-review`, `/to-spec`, `/grill-me`, `/git-guardrails-claude-code`, …, or by picking it out of the skill panel. Nothing in the catalog is out of reach. This package's own entry is the router you are reading: when a conversation arrives through the package entry instead of a module, follow the catalog and load the module file directly.
 
-`references/in-progress/` holds modules upstream has not promoted yet and `references/misc/` holds third-party utilities it keeps on disk without declaring them; both are registered here anyway, because a module you cannot invoke is a module you do not have. Some of them — `chief-of-staff`, `claude-handoff`, `setup-pre-commit` and others — carry `disable-model-invocation: true` upstream, so the host lists them for the user but never auto-invokes them: act on an explicit request, mirroring upstream.
+`references/in-progress/` holds modules upstream has not promoted yet and `references/misc/` holds third-party utilities it keeps on disk without declaring them; both are registered here anyway, because a module you cannot invoke is a module you do not have. Some of them — `claude-handoff`, `ea`, `software-factory` and others — carry `disable-model-invocation: true` upstream, so the host lists them for the user but never auto-invokes them: act on an explicit request, mirroring upstream.
 
 ## Module catalog
 
@@ -70,7 +70,7 @@ Conversation-shaping helpers.
 | `grill-me` | Relentless interview to sharpen a plan or design. |
 | `grilling` | Grill the user about a plan, decision or idea; stress-test thinking. |
 | `handoff` | Compact the current conversation into a handoff document for another agent. |
-| `teach` | Teach the user a new skill or concept within this workspace. |
+| `teach` | Teach the user a new skill or concept over multiple sessions, using the current directory as a stateful workspace. |
 | `to-questionnaire` | Turn an unanswerable decision into a questionnaire for someone else. |
 | `wait-what` | Stop and re-pitch a message that did not land. |
 | `writing-for-agents` | Writing documents for agents: skills, AGENTS.md, CLAUDE.md. |
@@ -84,7 +84,6 @@ Third-party utilities upstream keeps in the repo without declaring them in its p
 | `git-guardrails-claude-code` | Claude Code hooks that block dangerous git commands before they execute. |
 | `migrate-to-shoehorn` | Migrate test files from `as` type assertions to @total-typescript/shoehorn. |
 | `scaffold-exercises` | Scaffold exercise directories (sections, problems, solutions, explainers). |
-| `setup-pre-commit` | Husky pre-commit hooks with lint-staged, type checking and tests. |
 
 ### In progress (`references/in-progress/`)
 
@@ -92,10 +91,12 @@ Shipped but still evolving upstream and likewise absent from its manifest; sligh
 
 | Module | Purpose |
 |--------|---------|
-| `chief-of-staff` | Pursue a long-running goal in one session by coordinating subagents. |
 | `claude-handoff` | Hand the conversation to a fresh background agent that continues the work. |
+| `ea` | Executive assistant: remembers what it learns and manages its own context. |
 | `loop-me` | Grill about specs for workflows the user wants to build. |
+| `perfect-docs` | The target state for a library's docs site: quick starts, Learn, Guides and Reference, one home per fact. |
 | `setup-ts-deep-modules` | Wire dependency-cruiser into a TypeScript repo for deep-module structure. |
+| `software-factory` | Shared language for designing a software factory: tasks it runs and services it plugs into. |
 | `writing-beats` | Writing, exploit: assemble raw material into a journey of beats. |
 | `writing-fragments` | Writing, explore: mine raw fragments, no structure yet. |
 | `writing-shape` | Writing, exploit: shape raw material into an article, paragraph by paragraph. |

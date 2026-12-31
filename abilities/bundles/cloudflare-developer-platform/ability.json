@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "bundle",
   "slug": "cloudflare-developer-platform",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "icon": "assets/icon.svg",
   "detail": {
     "format": "blocks",
@@ -10,7 +10,7 @@
     "meta": [
       { "key": "repository", "value": "https://github.com/cloudflare/skills" },
       { "key": "docs", "value": "https://developers.cloudflare.com/" },
-      { "key": "license", "value": "https://github.com/cloudflare/skills/blob/f96bff754e428838818017f75817f0f9428acd48/LICENSE" }
+      { "key": "license", "value": "https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/LICENSE" }
     ],
     "i18n": {
       "zh": {

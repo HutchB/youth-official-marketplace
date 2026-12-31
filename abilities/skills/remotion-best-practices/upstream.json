@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/remotion-dev/skills",
+  "revision": "82b4a2d87e24bab5384976b91a8aa2ed3da4162a",
+  "sourcePath": "skills/remotion-best-practices",
+  "license": "Remotion License (see LICENSE.md)",
+  "licenseSha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+  "adaptations": [
+    "Replace the old flat rules/ layout with the upstream 4.0.553 router and remotion-* craft directories.",
+    "Add Youth-required version frontmatter, trigger-rich description, bilingual catalog metadata and detail pages.",
+    "Keep the Remotion brand favicon as the catalog icon and include the upstream LICENSE.md."
+  ]
+}
