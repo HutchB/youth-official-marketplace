@@ -1,7 +1,7 @@
 {
   "sourceBranch": "main",
   "distributionBranch": "gh-pages",
-  "toolingCommit": "5abfe660407b7b8ed216dfc514e0d50c69492ae1",
+  "toolingCommit": "76d8e34e57fbf5682cb670100842a18461c8c6b7",
   "appRepository": "yongsiaigc-source/Youth",
   "candidateAppCommits": {
     "0.5.59": "7dd881222f13efc328bbe1c3c1e9e65e27b3c616",

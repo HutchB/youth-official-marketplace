@@ -17,7 +17,7 @@ RUNTIME_FILES = {"plugin.json", "package.json", "README.md", "LICENSE", "runtime
 RUNTIME_DIRS = {"dist", "locales", "agent", "assets", "presentation", "service", "web"}
 APPEARANCE_FIELDS = ("themes", "backgrounds", "ornaments", "appIcons")
 SKIP_DIRS = {"node_modules", "src", "test", "tests", "release", ".git", ".vite"}
-MAX_BYTES = 50 * 1024 * 1024
+MAX_BYTES = 256 * 1024 * 1024
 
 
 def packaged_bytes(path: Path, relative: str) -> bytes:
@@ -124,7 +124,7 @@ def build(slug: str, output_dir: Path, min_app_version: str) -> dict:
                 archive.writestr(info, packaged_bytes(path, relative), compresslevel=9)
         data = target.read_bytes()
         if len(data) > MAX_BYTES:
-            raise ValueError(f"Plugin package exceeds the 50 MB Desktop limit: {slug}")
+            raise ValueError(f"Plugin package exceeds the 256 MB marketplace artifact limit: {slug}")
     except BaseException:
         target.unlink(missing_ok=True)
         raise

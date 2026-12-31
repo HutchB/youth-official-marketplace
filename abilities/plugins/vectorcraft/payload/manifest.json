@@ -3,9 +3,9 @@
   "slug": "vectorcraft",
   "site": "web",
   "upstream": "https://github.com/storytold/vectorcraft",
-  "release": "0.20.0",
-  "commit": "4ee0ef231aa31f50192f0072554fa390957532bf",
-  "asset": "vectorcraft-web-0.20.0.zip",
-  "sha256": "47c98c485ec149426cb055c1875e6535a88db7e91edb81f85a91596f34e9d101",
+  "release": "0.27.0",
+  "commit": "afcec8a0331eda50a9f2fd5063b6bf8b846bb099",
+  "asset": "vectorcraft-web-0.27.0.zip",
+  "sha256": "81f4c83d5f81a8db4a306624039a87a02093dea60cdbd9a9368bf2dafefe2c37",
   "builtBy": "scripts/build-craft-web.mjs"
 }

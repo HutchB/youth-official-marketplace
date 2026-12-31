@@ -1602,7 +1602,7 @@
       "slug": "vectorcraft",
       "name": "VectorCraft",
       "description": "Draw and edit vectors inside Youth — the upstream VectorCraft illustration app with bezier paths, fills and SVG output.",
-      "version": "0.0.35",
+      "version": "0.0.36",
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",

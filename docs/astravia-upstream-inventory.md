@@ -23,7 +23,7 @@
 | 13 | filmcraft **0.0.33** | `storytold/filmcraft` | 0.16.0 | 0.21.1 | **已更新** |
 | 14 | lightcraft **0.0.33** | `storytold/lightcraft` | 0.17.0 | 0.24.0 | **已更新** |
 | 15 | pdfcraft **0.0.34** | `storytold/pdfcraft` | 0.17.0 | 0.23.2 | **已更新** |
-| 16 | vectorcraft 0.0.34 | `storytold/vectorcraft` | 0.20.0 | 0.27.0 | **阻塞**：0.27.0 的 web 含 223MB `_bg.wasm`，压缩成 `.vettapkg` 仍超宿主 50MB 插件包上限；保持 0.20.0 |
+| 16 | vectorcraft **0.0.36** | `storytold/vectorcraft` | 0.20.0 | 0.27.0 | **已更新**：市场制品上限从 50 MiB 调整为 256 MiB，并补 512 MiB 解压/30k 条目/禁 symlink 守卫；0.27.0 web zip 92MB（解压 249MB）打包为 87.7MiB，低于新上限 |
 | 17 | cadcraft **0.0.28** | `storytold/cadcraft` | 0.17.0 | 0.22.1 | **已更新** |
 | 18 | deckcraft **0.0.28** | `storytold/deckcraft` | 0.15.0 | 0.20.0 | **已更新** |
 | 19 | figcraft **0.0.29** | `storytold/figcraft` | 0.15.0 | 0.21.0 | **已更新** |
@@ -62,7 +62,7 @@
 ## 三、建议的后续动作
 
 1. **strix**：上游 v1.8.1 已到；如需追平，应单独立项按上游 release notes 把新增工具/技能/界面差异移植进 TS 实现（不是改一个版本号）。
-2. **vectorcraft**：需要上游提供更小的 wasm（或宿主放宽 50MB 包限制）后才能升 0.27.0；当前 0.20.0 可用。
+2. **vectorcraft**：已于 2026-12-31 第三批解决——市场制品限制调整为 256 MiB 后升到 0.27.0（插件 0.0.36）。
 3. **mahua / viral-topic-distill**：上游有更新但没有记录 pin；若要跟进，建议先补一份 provenance 台账再人工 diff 移植。
 4. **qiushi-skill / kali-pentest / dbx / free-model-gateway / open-ai-canvas**：已与上游一致，无需动作。
 
@@ -100,3 +100,15 @@
 | hanshuang-pojia | 2.17.45（文档） | 离线 seep-kit 1.6.0 快照，无公开上游 URL/commit | 新增 `UPSTREAM.md` 记录 171 文件/2,479,685 字节与 `spec/skill-library.sha256` 校验方式、更新流程与保留的跨平台差异；复核 `sync-skill-library --check` 与 `sync-docs --check` 通过 |
 
 另：`content-creation`（harness 内置预设）同步 visual-skills v1.3.0 `df65a20`；`vetta-ui-design` 与 `ppt-toolbox` 的解析/迁移见对应分支工作，完成后补记。
+
+
+## 2026-12-31 第三批：插件体积策略调整与 vectorcraft 解阻
+
+用户确认“适度放开、不要无上限”的策略后，将官方市场 `.vettapkg` 单包上限从 50 MiB 调整为 **256 MiB**（仅市场分发制品；本地导入仍为 512 MiB），并在桌面安装路径补上此前缺失的解压安全边界：
+
+| 项 | 变化 |
+| --- | --- |
+| 市场制品上限 | Desktop `marketplace-plugin-artifact.ts`、发布校验 `check-plugin-marketplace-publication.mjs`、市场打包 `stage-plugin-release.py` 三处同步改为 256 MiB；错误文案区分“marketplace artifact limit” |
+| 安装解压守卫 | `plugin-package.ts` 的 `extractPluginArchive` 新增：最多 30,000 条目、解压总量 ≤ 512 MiB、拒绝加密条目 / symlink / 绝对路径 / `..` 路径；新增对应单测 |
+| vectorcraft | 插件 0.0.35→0.0.36，上游 0.20.0→0.27.0（commit `afcec8a0`，web zip sha256 `81f4c83d…`）；本地重新构建 web/ 并验证官方 stage 产物 91,982,677 bytes（87.7 MiB，136 条目，解压 249.7 MB），低于新上限且通过 512 MiB/30k 守卫 |
+| 说明 | DSH/Pi 没有 50MB 单一归档限制是因为它们把包分发交给 npm/git（并另有 index/detail/cache 限制），不是因为“完全无限制”；Youth 保留不可变单包 + 权限模型，并用 256 MiB + payload 分层作为折中 |
