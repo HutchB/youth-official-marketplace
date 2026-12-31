@@ -171,6 +171,9 @@ version: 1.0.0           # 必须 === 条目的 version
 
 整个包目录内不允许符号链接。
 
+**顶层 `SKILL.md` 体积限制**：每次 `invoke_skill` 都会把入口 `SKILL.md` 整份注入模型上下文，因此入口文件必须控制在 **16 KiB（16,384 字节，按 LF 计 UTF-8 字节）以内**，推荐目标 ≤12 KiB；长表格、命令手册与分场景细则放到同级的 `references/*.md`（不计入口预算），并在 `SKILL.md` 里写清何时读哪个文件。
+该门禁由 `scripts/skill-size.mjs` 执行，挂在 `node scripts/marketplace.mjs check`（含本地 pre-commit/pre-push 钩子）与 `node --test tests/*.test.mjs` 上。存量超限文件记录在 `scripts/skill-size-baseline.json`：只减不增，也不允许把新文件或调大的额度写进 baseline；某文件降到 ≤16 KiB 时必须同时删掉对应 baseline 条目。仅新增/调整守卫与测试、未改动 `abilities/` 分发内容时无需提升能力版本。
+
 ### mcp
 
 包内必须有 `mcp.json`，schema 是 **strict** 的（多写任何键都会失败）：

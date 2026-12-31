@@ -1,0 +1,25 @@
+{
+  "maxSkillBytes": 16384,
+  "baseline": {
+    "abilities/plugins/dbx-pro/agent/skills/dbx-pro-bigscreen/SKILL.md": 44672,
+    "abilities/plugins/hanshuang-pojia/agent/skills/apkseep/SKILL.md": 49250,
+    "abilities/plugins/hanshuang-pojia/agent/skills/client-license-validation-bypass/SKILL.md": 30859,
+    "abilities/plugins/hanshuang-pojia/agent/skills/memory/SKILL.md": 103739,
+    "abilities/plugins/hanshuang-pojia/agent/skills/softseep/SKILL.md": 17069,
+    "abilities/plugins/open-ai-canvas/agent/skills/ecom-main-image-prompts/SKILL.md": 17837,
+    "abilities/plugins/open-ai-canvas/agent/skills/forest-laoli-h3/SKILL.md": 23379,
+    "abilities/plugins/open-ai-canvas/agent/skills/open-ai-canvas/SKILL.md": 16806,
+    "abilities/plugins/open-ai-canvas/agent/skills/sd-script-engine/SKILL.md": 18011,
+    "abilities/plugins/open-ai-canvas/agent/skills/seedance-prompt-zh/SKILL.md": 17450,
+    "abilities/plugins/ppt-toolbox/agent/skills/ppt-master/SKILL.md": 16851,
+    "abilities/plugins/strix/agent/skills/managed-pentesting-with-strix/SKILL.md": 24446,
+    "abilities/plugins/yongsi-mes/agent/skills/mes-production/SKILL.md": 23948,
+    "abilities/plugins/yongsi-mes/agent/skills/mes-public/SKILL.md": 19096,
+    "abilities/plugins/yongsi-mes/agent/skills/mes-purchase/SKILL.md": 27880,
+    "abilities/plugins/yongsi-mes/agent/skills/mes-sales/SKILL.md": 29660,
+    "abilities/plugins/yongsi-mes/agent/skills/mes-warehouse/SKILL.md": 25207,
+    "abilities/skills/cloudflare/SKILL.md": 34109,
+    "abilities/skills/kali-linux/SKILL.md": 26776,
+    "abilities/skills/xlsx/SKILL.md": 18273
+  }
+}

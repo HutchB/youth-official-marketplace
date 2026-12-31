@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { prepareMarketplace, readJson, sourceCatalog, writeJson, digest, inside, entries, missingPackagedResources } from './static-marketplace.mjs';
+import { assertSkillSizes } from './skill-size.mjs';
 
 const root = process.cwd();
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -99,7 +100,8 @@ async function main() {
   if (command === 'check') {
     const catalog = sourceCatalog(root);
     publicationSettings(root);
-    console.log(`Validated source entries for ${catalog.name}`);
+    const skillSizes = assertSkillSizes(root);
+    console.log(`Validated source entries for ${catalog.name}; checked ${skillSizes.checked} entry SKILL.md files (${skillSizes.baselined} legacy oversized within budget)`);
     return;
   }
   if (command === 'verify') {
