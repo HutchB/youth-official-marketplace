@@ -65,3 +65,22 @@
 2. **vectorcraft**：需要上游提供更小的 wasm（或宿主放宽 50MB 包限制）后才能升 0.27.0；当前 0.20.0 可用。
 3. **mahua / viral-topic-distill**：上游有更新但没有记录 pin；若要跟进，建议先补一份 provenance 台账再人工 diff 移植。
 4. **qiushi-skill / kali-pentest / dbx / free-model-gateway / open-ai-canvas**：已与上游一致，无需动作。
+
+---
+
+## 2026-12-31 复核与增量更新
+
+本轮按同一口径复核开源上游并完成一批能力同步（`node scripts/marketplace.mjs check` 与 `node --test tests/*.test.mjs` 通过）：
+
+| 能力 | 新版本 | 上游 pin | 本轮机内容 |
+| --- | --- | --- | --- |
+| mattpocock-skills | **1.2.0** | `mattpocock/skills` @ `558baad362af1352fb24c7998d758ba15ed8d581`（2026-12-28 HEAD，v1.3.2 之后） | `references/` 全量对齐上游（39 个模块：新增 `ea` / `perfect-docs` / `software-factory`，移除 `chief-of-staff` / `setup-pre-commit`，同步 28 个变化文件）；路由/详情/模块地图/计数、`upstream.json`、`NOTICE.md` 与 manifest 同步 |
+| strix | **1.7.6** | `usestrix/strix` v1.8.1（2026-12-11） | 9 个 consumer skills 从 v1.8.1 重新原样拷贝（7 个一致，`managed-pentesting-with-strix`、`penetration-testing-with-strix` 有更新，后者保留本地 `metadata.vetta.presentation.icon`）；插件 TS 重实现仍停在 0.7 基线，需单独立项追平 |
+| cloudflare / workers-best-practices / wrangler + cloudflare-developer-platform bundle | 各 **1.1.0** / bundle **1.0.2** | `cloudflare/skills` @ `632f781b4a1f889050af7dbf70e83375135ba1ad`（2026-12-17） | 三件套 SKILL/references 替换为上游新结构（`cf` CLI 1.0 默认、主 skill 改为发现式、references 重组）；`upstream.json`、LICENSE 链接、bundle README 与契约测试同步 |
+| remotion-best-practices | **1.1.0** | `remotion-dev/skills` @ `82b4a2d87e24bab5384976b91a8aa2ed3da4162a`（2026-12-30） | 替换旧 `rules/` 单层为上游 4.0.553 路由 + `remotion-*` 目录（130 文件），补 `upstream.json` / `LICENSE.md` / NOTICE，保留品牌图标与双语元数据 |
+| open-ai-canvas | 0.1.103（未变） | 上游已到 v1.9.4（2026-12-29），当前基于 v1.9.2 | v1.9.2..v1.9.4 的 bundled skill 包文本无变化；平台运行时载荷需按构建流程重新产出多平台 manifest，留待专门升级 |
+| ppt-toolbox（`ppt-master` skill） | 4.3.0（未变） | 上游 `hugohe3/ppt-master` v8.4.1（2026-12-30） | skill 目录 8,748 vs 上游 13,438 文件，需单独立项迁移（整包 rebase 或分批移植） |
+| viral-topic-distill | 0.2.84（未变） | Popost 4.6.37（2026-12-30）；数据源 2026-12-24 | 无 pin，需先补台账再人工移植 |
+| mahua-writing-team | 0.6.4（未变） | ainovel-cli v0.7.10；novel-master 2.0.0 | 无 pin/URL，需补 provenance 后人工 diff |
+
+另：`qiushi-skill`、`kali-linux` 复核仍与上游一致；`docx` / `pdf` / `xlsx` 仍为 Astravia 本地集合，与 Anthropic 官方同名 skill 无关，无公开上游 pin。

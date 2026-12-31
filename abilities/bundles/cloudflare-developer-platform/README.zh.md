@@ -39,6 +39,6 @@ Worker 中运行，并受服务端出站访问控制；它不是由本市场包�
 ## 来源与许可
 
 三个 Skill 固定取自 [`cloudflare/skills`](https://github.com/cloudflare/skills) 的提交
-`f96bff754e428838818017f75817f0f9428acd48`。各包保留上游源码与 Apache-2.0 许可证；Youth 仅添加
+`632f781b4a1f889050af7dbf70e83375135ba1ad`。各包保留上游源码与 Apache-2.0 许可证；Youth 仅添加
 包元数据、双语产品详情、上游版本和 Cloudflare 官方标志。托管服务仍受 Cloudflare 条款以及授权时
 实际授予的权限约束。

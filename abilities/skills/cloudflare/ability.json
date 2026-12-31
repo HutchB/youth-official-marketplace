@@ -4,7 +4,7 @@
   "slug": "cloudflare",
   "name": "Cloudflare Platform",
   "description": "Choose, configure and connect Cloudflare services with retrieval-first guidance across Workers, storage, AI, networking and security.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "configVersion": 1,
   "license": "Apache-2.0",
   "author": "Cloudflare",
@@ -18,7 +18,7 @@
     "meta": [
       { "key": "repository", "value": "https://github.com/cloudflare/skills" },
       { "key": "docs", "value": "https://developers.cloudflare.com/" },
-      { "key": "license", "value": "https://github.com/cloudflare/skills/blob/f96bff754e428838818017f75817f0f9428acd48/LICENSE" }
+      { "key": "license", "value": "https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/LICENSE" }
     ],
     "i18n": {
       "zh": {

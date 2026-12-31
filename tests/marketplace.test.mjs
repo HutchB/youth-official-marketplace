@@ -457,9 +457,9 @@ test("Cloudflare is one listed bundle with five independently installable member
   const listed = new Set(catalog.abilities.map((ability) => ability.slug));
   assert.equal(listed.has(bundle.slug), true);
   const memberVersions = new Map([
-    ["cloudflare", "1.0.0"],
-    ["wrangler", "1.0.0"],
-    ["workers-best-practices", "1.0.0"],
+    ["cloudflare", "1.1.0"],
+    ["wrangler", "1.1.0"],
+    ["workers-best-practices", "1.1.0"],
     ["cloudflare-docs", "1.0.1"],
     ["cloudflare-api", "1.0.1"],
   ]);
@@ -473,7 +473,7 @@ test("Cloudflare is one listed bundle with five independently installable member
 });
 
 test("Cloudflare skills retain pinned official sources, licenses and the project-local Wrangler contract", () => {
-  const revision = "f96bff754e428838818017f75817f0f9428acd48";
+  const revision = "632f781b4a1f889050af7dbf70e83375135ba1ad";
   const licenseSha256 = "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd";
   const sourcePaths = new Map([
     ["cloudflare", "skills/cloudflare"],
@@ -497,7 +497,8 @@ test("Cloudflare skills retain pinned official sources, licenses and the project
   }
 
   const wrangler = readFileSync(packageFile(root, "abilities/skills/wrangler/SKILL.md"), "utf8");
-  assert.match(wrangler, /npm install -D wrangler@latest/u);
+  assert.match(wrangler, /project's scripts or package manager/u);
+  assert.match(wrangler, /project-local Wrangler/u);
   assert.doesNotMatch(wrangler, /npm install -g/u);
 });
 

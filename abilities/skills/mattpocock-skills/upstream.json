@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mattpocock/skills",
-  "revision": "d1478fcb140db0b93c0c8df17bcfd311844749d0",
+  "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
   "sourcePath": "skills",
   "license": "MIT",
   "licenseSha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
@@ -10,7 +10,7 @@
     "Add Youth-required version frontmatter to the package-level SKILL.md (bumped per release); module files are untouched.",
     "Add bilingual Youth catalog metadata, product details, the AI Hero mark as the catalog icon (upstream ships no standalone logo asset), and the repository MIT license copy."
   ],
-  "registrationSurface": "All 39 modules under references/ register as host commands, plus this package's router — 40 entries in the host skill panel. This is deliberately wider than upstream: .claude-plugin/plugin.json declares only the 27 engineering and productivity modules, while references/in-progress (8) and references/misc (4) are kept upstream as files without being declared. They are registered here anyway so no shipped module is unreachable; modules carrying disable-model-invocation: true still stay user-invoked, matching upstream's own gating.",
+  "registrationSurface": "All 39 modules under references/ register as host commands, plus this package's router — 40 entries in the host skill panel. This is deliberately wider than upstream: .claude-plugin/plugin.json declares only the 27 engineering and productivity modules, while references/in-progress (9) and references/misc (3) are kept upstream as files without being declared. They are registered here anyway so no shipped module is unreachable; modules carrying disable-model-invocation: true still stay user-invoked, matching upstream's own gating.",
   "localEdits": [],
   "version": "1.3.2"
 }

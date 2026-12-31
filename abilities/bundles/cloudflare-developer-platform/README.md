@@ -48,7 +48,7 @@ not as code installed locally by this marketplace package.
 ## Upstream and license
 
 The three skills are vendored from [`cloudflare/skills`](https://github.com/cloudflare/skills) at
-commit `f96bff754e428838818017f75817f0f9428acd48`. Their upstream source and Apache-2.0 license are
+commit `632f781b4a1f889050af7dbf70e83375135ba1ad`. Their upstream source and Apache-2.0 license are
 preserved in each package; Youth adds package metadata, bilingual product details, the upstream
 version and the official Cloudflare logo. The hosted services remain governed by Cloudflare's terms
 and the permissions granted during authorization.

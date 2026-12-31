@@ -173,7 +173,7 @@
       "slug": "cloudflare-developer-platform",
       "name": "Cloudflare Developer Platform",
       "description": "Build, review, deploy and operate Cloudflare projects with official guidance, live documentation and optional account access.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Cloudflare / Youth",
@@ -344,7 +344,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.0.2",
+      "version": "1.1.0",
       "configVersion": 1,
       "category": "Media & 3D",
       "categoryI18n": {
@@ -1238,7 +1238,7 @@
       "slug": "strix",
       "name": "Strix",
       "description": "Run an autonomous penetration test from the conversation: Strix agents probe your code, APIs and running apps, then report exploitable findings with proof and fixes.",
-      "version": "1.7.5",
+      "version": "1.7.6",
       "configVersion": 1,
       "license": "Apache-2.0",
       "author": "Youth",
@@ -2445,8 +2445,8 @@
       "type": "skill",
       "slug": "mattpocock-skills",
       "name": "Matt Pocock Engineering Workflows",
-      "description": "Run real-engineering loops with Matt Pocock's composable skill modules: TDD, code review, bug diagnosis, specs and tickets, triage, PRs, prototyping, research, grilling interviews, handoffs and more — 38 modules in one package.",
-      "version": "1.1.1",
+      "description": "Run real-engineering loops with Matt Pocock's composable skill modules: TDD, code review, bug diagnosis, specs and tickets, triage, PRs, prototyping, research, grilling interviews, handoffs and more — 39 modules in one package.",
+      "version": "1.2.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Matt Pocock",
@@ -2467,7 +2467,7 @@
         "i18n": {
           "zh": {
             "name": "Pocock 工程流",
-            "description": "用 Matt Pocock 的可组合工程技能模块跑真实的工程流程：TDD、代码评审、缺陷诊断、规格与工单、问题分诊、PR 撰写、原型验证、调研、拷问式评审、会话交接等——一个包内含 38 个功能模块。",
+            "description": "用 Matt Pocock 的可组合工程技能模块跑真实的工程流程：TDD、代码评审、缺陷诊断、规格与工单、问题分诊、PR 撰写、原型验证、调研、拷问式评审、会话交接等——一个包内含 39 个功能模块。",
             "tags": [
               "工程实践",
               "TDD",

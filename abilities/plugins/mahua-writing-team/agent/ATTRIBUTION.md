@@ -5,6 +5,8 @@
 
 ## ainovel-cli（Apache License 2.0）
 
+- 上游仓库：https://github.com/voocel/ainovel-cli ，参考版本 v0.7.10（commit `1c4fd8b3f9f2ade663b238cb2bf1ea7ac7d43bcf`）。
+
 - `skills/novel-craft/references/` —— 章节写法、钩子、对白、情节结构、去 AI 味、质量清单，
   以及 `genres/` 下悬疑 / 言情 / 奇幻三类题材的弧线模板与风格样本。
 - `skills/longform-continuity/references/consistency.md`、`longform-planning.md` —— 长篇一致性检查与滚动规划。
@@ -12,6 +14,8 @@
 - `voice.md` —— 叙述声音的统一口径。
 
 ## novel-master（MIT / MIT-0，`_meta.json` version 2.0.0）
+
+- 上游仓库：https://github.com/bbroot/novel-master ，本次移植参考 2.0.0；上游目前已到 2.1.0（2026-12-02），正文更新需后续人工 diff 移植。
 
 - `skills/novel-craft/references/{scene-writing,dramaturgy,classic-writing-books,banned-words,cognitive-bias,foreshadowing}.md`
 - `skills/longform-continuity/references/{process-per-character,node-compressed-graph,quantum-auditor}.md`
