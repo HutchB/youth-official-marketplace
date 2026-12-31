@@ -4,17 +4,17 @@ Draw and edit vectors inside Youth — the upstream VectorCraft illustration app
 
 插件把上游 VectorCraft 的 web 应用放进活动面板的一个 iframe 里跑：同一份 wasm、同一份 JavaScript，
 没有分支、没有重新编译，也没有我们另写的编辑器界面。站点就是上游为这一版发出来的
-`vectorcraft-web-0.20.0.zip`，打包前下载、校验 sha256 后原样装进包里——我们不重新编译它，也不改它一个字节。
+`vectorcraft-web-0.27.0.zip`，打包前下载、校验 sha256 后原样装进包里——我们不重新编译它，也不改它一个字节。
 
 ## 上游钉在哪个 commit
 
 | | |
 | --- | --- |
 | 上游仓库 | https://github.com/storytold/vectorcraft |
-| 制品 | `vectorcraft-web-0.20.0.zip` |
-| sha256 | `47c98c485ec149426cb055c1875e6535a88db7e91edb81f85a91596f34e9d101` |
-| commit | `4ee0ef231aa31f50192f0072554fa390957532bf` |
-| 上游版本 | `0.20.0` |
+| 制品 | `vectorcraft-web-0.27.0.zip` |
+| sha256 | `81f4c83d5f81a8db4a306624039a87a02093dea60cdbd9a9368bf2dafefe2c37` |
+| commit | `afcec8a0331eda50a9f2fd5063b6bf8b846bb099` |
+| 上游版本 | `0.27.0` |
 | 站点 | 打包时下载，`web/` 不进 git |
 
 `payload/manifest.json` 钉住上游的版本、commit、包名与摘要：打包前按 pin 下载那份 zip，下载内容的

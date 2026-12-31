@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "vectorcraft",
-  "version": "0.0.35",
+  "version": "0.0.36",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

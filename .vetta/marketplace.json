@@ -3705,7 +3705,7 @@
       "slug": "vectorcraft",
       "name": "VectorCraft",
       "description": "Draw and edit vectors inside Youth — the upstream VectorCraft illustration app with bezier paths, fills and SVG output.",
-      "version": "0.0.35",
+      "version": "0.0.36",
       "configVersion": 1,
       "license": "MIT OR Apache-2.0",
       "author": "Youth",
@@ -3789,6 +3789,32 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vectorcraft/vectorcraft-0.0.35.vettapkg",
             "sha256": "f4dfdd0a1d7b1fe0b5ddb7978b27725451370c58c63a32be0a4ae0cf598e5d3c"
+          }
+        },
+        {
+          "version": "0.0.36",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "fs.read",
+            "fs.write",
+            "storage.read",
+            "storage.write",
+            "workspace.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "ui.shortcuts.register",
+            "ui.slot.input-action",
+            "ui.slot.tool-call",
+            "agent.session.read",
+            "agent.session.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vectorcraft/vectorcraft-0.0.36.vettapkg",
+            "sha256": "4adb5ebe2206b241d90b177a1f13e4f5299a3fb8d52e45b3a2075047c58eef5f"
           }
         }
       ]
@@ -5761,5 +5787,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.31-3"
+  "marketplaceVersion": "2026.12.31-4"
 }
