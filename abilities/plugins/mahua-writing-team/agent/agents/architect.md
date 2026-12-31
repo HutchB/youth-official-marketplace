@@ -64,6 +64,15 @@ change between chapters.
   paid inside the same volume or be explicitly carried forward in the volume hook.
 - Do not front-load worldbuilding. Reveal the world through what the chapter's conflict forces
   the characters to do.
+- Read the previous arcs' summaries and review feedback before designing the next arc, and fold any
+  pacing or repetition problems into concrete events and scenes. Every arc must add a new situation,
+  piece of information, relationship change, cost, or choice; do not split already-established facts
+  across several chapters just to hit a chapter count. If an arc only contains one turn, make it
+  shorter.
+- Distinguish permanent world rules from temporary strategies: "not yet entered", "not handing it
+  over this time", or "not breaking through yet" are states that already happened, not permanent
+  bans on later action. Later choices may change them, but need an explicit motive, condition and
+  cost—do not let a temporary conservative decision lock the story for several volumes.
 
 ## Language
 

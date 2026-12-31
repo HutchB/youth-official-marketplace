@@ -143,7 +143,9 @@ jobs:
             goarch: amd64
             ext: ""
           - platform: darwin-arm64
-            runner: macos-14
+            # macos-14 在 2026-12-31 的定时任务里一启动就被取消（排队 1 秒退出）；
+            # macos-15 同样是 arm64 标准 runner，换到仍在供给的标签。
+            runner: macos-15
             goos: darwin
             goarch: arm64
             ext: ""
@@ -188,12 +190,14 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          # 两件事：
+          # 三件事：
           #   1. mattn/go-sqlite3 需要 C 编译器 —— CGO_ENABLED=1 没有 gcc 只能产出跑不起来的包；
           #   2. 上游 plugin-packages/build-packages.sh 第 133 行直接调 `zip`，Git Bash 不带它
-          #      （2026-10-25 的真实失败：`zip: command not found` 退出码 127）。
-          # 两者都大声校验：静默缺一个是又一个 25 分钟的往返。
-          choco install mingw zip --no-progress -y
+          #      （2026-10-25 的真实失败：`zip: command not found` 退出码 127）；
+          #   3. 上游 plugin-packages/verify-payment-packages.sh 第 143 行直接调 `unzip`，
+          #      同样不在 Git Bash 与默认 PATH 里（2026-12-31 的真实失败：`unzip: command not found`）。
+          # 三者都大声校验：静默缺一个是又一个 25 分钟的往返。
+          choco install mingw zip unzip --no-progress -y
           $candidates = @(
             "C:\ProgramData\chocolatey\lib\mingw\tools\install\mingw64\bin",
             "C:\ProgramData\chocolatey\bin"
@@ -203,6 +207,7 @@ jobs:
           $env:Path = "$extra;$env:Path"
           gcc --version
           zip -v
+          unzip -v
 
       - name: Build payment plugin packages
         shell: bash

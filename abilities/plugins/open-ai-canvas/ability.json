@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "open-ai-canvas",
-  "version": "0.1.103",
+  "version": "0.1.104",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",

@@ -2,7 +2,7 @@
   "id": "open-ai-canvas",
   "name": "%name%",
   "icon": "assets/icon.png",
-  "version": "0.1.103",
+  "version": "0.1.104",
   "defaultLocale": "zh",
   "pluginApiVersion": "^2.4.0",
   "entry": "dist/mf-manifest.json",

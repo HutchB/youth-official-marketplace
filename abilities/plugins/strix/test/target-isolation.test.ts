@@ -161,7 +161,10 @@ describe("shell 会话带归属", () => {
 				argv: [process.execPath, "-e", "process.exit(0)"],
 				tty: false,
 			});
-			await new Promise((resolve) => setTimeout(resolve, 250));
+			const deadline = Date.now() + 3_000;
+			while (sessions.find(view.id)?.running !== false && Date.now() < deadline) {
+				await new Promise((resolve) => setTimeout(resolve, 20));
+			}
 			expect(sessions.find(view.id)?.running).toBe(false);
 			expect(sessions.ownedBy("quick", "conv-A")).toBe(true);
 			expect(sessions.list("conv-A").map((row) => row.id)).toContain("quick");

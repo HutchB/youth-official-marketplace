@@ -5,7 +5,7 @@
 
 ## ainovel-cli（Apache License 2.0）
 
-- 上游仓库：https://github.com/voocel/ainovel-cli ，参考版本 v0.7.10（commit `1c4fd8b3f9f2ade663b238cb2bf1ea7ac7d43bcf`）。
+- 上游仓库：https://github.com/voocel/ainovel-cli ，参考版本 v0.7.10（commit `1c4fd8b3f9f2ade663b238cb2bf1ea7ac7d43bcf`）；本轮补充移植 v0.7.10 之后到 HEAD `25bd75c`（2026-11-28）的提示词修订（架构、编辑、写作中的节拍推进、不可逆事实、定向复核、字数与标题规则），按本插件工具面改写。
 
 - `skills/novel-craft/references/` —— 章节写法、钩子、对白、情节结构、去 AI 味、质量清单，
   以及 `genres/` 下悬疑 / 言情 / 奇幻三类题材的弧线模板与风格样本。
@@ -15,7 +15,7 @@
 
 ## novel-master（MIT / MIT-0，`_meta.json` version 2.0.0）
 
-- 上游仓库：https://github.com/bbroot/novel-master ，本次移植参考 2.0.0；上游目前已到 2.1.0（2026-12-02），正文更新需后续人工 diff 移植。
+- 上游仓库：https://github.com/bbroot/novel-master ，本次复核到 2.1.0（2026-12-02）；对比 2.0.0→2.1.0 的 references 文本无变更，变化集中在多平台安装说明、脚本与 frontmatter（本插件不执行外部脚本，脚本未移植），因此参考文档无需改写。
 
 - `skills/novel-craft/references/{scene-writing,dramaturgy,classic-writing-books,banned-words,cognitive-bias,foreshadowing}.md`
 - `skills/longform-continuity/references/{process-per-character,node-compressed-graph,quantum-auditor}.md`

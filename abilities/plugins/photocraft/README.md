@@ -4,17 +4,17 @@ Edit images with layers, masks, type and real PSD files inside Youth — the ups
 
 插件把上游 Photocraft 的 web 应用放进活动面板的一个 iframe 里跑：同一份 wasm、同一份 JavaScript，
 没有分支、没有重新编译，也没有我们另写的编辑器界面。站点就是上游为这一版发出来的
-`photocraft-web-0.22.0.zip`，打包前下载、校验 sha256 后原样装进包里——我们不重新编译它，也不改它一个字节。
+`photocraft-web-0.25.0.zip`，打包前下载、校验 sha256 后原样装进包里——我们不重新编译它，也不改它一个字节。
 
 ## 上游钉在哪个 commit
 
 | | |
 | --- | --- |
 | 上游仓库 | https://github.com/storytold/photocraft |
-| 制品 | `photocraft-web-0.22.0.zip` |
-| sha256 | `597c4ffc54eca20d944a292b54ef7b6a3a1fd20725c42396eee00adebef3ebd9` |
-| commit | `5000240c6e5dc30a024d20f97a620c78eca10d1e` |
-| 上游版本 | `0.22.0` |
+| 制品 | `photocraft-web-0.25.0.zip` |
+| sha256 | `8a6709a9627548561374e3d9b07675b28686254c18fe6851835d8c08aaa20c92` |
+| commit | `ce1b4ec6683c161b9686fd20ccd735539a729eaa` |
+| 上游版本 | `0.25.0` |
 | 站点 | 打包时下载，`web/` 不进 git |
 
 `payload/manifest.json` 钉住上游的版本、commit、包名与摘要：打包前按 pin 下载那份 zip，下载内容的

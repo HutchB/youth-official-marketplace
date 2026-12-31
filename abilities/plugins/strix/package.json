@@ -1,6 +1,6 @@
 {
   "name": "@vetta-marketplace/strix",
-  "version": "1.7.6",
+  "version": "1.7.7",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,8 +18,8 @@
     "vendor-skills": "node scripts/dev/vendor-skills.cjs"
   },
   "devDependencies": {
-    "@vetta-org/plugin-sdk": "^0.3.13",
-    "@vetta-org/plugin-vite": "^0.2.4",
+    "@vetta-org/plugin-sdk": "^0.3.33",
+    "@vetta-org/plugin-vite": "^0.2.8",
     "@tailwindcss/vite": "^4.1.12",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
@@ -34,7 +34,7 @@
     "typescript": "^5.9.2",
     "vite": "^7.1.7",
     "vitest": "^3.2.4",
-    "@vetta-org/plugin-cli": "^0.1.7",
+    "@vetta-org/plugin-cli": "^0.1.14",
     "adm-zip": "0.5.18"
   }
 }

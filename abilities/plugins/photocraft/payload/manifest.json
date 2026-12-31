@@ -3,9 +3,9 @@
   "slug": "photocraft",
   "site": "web",
   "upstream": "https://github.com/storytold/photocraft",
-  "release": "0.24.6",
-  "commit": "3d66f4ef4448acd3ff969884df052d4b8cacf2f7",
-  "asset": "photocraft-web-0.24.6.zip",
-  "sha256": "70021a1f6c209a2aed6f408faa65baafe6c84981c2ad9200513ebeefaa9348d8",
+  "release": "0.25.0",
+  "commit": "ce1b4ec6683c161b9686fd20ccd735539a729eaa",
+  "asset": "photocraft-web-0.25.0.zip",
+  "sha256": "8a6709a9627548561374e3d9b07675b28686254c18fe6851835d8c08aaa20c92",
   "builtBy": "scripts/build-craft-web.mjs"
 }

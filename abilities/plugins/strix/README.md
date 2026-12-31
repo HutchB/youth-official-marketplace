@@ -55,6 +55,12 @@ npm run parity:capability    # capability families, weighted → 100% in scope
 
 The side-by-side prototype (upstream TUI vs this panel, same events) is at `docs/prototypes/strix-panel-vs-tui.html`, with a rendered PNG beside it.
 
+Consumer skills are synced to upstream `usestrix/strix` v1.8.1 (2026-12-11); the TypeScript host
+reimplementation keeps the 0.7.0 TUI/tool baseline because upstream v1.8.x additions such as
+effort-based model routing, live prompt history and internal-network automation assume upstream's
+own Python agent loop, which this plugin deliberately does not run. Any new consumer skill that
+only needs the host loop can be adopted without adding a second model or credential.
+
 Aligned with upstream in 0.7.0: the screen, and the tool surface the host agent actually drives —
 including kept shell sessions (`exec_command(background/tty)` + `write_stdin`), `patch`, `view_image`,
 `think` and `scope`. See ADR 0006 for the item-by-item table.

@@ -21,7 +21,7 @@
 //   node abilities/plugins/excalidraw/scripts/build-excalidraw-web.mjs --slug excalidraw [--if-missing] [--source <prepared-tree>]
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -262,7 +262,14 @@ if (!existsSync(join(sourceDir, 'excalidraw-app/vite.config.mts'))) {
   log(`extracting into ${sourceDir}`);
   rmSync(sourceDir, { recursive: true, force: true });
   mkdirSync(sourceDir, { recursive: true });
-  execFileSync('tar', ['-xzf', archive, '-C', sourceDir, '--strip-components=1'], { stdio: 'inherit' });
+  // Windows 的 GNU tar 会把 `D:\...` 里的冒号当远程主机名；改用缓存目录为 cwd 的相对路径。
+  execFileSync(
+    'tar',
+    process.platform === 'win32'
+      ? ['-xzf', basename(archive), '-C', relative(cacheDir, sourceDir), '--strip-components=1']
+      : ['-xzf', archive, '-C', sourceDir, '--strip-components=1'],
+    { cwd: process.platform === 'win32' ? cacheDir : undefined, stdio: 'inherit' },
+  );
 }
 
 const appDir = join(sourceDir, build.package ?? 'excalidraw-app');
@@ -276,16 +283,15 @@ if (!existsSync(join(sourceDir, 'node_modules/vite/package.json'))) {
   const manager = usesPnpm ? 'pnpm@11.28.12' : 'yarn@1.22.22';
   log(`installing upstream dependencies (${usesPnpm ? 'pnpm' : 'yarn classic'}, frozen lockfile)`);
   // Windows 下 npx 是 .cmd，Node 直接 spawn 找不到；用 shell 走 PATHEXT。
-  execFileSync(
-    'npx',
-    ['-y', manager, 'install', '--frozen-lockfile', '--ignore-engines', '--non-interactive', '--ignore-scripts'],
-    {
-      cwd: sourceDir,
-      stdio: 'inherit',
-      shell: process.platform === 'win32',
-      env: { ...process.env, YARN_CACHE_FOLDER: join(cacheDir, 'yarn-cache') },
-    },
-  );
+  const installArgs = usesPnpm
+    ? ['-y', manager, 'install', '--frozen-lockfile', '--ignore-scripts']
+    : ['-y', manager, 'install', '--frozen-lockfile', '--ignore-engines', '--non-interactive', '--ignore-scripts'];
+  execFileSync('npx', installArgs, {
+    cwd: sourceDir,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+    env: { ...process.env, CI: 'true', YARN_CACHE_FOLDER: join(cacheDir, 'yarn-cache') },
+  });
 }
 
 writeFileSync(join(appDir, 'vite.youth.config.mts'), BUILD_CONFIG);

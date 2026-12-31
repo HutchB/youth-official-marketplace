@@ -5,7 +5,7 @@
       "type": "hero",
       "title": "影策 —— Youth 里的本地 AI 画布工作台",
       "eyebrow": "AI 画布工作台",
-      "description": "在本地运行开源影策画布（基于 open-ai-canvas v1.9.2），把文生图、图生视频、短剧批产与电商创作直接接进 Youth 会话。",
+      "description": "在本地运行开源影策画布（基于 open-ai-canvas v1.9.4），把文生图、图生视频、短剧批产与电商创作直接接进 Youth 会话。",
       "badges": [
         "本地托管",
         "模型双向衔接",
@@ -83,7 +83,7 @@
     {
       "type": "callout",
       "tone": "warning",
-      "content": "首次启动在需要时下载本平台运行时并校验 sha256，网络较慢时请耐心等待；当前 dev 环境已预置 v1.9.2 运行时与 Agent 载荷，可直接启动。"
+      "content": "首次启动在需要时下载本平台运行时并校验 sha256，网络较慢时请耐心等待；当前 dev 环境若已预置运行时与 Agent 载荷，可直接启动。"
     },
     {
       "type": "callout",

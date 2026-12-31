@@ -42,8 +42,8 @@ function mount(phase: "idle" | "running") {
 		busy: false,
 		bridge: { executorOnline: phase === "running", models: phase === "running" ? 3 : 0 },
 		tools: phase === "running" ? [{ name: "add_node", description: "add", group: "nodes" }] : [],
-		payloadVersion: "1.9.2",
-		canvasVersion: "v1.9.2",
+		payloadVersion: "1.9.4",
+		canvasVersion: "v1.9.4",
 		origin: "http://127.0.0.1:47810",
 	};
 	const view = render(
@@ -77,7 +77,7 @@ describe("CanvasRunPanel overview", () => {
 		fireEvent.click(screen.getByRole("button", { name: /action\.stop/ }));
 		expect(controller.stop).toHaveBeenCalledTimes(1);
 		expect(screen.getAllByRole("button", { name: /action\.restart/ }).length).toBeGreaterThan(0);
-		expect(screen.getAllByText("v1.9.2").length).toBeGreaterThan(0);
+		expect(screen.getAllByText("v1.9.4").length).toBeGreaterThan(0);
 		expect(screen.getAllByText("overview.step.done").length).toBeGreaterThan(0);
 	});
 });

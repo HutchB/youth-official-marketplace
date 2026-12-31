@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "craft-anything",
-  "version": "0.0.31",
+  "version": "0.0.32",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
