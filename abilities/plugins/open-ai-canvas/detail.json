@@ -5,7 +5,7 @@
       "type": "hero",
       "title": "Yingce — your local AI canvas workbench inside Youth",
       "eyebrow": "AI canvas workbench",
-      "description": "Run the open-source Yingce canvas (built on open-ai-canvas v1.9.2) locally and bring text-to-image, image-to-video, short-drama batches and ecommerce creation into Youth conversations.",
+      "description": "Run the open-source Yingce canvas (built on open-ai-canvas v1.9.4) locally and bring text-to-image, image-to-video, short-drama batches and ecommerce creation into Youth conversations.",
       "badges": [
         "Local runtime",
         "Two-way model bridge",
@@ -83,7 +83,7 @@
     {
       "type": "callout",
       "tone": "warning",
-      "content": "First launch downloads the platform runtime when needed and verifies its sha256. Slow connections may take a few minutes; this dev environment already has v1.9.2 runtime and agent payloads preloaded."
+      "content": "First launch downloads the platform runtime when needed and verifies its sha256. Slow connections may take a few minutes; this dev environment may already have the platform runtime and agent payloads preloaded."
     },
     {
       "type": "callout",

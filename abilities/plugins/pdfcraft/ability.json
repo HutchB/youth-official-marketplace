@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "pdfcraft",
-  "version": "0.0.34",
+  "version": "0.0.35",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
