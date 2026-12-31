@@ -1,7 +1,7 @@
 {
   "id": "vetta-mail",
   "name": "%plugin.name%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "pluginApiVersion": "^2.23.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {
@@ -36,7 +36,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }
@@ -46,7 +46,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }
@@ -56,7 +56,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }
@@ -66,7 +66,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }
@@ -76,7 +76,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }
@@ -86,7 +86,7 @@
               "executable": "mail-service.cjs",
               "artifacts": [
                 {
-                  "sha256": "79e585f92c024f4ef5bed9ac73a2f9feddd2937dd476b7644d4630b2e4351cc9",
+                  "sha256": "c66625411f7649f4df63b8f31fa0cec1594b4b57b98044edf045a25cebf053e9",
                   "archive": "file",
                   "destination": "mail-service.cjs"
                 }

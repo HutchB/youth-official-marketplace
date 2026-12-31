@@ -783,6 +783,9 @@ test("display content carries no Vetta brand remnants in any language", () => {
       if (/\bVetta\b/.test(text) || /VETTA(?!_)/.test(text)) {
         offenders.push(`${relative(root, file).split(sep).join("/")}: ${text.slice(0, 80)}`);
       }
+      if (/openvetta\/vetta-official-marketplace/iu.test(text)) {
+        offenders.push(`${relative(root, file).split(sep).join("/")}: marketplace self-link still points to the upstream repository`);
+      }
     }
   }
   assert.deepEqual(offenders, []);

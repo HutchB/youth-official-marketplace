@@ -23,7 +23,7 @@ export async function openImap(account: MailAccountConfig, options: { maxIdleTim
       ...(account.imap.secure || allowInsecure ? {} : { doSTARTTLS: true }),
       auth: { user: account.username, pass: account.password },
       // NetEase refuses to open a mailbox for clients that do not introduce themselves.
-      clientInfo: { name: "Vetta Mail", vendor: "Vetta" },
+      clientInfo: { name: "Youth Mail", vendor: "Youth" },
       logger: false,
       connectionTimeout: 15_000,
       greetingTimeout: 15_000,

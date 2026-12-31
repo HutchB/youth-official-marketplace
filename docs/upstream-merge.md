@@ -27,8 +27,10 @@ git merge vetta-marketplace/main
 如果上游能力的 `slug` / `id` 本身含 `vetta`（如 `vetta-memory`），展示名、侧边栏 label 与页面标题
 必须带 Youth 品牌（`Youth Memory` / `Youth 记忆`），不能让用户看到 `vetta`；`slug` 与包名仍保持不变。
 
-保持不动的技术标识：`slug`、包名 `@vetta-marketplace/*`、仓库/文档 URL、环境变量、
-`install:vetta` 脚本名、User-Agent 等协议标识。
+保持不动的技术标识：`slug`、包名 `@vetta-marketplace/*`、环境变量、`install:vetta`
+脚本名、User-Agent 等协议标识，以及指向上游项目的归属/参考链接。指向本市场自身源码或文档的
+链接（`detail.meta` 的 docs/source、详情页 links）必须指向 Youth 市场仓库，不能把
+`openvetta/vetta-official-marketplace` 展示给用户。
 
 `tests/marketplace.test.mjs` 的品牌测试会扫描索引、`ability.json`、详情页、locales、
 `plugin.json` 与能力文档，遗漏会直接失败。测试夹具里模拟外部搜索结果的 `Vetta` 不算展示文案。

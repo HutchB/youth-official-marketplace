@@ -50152,7 +50152,7 @@ async function openImap(account, options = {}) {
       ...account.imap.secure || allowInsecure ? {} : { doSTARTTLS: true },
       auth: { user: account.username, pass: account.password },
       // NetEase refuses to open a mailbox for clients that do not introduce themselves.
-      clientInfo: { name: "Vetta Mail", vendor: "Vetta" },
+      clientInfo: { name: "Youth Mail", vendor: "Youth" },
       logger: false,
       connectionTimeout: 15e3,
       greetingTimeout: 15e3,
