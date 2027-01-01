@@ -454,7 +454,7 @@
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
       "description": "See every pull request and issue waiting on you across your repositories, then hand one to the AI in its own clone with the PR, CI and review context already filled in: review, fix CI, diagnose, draft a reply or resolve an issue.",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -2579,96 +2579,6 @@
       },
       "source": {
         "path": "abilities/plugins/seo-geo-observatory"
-      },
-      "minAppVersion": "0.6.64"
-    },
-    {
-      "type": "plugin",
-      "slug": "docker-console",
-      "name": "Docker",
-      "description": "See every container live, find out why one crashed or ran out of memory, and let the agent start, restart or clean up Docker — as far as you allow. Deletions always ask.",
-      "version": "0.1.1",
-      "configVersion": 1,
-      "license": "MIT",
-      "author": "Youth",
-      "category": "Developer & Data",
-      "categoryI18n": {
-        "zh": "开发与数据",
-        "en": "Developer & Data"
-      },
-      "tags": [
-        "docker",
-        "containers",
-        "logs",
-        "topology",
-        "disk space",
-        "on-call",
-        "cleanup"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "Docker",
-            "description": "实时看清每个容器，查出它为什么崩溃或内存不足，并在你划定的范围内让 Agent 启停、重启或清理 Docker；删除每次都要你同意。",
-            "tags": [
-              "Docker",
-              "容器",
-              "日志",
-              "拓扑",
-              "磁盘空间",
-              "值班",
-              "清理"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/docker-console"
-      },
-      "minAppVersion": "0.6.64"
-    },
-    {
-      "type": "plugin",
-      "slug": "dbx-observatory",
-      "name": "DBX Database",
-      "description": "Query and change your DBX databases by talking to the Agent, with sortable tables, charts and a confirmation card right in the conversation.",
-      "version": "0.2.0",
-      "configVersion": 2,
-      "license": "MIT",
-      "author": "Youth",
-      "category": "Developer & Data",
-      "categoryI18n": {
-        "zh": "开发与数据",
-        "en": "Developer & Data"
-      },
-      "tags": [
-        "dbx",
-        "database",
-        "sql",
-        "mysql",
-        "postgresql",
-        "query",
-        "chart"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "DBX 数据库",
-            "description": "让 Agent 查询和修改你在 DBX 里的数据库，在会话里直接排序、拖列、看图表，写入前先由你确认。",
-            "tags": [
-              "DBX",
-              "数据库",
-              "SQL",
-              "MySQL",
-              "PostgreSQL",
-              "查询",
-              "图表"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/dbx-observatory"
       },
       "minAppVersion": "0.6.64"
     },
