@@ -616,7 +616,7 @@
       "slug": "gh-workbench",
       "name": "GitHub Workbench",
       "description": "See every pull request and issue waiting on you across your repositories, then hand one to the AI in its own clone with the PR, CI and review context already filled in: review, fix CI, diagnose, draft a reply or resolve an issue.",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -755,6 +755,34 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.3.2.vettapkg",
             "sha256": "8bf2dc5955fe0cd396ad771e7de96866e54787e58b8106fcadf50181f09e9848"
+          }
+        },
+        {
+          "version": "0.4.0",
+          "minAppVersion": "0.6.15",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "gh",
+            "git",
+            "find"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gh-workbench/gh-workbench-0.4.0.vettapkg",
+            "sha256": "c02f028a4788e62d7bf6452e6e8938c454cad14b5691cf6f4b40dd5c695b6945"
           }
         }
       ]
@@ -5554,179 +5582,6 @@
     },
     {
       "type": "plugin",
-      "slug": "docker-console",
-      "name": "Docker",
-      "description": "See every container live, find out why one crashed or ran out of memory, and let the agent start, restart or clean up Docker — as far as you allow. Deletions always ask.",
-      "version": "0.1.1",
-      "configVersion": 1,
-      "license": "MIT",
-      "author": "Youth",
-      "category": "Developer & Data",
-      "categoryI18n": {
-        "zh": "开发与数据",
-        "en": "Developer & Data"
-      },
-      "tags": [
-        "docker",
-        "containers",
-        "logs",
-        "topology",
-        "disk space",
-        "on-call",
-        "cleanup"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "Docker",
-            "description": "实时看清每个容器，查出它为什么崩溃或内存不足，并在你划定的范围内让 Agent 启停、重启或清理 Docker；删除每次都要你同意。",
-            "tags": [
-              "Docker",
-              "容器",
-              "日志",
-              "拓扑",
-              "磁盘空间",
-              "值班",
-              "清理"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/docker-console"
-      },
-      "releases": [
-        {
-          "version": "0.1.0",
-          "minAppVersion": "0.6.64",
-          "pluginApiVersion": "^2.23.0",
-          "permissions": [
-            "ui.slot.workspace-view",
-            "ui.slot.activity-tab",
-            "ui.slot.message",
-            "agent.command.run",
-            "agent.command.spawn",
-            "agent.session.read",
-            "agent.session.write",
-            "agent.tools.register",
-            "agent.toolHandler.execute",
-            "agent.hooks.register",
-            "agent.hookHandler.execute",
-            "agent.skills.control",
-            "ai.complete",
-            "storage.read",
-            "storage.write",
-            "notifications.system",
-            "shell.openExternal"
-          ],
-          "commands": [
-            "docker"
-          ],
-          "artifact": {
-            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-docker-console/docker-console-0.1.0.vettapkg",
-            "sha256": "28e109965979f749a1090bf2674bdbf30dca241cdc8e16941a78f703c75add6f"
-          }
-        },
-        {
-          "version": "0.1.1",
-          "minAppVersion": "0.6.64",
-          "pluginApiVersion": "^2.23.0",
-          "permissions": [
-            "ui.slot.workspace-view",
-            "ui.slot.activity-tab",
-            "ui.slot.message",
-            "agent.command.run",
-            "agent.command.spawn",
-            "agent.session.read",
-            "agent.session.write",
-            "agent.tools.register",
-            "agent.toolHandler.execute",
-            "agent.hooks.register",
-            "agent.hookHandler.execute",
-            "agent.skills.control",
-            "ai.complete",
-            "storage.read",
-            "storage.write",
-            "notifications.system",
-            "shell.openExternal"
-          ],
-          "commands": [
-            "docker"
-          ],
-          "artifact": {
-            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-docker-console/docker-console-0.1.1.vettapkg",
-            "sha256": "dfdc3a34f39f02083da7d5582ac1cb36fb0f09bb1c8cb5d63a7a842edebee6cd"
-          }
-        }
-      ]
-    },
-    {
-      "type": "plugin",
-      "slug": "dbx-observatory",
-      "name": "DBX Database",
-      "description": "Query and change your DBX databases by talking to the Agent, with sortable tables, charts and a confirmation card right in the conversation.",
-      "version": "0.2.0",
-      "configVersion": 2,
-      "license": "MIT",
-      "author": "Youth",
-      "category": "Developer & Data",
-      "categoryI18n": {
-        "zh": "开发与数据",
-        "en": "Developer & Data"
-      },
-      "tags": [
-        "dbx",
-        "database",
-        "sql",
-        "mysql",
-        "postgresql",
-        "query",
-        "chart"
-      ],
-      "detail": {
-        "i18n": {
-          "zh": {
-            "name": "DBX 数据库",
-            "description": "让 Agent 查询和修改你在 DBX 里的数据库，在会话里直接排序、拖列、看图表，写入前先由你确认。",
-            "tags": [
-              "DBX",
-              "数据库",
-              "SQL",
-              "MySQL",
-              "PostgreSQL",
-              "查询",
-              "图表"
-            ]
-          }
-        }
-      },
-      "source": {
-        "path": "abilities/plugins/dbx-observatory"
-      },
-      "releases": [
-        {
-          "version": "0.2.0",
-          "minAppVersion": "0.6.64",
-          "pluginApiVersion": "^2.23.0",
-          "permissions": [
-            "ui.slot.workspace-view",
-            "ui.slot.tool-call",
-            "notifications.system",
-            "agent.session.write",
-            "agent.tools.register",
-            "agent.toolHandler.execute",
-            "agent.skills.control"
-          ],
-          "commands": [],
-          "artifact": {
-            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-dbx-observatory/dbx-observatory-0.2.0.vettapkg",
-            "sha256": "22e54474fad4f1fe4aba6bf3aaf9e36cc373fefbff00530a7b96e0ce69d28645"
-          }
-        }
-      ]
-    },
-    {
-      "type": "plugin",
       "slug": "google-drive",
       "name": "Google Drive",
       "description": "Search and read your Google Drive in conversation, and save new documents and sheets there. Uses your own Google credentials.",
@@ -5901,5 +5756,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2026.12.31-5"
+  "marketplaceVersion": "2027.01.01-1"
 }
