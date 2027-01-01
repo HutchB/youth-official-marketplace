@@ -61,6 +61,13 @@ node --test tests/*.test.mjs
 推送 `main` 后 `Publish ability marketplace` 会自动发布新能力并推进 GitHub 的 `gh-pages`；
 Gitee 镜像不会自动更新，按 [Gitee 镜像手动同步](gitee-mirror-sync.md) 单独同步 `main` 与 `gh-pages`。
 
+## 4.1 已并入的社区来源插件
+
+`dbx-mcp`、`docker-console`、`saved-prompts`、`vercel-console` 来自上游社区索引与 `openvetta/plugins`，已合入本仓库。
+上游官方市场后续若出现下架/删除它们的提交，保留本仓库的条目与目录，不要跟随移除；需要升级时按
+[社区来源插件合入记录](community-plugins-import.md) 从 `openvetta/plugins` 同步版本并完成品牌与展示层适配。
+`tests/community-plugins.test.mjs` 会检查这四个 slug 仍在索引与记录中。
+
 ## 5. 与内置能力重名
 
 Youth App 仍随安装包分发部分能力（例如 `chart-renderer`），能力页把它们显示为「内建」。

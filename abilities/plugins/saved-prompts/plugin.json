@@ -1,0 +1,25 @@
+{
+	"id": "saved-prompts",
+	"name": "%plugin.name%",
+	"version": "0.1.1",
+	"pluginApiVersion": "^2.23.0",
+	"entry": "dist/mf-manifest.json",
+	"moduleFederation": {
+		"remoteName": "saved_prompts",
+		"expose": "./plugin"
+	},
+	"styles": ["dist/style.css"],
+	"permissions": [
+		"ui.slot.composer-action",
+		"ui.slot.activity-tab",
+		"ui.slot.workspace-view",
+		"conversation.draft.read",
+		"conversation.draft.write",
+		"storage.read",
+		"storage.write"
+	],
+	"description": "%plugin.description%",
+	"author": "Youth",
+	"icon": "assets/icon.png",
+	"defaultLocale": "en"
+}

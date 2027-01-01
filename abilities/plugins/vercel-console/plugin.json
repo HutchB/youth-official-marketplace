@@ -1,0 +1,60 @@
+{
+	"id": "vercel-console",
+	"name": "%plugin.name%",
+	"version": "0.1.0",
+	"pluginApiVersion": "^2.23.0",
+	"entry": "dist/mf-manifest.json",
+	"moduleFederation": {
+		"remoteName": "vercel_console",
+		"expose": "./plugin"
+	},
+	"styles": ["dist/style.css"],
+	"permissions": [
+		"ui.slot.workspace-view",
+		"ui.slot.activity-tab",
+		"ui.slot.message",
+		"agent.command.run",
+		"agent.session.read",
+		"agent.session.write",
+		"agent.tools.register",
+		"agent.toolHandler.execute",
+		"agent.hooks.register",
+		"agent.hookHandler.execute",
+		"agent.skills.control",
+		"fs.read",
+		"storage.read",
+		"storage.write",
+		"notifications.system",
+		"shell.openExternal"
+	],
+	"commands": ["vercel"],
+	"providers": {
+		"cli": [
+			{
+				"id": "vercel",
+				"command": "vercel",
+				"optional": true,
+				"probe": { "args": ["--version"], "timeoutMs": 20000 },
+				"install": { "command": "npm", "args": ["install", "-g", "vercel"] }
+			}
+		]
+	},
+	"agent": {
+		"skillPaths": ["agent/skills"],
+		"skillPresentation": {
+			"defaultVisibility": "hidden",
+			"skills": {
+				"vercel-ops": {
+					"defaultVisibility": "visible",
+					"displayName": "%skill.name%",
+					"displayDescription": "%skill.description%"
+				}
+			}
+		}
+	},
+	"guidingWords": ["%guidingWords.failed%", "%guidingWords.errors%", "%guidingWords.preview%"],
+	"description": "%plugin.description%",
+	"author": "Youth",
+	"icon": "assets/icon.png",
+	"defaultLocale": "en"
+}

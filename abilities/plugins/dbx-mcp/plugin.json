@@ -1,0 +1,25 @@
+{
+	"id": "dbx-mcp",
+	"name": "DBX",
+	"version": "0.1.0",
+	"pluginApiVersion": "^2.0.0",
+	"entry": "dist/mf-manifest.json",
+	"moduleFederation": {
+		"remoteName": "dbx_mcp",
+		"expose": "./plugin"
+	},
+	"permissions": ["agent.mcp.control"],
+	"agent": {
+		"mcpServers": {
+			"dbx": {
+				"displayName": "DBX",
+				"command": "npx",
+				"args": ["-y", "@dbx-app/mcp-server"]
+			}
+		}
+	},
+	"description": "%plugin.description%",
+	"author": "Youth",
+	"icon": "assets/icon.png",
+	"defaultLocale": "en"
+}

@@ -344,7 +344,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "configVersion": 1,
       "category": "Media & 3D",
       "categoryI18n": {
@@ -2670,6 +2670,174 @@
         "path": "abilities/plugins/vetta-mail"
       },
       "minAppVersion": "0.6.64"
+    }
+,
+    {
+      "type": "plugin",
+      "slug": "dbx-mcp",
+      "name": "DBX",
+      "description": "Let the agent query and change the databases you set up in DBX.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "database",
+        "sql",
+        "dbx",
+        "mcp"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DBX",
+            "description": "让 Agent 查询和修改你在 DBX 里配置的数据库。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/dbx-mcp"
+      },
+      "minAppVersion": "0.6.68"
+    },
+    {
+      "type": "plugin",
+      "slug": "docker-console",
+      "name": "Docker",
+      "description": "See every container live, find out why one broke, and let your agent run Docker within limits you set.",
+      "version": "0.2.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "logs"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Docker",
+            "description": "实时看清每个容器，查出它为什么出问题，并在你划定的范围内让 Agent 接手 Docker。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/docker-console"
+      },
+      "minAppVersion": "0.6.68"
+    },
+    {
+      "type": "plugin",
+      "slug": "saved-prompts",
+      "name": "Saved Prompts",
+      "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
+      "version": "0.1.1",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Productivity & Growth",
+      "categoryI18n": {
+        "zh": "效率与成长",
+        "en": "Productivity & Growth"
+      },
+      "categories": [
+        {
+          "id": "Productivity & Growth",
+          "i18n": {
+            "zh": "效率与成长",
+            "en": "Productivity & Growth"
+          }
+        }
+      ],
+      "tags": [
+        "prompts",
+        "composer",
+        "productivity"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "常用提示词",
+            "description": "存下常说的话，点两下就放进输入框。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/saved-prompts"
+      },
+      "minAppVersion": "0.6.68"
+    },
+    {
+      "type": "plugin",
+      "slug": "vercel-console",
+      "name": "Vercel",
+      "description": "See what is live on Vercel, find out why a deployment failed, and let your agent fix it, publish or roll back with your approval.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "vercel",
+        "deployments",
+        "logs",
+        "approval"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Vercel",
+            "description": "看清 Vercel 上线了什么、部署为什么失败，让 Agent 来修，发布和回滚都由你批准。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vercel-console"
+      },
+      "minAppVersion": "0.6.68"
     }
   ]
 }

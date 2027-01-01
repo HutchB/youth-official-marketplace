@@ -1,0 +1,39 @@
+@import "tailwindcss";
+/* Below the utilities, above the reset. A layer of our own would end up above the utilities inside Youth. */
+@import "@xyflow/react/dist/base.css" layer(components);
+@plugin "@iconify/tailwind4";
+
+/* Follow the host theme switch, not the OS preference. */
+@custom-variant dark (&:is([data-mode="dark"] *));
+
+@layer components {
+	.dc-topology {
+		--dc-line: color-mix(in oklab, var(--foreground) 28%, var(--background));
+		--dc-line-active: color-mix(in oklab, var(--foreground) 72%, var(--background));
+		--dc-map-project: color-mix(in oklab, var(--foreground) 7%, transparent);
+		--dc-map-container: color-mix(in oklab, var(--foreground) 32%, transparent);
+		--xy-background-color: var(--background);
+		--xy-background-pattern-color: color-mix(in oklab, var(--foreground) 9%, transparent);
+		--xy-minimap-background-color: var(--background);
+		--xy-minimap-mask-background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+		--xy-attribution-background-color: transparent;
+	}
+
+	.dc-topology-flow {
+		stroke: color-mix(in oklab, var(--foreground) 80%, var(--background));
+		stroke-dasharray: 3 9;
+		stroke-linecap: round;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.dc-topology-flow {
+			animation: dc-topology-flow 1s linear infinite;
+		}
+	}
+}
+
+@keyframes dc-topology-flow {
+	to {
+		stroke-dashoffset: -12;
+	}
+}

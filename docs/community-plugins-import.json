@@ -1,0 +1,36 @@
+{
+  "importedAt": "2027-01-02",
+  "sourceCommunity": {
+    "repository": "https://github.com/openvetta/vetta-community",
+    "ref": "plugins-index",
+    "commit": "d4d298bea950917c5041e7d7efc7c5b6242949c2",
+    "marketplaceVersion": "20261231.0632-a513bdad42ea"
+  },
+  "sourcePlugins": {
+    "repository": "https://github.com/openvetta/plugins",
+    "branch": "main",
+    "commit": "c43d1773695022d9b318fc9847527eac95c51abc"
+  },
+  "plugins": [
+    {
+      "slug": "dbx-mcp",
+      "upstreamVersion": "0.1.0",
+      "upstreamArtifactSha256": "6e9ad8efbedacbc5699bfc0353f5bf570e5646eb305d2d0edde3fb3c11ed91ac"
+    },
+    {
+      "slug": "docker-console",
+      "upstreamVersion": "0.2.0",
+      "upstreamArtifactSha256": "ea3cbc2b8522d875702b5981d63b98332c15bb3de553d64b25fceddd07d76634"
+    },
+    {
+      "slug": "saved-prompts",
+      "upstreamVersion": "0.1.1",
+      "upstreamArtifactSha256": "6019cdf7e4cfb5c44d459a668dc1fb8709e8392971e6c30d43de2535467b2a97"
+    },
+    {
+      "slug": "vercel-console",
+      "upstreamVersion": "0.1.0",
+      "upstreamArtifactSha256": "ed10446d5b11d63ea79073c610023c5a6479e579cabf7b31539622a6af2f38b9"
+    }
+  ]
+}

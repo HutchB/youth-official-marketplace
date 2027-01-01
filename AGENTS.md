@@ -37,6 +37,10 @@
 品牌、版本与 SDK 适配；品牌测试会扫描索引、`ability.json`、详情页、locales、`plugin.json` 与能力文档，
 拦截 Vetta 残留。
 
+从上游社区索引并入的 `dbx-mcp`、`docker-console`、`saved-prompts`、`vercel-console` 四个插件不受上游官方市场
+后续下架提交影响：合并上游时不得移除它们的索引条目、源码目录或版本记录；来源、适配与同步方式见
+[社区来源插件合入记录](docs/community-plugins-import.md)。
+
 ## 添加一个能力的流程
 
 1. 选类型：`skill` / `mcp` / `plugin` / `bundle`（没有别的类型，`scene` 不被支持）
