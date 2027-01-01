@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "markdown",
+			"content": "Save the things you keep typing, and put them in the composer when you need them.\n\n- **Next to the composer:** search, pick with the keyboard, press Enter. The prompt goes below what you have already typed and is never sent for you. You can also save what you are typing.\n- **In the side panel:** read whole prompts and insert them with one click.\n- **On its own page:** write, edit, pin and delete prompts, or start with a few suggestions.\n\nPrompts are stored on this computer. The plugin does not use the network and does not read your project files."
+		}
+	]
+}

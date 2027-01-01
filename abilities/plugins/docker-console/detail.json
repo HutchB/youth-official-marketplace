@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "markdown",
+			"content": "See every container on this computer, find out why one broke, and let the agent run Docker within limits you set.\n\n- **Overview:** CPU, memory and the containers that need attention.\n- **Containers:** searchable logs, usage, processes and configuration.\n- **Topology:** how containers, networks, volumes and ports connect. Drag to rearrange, point at one to see what it is connected to.\n- **Storage:** what is using disk space, and what is safe to clean up. Named volumes are never part of one-click cleanup.\n- **Agent:** choose whether the agent may only look, asks every time, or handles routine actions itself. Deletions always ask.\n- **On-call:** a notification when a container crashes, runs out of memory or fails its health check.\n\nYou need Youth 0.6.68 or later and a running Docker: Docker Desktop, OrbStack, Colima or Docker Engine.\n\n- On-call only works while Youth is open. Automatic diagnosis is off by default and uses your model quota.\n- Container details and logs the agent reads are sent to the model you use. Common secrets are hidden first, but not every one can be recognized.\n\nThis plugin is made by the Youth team, not by Docker."
+		}
+	]
+}

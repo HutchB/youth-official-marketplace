@@ -436,7 +436,7 @@
       "slug": "remotion-best-practices",
       "name": "Remotion Best Practices",
       "description": "Domain knowledge for building videos programmatically with Remotion: animation, sequencing, captions, audio, dynamic duration and rendering.",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "configVersion": 1,
       "category": "Media & 3D",
       "categoryI18n": {
@@ -5754,7 +5754,271 @@
           }
         }
       ]
+    },
+    {
+      "type": "plugin",
+      "slug": "dbx-mcp",
+      "name": "DBX",
+      "description": "Let the agent query and change the databases you set up in DBX.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "database",
+        "sql",
+        "dbx",
+        "mcp"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "DBX",
+            "description": "让 Agent 查询和修改你在 DBX 里配置的数据库。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/dbx-mcp"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "minAppVersion": "0.6.68",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "agent.mcp.control"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-dbx-mcp/dbx-mcp-0.1.0.vettapkg",
+            "sha256": "cfdfcf113febe6fa4c62b626dbdd92b4d7db3f9a94fe1b8d3b194aaf0114ce66"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "docker-console",
+      "name": "Docker",
+      "description": "See every container live, find out why one broke, and let your agent run Docker within limits you set.",
+      "version": "0.2.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "docker",
+        "containers",
+        "devops",
+        "logs"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Docker",
+            "description": "实时看清每个容器，查出它为什么出问题，并在你划定的范围内让 Agent 接手 Docker。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/docker-console"
+      },
+      "releases": [
+        {
+          "version": "0.2.0",
+          "minAppVersion": "0.6.68",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.message",
+            "agent.command.run",
+            "agent.command.spawn",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "ai.complete",
+            "storage.read",
+            "storage.write",
+            "notifications.system",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "docker"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-docker-console/docker-console-0.2.0.vettapkg",
+            "sha256": "919d84cb51c150c448988667566c47c20e426f78ee5ad5d9f9ca291e40d9c9ed"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "saved-prompts",
+      "name": "Saved Prompts",
+      "description": "Keep the prompts you use often, and drop them into the composer in two clicks.",
+      "version": "0.1.1",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Productivity & Growth",
+      "categoryI18n": {
+        "zh": "效率与成长",
+        "en": "Productivity & Growth"
+      },
+      "categories": [
+        {
+          "id": "Productivity & Growth",
+          "i18n": {
+            "zh": "效率与成长",
+            "en": "Productivity & Growth"
+          }
+        }
+      ],
+      "tags": [
+        "prompts",
+        "composer",
+        "productivity"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "常用提示词",
+            "description": "存下常说的话，点两下就放进输入框。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/saved-prompts"
+      },
+      "releases": [
+        {
+          "version": "0.1.1",
+          "minAppVersion": "0.6.68",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.composer-action",
+            "ui.slot.activity-tab",
+            "ui.slot.workspace-view",
+            "conversation.draft.read",
+            "conversation.draft.write",
+            "storage.read",
+            "storage.write"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-saved-prompts/saved-prompts-0.1.1.vettapkg",
+            "sha256": "e06a5a88069af49688ad32e1760909ef5d8840b788d550204240d47b8e91c708"
+          }
+        }
+      ]
+    },
+    {
+      "type": "plugin",
+      "slug": "vercel-console",
+      "name": "Vercel",
+      "description": "See what is live on Vercel, find out why a deployment failed, and let your agent fix it, publish or roll back with your approval.",
+      "version": "0.1.0",
+      "configVersion": 1,
+      "license": "Apache-2.0",
+      "author": "Youth",
+      "category": "Developer & Data",
+      "categoryI18n": {
+        "zh": "开发与数据",
+        "en": "Developer & Data"
+      },
+      "categories": [
+        {
+          "id": "Developer & Data",
+          "i18n": {
+            "zh": "开发与数据",
+            "en": "Developer & Data"
+          }
+        }
+      ],
+      "tags": [
+        "vercel",
+        "deployments",
+        "logs",
+        "approval"
+      ],
+      "detail": {
+        "i18n": {
+          "zh": {
+            "name": "Vercel",
+            "description": "看清 Vercel 上线了什么、部署为什么失败，让 Agent 来修，发布和回滚都由你批准。"
+          }
+        }
+      },
+      "source": {
+        "path": "abilities/plugins/vercel-console"
+      },
+      "releases": [
+        {
+          "version": "0.1.0",
+          "minAppVersion": "0.6.68",
+          "pluginApiVersion": "^2.23.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.message",
+            "agent.command.run",
+            "agent.session.read",
+            "agent.session.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.skills.control",
+            "fs.read",
+            "storage.read",
+            "storage.write",
+            "notifications.system",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "vercel"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-vercel-console/vercel-console-0.1.0.vettapkg",
+            "sha256": "41d4ecf60851da591978a30158ca8df4bce6fcc91941cf0d6c1bd7438b1634b4"
+          }
+        }
+      ]
     }
   ],
-  "marketplaceVersion": "2027.01.01-1"
+  "marketplaceVersion": "2027.01.01-2"
 }

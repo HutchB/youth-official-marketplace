@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "remotion-best-practices",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -18,7 +18,7 @@
         "value": "https://www.remotion.dev/docs"
       },
       {
-        "key": "upstream",
+        "label": "Upstream",
         "value": "https://github.com/remotion-dev/skills"
       }
     ],

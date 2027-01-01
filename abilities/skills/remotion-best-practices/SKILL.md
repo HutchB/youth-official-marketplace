@@ -1,7 +1,7 @@
 ---
 name: remotion-best-practices
 description: Best practices and domain knowledge for building videos programmatically with Remotion (React/TypeScript → MP4): router over the Remotion craft skills for creating projects and compositions, markup, captions, maps, multimedia, interactivity, studio, rendering, SaaS, licensing and upgrades. Use whenever writing or editing Remotion code or choosing a Remotion API.
-version: 1.1.0
+version: 1.1.1
 metadata:
   version: '4.0.553'
   author: Remotion

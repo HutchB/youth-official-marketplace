@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "markdown",
+			"content": "Connects Youth to the [DBX](https://github.com/t8y2/dbx) MCP server, so the agent can work with the databases you already set up in DBX.\n\n1. Install DBX and add your database connections there.\n2. In DBX, open Settings → MCP and choose which connections the agent may use, and whether it may only read, change data, or do everything.\n3. Turn on this plugin, then ask: \"Using DBX, show me the latest 20 orders in shop.\"\n\n- **DBX decides what the agent may change.** This plugin does not ask before a write. Choose **Read only** in DBX for databases that must not be changed.\n- The first start downloads DBX's official MCP server from npm, so it needs a network connection.\n- Rows the agent reads are sent to the model you use.\n\nThis plugin is made by the Youth team, not by DBX."
+		}
+	]
+}

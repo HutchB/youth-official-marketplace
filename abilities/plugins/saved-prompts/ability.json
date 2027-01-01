@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "type": "plugin",
+  "slug": "saved-prompts",
+  "version": "0.1.1",
+  "icon": "assets/icon.png",
+  "detail": {
+    "format": "blocks",
+    "path": "detail.json",
+    "meta": [
+      {
+        "key": "repository",
+        "value": "https://github.com/HutchB/youth-official-marketplace"
+      }
+    ],
+    "i18n": {
+      "zh": {
+        "path": "detail.zh.json"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+	"schemaVersion": 1,
+	"blocks": [
+		{
+			"type": "markdown",
+			"content": "See what is live, find out why a deployment failed, and let the agent fix it, publish or roll back with your approval.\n\n- **Deployments:** every deployment with its state, commit, build log and visitor requests.\n- **Projects:** what each project has live, since when, and at which address.\n- **In a conversation:** a tab with the live version and recent deployments, when the folder is linked to a Vercel project.\n- **Let the agent fix it:** hands a failed deployment, with its log, to the agent in your local code.\n- **Your approval:** the agent can ask to deploy a preview, redeploy, go live or roll back. Anything that touches the live site asks every time.\n\nYou need Youth 0.6.68 or later and the [Vercel CLI](https://vercel.com/docs/cli) 54 or later, signed in with `vercel login`. The plugin can install the CLI for you, which needs Node.js.\n\n- The plugin uses the CLI's sign-in and does not store a token.\n- Deploying a preview uploads the linked folder, including files you have not committed. The request shows how many files, and names those that may hold secrets, such as `.env`.\n- Environment variables are shown by name only. Logs the agent reads are sent to the model you use. Common secrets are hidden first, but not every one can be recognized.\n- Deleting, domains, environment variable changes and billing are not included.\n\nThis plugin is made by the Youth team, not by Vercel."
+		}
+	]
+}
