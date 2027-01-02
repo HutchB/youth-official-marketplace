@@ -1,7 +1,7 @@
 {
   "id": "logocreator",
   "name": "LogoCreator",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "icon": "assets/icon.svg",
   "defaultLocale": "zh",
   "pluginApiVersion": "^2.4.0",

@@ -1,7 +1,7 @@
 {
   "id": "gitlab-workbench",
   "name": "%name%",
-  "version": "0.28.3",
+  "version": "0.28.4",
   "pluginApiVersion": "^2.11.0",
   "entry": "dist/mf-manifest.json",
   "moduleFederation": {

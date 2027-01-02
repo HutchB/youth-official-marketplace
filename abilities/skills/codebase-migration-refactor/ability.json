@@ -4,7 +4,7 @@
   "slug": "codebase-migration-refactor",
   "name": "Codebase Migration and Refactoring",
   "description": "Run a large migration or multi-file refactor through a tracked pipeline — measure the blast radius, apply AST codemods, ship one reviewable batch at a time, and audit the dead config and leftover shims afterwards.",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "license": "MIT",
   "author": "Youth",
   "category": "Developer & Data",
@@ -26,11 +26,11 @@
     "meta": [
       {
         "key": "repository",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+        "value": "https://github.com/HutchB/youth-official-marketplace"
       },
       {
         "label": "Provenance",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/skills/codebase-migration-refactor/NOTICE.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/skills/codebase-migration-refactor/NOTICE.md"
       },
       {
         "key": "license",

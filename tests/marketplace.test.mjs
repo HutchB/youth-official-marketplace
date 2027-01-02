@@ -57,6 +57,9 @@ function packageFile(directory, path) {
 
 test("plugin sources declare compatibility without tracking releases or build output", () => {
   assert.equal(catalog.schemaVersion, 3);
+  assert.equal(catalog.name, "youth-official-marketplace");
+  assert.equal(catalog.displayName, "Youth Official Marketplace");
+  assert.equal(catalog.repository, "https://github.com/HutchB/youth-official-marketplace");
   assert.equal(catalog.minAppVersion, "0.5.59");
   for (const ability of bySlug.values()) {
     if (ability.type !== "plugin") continue;
@@ -785,6 +788,9 @@ test("display content carries no Vetta brand remnants in any language", () => {
       }
       if (/openvetta\/vetta-official-marketplace/iu.test(text)) {
         offenders.push(`${relative(root, file).split(sep).join("/")}: marketplace self-link still points to the upstream repository`);
+      }
+      if (/maomaochong-ai(?:\/|\.github\.io\/)youth-official-marketplace/iu.test(text)) {
+        offenders.push(`${relative(root, file).split(sep).join("/")}: marketplace link still points to the retired org repository`);
       }
     }
   }

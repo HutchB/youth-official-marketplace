@@ -21,7 +21,7 @@
     "@vetta-org/plugin-cli": "^0.1.14"
   },
   "name": "@vetta-marketplace/logocreator",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "private": true,
   "type": "module",
   "scripts": {

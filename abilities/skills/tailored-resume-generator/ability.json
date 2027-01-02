@@ -4,7 +4,7 @@
   "slug": "tailored-resume-generator",
   "name": "Resume Tailoring",
   "description": "Rewrite a resume against one specific job posting: reorder real experience, mirror the posting's keywords for ATS parsing, quantify what can be quantified, and name the gaps worth closing.",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "license": "Unspecified",
   "author": "Youth",
   "category": "Productivity & Growth",
@@ -26,11 +26,11 @@
     "meta": [
       {
         "key": "repository",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+        "value": "https://github.com/HutchB/youth-official-marketplace"
       },
       {
         "label": "Provenance",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/skills/tailored-resume-generator/NOTICE.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/skills/tailored-resume-generator/NOTICE.md"
       },
       {
         "key": "license",

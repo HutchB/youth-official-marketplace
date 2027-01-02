@@ -30,7 +30,8 @@ git merge vetta-marketplace/main
 保持不动的技术标识：`slug`、包名 `@vetta-marketplace/*`、环境变量、`install:vetta`
 脚本名、User-Agent 等协议标识，以及指向上游项目的归属/参考链接。指向本市场自身源码或文档的
 链接（`detail.meta` 的 docs/source、详情页 links）必须指向 Youth 市场仓库，不能把
-`openvetta/vetta-official-marketplace` 展示给用户。
+`openvetta/vetta-official-marketplace` 展示给用户，也不能残留指向旧组织
+`maomaochong-ai/youth-official-marketplace` 的代码仓库或 GitHub Pages 链接。
 
 `tests/marketplace.test.mjs` 的品牌测试会扫描索引、`ability.json`、详情页、locales、
 `plugin.json` 与能力文档，遗漏会直接失败。测试夹具里模拟外部搜索结果的 `Vetta` 不算展示文案。

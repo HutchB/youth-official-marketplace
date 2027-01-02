@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "logocreator",
-  "version": "0.18.2",
+  "version": "0.18.3",
   "icon": "assets/icon.svg",
   "detail": {
     "format": "blocks",

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "kali-linux",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -19,7 +19,7 @@
       },
       {
         "key": "repository",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+        "value": "https://github.com/HutchB/youth-official-marketplace"
       },
       {
         "key": "license",
