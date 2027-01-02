@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "zread",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "server": {
     "type": "http",
     "url": "https://api.z.ai/api/mcp/zread/mcp"

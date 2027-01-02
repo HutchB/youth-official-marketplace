@@ -11,7 +11,7 @@
       "showcase": {
         "template": "chat-thread",
         "brand_name": "Youth",
-        "user_prompt": "maomaochong-ai/youth-official-marketplace 的日志是在哪实现的？",
+        "user_prompt": "HutchB/youth-official-marketplace 的日志是在哪实现的？",
         "assistant_reply": "先读它的文档，再打开真正定义日志的那几个文件。"
       }
     },

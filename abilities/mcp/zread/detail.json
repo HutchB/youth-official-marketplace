@@ -11,7 +11,7 @@
       "showcase": {
         "template": "chat-thread",
         "brand_name": "Youth",
-        "user_prompt": "Where is logging implemented in maomaochong-ai/youth-official-marketplace?",
+        "user_prompt": "Where is logging implemented in HutchB/youth-official-marketplace?",
         "assistant_reply": "I'll read its docs first, then the files that actually define logging."
       }
     },

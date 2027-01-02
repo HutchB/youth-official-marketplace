@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "type": "plugin",
   "slug": "gitlab-workbench",
-  "version": "0.28.3",
+  "version": "0.28.4",
   "icon": "assets/icon.png",
   "detail": {
     "format": "blocks",
@@ -10,11 +10,11 @@
     "meta": [
       {
         "key": "repository",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace"
+        "value": "https://github.com/HutchB/youth-official-marketplace"
       },
       {
         "key": "docs",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
       }
     ],
     "i18n": {
@@ -32,7 +32,7 @@
         "meta": [
           {
             "label": "文档",
-            "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
+            "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/plugins/gitlab-workbench/README.md"
           }
         ]
       }

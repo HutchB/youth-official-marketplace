@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "type": "skill",
   "slug": "qiushi-skill",
-  "version": "2.5.5",
+  "version": "2.5.6",
   "name": "Qiushi Methodology",
   "description": "Ten playbooks for framing, focus, iteration and review, shipped as one skill that picks the one that fits and works offline.",
   "configVersion": 1,
   "license": "MIT",
   "author": "HughYau / Youth",
-  "category": "Productivity",
+  "category": "Productivity & Growth",
   "categoryI18n": {
-    "zh": "效率",
-    "en": "Productivity"
+    "zh": "效率与成长",
+    "en": "Productivity & Growth"
   },
   "tags": [
     "methodology",
@@ -31,7 +31,7 @@
       },
       {
         "key": "docs",
-        "value": "https://github.com/maomaochong-ai/youth-official-marketplace/blob/main/abilities/skills/qiushi-skill/README.md"
+        "value": "https://github.com/HutchB/youth-official-marketplace/blob/main/abilities/skills/qiushi-skill/README.md"
       },
       {
         "key": "license",

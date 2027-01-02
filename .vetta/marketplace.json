@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "name": "vetta-official-marketplace",
+  "name": "youth-official-marketplace",
   "displayName": "Youth Official Marketplace",
   "repository": "https://github.com/HutchB/youth-official-marketplace",
   "minAppVersion": "0.5.59",
@@ -4793,7 +4793,7 @@
       "slug": "logocreator",
       "name": "LogoCreator",
       "description": "A logo canvas in Youth with two production lines: a local vector engine for print-ready marks, and the host's own image providers for anything the engine cannot draw. Raster results appear inline in the conversation with open-in-canvas, copy and edit-this-image.",
-      "version": "0.18.2",
+      "version": "0.18.3",
       "configVersion": 1,
       "author": "Youth",
       "category": "Design & Creative",
@@ -4884,6 +4884,34 @@
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-logocreator/logocreator-0.18.2.vettapkg",
             "sha256": "c29639147306dd20d3010619dc53bab2cf2d72bc2d1cbe0c6a25257bb3d8c9e8"
           }
+        },
+        {
+          "version": "0.18.3",
+          "minAppVersion": "0.5.59",
+          "pluginApiVersion": "^2.4.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "ui.slot.input-action",
+            "ui.slot.message",
+            "agent.systemPrompt.write",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.skills.control",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "media.generate",
+            "ui.file-explorer.context-menu",
+            "ui.file-explorer.decorations"
+          ],
+          "commands": [],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-logocreator/logocreator-0.18.3.vettapkg",
+            "sha256": "e5585535fcac96d10dd1c76ec55de551d4a334580794b3c8f92dd40e77ea221d"
+          }
         }
       ]
     },
@@ -4892,7 +4920,7 @@
       "slug": "gitlab-workbench",
       "name": "GitLab Workbench",
       "description": "See the merge requests waiting on you across your GitLab instances, then hand one to the AI in its own clone with the pipeline, review and branch context already filled in.",
-      "version": "0.28.3",
+      "version": "0.28.4",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -4960,6 +4988,41 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gitlab-workbench/gitlab-workbench-0.28.3.vettapkg",
             "sha256": "8213208e00b49bb70576cbb6296205c628c48beba84e75fd719e5f916eadf48f"
+          }
+        },
+        {
+          "version": "0.28.4",
+          "minAppVersion": "0.6.38",
+          "pluginApiVersion": "^2.11.0",
+          "permissions": [
+            "ui.slot.workspace-view",
+            "ui.slot.activity-tab",
+            "ui.slot.global",
+            "ui.slot.header-action",
+            "ui.slot.tool-call",
+            "ui.slot.turn-card",
+            "ui.slot.ability-detail",
+            "agent.command.run",
+            "agent.session.write",
+            "agent.session.read",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "shell.openExternal"
+          ],
+          "commands": [
+            "glab",
+            "git",
+            "where",
+            "which",
+            "cmd",
+            "sh"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-gitlab-workbench/gitlab-workbench-0.28.4.vettapkg",
+            "sha256": "1201653aacc75f353f34d99276c0b018fd43a96dedf7ff8d548f218c41464ae2"
           }
         }
       ]
@@ -5105,7 +5168,7 @@
       "slug": "zread",
       "name": "Zread",
       "description": "Ask about any public GitHub repository and get answers grounded in its own docs, structure and source files.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "configVersion": 1,
       "author": "Youth",
       "category": "Developer & Data",
@@ -5144,7 +5207,7 @@
       "slug": "tailored-resume-generator",
       "name": "Resume Tailoring",
       "description": "Rewrite a resume against one specific job posting: reorder real experience, mirror the posting's keywords for ATS parsing, quantify what can be quantified, and name the gaps worth closing.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "configVersion": 1,
       "license": "Unspecified",
       "author": "Youth",
@@ -5184,7 +5247,7 @@
       "slug": "codebase-migration-refactor",
       "name": "Codebase Migration and Refactoring",
       "description": "Run a large migration or multi-file refactor through a tracked pipeline — measure the blast radius, apply AST codemods, ship one reviewable batch at a time, and audit the dead config and leftover shims afterwards.",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5225,7 +5288,7 @@
       "slug": "kali-linux",
       "name": "Kali Linux",
       "description": "Run Kali Linux tooling on this machine without a VM: the skill provisions a per-OS Kali runtime (WSL2 on Windows, the official rolling container on macOS and Linux), drives every command through one audited CLI, and ships 16 scenario playbooks with 270 per-tool references covering recon, web and API testing, Active Directory, passwords, wireless, cloud-native, forensics and reporting. The driver does not classify targets or filter commands; scope and destructive operations are decided in conversation, and every command is logged.",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "configVersion": 1,
       "license": "MIT",
       "author": "Youth",
@@ -5273,7 +5336,7 @@
       "slug": "qiushi-skill",
       "name": "Qiushi Methodology",
       "description": "Ten playbooks for framing, focus, iteration and review, shipped as one skill that picks the one that fits and works offline.",
-      "version": "2.5.5",
+      "version": "2.5.6",
       "configVersion": 1,
       "license": "MIT",
       "author": "HughYau / Youth",
@@ -5356,7 +5419,7 @@
       "slug": "hanshuang-pojia",
       "name": "寒霜破甲",
       "description": "Audit an APK, iOS package, ELF, PE or Mach-O file from the chat: permissions, exported components, embedded secrets, section entropy, symbol tables, function-level disassembly with a call graph, and a 0-100 risk score — plus 340 bundled field documents, manuals and full case studies the agent can search mid-investigation.",
-      "version": "2.17.45",
+      "version": "2.17.46",
       "configVersion": 2,
       "license": "Apache-2.0",
       "author": "Youth",
@@ -5442,6 +5505,53 @@
           "artifact": {
             "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hanshuang-pojia/hanshuang-pojia-2.17.45.vettapkg",
             "sha256": "d93dd25a22251a50fd0202ea6d4b8b11f9dc1f0c235a1c5faaebcb2c33edb7f7"
+          }
+        },
+        {
+          "version": "2.17.46",
+          "minAppVersion": "0.5.60",
+          "pluginApiVersion": "^2.0.0",
+          "permissions": [
+            "ui.slot.activity-tab",
+            "agent.tools.register",
+            "agent.toolHandler.execute",
+            "agent.tools.control",
+            "agent.skills.control",
+            "agent.systemPrompt.write",
+            "agent.hooks.register",
+            "agent.hookHandler.execute",
+            "agent.session.read",
+            "agent.session.write",
+            "storage.read",
+            "storage.write",
+            "fs.read",
+            "fs.write",
+            "agent.command.run",
+            "network.fetch",
+            "ui.slot.input-action"
+          ],
+          "commands": [
+            "r2",
+            "rabin2",
+            "radiff2",
+            "rasm2",
+            "rahash2",
+            "rax2",
+            "jadx",
+            "apktool",
+            "java",
+            "adb",
+            "apksigner",
+            "zipalign",
+            "frida",
+            "frida-ps",
+            "python",
+            "pwsh",
+            "powershell"
+          ],
+          "artifact": {
+            "url": "https://github.com/HutchB/youth-official-marketplace/releases/download/plugin-hanshuang-pojia/hanshuang-pojia-2.17.46.vettapkg",
+            "sha256": "6bc92e38f1e1b1d7f998f1d9f338eb74eaaa799f899664adab657a3565ac1a47"
           }
         }
       ]
@@ -6020,5 +6130,5 @@
       ]
     }
   ],
-  "marketplaceVersion": "2027.01.01-2"
+  "marketplaceVersion": "2027.01.02-1"
 }
